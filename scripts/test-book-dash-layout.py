@@ -26,9 +26,15 @@ with sync_playwright() as p:
         page.locator('[data-play]').click()
         page.wait_for_function("document.querySelector('[data-book-audio]').currentTime > 0 || document.querySelector('[data-book-audio]').ended")
         page.locator('[data-book-audio]').evaluate('audio => audio.pause()')
-        target = page.evaluate("window.KAKA_BOOK_DASH.pages[0].words.find(word => word.startMs > 0).startMs / 1000")
-        page.locator('[data-word-overlay] .word').nth(1).click()
-        page.wait_for_function("target => document.querySelector('[data-book-audio]').currentTime >= target - 0.1", arg=target)
+        word_index, target = page.evaluate("""() => {
+            const index = window.KAKA_BOOK_DASH.pages[0].words.findIndex(word => word.startMs > 0);
+            return [index, window.KAKA_BOOK_DASH.pages[0].words[index].startMs / 1000];
+        }""")
+        page.locator('[data-word-overlay] .word').nth(word_index).click()
+        page.wait_for_function("""target => {
+            const audio = document.querySelector('[data-book-audio]');
+            return !audio.paused && Math.abs(audio.currentTime - target) < 0.5;
+        }""", arg=target)
         page.locator('[data-next]').click()
         assert page.locator('[data-progress]').inner_text() == '第 2 / 12 頁'
         assert page.locator('[data-book-audio]').evaluate('audio => audio.paused')
