@@ -46,6 +46,8 @@ def required_checks(files: list[str]) -> list[str]:
         checks.extend(['hanzi-replay', 'hanzi-family-names'])
     if flags.get('full') == 'true':
         checks.append('full-smoke')
+    if flags.get('book_dash') == 'true':
+        checks.append('book-dash')
     return checks
 
 
@@ -55,6 +57,7 @@ def execute(check: str) -> dict[str, str]:
         'hanzi-replay': [sys.executable, 'scripts/test-hanzi-replay.py'],
         'hanzi-family-names': [sys.executable, 'scripts/test-hanzi-family-names.py'],
         'full-smoke': [sys.executable, 'scripts/smoke-shots.py', '--no-shots'],
+        'book-dash': ['bash', '-e', '-c', 'node scripts/test-book-dash.mjs && node scripts/test-three-book-dash.mjs'],
     }
     server = None
     try:
@@ -68,6 +71,8 @@ def execute(check: str) -> dict[str, str]:
             env['KAKA_TEST_URL'] = url
             if check == 'full-smoke':
                 args.extend(['--url', url])
+            if check == 'book-dash':
+                args = ['bash', '-e', '-c', 'node scripts/test-book-dash.mjs && node scripts/test-three-book-dash.mjs']
         result = subprocess.run(args, cwd=ROOT, capture_output=True, text=True, env=env)
     finally:
         if server:
@@ -112,6 +117,7 @@ def evidence_for(run_id: str, head: str, base: str, dirty: bool) -> dict:
         'hanzi-replay': ('按改動範圍檢查家庭裝置', '靜音檢查寫字重玩（iPad／iPhone）'),
         'hanzi-family-names': ('按改動範圍檢查家庭裝置', '靜音檢查寫字重玩（iPad／iPhone）'),
         'full-smoke': ('按改動範圍檢查家庭裝置', '全站家庭裝置回歸（手動或共用基建變更）'),
+        'book-dash': ('按改動範圍檢查家庭裝置', '英文 Book Dash 內容檢查'),
     }
     results = {}
     for key, (job_name, step_name) in names.items():

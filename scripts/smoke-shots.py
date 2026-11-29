@@ -1763,7 +1763,7 @@ def main() -> int:
     # npm install, workflow permission or production dependency is required.
     import playwright
     driver = Path(playwright.__file__).parent / "driver"
-    env = dict(os.environ, PTH_PLAYWRIGHT=str(driver / "package"),
+    env = dict(os.environ, KAKA_TEST_AUDIO_MUTED="1", PTH_PLAYWRIGHT=str(driver / "package"),
                PTH_TEST_URL=args.url.rstrip("/") + "/pth-demo.html")
     print("PTH：七组測驗、固定詞音、Profile、錯誤重試及家庭 viewport 回歸", flush=True)
     result = subprocess.run([str(driver / "node"), str(Path(__file__).with_name("test-pth-browser.cjs"))], env=env)

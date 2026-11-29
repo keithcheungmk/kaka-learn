@@ -32,6 +32,7 @@ jobs:
           python3 scripts/check-invariants.py
           python3 scripts/test-layout-scope.py
           python3 scripts/test-qa-report.py
+          python3 scripts/test-pth-audio-safety.py
           node scripts/test-draft-family-story.mjs
 
       - name: storage.js 單元測試
@@ -81,6 +82,7 @@ jobs:
             echo "full=true" >> "$GITHUB_OUTPUT"
             echo "hanzi=true" >> "$GITHUB_OUTPUT"
             echo "listen=true" >> "$GITHUB_OUTPUT"
+            echo "book_dash=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           base="${PR_BASE:-$PUSH_BASE}"
@@ -88,6 +90,7 @@ jobs:
             echo "full=true" >> "$GITHUB_OUTPUT"
             echo "hanzi=true" >> "$GITHUB_OUTPUT"
             echo "listen=true" >> "$GITHUB_OUTPUT"
+            echo "book_dash=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           changed_files="$(mktemp)"
@@ -96,6 +99,7 @@ jobs:
             echo "full=true" >> "$GITHUB_OUTPUT"
             echo "hanzi=true" >> "$GITHUB_OUTPUT"
             echo "listen=true" >> "$GITHUB_OUTPUT"
+            echo "book_dash=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           bash scripts/layout-scope.sh < "$changed_files" >> "$GITHUB_OUTPUT"
@@ -126,6 +130,12 @@ jobs:
         env:
           KAKA_TEST_SHOT_DIR: ${{ runner.temp }}/listen-find-shots
         run: python3 scripts/test-listen-find-layout.py
+
+      - name: 英文 Book Dash 內容檢查
+        if: steps.scope.outputs.book_dash == 'true'
+        run: |
+          node scripts/test-book-dash.mjs
+          node scripts/test-three-book-dash.mjs
 
       - name: 全站家庭裝置回歸（手動或共用基建變更）
         if: steps.scope.outputs.full == 'true'

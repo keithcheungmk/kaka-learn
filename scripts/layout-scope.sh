@@ -4,6 +4,7 @@ set -euo pipefail
 full=false
 hanzi=false
 listen=false
+book_dash=false
 while IFS= read -r path; do
   case "$path" in
     index.html|css/styles.css|js/app.js|js/storage.js|js/speech.js|js/nav-back.js) full=true ;;
@@ -14,5 +15,8 @@ while IFS= read -r path; do
   case "$path" in
     index.html|css/listen-find.css|js/listen-find.js|js/listen-find-scenes.js|js/listen-find-dialogue.js|assets/english-listen-find/*|scripts/test-listen-find.mjs|scripts/test-listen-find-layout.py) listen=true ;;
   esac
+  case "$path" in
+    book-dash-*.html|book-dash-demo.html|css/book-dash-*.css|js/book-dash-*.js|data/book-dash/*.js|data/book-dash/*.json|assets/book-dash/*|scripts/test-book-dash.mjs|scripts/test-three-book-dash.mjs|scripts/book-dash/*.py) book_dash=true ;;
+  esac
 done
-printf 'full=%s\nhanzi=%s\nlisten=%s\n' "$full" "$hanzi" "$listen"
+printf 'full=%s\nhanzi=%s\nlisten=%s\nbook_dash=%s\n' "$full" "$hanzi" "$listen" "$book_dash"
