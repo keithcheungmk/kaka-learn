@@ -1,6 +1,22 @@
 /* Original KAKA family stories. Book words are linked to verified red-series word cards. */
 window.FAMILY_STORIES = [
   {
+    id:'central-christmas-family', title:'中環的聖誕小聚', place:'海之戀、中環 IFC、皇后像廣場', series:'卡卡日記',
+    characters:['卡卡','禧禧','喬喬','澄澄','虹姑姑','蛙蛙','耀叔叔'], hidden:false, sourceBooks:[], bookWords:[],
+    extensionWords:['海之戀','出發','汽車','中環','商場','慢慢走','餐廳','一起','鰻魚飯','開心','聖誕樹','燈飾','廣場','合照','噴水池','拍照'],
+    summary:'耀叔叔和蛙蛙接虹姑姑和卡卡到中環，四個小朋友一起用餐、欣賞聖誕布置，和家人拍下合照。',
+    pages:[
+      {sentence:'耀叔叔和蛙蛙來到海之戀，接虹姑姑和卡卡出發。',tiles:['耀叔叔','和','蛙蛙','來到','海之戀','，','接','虹姑姑','和','卡卡','出發','。'],learn:['海之戀','出發'],focusWords:['海之戀','出發'],distractors:['動物園','睡覺'],dialogue:{speaker:'卡卡',text:'我們出發去找禧禧吧！'},image:'assets/family-stories/scenes/central-christmas-family-p01.webp'},
+      {sentence:'大家坐着耀叔叔的汽車，一起前往中環。',tiles:['大家','坐着','耀叔叔','的','汽車','，','一起','前往','中環','。'],learn:['汽車','中環'],focusWords:['汽車','中環'],distractors:['火車','珠海'],dialogue:{speaker:'禧禧',text:'我們一起去中環！'},image:'assets/family-stories/scenes/central-christmas-family-p02.webp'},
+      {sentence:'卡卡和禧禧在商場跑，蛙蛙和耀叔叔提醒他們慢慢走。',tiles:['卡卡','和','禧禧','在','商場','跑','，','蛙蛙','和','耀叔叔','提醒','他們','慢慢走','。'],learn:['商場','慢慢走'],focusWords:['商場','慢慢走'],distractors:['公園','游泳'],dialogue:{speaker:'蛙蛙',text:'小心撞到人，我們慢慢走。'},image:'assets/family-stories/scenes/central-christmas-family-p03.webp'},
+      {sentence:'卡卡、禧禧、喬喬和澄澄在餐廳一起吃飯。',tiles:['卡卡','、','禧禧','、','喬喬','和','澄澄','在','餐廳','一起','吃飯','。'],learn:['餐廳','一起'],focusWords:['餐廳','一起'],distractors:['書店','分開'],dialogue:{speaker:'澄澄',text:'我們一起吃飯吧！'},image:'assets/family-stories/scenes/central-christmas-family-p04.webp'},
+      {sentence:'卡卡吃鰻魚飯，吃得很開心。',tiles:['卡卡','吃','鰻魚飯','，','吃得','很','開心','。'],learn:['鰻魚飯','開心'],focusWords:['鰻魚飯','開心'],distractors:['麵包','傷心'],dialogue:{speaker:'卡卡',text:'鰻魚飯真好吃！'},image:'assets/family-stories/scenes/central-christmas-family-p05.webp'},
+      {sentence:'四個小朋友看見聖誕樹和閃亮的燈飾。',tiles:['四個','小朋友','看見','聖誕樹','和','閃亮','的','燈飾','。'],learn:['聖誕樹','燈飾'],focusWords:['聖誕樹','燈飾'],distractors:['雨傘','雪糕'],dialogue:{speaker:'卡卡',text:'聖誕樹真漂亮！'},image:'assets/family-stories/scenes/central-christmas-family-p06.webp'},
+      {sentence:'大家到皇后像廣場，和家人一起合照。',tiles:['大家','到','皇后像','廣場','，','和','家人','一起','合照','。'],learn:['廣場','合照'],focusWords:['廣場','合照'],distractors:['海底','睡覺'],dialogue:{speaker:'禧禧',text:'大家一起笑一笑！'},image:'assets/family-stories/scenes/central-christmas-family-p07.webp'},
+      {sentence:'四個小朋友在噴水池旁邊，一起拍照。',tiles:['四個','小朋友','在','噴水池','旁邊','，','一起','拍照','。'],learn:['噴水池','拍照'],focusWords:['噴水池','拍照'],distractors:['游泳池','睡覺'],dialogue:{speaker:'澄澄',text:'我們一起拍照吧！'},image:'assets/family-stories/scenes/central-christmas-family-p08.webp'}
+    ]
+  },
+  {
     id:'park-kite', hidden:true, title:'公園裏的風箏', place:'香港公園', characters:['卡卡','禧禧','公園工作員（客串）'], sourceBooks:['rb_fengwan','rb_qiqiu'],
     bookWords:['風','風車','氣球','我的'], extensionWords:["風箏","草地","線","公園","吹起","跑","收好","工作員","取下","來到","拿着","長長的","幫忙","扶住","線軸"],
     summary:'一陣風吹起風箏，卡卡和禧禧學會一起拿穩風箏線。',
