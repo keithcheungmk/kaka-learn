@@ -11,9 +11,9 @@
   const replay = root.querySelector('[data-find-replay]');
   const prefix = 'assets/book-dash/its-my-birthday/find/';
   const questions = [
-    { answer: 'rooster', options: ['bowl', 'rooster'] },
-    { answer: 'bowl', options: ['bowl', 'rooster'] },
-    { answer: 'five', options: ['two', 'five'] },
+    { answer: 'rooster', spoken: 'chicken', options: ['bowl', 'rooster'] },
+    { answer: 'bowl', spoken: 'porridge', options: ['bowl', 'rooster'] },
+    { answer: 'five', spoken: 'five', options: ['two', 'five'] },
   ];
   const labels = { rooster: '雞', bowl: '粥', five: '數字五', two: '數字二' };
   let index = 0;
@@ -49,7 +49,7 @@
           feedback.textContent = '叻呀，搵到喇！';
           next.textContent = index === questions.length - 1 ? '完成 ⭐' : '下一題 →';
           next.hidden = false;
-          speak('good');
+          speak('good-' + question.spoken);
         } else {
           feedback.textContent = '再試一次，聽清楚呀！';
           speak('retry');
@@ -65,7 +65,7 @@
     index = 0;
     showQuestion();
     root.scrollIntoView({ block: 'nearest' });
-    speak(questions[index].answer);
+    speak(questions[index].spoken);
   });
   replay.addEventListener('click', () => speak(questions[index].answer));
   root.querySelector('[data-find-close]').addEventListener('click', () => { stop(); root.hidden = true; launch.focus(); });
@@ -82,7 +82,7 @@
     }
     index++;
     showQuestion();
-    speak(questions[index].answer);
+    speak(questions[index].spoken);
   });
   storyAudio.addEventListener('play', stop);
   document.querySelector('[data-story-back]')?.addEventListener('click', stop);
