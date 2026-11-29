@@ -15,10 +15,12 @@ with sync_playwright() as p:
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 2')
         assert page.locator('[data-progress]').inner_text() == '第 1 / 12 頁'
         page.locator('[data-play]').click()
-        page.wait_for_function("document.querySelector('[data-book-audio]').currentTime >= 0")
+        page.wait_for_function("document.querySelector('[data-book-audio]').currentTime > 0 || document.querySelector('[data-book-audio]').ended")
         page.locator('[data-word-overlay] .word').first.click()
+        page.wait_for_function("document.querySelector('[data-book-audio]').readyState >= 1")
         page.locator('[data-next]').click()
         assert page.locator('[data-progress]').inner_text() == '第 2 / 12 頁'
+        assert page.locator('[data-book-audio]').evaluate('audio => audio.paused')
         page.locator('[data-previous]').click()
         assert page.locator('[data-progress]').inner_text() == '第 1 / 12 頁'
         page.close()
