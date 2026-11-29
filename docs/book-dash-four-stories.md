@@ -1,0 +1,12 @@
+# Four Book Dash stories
+
+Four English stories reuse the existing interactive reader, with synthetic Edge TTS and word-level PDF geometry and WordBoundary timing. Their audio and timings are **generated and still require human listening and visual review**; physical iPad touch/audio has not been verified. Original PDFs are not committed.
+
+| Story | Official source and credits | PDF mirror SHA-256 |
+| --- | --- | --- |
+| [Egg](https://bookdash.org/books/egg/) | Mirna Lawrence (writer), Megan Vermaak (illustrator, name as in PDF), Georgia Demertzis (designer), Nabeela Kalla (editor) | [PDF](https://freekidsbooks.org/wp-content/uploads/2021/03/egg-Bookdash-FKB.pdf): `51bc885566a553078ea3812a3d943aec4fd3b73120a23192ce867f08b299c119` |
+| [Who is our friend?](https://bookdash.org/books/who-is-our-friend/) | Jade Mathieson (writer), Gerhard van Wyk (illustrator), Lara De Groot (designer), Zanri Kritzinger (editor) | [PDF](https://freekidsbooks.org/wp-content/uploads/2019/09/who-is-our-friend-Bookdash-FKB.pdf): `1cf8563fc1cb1a9c60296b63e1bb6f4af2b29d9552b2b7de9a10f1b8a0ae582a` |
+| [Catch That Cat!](https://bookdash.org/books/catch-that-cat/) | Megan Pirie (writer), Lindy Pelzl (illustrator), Jessica Bailing (designer), Sarah Heron (editor) | [PDF](https://freekidsbooks.org/wp-content/uploads/2022/12/2211-catch-that-cat_en-FKB.pdf): `87a8b933320db513e2bad1e1ca177caacce6b3aee762f7b566d1458bdad0857a` |
+| [Hippo Wants to Dance](https://bookdash.org/books/hippo-wants-to-dance/) | Sam Beckbessinger (writer), Megan Andrews (illustrator), Marisa Steyn (designer), Ester Levinrad (editor) | [PDF](https://freekidsbooks.org/wp-content/uploads/2019/08/hippo-wants-to-dance_english_bookdash-FKB.pdf): `b4119cff9fd342a5f786c40c9d6a54fb79d4dc44ec624055bb2bb174a8a5f304` |
+
+The source books are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); these editions add audio, word highlighting and reader controls. Egg and Who is our friend? use the StoryWeaver editions. PDF page numbers and credits are retained in manifests and reader credits. Cat PDF page 9 is rotated 90° with its word rectangles transformed by the same page rotation matrix; Cat pages 7, 8, 9 and 15 use explicit visual block order. Hippo page 15 contains a separate printed ellipsis with no word timing or hotspot. Illustrated story pages without words remain in the reader without audio. The conversion script takes a directory containing `egg.pdf`, `friend.pdf`, `cat-full.pdf` and `hippo.pdf`; it reports unmatched audio events rather than inventing timing.
