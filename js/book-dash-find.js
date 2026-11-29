@@ -23,7 +23,8 @@
   function speak(name) {
     stop();
     clip = new Audio(prefix + name + '.mp3');
-    clip.play().catch(() => { feedback.textContent = '撳「再聽一次」聽題目。'; });
+    const current = clip;
+    current.play().catch(() => { if (clip === current) feedback.textContent = '撳「再聽一次」聽題目。'; });
   }
   function showQuestion() {
     const question = questions[index];
@@ -67,7 +68,7 @@
     root.scrollIntoView({ block: 'nearest' });
     speak(questions[index].spoken);
   });
-  replay.addEventListener('click', () => speak(questions[index].answer));
+  replay.addEventListener('click', () => speak(questions[index].spoken));
   root.querySelector('[data-find-close]').addEventListener('click', () => { stop(); root.hidden = true; launch.focus(); });
   next.addEventListener('click', () => {
     if (!solved) return;
