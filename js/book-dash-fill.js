@@ -17,10 +17,10 @@
   ];
   let index = 0, filled = 0, clip = null, shuffled = [];
   function stop() { if (clip) { clip.pause(); clip.currentTime = 0; clip = null; } }
-  function play(name, after) {
+  function play(name) {
     stop();
+    storyAudio.pause();
     const current = clip = new Audio(prefix + name + '.mp3');
-    if (after) current.addEventListener('ended', () => { if (clip === current) play(after); }, { once: true });
     current.play().catch(() => { if (clip === current) feedback.textContent = '撳「聽故事」再試一次。'; });
   }
   function render() {
@@ -46,7 +46,7 @@
         filled++;
         feedback.textContent = filled === round.answers.length ? '叻呀，填好喇！' : '啱喇！繼續填下一格。';
         render();
-        if (filled === round.answers.length) { next.hidden = false; play(round.audio, 'praise'); }
+        if (filled === round.answers.length) { next.hidden = false; play(round.audio + '-complete'); }
       });
       choices.append(button);
     });
