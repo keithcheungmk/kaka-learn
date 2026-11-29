@@ -12,6 +12,10 @@
 
 **2026-11-19 Cursor Chief — 納入騰訊 WorkBuddy：** 協作升級為 Cursor＋Codex＋WorkBuddy 三方實作；Cursor 仍係 Chief Lead。WorkBuddy 與 Codex 同級可認領／改互不重疊檔／完結＝live。可貼開工指令：`docs/workbuddy-bootstrap.md`。Grok 維持顧問唯讀。
 
+**2026-11-29 Codex（Chief 指派）— Book Dash 繪本交接：** 英文繪本《It's My Birthday!》及另外三本 Book Dash 互動故事已整合；PR #226 加入生日故事兩段填字，PR #227 修正填字與旁白重疊，完成時以一段音檔朗讀全文及鼓勵。兩個 PR 均已合併。2026-11-29 核對時 `main` 和公開 `version.json` 為 `385723f`，生日故事頁面亦提供同版填字腳本；其後版本須重新核對。[試玩生日故事](https://keithcheungmk.github.io/kaka-learn/book-dash-demo.html)。
+
+靜音模擬已檢查 iPad 直／橫及手機填字流程；**實體 iPad 觸控和播放、生成旁白及完成音檔的人耳讀音／時間覆核仍未完成**。自動檢查不能代替以上驗收；保留待人手覆核的標記。原書及授權資料見 `docs/book-dash.md`、`docs/book-dash-three-books.md`。`kaka-interactive-book` skill 只安裝在 Keith 本機 Codex skills 目錄，並非 repo 檔案；其他機器使用前須先確認是否存在，且此 skill 不涵蓋故事填字遊戲。
+
 ## 現行速覽
 
 本節作交接索引；開工前仍按 AGENTS.md 閱讀本交接簿。認領表包含未核實舊記錄，不可單憑日期判斷完成；先核對分支、PR 和現有未提交工作。跨裝置同步仍暫緩。
