@@ -6,7 +6,7 @@ window.FAMILY_STORIES = [
     extensionWords:['海之戀','出發','汽車','中環','商場','慢慢走','餐廳','一起','鰻魚飯','開心','聖誕樹','燈飾','廣場','合照','噴水池','拍照'],
     summary:'耀叔叔和蛙蛙接虹姑姑和卡卡到中環，四個小朋友一起用餐、欣賞聖誕布置，和家人拍下合照。',
     pages:[
-      {sentence:'耀叔叔和蛙蛙來到海之戀，接虹姑姑和卡卡出發。',tiles:['耀叔叔','和','蛙蛙','來到','海之戀','，','接','虹姑姑','和','卡卡','出發','。'],learn:['海之戀','出發'],focusWords:['海之戀','出發'],distractors:['動物園','睡覺'],dialogue:{speaker:'卡卡',text:'我們出發去找禧禧吧！'},image:'assets/family-stories/scenes/central-christmas-family-p01.webp'},
+      {sentence:'耀叔叔和蛙蛙來到海之戀，接虹姑姑和卡卡出發。',tiles:['耀叔叔','和','蛙蛙','來到','海之戀','，','接','虹姑姑','和','卡卡','出發','。'],learn:['海之戀','出發'],focusWords:['海之戀','出發'],distractors:['動物園','睡覺'],dialogue:{speaker:'卡卡',text:'我們一起出發去中環吧！'},image:'assets/family-stories/scenes/central-christmas-family-p01.webp'},
       {sentence:'大家坐着耀叔叔的汽車，一起前往中環。',tiles:['大家','坐着','耀叔叔','的','汽車','，','一起','前往','中環','。'],learn:['汽車','中環'],focusWords:['汽車','中環'],distractors:['火車','珠海'],dialogue:{speaker:'禧禧',text:'我們一起去中環！'},image:'assets/family-stories/scenes/central-christmas-family-p02.webp'},
       {sentence:'卡卡和禧禧在商場跑，蛙蛙和耀叔叔提醒他們慢慢走。',tiles:['卡卡','和','禧禧','在','商場','跑','，','蛙蛙','和','耀叔叔','提醒','他們','慢慢走','。'],learn:['商場','慢慢走'],focusWords:['商場','慢慢走'],distractors:['公園','游泳'],dialogue:{speaker:'蛙蛙',text:'小心撞到人，我們慢慢走。'},image:'assets/family-stories/scenes/central-christmas-family-p03.webp'},
       {sentence:'卡卡、禧禧、喬喬和澄澄在餐廳一起吃飯。',tiles:['卡卡','、','禧禧','、','喬喬','和','澄澄','在','餐廳','一起','吃飯','。'],learn:['餐廳','一起'],focusWords:['餐廳','一起'],distractors:['書店','分開'],dialogue:{speaker:'澄澄',text:'我們一起吃飯吧！'},image:'assets/family-stories/scenes/central-christmas-family-p04.webp'},
