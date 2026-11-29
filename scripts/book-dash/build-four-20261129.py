@@ -30,7 +30,7 @@ async def main():
    page=doc[num-1]; rotate=(slug=='catch-that-cat' and num==9)
    if rotate:page.set_rotation(90)
    pix=page.get_pixmap(matrix=fitz.Matrix(1.5,1.5),alpha=False);img=Image.frombytes('RGB',(pix.width,pix.height),pix.samples);image=out/f'page-{num:02}.webp';img.save(image,format='WEBP',quality=86,method=4)
-   raw=page.get_text('words',sort=False);raw=[w for w in raw if not re.fullmatch(r'\d+/\d+',w[4])]
+   raw=page.get_text('words',sort=False);raw=[w for w in raw if not re.fullmatch(r'\d+/\d+',w[4]) and any(c.isalnum() for c in w[4])]
    order=ORDERS.get(num) if slug=='catch-that-cat' else None
    if order:
     rank={v:i for i,v in enumerate(order)};raw.sort(key=lambda w:(rank.get(w[5],len(rank)),w[6],w[7]))
