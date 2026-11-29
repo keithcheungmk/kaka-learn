@@ -57,8 +57,8 @@ for (const id of hiddenIds) {
   assert.ok(retired.hidden || retired.retired, `${id} 要 hidden/retired，唔好出現喺書架`);
 }
 const playable = context.window.FAMILY_STORIES.filter((item) => !item.hidden && !item.retired);
-assert.equal(playable.length, 20);
-assert.equal(context.window.FAMILY_STORIES.length, 28);
+assert.equal(playable.length, 21);
+assert.equal(context.window.FAMILY_STORIES.length, 29);
 const pizza = context.window.FAMILY_STORIES.find((item) => item.id === 'ma-on-shan-pizza');
 assert.ok(pizza, '要有馬鞍山搓薄餅的一天');
 assert.equal(pizza.pages.length, 8);
