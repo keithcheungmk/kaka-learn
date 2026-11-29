@@ -14,6 +14,8 @@ cases = [
     (['data/hanzi-writer/life-word-data.js'], 'full=false\nhanzi=true\nlisten=false\nbook_dash=false\n'),
     (['data/hanzi-write-chars.js'], 'full=false\nhanzi=true\nlisten=false\nbook_dash=false\n'),
     (['js/speech.js'], 'full=true\nhanzi=false\nlisten=false\nbook_dash=false\n'),
+    (['.github/workflows/ci.yml'], 'full=true\nhanzi=false\nlisten=false\nbook_dash=false\n'),
+    (['scripts/layout-scope.sh'], 'full=true\nhanzi=false\nlisten=false\nbook_dash=false\n'),
     (['js/speech.js', 'hanzi-write-demo.html'], 'full=true\nhanzi=true\nlisten=false\nbook_dash=false\n'),
     (['data/hanzi-writer/life-word-data.js.bak'], 'full=false\nhanzi=false\nlisten=false\nbook_dash=false\n'),
     (['css/listen-find.css'], 'full=false\nhanzi=false\nlisten=true\nbook_dash=false\n'),
@@ -28,7 +30,7 @@ cases = [
 for paths, expected in cases:
     result = subprocess.run(['bash', str(script)], input='\n'.join(paths) + '\n', text=True, capture_output=True, check=True)
     assert result.stdout == expected, (paths, result.stdout)
-for filename in ('css/styles.css', 'js/app.js', 'js/storage.js', 'js/speech.js', 'js/nav-back.js'):
+for filename in ('css/styles.css', 'js/app.js', 'js/storage.js', 'js/speech.js', 'js/nav-back.js', 'scripts/qa-report.py', 'scripts/smoke-shots.py'):
     result = subprocess.run(['bash', str(script)], input=filename + '\n', text=True, capture_output=True, check=True)
     assert result.stdout == 'full=true\nhanzi=false\nlisten=false\nbook_dash=false\n', filename
 result = subprocess.run(['bash', str(script)], input='index.html\n', text=True, capture_output=True, check=True)
