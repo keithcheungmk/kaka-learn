@@ -613,8 +613,9 @@ def walk(pg, url, shots: Path | None, tag: str):
     series_ids = pg.evaluate(
         "() => [...document.querySelectorAll('#story-series-grid [data-series-id]')].map((el) => el.dataset.seriesId)"
     )
-    if series_ids != ["carter", "magic-marker", "wacky-ricky", "family-stories-en", "book-dash-its-my-birthday"]:
-        raise RuntimeError(f"Story series list must keep Little Fox cards, family stories, then Book Dash, got {series_ids!r}")
+    expected_series_ids = ["carter", "magic-marker", "wacky-ricky", "family-stories-en", "book-dash-its-my-birthday", "book-dash-a-house-for-mouse", "book-dash-a-beautiful-day", "book-dash-a-tiny-seed"]
+    if series_ids != expected_series_ids:
+        raise RuntimeError(f"Story series list must keep Little Fox cards, family stories, then all four Book Dash cards, got {series_ids!r}")
     family_href = pg.get_attribute("#screen-story-series.active [data-series-id='family-stories-en']", "href") or ""
     if "family-storybook-en.html" not in family_href:
         raise RuntimeError("Family stories series card must open family-storybook-en.html")
@@ -1763,7 +1764,7 @@ def main() -> int:
     # npm install, workflow permission or production dependency is required.
     import playwright
     driver = Path(playwright.__file__).parent / "driver"
-    env = dict(os.environ, PTH_PLAYWRIGHT=str(driver / "package"),
+    env = dict(os.environ, KAKA_TEST_AUDIO_MUTED="1", PTH_PLAYWRIGHT=str(driver / "package"),
                PTH_TEST_URL=args.url.rstrip("/") + "/pth-demo.html")
     print("PTH：七组測驗、固定詞音、Profile、錯誤重試及家庭 viewport 回歸", flush=True)
     result = subprocess.run([str(driver / "node"), str(Path(__file__).with_name("test-pth-browser.cjs"))], env=env)

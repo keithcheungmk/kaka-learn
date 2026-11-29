@@ -2,6 +2,8 @@
 
 > **2026-10-29 更新：** 日常只驗證受影響功能及直接相關流程；全站 UI 回歸定期每三日或在共用基建有跨模組風險時執行。所有自動瀏覽器檢查靜音。此規則優先於下方舊有每次跑全站 smoke 的要求。
 
+> **2026-11-29 更新：** PR／push 由 `.github/workflows/ci.yml` 按 `scripts/layout-scope.sh` 分流。英文 Book Dash 會跑 manifest／asset 檢查及 iPad 橫向 `1210×834`、iPad 直向 `834×1210`、iPhone `430×932` 三個家庭 viewport 的互動版面、翻頁、字詞音訊流程；唔會因為英文故事資料而觸發全站 UI smoke。`index.html`、共用 CSS、storage、speech、navigation 等共用檔仍觸發 full scope。每三日全站回歸由現有外部 automation 負責；repo 只保留 `.github/workflows/manual-regression.yml` 手動入口，避免重複排程。所有 PTH 子程序固定交給 Chromium `--mute-audio`，不可發聲。
+
 # 檢查 Agent 規則（kaka-learn）
 
 用途：merge 前由「檢查 agent」用**中文、人話**睇一次；實作 agent 負責處理所有問題，處理完先可以 merge。

@@ -5,7 +5,10 @@ const base=process.env.PTH_TEST_URL||'http://127.0.0.1:5187/pth-demo.html';
 const groups=['bpmf','dtnl','gkh','jqx','zhchshr','zcs','yw'];
 const pause=ms=>new Promise(r=>setTimeout(r,ms));
 (async()=>{
- const browser=await chromium.launch({headless:true,...(process.env.PTH_CHROME?{executablePath:process.env.PTH_CHROME}:{})});
+ const audioMuted=process.env.KAKA_TEST_AUDIO_MUTED!=='0';
+ if(!audioMuted) throw new Error('PTH browser regression must run muted');
+ const browser=await chromium.launch({headless:true,args:['--mute-audio'],...(process.env.PTH_CHROME?{executablePath:process.env.PTH_CHROME}:{})});
+ console.log('PTH audio output muted via Chromium --mute-audio');
  const errors=[];
  for(const [width,height] of [[1210,834],[834,1210],[430,932]]){
   const context=await browser.newContext({viewport:{width,height},hasTouch:true,isMobile:true,reducedMotion:'reduce'});

@@ -20,6 +20,7 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(qa.required_checks(['data/hanzi-write-chars.js']), ['invariants', 'hanzi-replay', 'hanzi-family-names'])
         self.assertEqual(qa.required_checks(['js/speech.js']), ['invariants', 'full-smoke'])
         self.assertEqual(qa.required_checks(['js/speech.js', 'data/hanzi-write-chars.js']), ['invariants', 'hanzi-replay', 'hanzi-family-names', 'full-smoke'])
+        self.assertEqual(qa.required_checks(['data/book-dash/its-my-birthday.js']), ['invariants', 'book-dash'])
 
     def ci_run(self, sha='abc', conclusion='success', step='success'):
         data = {'workflowDatabaseId': 42, 'headBranch': 'main', 'headSha': sha, 'event': 'push', 'status': 'completed', 'conclusion': conclusion,

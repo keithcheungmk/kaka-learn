@@ -1,0 +1,38 @@
+name: Manual full regression
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: kaka-manual-regression
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  full-regression:
+    name: 手動全站靜音回歸
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 安裝回歸依賴
+        run: |
+          pip install --quiet playwright
+          python3 -m playwright install --with-deps chromium
+
+      - name: 開靜態伺服器
+        run: |
+          python3 -m http.server 5173 &
+          for i in $(seq 1 20); do
+            curl -sf http://localhost:5173/ >/dev/null && break
+            sleep 0.5
+          done
+
+      - name: 全站家庭裝置回歸（固定靜音）
+        env:
+          KAKA_TEST_AUDIO_MUTED: '1'
+        run: python3 scripts/smoke-shots.py --no-shots
