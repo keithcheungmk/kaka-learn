@@ -6,7 +6,7 @@ from playwright.sync_api import sync_playwright
 base = os.environ.get('KAKA_TEST_URL', 'http://127.0.0.1:5173').rstrip('/')
 with sync_playwright() as p:
     browser = p.chromium.launch(headless=True, args=['--mute-audio'])
-    for width, height in ((1210, 834), (430, 932)):
+    for width, height in ((1210, 834), (834, 1210), (430, 932)):
         page = browser.new_page(viewport={'width': width, 'height': height}, has_touch=width < 600)
         page.goto(f'{base}/book-dash-demo.html', wait_until='networkidle')
         page.wait_for_selector('[data-book-image]')
