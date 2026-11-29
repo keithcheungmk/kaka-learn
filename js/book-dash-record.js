@@ -21,7 +21,7 @@
         if (recorder && recorder.state !== 'inactive') { try { recorder.stop(); } catch {} }
         recorder = null; stopTracks(); clearClip(); chunks = []; recorded = false;
         start.disabled = false; stop.disabled = true; timer.textContent = '00:00';
-        parent.hidden = true; parent.open = false; status.textContent = '先聽故事，然後錄低你讀嘅聲音。';
+        parent.hidden = true; parent.open = false; status.textContent = '先聽故事，然後錄低你讀嘅聲音。'; notify();
       }
       function unavailable(message) {
         epoch++; recorded = false; chunks = []; clearClip();
