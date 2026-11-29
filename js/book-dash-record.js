@@ -40,7 +40,7 @@
         catch { if (current === epoch) unavailable('未能使用咪高峰，請再試或請家長幫手。'); return; }
         if (current !== epoch) { media.getTracks().forEach(track => track.stop()); return; }
         try {
-          stream = media; chunks = []; recorder = new MediaRecorder(stream); const active = recorder;
+          audio.pause(); stream = media; chunks = []; recorder = new MediaRecorder(stream); const active = recorder;
           active.ondataavailable = e => { if (current === epoch && e.data && e.data.size) chunks.push(e.data); };
           active.onerror = () => { if (current === epoch) unavailable('錄音中斷咗，請再試或請家長幫手。'); };
           active.onstop = () => {
@@ -59,7 +59,7 @@
       start.addEventListener('click', begin);
       stop.addEventListener('click', () => { if (!recorder || recorder.state === 'inactive') return; stop.disabled = true; status.textContent = '正在完成錄音…'; try { recorder.stop(); } catch { unavailable('未能完成錄音，請再試或請家長幫手。'); } stopTracks(); });
       replay.addEventListener('click', () => { if (!clip) return; audio.pause(); clip.currentTime = 0; clip.play().catch(() => { status.textContent = '未能播放錄音，請再撳一次。'; }); });
-      audio.addEventListener('play', () => { stopClip(); if (recorder && recorder.state === 'recording') { audio.pause(); status.textContent = '錄音中，讀完就撳停止。'; } });
+      audio.addEventListener('play', () => { stopClip(); if (requesting || (recorder && recorder.state === 'recording')) { audio.pause(); status.textContent = requesting ? '正在準備咪高峰…' : '錄音中，讀完就撳停止。'; } });
       function beginHold(e) { if (e.type === 'keydown' && (e.repeat || !['Enter', ' '].includes(e.key))) return; e.preventDefault(); clearTimeout(hold); hold = setTimeout(() => { recorded = true; parent.hidden = true; status.textContent = '家長已協助，可以去下一頁。'; notify(); }, 2000); }
       function endHold() { clearTimeout(hold); hold = null; }
       bypass.addEventListener('pointerdown', beginHold); ['pointerup', 'pointercancel', 'pointerleave'].forEach(type => bypass.addEventListener(type, endHold));
