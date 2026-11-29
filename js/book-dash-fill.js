@@ -30,9 +30,9 @@
     round.answers.forEach((answer, i) => {
       passage.append(document.createTextNode(round.pieces[i]));
       const blank = document.createElement('span');
-      blank.className = 'fill-blank';
+      blank.className = 'fill-blank' + (i === filled ? ' is-current' : '');
       blank.textContent = i < filled ? answer : '＿';
-      blank.setAttribute('aria-label', i < filled ? answer : '空格');
+      blank.setAttribute('aria-label', i < filled ? answer : (i === filled ? '請填這個空格' : '空格'));
       passage.append(blank);
     });
     passage.append(document.createTextNode(round.pieces[round.answers.length]));
