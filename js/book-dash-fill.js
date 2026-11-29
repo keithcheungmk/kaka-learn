@@ -15,7 +15,7 @@
     { pieces: ['This is your ', ' porridge. Now, quickly, eat up and get ', '.'], answers: ['birthday', 'ready'], options: ['birthday', 'ready', 'cake', 'happy'], audio: 'porridge' },
     { pieces: ['At ', ' everyone knows it’s my ', '. They sing happy birthday and give me handmade love notes.'], answers: ['preschool', 'birthday'], options: ['porridge', 'birthday', 'chicken', 'preschool'], audio: 'school' }
   ];
-  let index = 0, filled = 0, clip = null;
+  let index = 0, filled = 0, clip = null, shuffled = [];
   function stop() { if (clip) { clip.pause(); clip.currentTime = 0; clip = null; } }
   function play(name, after) {
     stop();
@@ -37,7 +37,7 @@
     });
     passage.append(document.createTextNode(round.pieces[round.answers.length]));
     choices.replaceChildren();
-    round.options.forEach(word => {
+    shuffled.forEach(word => {
       const button = document.createElement('button');
       button.type = 'button'; button.textContent = word;
       button.disabled = round.answers.slice(0, filled).includes(word) || filled === round.answers.length;
@@ -51,7 +51,7 @@
       choices.append(button);
     });
   }
-  function show() { filled = 0; feedback.textContent = ''; next.hidden = true; next.textContent = index === rounds.length - 1 ? '完成 ⭐' : '下一段 →'; render(); play(rounds[index].audio); }
+  function show() { filled = 0; shuffled = [...rounds[index].options]; for (let i = shuffled.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]]; } feedback.textContent = ''; next.hidden = true; next.textContent = index === rounds.length - 1 ? '完成 ⭐' : '下一段 →'; render(); play(rounds[index].audio); }
   launch.addEventListener('click', () => { storyAudio.pause(); root.hidden = false; index = 0; show(); root.scrollIntoView({ block: 'nearest' }); });
   replay.addEventListener('click', () => play(rounds[index].audio));
   root.querySelector('[data-fill-close]').addEventListener('click', () => { stop(); root.hidden = true; launch.focus(); });
