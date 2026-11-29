@@ -105,13 +105,13 @@ jobs:
           bash scripts/layout-scope.sh < "$changed_files" >> "$GITHUB_OUTPUT"
 
       - name: 安裝 playwright
-        if: steps.scope.outputs.full == 'true' || steps.scope.outputs.hanzi == 'true' || steps.scope.outputs.listen == 'true'
+        if: steps.scope.outputs.full == 'true' || steps.scope.outputs.hanzi == 'true' || steps.scope.outputs.listen == 'true' || steps.scope.outputs.book_dash == 'true'
         run: |
           pip install --quiet playwright
           python3 -m playwright install --with-deps chromium
 
       - name: 開靜態伺服器
-        if: steps.scope.outputs.full == 'true' || steps.scope.outputs.hanzi == 'true' || steps.scope.outputs.listen == 'true'
+        if: steps.scope.outputs.full == 'true' || steps.scope.outputs.hanzi == 'true' || steps.scope.outputs.listen == 'true' || steps.scope.outputs.book_dash == 'true'
         run: |
           python3 -m http.server 5173 &
           for i in $(seq 1 20); do
@@ -136,6 +136,7 @@ jobs:
         run: |
           node scripts/test-book-dash.mjs
           node scripts/test-three-book-dash.mjs
+          python3 scripts/test-book-dash-layout.py
 
       - name: 全站家庭裝置回歸（手動或共用基建變更）
         if: steps.scope.outputs.full == 'true'

@@ -36,7 +36,7 @@ assert result.stdout == 'full=true\nhanzi=false\nlisten=true\nbook_dash=false\n'
 for filename in ('hanzi-write-demo.html', 'js/hanzi-write-demo.js', 'css/hanzi-write-demo.css', 'data/hanzi-write-chars.js', 'data/hanzi-family-names.js', 'scripts/test-hanzi-family-names.py', 'scripts/test-hanzi-replay.py'):
     result = subprocess.run(['bash', str(script)], input=filename + '\n', text=True, capture_output=True, check=True)
     assert result.stdout == 'full=false\nhanzi=true\nlisten=false\nbook_dash=false\n', filename
-for filename in ('book-dash-demo.html', 'book-dash-a-house-for-mouse.html', 'css/book-dash-demo.css', 'js/book-dash-demo.js', 'data/book-dash/its-my-birthday.js', 'scripts/test-three-book-dash.mjs'):
+for filename in ('book-dash-demo.html', 'book-dash-a-house-for-mouse.html', 'css/book-dash-demo.css', 'js/book-dash-demo.js', 'data/book-dash/its-my-birthday.js', 'scripts/test-three-book-dash.mjs', 'scripts/test-book-dash-layout.py'):
     result = subprocess.run(['bash', str(script)], input=filename + '\n', text=True, capture_output=True, check=True)
     assert result.stdout == 'full=false\nhanzi=false\nlisten=false\nbook_dash=true\n', filename
 workflow = (root / '.github/workflows/ci.yml').read_text()
@@ -45,6 +45,7 @@ assert 'python3 scripts/test-listen-find-layout.py' in workflow
 assert "steps.scope.outputs.listen == 'true'" in workflow
 assert "steps.scope.outputs.book_dash == 'true'" in workflow
 assert 'node scripts/test-three-book-dash.mjs' in workflow
+assert 'python3 scripts/test-book-dash-layout.py' in workflow
 assert 'group: kaka-ci-${{ github.event_name }}-${{ github.ref }}' in workflow
 assert 'cancel-in-progress: true' in workflow.split('\njobs:', 1)[0]
 deploy = workflow.split('\n  deploy:\n', 1)[1]
@@ -59,10 +60,10 @@ assert 'name: site-${{ github.sha }}' in deploy
 assert 'site-sha' in deploy and '"$GITHUB_SHA"' in deploy
 assert 'test -f _site/.nojekyll' in deploy
 assert 'build-site.sh' not in deploy
-scheduled = (root / '.github/workflows/scheduled-regression.yml').read_text()
-assert "cron: '0 18 */3 * *'" in scheduled
-assert 'KAKA_TEST_AUDIO_MUTED: \'1\'' in scheduled
-assert 'python3 scripts/smoke-shots.py --no-shots' in scheduled
+manual = (root / '.github/workflows/manual-regression.yml').read_text()
+assert 'workflow_dispatch:' in manual
+assert 'KAKA_TEST_AUDIO_MUTED: \'1\'' in manual
+assert 'python3 scripts/smoke-shots.py --no-shots' in manual
 scope = textwrap.dedent(workflow.split('        id: scope\n', 1)[1].split('        run: |\n', 1)[1].split('\n\n      - name: 安裝 playwright', 1)[0])
 with tempfile.TemporaryDirectory() as tmp:
     repo = Path(tmp)

@@ -57,7 +57,7 @@ def execute(check: str) -> dict[str, str]:
         'hanzi-replay': [sys.executable, 'scripts/test-hanzi-replay.py'],
         'hanzi-family-names': [sys.executable, 'scripts/test-hanzi-family-names.py'],
         'full-smoke': [sys.executable, 'scripts/smoke-shots.py', '--no-shots'],
-        'book-dash': ['bash', '-e', '-c', 'node scripts/test-book-dash.mjs && node scripts/test-three-book-dash.mjs'],
+        'book-dash': ['bash', '-e', '-c', 'node scripts/test-book-dash.mjs && node scripts/test-three-book-dash.mjs && python3 scripts/test-book-dash-layout.py'],
     }
     server = None
     try:
@@ -72,7 +72,7 @@ def execute(check: str) -> dict[str, str]:
             if check == 'full-smoke':
                 args.extend(['--url', url])
             if check == 'book-dash':
-                args = ['bash', '-e', '-c', 'node scripts/test-book-dash.mjs && node scripts/test-three-book-dash.mjs']
+                args = ['bash', '-e', '-c', 'node scripts/test-book-dash.mjs && node scripts/test-three-book-dash.mjs && python3 scripts/test-book-dash-layout.py']
         result = subprocess.run(args, cwd=ROOT, capture_output=True, text=True, env=env)
     finally:
         if server:
