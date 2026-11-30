@@ -147,6 +147,17 @@ Cursor、WorkBuddy（接棒時）、Keith 指派的 Codex 同專科 Leads 都可
 
 ## 最近改動
 
+### 2026-12-01 · WorkBuddy — 聽聲搵圖四項改善上線（a4531af）
+
+Keith 2026-11-30 批准評審建議 1–4（第 5/6 項未批，唔好自行做）：
+
+- **撳空白有反應**：`nudgeEmpty()` 出「Keep listening! Circle or tap it.」＋重讀提示詞；之前完全靜音。
+- **扶一把**：同一詞答錯兩次，正確目標加 `is-hint` 輕輕發光直至答對；reduced-motion 停用。
+- **完成詞回顧**：`#listen-find-recap` 顯示 `You found: apple ✓ …`（聽過嘅詞首次以文字出現）。
+- **每章節每日一幣**：`listen-find-{sceneId}` 入 `EXTRA_COIN_MODES`＋標籤；唔再四場共享一個 `listen` 幣。完成文案改「Your coin for this scene…」。
+
+驗證：Playwright 實測四行為全過＋版面測試 6 viewports 過；invariants 綠；CI 綠；live version.json = a4531af。`test-listen-find.mjs` 已加斷言鎖住四項行為。加第五章時記得同步加 `listen-find-{id}` coin mode＋標籤＋data-chapters CSS。
+
 ### 2026-11-23 · WorkBuddy — 卡卡日記《好久不見，Oli！》上線
 
 - Keith 提供 2026-11-22 真實事件＋Oli 相片；新增 8 頁故事 `oli-reunion-day`（series 卡卡日記）：重逢、字母咭比賽（大家鬥快串字都好叻）、積木塔、工程車運積木、蛋糕糕點，傍晚商場餐廳食薄餅／意粉／薯條（冇海景，Keith 更正），商場門口直路開心奔跑＋說再見。
