@@ -365,7 +365,7 @@ export const RED_SERIES_BOOKS = [
   },
   {
     id: 'rb_yishuhua', title: '一束花', cover: '💐', mode: 'preview',
-    previewPages: [4, 5, 6].map((pdfPage) => ({ pdfPage, image: `assets/book-scenes/red-series-pages-hq/一束花-p${pdfPage}.webp` })),
+    previewPages: [4, 5, 6].map((pdfPage) => ({ pdfPage, image: `assets/book-scenes/red-series-pages-hq/一束花-p${pdfPage}.webp`, readalongText: { 4: '我做三朵、四朵花，我做五朵、六朵花，', 5: '我做七朵、八朵花，一束花兒做好了。', 6: '我把花兒送給媽媽。' }[pdfPage] })),
     questions: [],
     pendingQuestions: [
       {
@@ -431,7 +431,7 @@ export const RED_SERIES_BOOKS = [
   },
   {
     id: 'rb_xiaoming', title: '小明和氣球', cover: '🎈', mode: 'preview',
-    previewPages: [5, 6].map((pdfPage) => ({ pdfPage, image: `assets/book-scenes/red-series-pages-hq/小明和氣球-p${pdfPage}.webp` })),
+    previewPages: [5, 6].map((pdfPage) => ({ pdfPage, image: `assets/book-scenes/red-series-pages-hq/小明和氣球-p${pdfPage}.webp`, readalongText: { 5: '爸爸送小明一個氣球。氣球帶小明飛上天空；', 6: '飛過高高的山；飛過長長的河；' }[pdfPage] })),
     questions: [],
     pendingQuestions: [
       {

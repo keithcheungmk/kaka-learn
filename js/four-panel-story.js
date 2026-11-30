@@ -158,6 +158,29 @@
     if (speech.speakTerm) speech.speakTerm(text, { rate: 0.92, pitch: 1.05, muted: isMuted() });
   }
 
+  function renderFollowText(host, text) {
+    host.replaceChildren();
+    const segmenter = typeof Intl.Segmenter === 'function' ? new Intl.Segmenter('zh-Hant', { granularity: 'word' }) : null;
+    const segments = segmenter ? [...segmenter.segment(text)] : [];
+    const names = ['卡卡', '禧禧', '蛙蛙', '虹姑姑', '耀叔叔', '澄澄', '喬喬'];
+    let offset = 0;
+    while (offset < text.length) {
+      const word = names.find(name => text.startsWith(name, offset)) || segments.find(item => item.index === offset)?.segment || Array.from(text.slice(offset))[0];
+      const span = document.createElement('span');
+      span.textContent = word;
+      span.dataset.start = offset;
+      offset += word.length;
+      span.dataset.end = offset;
+      host.append(span);
+    }
+  }
+
+  function highlightFollowText(host, charIndex) {
+    host.querySelectorAll('.reading-current').forEach(el => el.classList.remove('reading-current'));
+    const word = [...host.children].find(el => charIndex >= Number(el.dataset.start) && charIndex < Number(el.dataset.end));
+    if (word && /[\p{L}\p{N}]/u.test(word.textContent)) word.classList.add('reading-current');
+  }
+
   function speakCue(text, correct) {
     if (!text) return;
     speech.unlockSpeech?.();
@@ -242,7 +265,7 @@
     $('parent-checks').classList.toggle('hidden', !selfReady);
     $('play-actions').classList.toggle('hidden', !selfReady);
     if (selfReady) {
-      $('model-text').textContent = current?.modelStory || '';
+      renderFollowText($('model-text'), current?.modelStory || '');
     }
     refreshCompleteButton();
   }
@@ -621,7 +644,9 @@
     listenPlaying = true;
     const panel = current.panels[index];
     $('listen-beat').textContent = panel.beat;
-    $('listen-line').textContent = panel.modelLine || '';
+    const modelLine = panel.modelLine || '';
+    const listenLine = $('listen-line');
+    renderFollowText(listenLine, modelLine);
     renderListenBoard(index);
     const line = `${panel.beat}，${panel.modelLine || ''}`.replace(/，$/, '');
     const muted = isMuted();
@@ -631,7 +656,11 @@
     };
     speech.unlockSpeech?.();
     if (speech.speakThen) {
-      speech.speakThen(line, { muted, lang: 'zh-HK', rate: 0.92, pitch: 1.05 }, goNext);
+      speech.speakThen(line, { muted, lang: 'zh-HK', rate: 0.92, pitch: 1.05, onBoundary(event) {
+        if (!listenPlaying || view !== 'listen' || listenIndex !== index || event.name !== 'word') return;
+        const charIndex = event.charIndex - panel.beat.length - 1;
+        highlightFollowText(listenLine, charIndex);
+      } }, goNext);
     } else {
       speakLine(line);
       listenTimer = window.setTimeout(goNext, 2600);
@@ -805,7 +834,13 @@
   }
 
   $('btn-prompt').addEventListener('click', () => current && speakLine(current.prompt));
-  $('btn-model').addEventListener('click', () => current && speakLine(current.modelStory));
+  $('btn-model').addEventListener('click', () => {
+    if (!current) return;
+    speech.unlockSpeech?.();
+    speech.speakTerm?.(current.modelStory, { rate: 0.92, pitch: 1.05, muted: isMuted(), onBoundary(event) {
+      if (view === 'play' && event.name === 'word') highlightFollowText($('model-text'), event.charIndex);
+    }, onEnd() { highlightFollowText($('model-text'), -1); } });
+  });
   $('btn-record').addEventListener('click', onRecordClick);
   $('btn-complete').addEventListener('click', completeLevel);
   $('btn-rerecord').addEventListener('click', rerecord);

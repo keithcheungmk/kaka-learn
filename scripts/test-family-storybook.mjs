@@ -50,6 +50,14 @@ assert.match(css, /\.activity \.reader-controls/);
 
 const context = { window: {} };
 vm.runInNewContext(read('data/family-stories/manifest.js'), context);
+const christmas = context.window.FAMILY_STORIES.find(story => story.id === 'central-christmas-family');
+assert.ok(christmas.characters.includes('澄澄') && christmas.characters.includes('喬喬'));
+assert.equal(christmas.pages.length, 8);
+for (let i = 1; i < christmas.pages.length; i++) {
+  const image = christmas.pages[i].imageOverride;
+  assert.ok(image && fs.existsSync(path.join(root, image)), `聖誕故事第 ${i + 1} 頁新圖不存在`);
+}
+assert.notEqual(christmas.pages[3].imageOverride, christmas.pages[4].imageOverride);
 const hiddenIds = ['park-kite', 'red-balloon', 'zhuhai-aquarium', 'chimelong-safari'];
 for (const id of hiddenIds) {
   const retired = context.window.FAMILY_STORIES.find((item) => item.id === id);

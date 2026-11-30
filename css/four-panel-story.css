@@ -632,6 +632,8 @@ button:focus-visible {
   font-weight: 800;
   line-height: 1.45;
 }
+.listen-line span, #model-text span { display: inline-block; }
+.listen-line .reading-current, #model-text .reading-current { text-decoration: underline; text-decoration-color: #ffd94b; text-decoration-thickness: .16em; text-underline-offset: .2em; }
 .listen-actions {
   display: flex;
   flex-wrap: wrap;

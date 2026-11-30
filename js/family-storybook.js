@@ -87,6 +87,7 @@
   };
   const isMuted = () => Boolean(window.KakaStorage?.loadState?.()?.muted);
   function speakPlacedChip(word, correct) {
+    if (activeUtterance) stopSpeech();
     speech.unlockSpeech?.();
     speech.warmAudio?.();
     const muted = isMuted();
@@ -345,6 +346,7 @@
     window.scrollTo({top:0,behavior:'smooth'});
   }
   function stopSpeech() {
+    clearReadingHighlight();
     if (activeSpeechFallback) window.clearTimeout(activeSpeechFallback);
     activeSpeechFallback = null;
     if (activeSpeechRetry) window.clearTimeout(activeSpeechRetry);
@@ -353,6 +355,13 @@
     if ('speechSynthesis' in window) window.speechSynthesis.cancel();
     activeUtterance = null;
   }
+  window.addEventListener('pagehide', stopSpeech);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && activeUtterance) {
+      stopSpeech();
+      $('audio-feedback').textContent = '已暫停。返回後可按「聽本頁」重聽。';
+    }
+  });
   function holdUtter(utter) {
     heldUtters.push(utter);
     const drop = () => {
@@ -380,6 +389,41 @@
     const sentence = String(page.sentence || '').replace(/[。！？]$/, '');
     const dialogue = String(page.dialogue?.text || '').replace(/^「|」$/g, '');
     return dialogue ? `${sentence}。${page.dialogue?.speaker || ''}說：「${dialogue}」` : `${sentence}。`;
+  }
+
+  function clearReadingHighlight() {
+    $('page-reading')?.querySelectorAll('.reading-current').forEach(el => el.classList.remove('reading-current'));
+    $('task-sentence')?.querySelectorAll('.reading-current').forEach(el => el.classList.remove('reading-current'));
+  }
+
+  function renderReadingText(page) {
+    const text = pageReadingText(page);
+    const names = [...(current?.characters || []), ...(current?.extensionWords || []), ...(page.focusWords || []), ...(page.tiles || [])]
+      .filter(word => word && /[\p{L}\p{N}]/u.test(word)).sort((a, b) => b.length - a.length);
+    const segmenter = typeof Intl.Segmenter === 'function' ? new Intl.Segmenter('zh-Hant', { granularity: 'word' }) : null;
+    const fallback = segmenter ? [...segmenter.segment(text)] : [];
+    const host = $('page-reading');
+    host.replaceChildren();
+    let index = 0;
+    while (index < text.length) {
+      const known = names.find(word => text.startsWith(word, index));
+      const part = fallback.find(item => item.index === index)?.segment || Array.from(text.slice(index))[0];
+      const word = known || part;
+      const span = document.createElement('span');
+      span.textContent = word;
+      span.dataset.start = index;
+      span.dataset.end = index + word.length;
+      host.append(span);
+      index += word.length;
+    }
+  }
+
+  function highlightReadingAt(index) {
+    clearReadingHighlight();
+    for (const id of ['page-reading', 'task-sentence']) {
+      const word = [...$(id).children].find(el => index >= Number(el.dataset.start) && index < Number(el.dataset.end));
+      if (word && (word.classList.contains('word-slot') || /[\p{L}\p{N}]/u.test(word.textContent))) word.classList.add('reading-current');
+    }
   }
   function leaveReader() {
     stopSpeech();
@@ -427,11 +471,11 @@
     stopSpeech();
     $('page-count').textContent = `第 ${pageIndex+1} / ${current.pages.length} 頁`;
     $('page-progress').style.width = `${((pageIndex+1)/current.pages.length)*100}%`;
-    $('scene-image').src = `assets/family-stories/scenes/${current.id}-p${String(pageIndex+1).padStart(2,'0')}.webp`;
+    $('scene-image').src = page.imageOverride || `assets/family-stories/scenes/${current.id}-p${String(pageIndex+1).padStart(2,'0')}.webp`;
     $('scene-image').alt = `${current.title}，第 ${pageIndex+1} 頁`;
     $('scene-image').onerror = () => { $('scene-image').src = 'assets/family-stories/characters/family-height-lineup.webp'; };
     $('scene-caption').textContent = `${current.title}・第 ${pageIndex+1} 頁${current.artNote?`｜${current.artNote}`:''}`;
-    $('page-reading').textContent = pageReadingText(page);
+    renderReadingText(page);
     $('audio-feedback').textContent = '';
     $('prev-page').disabled = pageIndex === 0;
     $('next-page').disabled = !state.solved;
@@ -444,6 +488,7 @@
     $('guardian-unlock').classList.toggle('hidden', state.unlocked || canAttemptSpeech());
     activeSlot = 0;
     renderWordTask(page, state);
+    speakStory(pageReadingText(page), { unlockPage: true });
   }
   $('prev-page').addEventListener('click', () => { if (pageIndex > 0) { pageIndex--; renderPage(); } });
   $('next-page').addEventListener('click', () => {
@@ -464,7 +509,7 @@
     renderWordTask(unlockedPage, unlockedState);
   }
 
-  function speakStory(text, { unlockPage = false, onEnd = null, onError = null } = {}) {
+  function speakStory(text, { unlockPage = false, trackSentence = false, onEnd = null, onError = null } = {}) {
     speech.unlockSpeech?.();
     speech.warmAudio?.();
     stopSpeech();
@@ -499,6 +544,7 @@
       if (finished || !isActive()) return;
       finished = true;
       activeUtterance = null;
+      clearReadingHighlight();
       if (activeSpeechFallback) window.clearTimeout(activeSpeechFallback);
       if (activeSpeechRetry) window.clearTimeout(activeSpeechRetry);
       activeSpeechFallback = null;
@@ -514,9 +560,13 @@
       }
     };
     const bindUtter = utter => {
-      utter.onstart = () => { started = true; };
-      utter.onend = () => finish(true);
+      utter.onstart = () => { if (activeUtterance === utter) started = true; };
+      utter.onboundary = event => {
+        if ((unlockPage || trackSentence) && activeUtterance === utter && event.name === 'word') highlightReadingAt(event.charIndex);
+      };
+      utter.onend = () => { if (activeUtterance === utter) finish(true); };
       utter.onerror = event => {
+        if (activeUtterance !== utter) return;
         if (event && (event.error === 'interrupted' || event.error === 'canceled')) return;
         finish(false, event);
       };
@@ -574,7 +624,7 @@
   });
   $('speak-task-sentence').addEventListener('click', () => {
     if (!current || !pageStates[pageIndex]?.unlocked) return;
-    speakStory(current.pages[pageIndex].sentence);
+    speakStory(current.pages[pageIndex].sentence, { trackSentence: true });
   });
 
   function setSolvedSpeechControls(disabled) {
@@ -590,11 +640,24 @@
       if (activeSlot < 0) activeSlot = 0;
     }
     const pieces = [];
+    function appendWords(start, end) {
+      for (const source of $('page-reading').children) {
+        const from = Math.max(start, Number(source.dataset.start));
+        const to = Math.min(end, Number(source.dataset.end));
+        if (from >= to) continue;
+        const span = document.createElement('span');
+        span.textContent = page.sentence.slice(from, to);
+        span.dataset.start = from;
+        span.dataset.end = to;
+        pieces.push(span);
+      }
+    }
     let cursor = 0;
     targets.forEach((target, index) => {
-      pieces.push(document.createTextNode(page.sentence.slice(cursor, target.start)));
+      appendWords(cursor, target.start);
       const slot = document.createElement('button');
       slot.type = 'button'; slot.className = 'word-slot'; slot.dataset.slot = String(index);
+      slot.dataset.start = target.start; slot.dataset.end = target.start + target.word.length;
       slot.textContent = state.answers[index] || '＿＿＿＿';
       slot.setAttribute('aria-label', state.answers[index] ? `空格 ${index+1}：${state.answers[index]}，按一下移除` : `第 ${index+1} 個詞語空格`);
       slot.disabled = !state.unlocked || state.solved || state.audioLocked;
@@ -606,7 +669,7 @@
       pieces.push(slot);
       cursor = target.start + target.word.length;
     });
-    pieces.push(document.createTextNode(page.sentence.slice(cursor)));
+    appendWords(cursor, page.sentence.length);
     $('task-sentence').replaceChildren(...pieces);
     $('speak-task-sentence').disabled = !state.unlocked || state.audioLocked || state.speechSequenceActive;
     const distractors = (page.distractors || []).slice(0,2);
@@ -635,7 +698,7 @@
     });
     $('submit-page').disabled = !state.unlocked || state.solved || state.audioLocked || state.answers.some(answer => !answer);
     $('reset-page').disabled = !state.unlocked || state.solved || state.audioLocked;
-    $('task-instruction').textContent = state.unlocked ? '詞語池中有兩個干擾詞；按空格再選詞，或直接選詞填入下一格。' : '先按左邊「聽本頁」，聽完句子後再開始；播唔到可以請家長代讀。';
+    $('task-instruction').textContent = state.unlocked ? '詞語池中有兩個干擾詞；按空格再選詞，或直接選詞填入下一格。' : '先聽左邊故事，聽完再開始；可以按「聽本頁」重聽，播唔到可請家長代讀。';
   }
   $('reset-page').addEventListener('click', () => {
     const state = pageStates[pageIndex];
@@ -668,6 +731,7 @@
         $('next-page').disabled = false;
       };
       const sentenceRead = speakStory(page.sentence, {
+        trackSentence: true,
         onEnd: () => {
           $('task-feedback').textContent = '你好叻！你已把本頁句子補完整。';
           const praiseRead = speakStory('你好叻！', { onEnd: finishSolvedSpeech, onError: finishSolvedSpeech });
@@ -812,7 +876,7 @@
       const frame = document.createElement('figure');
       frame.className = 'parent-page-frame';
       const image = document.createElement('img');
-      image.src = `assets/family-stories/scenes/${current.id}-p${String(pageNo).padStart(2, '0')}.webp`;
+      image.src = page.imageOverride || `assets/family-stories/scenes/${current.id}-p${String(pageNo).padStart(2, '0')}.webp`;
       image.alt = `${current.title}，第 ${pageNo} 頁`;
       image.width = 900;
       image.height = 600;
