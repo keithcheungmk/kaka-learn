@@ -22,7 +22,7 @@ window.KAKA_LISTEN_FIND_SCENES = {
     alt: 'A fruit shop with apples, bananas, grapes, pears, oranges, strawberries, a pineapple and a watermelon',
     coinLabel: 'Listen & Find · Fruit Shop',
     finishGained: 'You found all eight fruits and earned an AEON coin!',
-    finishKept: 'You found all eight fruits! Your Listen coin is already collected today.',
+    finishKept: 'You found all eight fruits! Your coin for this scene is already collected today.',
     finishSpeakGained: 'Amazing work! You found all eight fruits and earned a coin!',
     finishSpeakKept: 'Amazing work! You found all eight fruits!',
     targets: [
@@ -56,7 +56,7 @@ window.KAKA_LISTEN_FIND_SCENES = {
     alt: 'An open farmyard with a barn, a cow, a pig, a horse, a chicken, a duck, a sheep, a goat and a rabbit. Two children watch from the side.',
     coinLabel: 'Listen & Find · Farm',
     finishGained: 'You found all eight animals and earned an AEON coin!',
-    finishKept: 'You found all eight animals! Your Listen coin is already collected today.',
+    finishKept: 'You found all eight animals! Your coin for this scene is already collected today.',
     finishSpeakGained: 'Amazing work! You found all eight animals and earned a coin!',
     finishSpeakKept: 'Amazing work! You found all eight animals!',
     targets: [
@@ -90,7 +90,7 @@ window.KAKA_LISTEN_FIND_SCENES = {
     alt: 'A zoo plaza with a lion, an elephant, a giraffe, a monkey, a panda, a zebra, a penguin and a hippo. Two children watch from the side.',
     coinLabel: 'Listen & Find · Zoo',
     finishGained: 'You found all eight animals and earned an AEON coin!',
-    finishKept: 'You found all eight animals! Your Listen coin is already collected today.',
+    finishKept: 'You found all eight animals! Your coin for this scene is already collected today.',
     finishSpeakGained: 'Amazing work! You found all eight animals and earned a coin!',
     finishSpeakKept: 'Amazing work! You found all eight animals!',
     targets: [
@@ -124,7 +124,7 @@ window.KAKA_LISTEN_FIND_SCENES = {
     alt: 'A toy construction site with an excavator, crane, forklift and dump truck on the top row, and a mixer truck, road roller, tanker truck and front loader on the bottom row.',
     coinLabel: 'Listen & Find · Construction Site',
     finishGained: 'You found all eight construction vehicles and earned an AEON coin!',
-    finishKept: 'You found all eight construction vehicles! Your Listen coin is already collected today.',
+    finishKept: 'You found all eight construction vehicles! Your coin for this scene is already collected today.',
     finishSpeakGained: 'Amazing work! You found all eight construction vehicles and earned a coin!',
     finishSpeakKept: 'Amazing work! You found all eight construction vehicles!',
     targets: [

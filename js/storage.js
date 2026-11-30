@@ -85,6 +85,10 @@ const COIN_MODE_LABELS = {
   'hanzi-write-ch8': '學寫字・第8章',
   'hanzi-write-ch9': '學寫字・第9章',
   'hanzi-write-ch10': '學寫字・第10章',
+  'listen-find-fruit-shop': '聽聲搵圖・水果店',
+  'listen-find-farm': '聽聲搵圖・農場',
+  'listen-find-zoo': '聽聲搵圖・動物園',
+  'listen-find-construction-site': '聽聲搵圖・工程車工地',
 };
 
 /** 中文認字每日三個幣位（聽／配／砌） */
@@ -116,6 +120,10 @@ const EXTRA_COIN_MODES = [
   'hanzi-write-ch8',
   'hanzi-write-ch9',
   'hanzi-write-ch10',
+  'listen-find-fruit-shop',
+  'listen-find-farm',
+  'listen-find-zoo',
+  'listen-find-construction-site',
 ];
 const ALL_COIN_MODES = COIN_MODES.concat(EXTRA_COIN_MODES);
 

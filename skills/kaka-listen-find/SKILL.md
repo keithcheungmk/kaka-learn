@@ -14,7 +14,9 @@ Use this skill when adding or maintaining an English listening-and-picture-searc
 - Start audio only after a child-initiated action. Use `KakaSpeech.speakEnglishTerm`, respect the app's mute preference, and let the app's English voice selection prefer a female voice when available. Device voice availability varies, so don't promise a voice that is not installed.
 - Advance after speech ends, with a duration-based fallback because iOS Safari can miss `onend`. Cancel the fallback and invalidate stale callbacks whenever the game restarts or closes.
 - Keep praise varied and editable in a clearly named dialogue data file. Avoid repeating the target prompt after a correct answer; praise the child, celebrate the found picture, then continue after speech finishes.
-- Award one shared star per correctly found target and one daily `listen` AEON coin when the full round is completed, using the shared storage/reward helpers and refreshing the global reward display.
+- Award one shared star per correctly found target and one daily AEON coin **per scene** when the full round is completed (`listen-find-{sceneId}` in `EXTRA_COIN_MODES`; never share one `listen` mode across chapters), using the shared storage/reward helpers and refreshing the global reward display.
+- Feedback must be symmetric: a wrong target shakes with "Good try" + prompt replay; tapping empty background gives a gentle "Keep listening!" + prompt replay (never silence). After two wrong tries on the same word, gently pulse the correct target (`is-hint`) until it is found.
+- The finish screen shows a word recap (`You found: apple ✓ banana ✓ …`) so heard words appear as text once per round.
 - Animate the found target and Kaka gently. Respect reduced-motion settings and provide a clear, spoken repeat control and progress count.
 - A new scene must reuse the same interaction flow while supplying its own validated scene art and target regions. Do not copy third-party game assets or audio.
 

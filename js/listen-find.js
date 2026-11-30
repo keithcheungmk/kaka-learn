@@ -29,6 +29,7 @@
   let drawingPointerId = null;
   let points = [];
   let previousPraise = -1;
+  let wrongStreak = 0;
   let speechFallback = null;
   let nextPromptTimer = null;
   let speechToken = 0;
@@ -114,14 +115,19 @@
     active = false;
     heading.textContent = 'Amazing work! 🌟';
     const coin = window.KakaStorage.earnCoinForMode(
-      window.KakaStorage.getCoinModeForGame?.('listen') || 'listen',
+      `listen-find-${scene?.id || 'default'}`,
       scene?.coinLabel || 'Listen & Find',
     );
     window.KakaLearn?.refreshRewards?.();
     const gained = !!coin.gained;
     message.textContent = gained
       ? (scene?.finishGained || 'You found every picture and earned an AEON coin!')
-      : (scene?.finishKept || 'You found every picture! Your Listen coin is already collected today.');
+      : (scene?.finishKept || 'You found every picture! Your coin for this scene is already collected today.');
+    const recap = $('#listen-find-recap');
+    if (recap) {
+      recap.textContent = `You found: ${order.slice(0, index).join(' ✓ ')} ✓`;
+      recap.hidden = false;
+    }
     $('#btn-listen-find-again').hidden = false;
     speak(gained
       ? (scene?.finishSpeakGained || 'Amazing work! You found every picture and earned a coin!')
@@ -136,6 +142,8 @@
     active = true;
     heading.textContent = scene?.findHeading || 'Find the picture!';
     message.textContent = scene?.listenHint || 'Listen carefully, then find the picture.';
+    wrongStreak = 0;
+    targets.forEach((target) => target.classList.remove('is-hint'));
     setProgress();
     layoutScene();
     speak(promptFor(order[index]));
@@ -147,9 +155,10 @@
     window.KakaSpeech.warmEnglishVoice();
     cancelSpeech();
     targets.forEach((target) => {
-      target.classList.remove('is-found', 'is-wrong');
+      target.classList.remove('is-found', 'is-wrong', 'is-hint');
       target.setAttribute('aria-pressed', 'false');
     });
+    wrongStreak = 0;
     $('#btn-listen-find-again').hidden = true;
     mascot.classList.remove('is-celebrating');
     overlay.hidden = true;
@@ -229,6 +238,10 @@
       target.classList.remove('is-wrong');
       void target.offsetWidth;
       target.classList.add('is-wrong');
+      wrongStreak += 1;
+      if (wrongStreak >= 2) {
+        targets.get(order[index])?.classList.add('is-hint');
+      }
       message.textContent = scene?.wrongHint || 'Good try! Listen again.';
       speak('Good try! Listen again.', () => speak(promptFor(order[index])));
       return;
@@ -236,6 +249,7 @@
 
     active = false;
     target.classList.add('is-found');
+    target.classList.remove('is-hint');
     target.setAttribute('aria-pressed', 'true');
     index += 1;
     window.KakaStorage.tryEarnStar?.();
@@ -326,9 +340,19 @@
       const moved = points.some((point) => Math.hypot(point.x - points[0].x, point.y - points[0].y) > 16);
       const target = moved ? targetInsideCircle(points) : targetAtPoint(event.clientX, event.clientY);
       clearDrawing();
-      if (target) answerTarget(target);
+      if (target) {
+        answerTarget(target);
+      } else {
+        nudgeEmpty();
+      }
     });
     wall.addEventListener('pointercancel', clearDrawing);
+  }
+
+  function nudgeEmpty() {
+    if (!active) return;
+    message.textContent = scene?.keepHint || 'Keep listening! Circle or tap it.';
+    speak('Keep listening!', () => speak(promptFor(order[index])));
   }
 
   function bindLayout() {
@@ -363,10 +387,13 @@
     screen.classList.remove('is-playing');
     overlay.hidden = true;
     $('#btn-listen-find-again').hidden = true;
+    const recap = $('#listen-find-recap');
+    if (recap) recap.hidden = true;
     if (backBtn) backBtn.textContent = '← 英文學習';
     heading.textContent = 'Listen carefully...';
     message.textContent = 'Get ready to play!';
     index = 0;
+    wrongStreak = 0;
     setProgress();
     layoutScene();
   }
