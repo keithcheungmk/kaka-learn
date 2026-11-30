@@ -2,6 +2,8 @@
 
 > **Keith 2026-11-22 更新：** Cursor 仍是常任 Chief；WorkBuddy 仍是 Cursor token 用盡時的臨時接棒者。Keith 明確指派時，Codex 可參與指定工作並向當值 Chief 交付；不取代 Chief 分工，也不自行擴大授權。按當次任務授權（包括明示授權或由任務合理涵蓋）完成部署等交付。舊 `ChatGPT／Codex` 署名只代表當時實際執行者。
 
+**2026-11-30 Codex（Keith 指派）— 寫字救火交接 Cursor Chief：** PR #233 加入五個場景、每輪隨機十字、家長字庫選擇及獨立 Profile 進度與每日獎勵；PR #234 修正在完成筆畫後立即保存進度及獎勵。已核實公開 `version.json` 為 `ac25278`，遊戲頁及學寫字入口可讀取。CI 全站回歸、三種家庭裝置尺寸及完整十字真實筆畫流程已通過；實體 iPad 觸控及音效未驗收。設定儲存於各裝置瀏覽器，不會自動從其他來源的 demo 搬過來。[寫字救火](https://keithcheungmk.github.io/kaka-learn/fire-rescue.html)。
+
 **2026-11-22 WorkBuddy（臨時代理 Chief）— 聽聲搵圖工程車章接管：** 第四章「工程車工地」由 PR #218 於 21:08 merge，live `version.json`＝`6427b01`，場景圖 200。本輪補回交接：清走三行已完成認領（#214 動物園、#215 開始卡、#217 QA/CI 整理）、記錄 #218、補 `skills/kaka-listen-find/SKILL.md` 章節清單、關閉已被 #217 取代的 PR #210。同時修好一直未接入 CI 的 `scripts/test-listen-find-layout.py`，並把四章揀選排版由 3+1 改成橫向四欄／直向 2×2。詳見下面 2026-11-22 條目。
 
 **2026-11-19 Cursor Chief — 更正：Cursor 常任 Chief；WorkBuddy＝token 接棒：** Keith 澄清唔係永久 WorkBuddy＝Chief。平時 Cursor 做總控；Cursor token 用盡先轉 WorkBuddy 臨時代理 Chief＋執行，再交返。已改 `AGENTS.md`／bootstrap／workflow／OCR／Lead 上報對象。
@@ -82,7 +84,6 @@ Cursor Chief、WorkBuddy（接棒時）、三位專科 Lead **同一套**開工�
 
 | 功能／範圍 | 認領人 | 主要檔案 | 開始日期 | 備註 |
 |---|---|---|---|---|
-| 寫字救火遊戲與 Profile 獎勵 | Codex（Keith 指派） | `fire-rescue.html`, `css/fire-rescue.css`, `js/fire-rescue.js`, `js/storage.js`, `hanzi-write-demo.html` | 2026-11-30 | 做緊；完結條件＝live |
 <!-- 範本（複製一行，填完刪走空表）：
 | 短描述 | Cursor／WorkBuddy | `path/a`, `path/b` | YYYY-MM-DD | 做緊；完結條件＝live |
 -->
