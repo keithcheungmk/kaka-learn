@@ -57,7 +57,7 @@
         } catch { media.getTracks().forEach(track => track.stop()); unavailable('錄音未能開始，請再試或請家長幫手。'); }
       }
       start.addEventListener('click', begin);
-      stop.addEventListener('click', () => { if (!recorder || recorder.state === 'inactive') return; stop.disabled = true; status.textContent = '正在完成錄音…'; try { recorder.stop(); } catch { unavailable('未能完成錄音，請再試或請家長幫手。'); } stopTracks(); });
+      stop.addEventListener('click', () => { if (!recorder || recorder.state === 'inactive') return; stop.disabled = true; status.textContent = '正在完成錄音…'; try { recorder.stop(); } catch { unavailable('未能完成錄音，請再試或請家長幫手。'); } });
       replay.addEventListener('click', () => { if (!clip) return; audio.pause(); clip.currentTime = 0; clip.play().catch(() => { status.textContent = '未能播放錄音，請再撳一次。'; }); });
       audio.addEventListener('play', () => { stopClip(); if (requesting || (recorder && recorder.state === 'recording')) { audio.pause(); status.textContent = requesting ? '正在準備咪高峰…' : '錄音中，讀完就撳停止。'; } });
       function beginHold(e) { if (e.type === 'keydown' && (e.repeat || !['Enter', ' '].includes(e.key))) return; e.preventDefault(); clearTimeout(hold); hold = setTimeout(() => { recorded = true; parent.hidden = true; status.textContent = '家長已協助，可以去下一頁。'; notify(); }, 2000); }
