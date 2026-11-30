@@ -1,5 +1,7 @@
 # 交接簿 — Cursor Chief ⇄ WorkBuddy 接棒（＋專科 Leads／Grok 顧問）
 
+**2026-12-01 Codex（Keith 指派）— 五科接手索引：** 基於 main `24baed6` 及當時 live 版本，已按實際程式和定向測試整理 [中文](subject-handover/chinese.md)、[英文](subject-handover/english.md)、[普通話](subject-handover/mandarin.md)、[數學](subject-handover/math.md) 和 [常識](subject-handover/common-sense.md)。當值 Cursor Chief 或 WorkBuddy 接手時先查最新 main、認領及部署狀態。特別留意普通話 guest 目前只存記憶體，可能與 Keith 希望訪客進度留在設備的方向不一致；英文和數學各有一項舊測試與目前入口／架構不符。紀錄包含未驗證範圍，不代表已逐題或實體 iPad 驗收。
+
 > **Keith 2026-11-22 更新：** Cursor 仍是常任 Chief；WorkBuddy 仍是 Cursor token 用盡時的臨時接棒者。Keith 明確指派時，Codex 可參與指定工作並向當值 Chief 交付；不取代 Chief 分工，也不自行擴大授權。按當次任務授權（包括明示授權或由任務合理涵蓋）完成部署等交付。舊 `ChatGPT／Codex` 署名只代表當時實際執行者。
 
 **2026-11-30 Codex（Keith 指派）— 寫字救火交接 Cursor Chief：** PR #233 加入五個場景、每輪隨機十字、家長字庫選擇及獨立 Profile 進度與每日獎勵；PR #234 修正在完成筆畫後立即保存進度及獎勵。已核實公開 `version.json` 為 `ac25278`，遊戲頁及學寫字入口可讀取。CI 全站回歸、三種家庭裝置尺寸及完整十字真實筆畫流程已通過；實體 iPad 觸控及音效未驗收。設定儲存於各裝置瀏覽器，不會自動從其他來源的 demo 搬過來。[寫字救火](https://keithcheungmk.github.io/kaka-learn/fire-rescue.html)。
