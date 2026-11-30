@@ -47,7 +47,9 @@ assert.equal(round.chars.length, 10);
 assert.equal(new Set(round.chars).size, 10);
 assert.ok(round.chars.includes('一'));
 tick();
-els.fires.children[0].click(); quiz.onComplete(); tick(); tick();
+els.fires.children[0].click(); quiz.onComplete();
+assert.equal(storage.loadState().fireRescueProgress.rounds.estate.index, 1, 'completed stroke is saved before spray animation');
+els.chapters.onclick();
 assert.equal(storage.loadState().fireRescueProgress.rounds.estate.index, 1);
 const original = Array.from(round.chars);
 timers = []; ({ els, storage } = boot());
@@ -56,8 +58,14 @@ assert.deepEqual(Array.from(storage.loadState().fireRescueProgress.rounds.estate
 assert.equal(storage.loadState().fireRescueProgress.rounds.estate.index, 1);
 tick();
 for (let i = 1; i < 10; i++) {
-  if (i === 5) { assert.equal(els['route-action'].hidden, false); els.turn.onclick(); tick(); tick(); }
-  els.fires.children[0].click(); quiz.onComplete(); tick(); tick();
+  if (i === 5) {
+    assert.equal(els['route-action'].hidden, false); els.turn.onclick();
+    assert.equal(storage.loadState().fireRescueProgress.rounds.estate.index, 6, 'turn saved before animation');
+    els.chapters.onclick(); timers = []; els['chapter-grid'].children[0].click(); tick();
+  }
+  els.fires.children[0].click(); quiz.onComplete();
+  if (i === 9) { assert.equal(storage.loadState().fireRescueProgress.rounds.estate.index, 11); assert.equal(storage.loadState().coinsTotal, 1, 'coin saved before spray animation'); }
+  tick(); tick();
 }
 assert.equal(els.count.textContent, 10);
 assert.equal(els.win.hidden, false);
