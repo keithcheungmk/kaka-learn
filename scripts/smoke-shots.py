@@ -613,9 +613,9 @@ def walk(pg, url, shots: Path | None, tag: str):
     series_ids = pg.evaluate(
         "() => [...document.querySelectorAll('#story-series-grid [data-series-id]')].map((el) => el.dataset.seriesId)"
     )
-    expected_series_ids = ["carter", "magic-marker", "wacky-ricky", "family-stories-en", "book-dash-its-my-birthday", "book-dash-a-house-for-mouse", "book-dash-a-beautiful-day", "book-dash-a-tiny-seed"]
+    expected_series_ids = ["carter", "magic-marker", "wacky-ricky", "family-stories-en", "book-dash-its-my-birthday", "book-dash-a-house-for-mouse", "book-dash-a-beautiful-day", "book-dash-a-tiny-seed", "book-dash-egg", "book-dash-who-is-our-friend", "book-dash-catch-that-cat", "book-dash-hippo-wants-to-dance"]
     if series_ids != expected_series_ids:
-        raise RuntimeError(f"Story series list must keep Little Fox cards, family stories, then all four Book Dash cards, got {series_ids!r}")
+        raise RuntimeError(f"Story series list must keep the family stories and all eight Book Dash cards, got {series_ids!r}")
     family_href = pg.get_attribute("#screen-story-series.active [data-series-id='family-stories-en']", "href") or ""
     if "family-storybook-en.html" not in family_href:
         raise RuntimeError("Family stories series card must open family-storybook-en.html")

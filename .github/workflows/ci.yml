@@ -36,7 +36,9 @@ jobs:
           node scripts/test-draft-family-story.mjs
 
       - name: storage.js 單元測試
-        run: node scripts/test-storage.mjs
+        run: |
+          node scripts/test-storage.mjs
+          node scripts/test-fire-rescue.mjs
 
       - name: Emoji Spelling 全主題／phonics 覆蓋測試
         run: node scripts/test-emoji-spelling.mjs
@@ -122,6 +124,7 @@ jobs:
       - name: 靜音檢查寫字重玩（iPad／iPhone）
         if: steps.scope.outputs.hanzi == 'true'
         run: |
+          python3 scripts/test-fire-rescue-browser.py
           python3 scripts/test-hanzi-replay.py
           python3 scripts/test-hanzi-family-names.py
 
