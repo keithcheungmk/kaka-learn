@@ -230,15 +230,18 @@ function speakTerm(text, {
   pitch = 1.05,
   delayMs = 80,
   onEnd = null,
+  onBoundary = null,
   onUnavailable = null,
   requireMandarinVoice = false,
   lang = 'zh-HK',
 } = {}) {
+  let completed = false;
   const runEnd = (() => {
     let done = false;
     return () => {
       if (done) return;
       done = true;
+      completed = true;
       if (speakEndTimer) {
         clearTimeout(speakEndTimer);
         speakEndTimer = null;
@@ -288,6 +291,9 @@ function speakTerm(text, {
     utter.lang = picked.lang;
     utter.rate = rate;
     utter.pitch = pitch;
+    utter.onboundary = event => {
+      if (!completed && gen === speakGen && typeof onBoundary === 'function') onBoundary(event);
+    };
     utter.onend = () => {
       ended = true;
       runEnd();
@@ -328,6 +334,9 @@ function speakTerm(text, {
         retry.lang = retryPick.lang;
         retry.rate = rate;
         retry.pitch = pitch;
+        retry.onboundary = event => {
+          if (!completed && gen === speakGen && typeof onBoundary === 'function') onBoundary(event);
+        };
         retry.onstart = () => {
           speechEverStarted = true;
         };
@@ -450,7 +459,7 @@ function speakCorrectFeedback({ muted = false, onEnd = null } = {}) {
  * iPad／Safari 成日唔容許「第二次」async speak，所以字詞同鼓勵合併成一次 utterance。
  * @returns {string} 鼓勵句（畫面顯示用）
  */
-function speakWordThenEncourage(term, { muted = false, onEnd = null } = {}) {
+function speakWordThenEncourage(term, { muted = false, onEnd = null, onBoundary = null } = {}) {
   const praise = pickFeedbackLine(FEEDBACK_CORRECT_LINES);
   if (muted || !term) {
     if (typeof onEnd === 'function') onEnd();
@@ -467,6 +476,7 @@ function speakWordThenEncourage(term, { muted = false, onEnd = null } = {}) {
     pitch: 1.06,
     delayMs: 80,
     onEnd,
+    onBoundary,
   });
   return praise;
 }

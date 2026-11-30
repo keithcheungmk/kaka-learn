@@ -1,4 +1,4 @@
-import { RED_SERIES_BOOKS, RED_SENTENCE_RULES } from '../data/red-series/sentence-game-data.mjs';
+import { RED_SERIES_BOOKS, RED_SENTENCE_RULES } from '../data/red-series/sentence-game-data.mjs?v=readalong-20261130';
 import { addQuestionStars, answerChoiceIds, makeOptions, placeChunkAt, placeNextChunk, removeChunkAt, isSentenceCorrect } from './red-sentence-engine.mjs';
 
 const LEGACY_BOOKS = [
@@ -50,6 +50,69 @@ let phase = 'learn';
 let roundGeneration = 0;
 let optionSceneId = null;
 let optionOrder = [];
+let readalongKey = '';
+let readalongGeneration = 0;
+function pageReading(scene) {
+  return scene.sentence || scene.readalongText || '';
+}
+
+function clearPageReadingHighlight() {
+  document.querySelectorAll('#scene-reading .reading-current, #word-bank .reading-current').forEach(el => el.classList.remove('reading-current'));
+}
+
+function renderPageReading(scene) {
+  const text = pageReading(scene);
+  const reading = $('#scene-reading');
+  reading.replaceChildren();
+  reading.hidden = !text;
+  $('#scene-readalong-replay').hidden = !text || book.mode === 'sentence';
+  if (!text) return;
+  const segmenter = typeof Intl.Segmenter === 'function' ? new Intl.Segmenter('zh-Hant', { granularity: 'word' }) : null;
+  const segments = segmenter ? [...segmenter.segment(text)] : [];
+  const words = [...(scene.chunks || [])].filter(Boolean).sort((a, b) => b.length - a.length);
+  for (let index = 0; index < text.length;) {
+    const value = words.find(word => text.startsWith(word, index)) || segments.find(item => item.index === index)?.segment || Array.from(text.slice(index))[0];
+    const span = document.createElement('span');
+    span.textContent = value;
+    span.dataset.start = index;
+    span.dataset.end = index + value.length;
+    reading.append(span);
+    index += value.length;
+  }
+}
+
+function pageBoundaryHandler(scene, text, generation) {
+  let cursor = 0;
+  const ranges = (scene.chunks || []).map(chunk => {
+    const term = chunk.replace(/^[\s，。！？、；：,.!?;:'"「」『』（）()【】\-—]+|[\s，。！？、；：,.!?;:'"「」『』（）()【】\-—]+$/gu, '');
+    const start = text.indexOf(term, cursor);
+    if (start < 0 || !term) return null;
+    cursor = start + term.length;
+    return { start, end: cursor };
+  });
+  return event => {
+    if (generation !== readalongGeneration || event.name !== 'word') return;
+    clearPageReadingHighlight();
+    const word = [...$('#scene-reading').children].find(el => event.charIndex >= Number(el.dataset.start) && event.charIndex < Number(el.dataset.end));
+    if (word && /[\p{L}\p{N}]/u.test(word.textContent)) word.classList.add('reading-current');
+    const slot = ranges.findIndex(range => range && event.charIndex >= range.start && event.charIndex < range.end);
+    if (slot >= 0) $(`#word-bank .answer-slot[data-slot="${slot}"]`)?.classList.add('reading-current');
+  };
+}
+
+function playPageReading() {
+  const scene = currentScene();
+  const text = pageReading(scene);
+  if (!text) return;
+  const generation = ++readalongGeneration;
+  clearPageReadingHighlight();
+  window.KakaSpeech?.speakTerm?.(text, {
+    rate: 0.82,
+    muted: Boolean(window.KakaStorage?.loadState?.()?.muted),
+    onBoundary: pageBoundaryHandler(scene, text, generation),
+    onEnd() { if (generation === readalongGeneration) clearPageReadingHighlight(); },
+  });
+}
 
 const activeProfileId = () => window.KakaStorage?.getActiveProfileId?.() || 'kaka';
 const progressKey = (bookId) => `kaka-red-book-game-v5:${activeProfileId()}:${bookId}`;
@@ -77,6 +140,8 @@ function sentenceStartPhase(item = book) {
 }
 
 function speak(text, onEnd) {
+  readalongGeneration++;
+  clearPageReadingHighlight();
   const api = window.KakaSpeech;
   if (api?.speakTerm) api.speakTerm(text, { rate: 0.82, onEnd });
   else onEnd?.();
@@ -176,6 +241,9 @@ function renderBookTabs() {
 
 function selectBook(item) {
   if (locked) return;
+  readalongKey = '';
+  readalongGeneration++;
+  clearPageReadingHighlight();
   roundGeneration += 1;
   window.KakaSpeech?.cancelAllSpeech?.();
   book = item;
@@ -209,6 +277,15 @@ function selectBook(item) {
 
 function renderScene() {
   const scene = currentScene();
+  const nextReadingKey = `${book.id}:${sceneIndex}`;
+  if (nextReadingKey !== readalongKey) {
+    readalongKey = nextReadingKey;
+    readalongGeneration++;
+    window.KakaSpeech?.cancelAllSpeech?.();
+    renderPageReading(scene);
+    if (pageReading(scene) && !$('#scene-complete').hidden) clearPageReadingHighlight();
+    else if (pageReading(scene)) playPageReading();
+  }
   const isPreview = book.mode === 'preview';
   const isSentence = book.mode === 'sentence';
   const isLegacy = book.mode === 'legacy';
@@ -264,7 +341,7 @@ function renderScene() {
   $('#scene-review').disabled = locked;
   $('#scene-preview-note').hidden = !isPreview;
   $('#scene-preview-note').textContent = isPreview
-    ? '此書可以先看掃描頁；原句、詞組及干擾項仍在逐頁核實，核實完成後才會開放正式測驗。'
+    ? '此書可以先看掃描頁；答題詞組及干擾項核實後才會開放正式測驗。'
     : '';
   $('#scene-preview-nav').hidden = !isPreview;
   $('#scene-preview-prev').disabled = locked || sceneIndex <= 0;
@@ -441,8 +518,7 @@ function placeLegacyWord(word, target) {
 }
 
 function listenCurrentSentence() {
-  const scene = currentScene();
-  if (scene.sentence) speak(scene.sentence);
+  playPageReading();
 }
 
 function maybeAutoCompleteGentle() {
@@ -505,6 +581,8 @@ function shootStars(amount, onEachLanded) {
 }
 
 function submitScene() {
+  readalongGeneration++;
+  clearPageReadingHighlight();
   if (locked || book.mode === 'preview' || (book.mode === 'sentence' && phase !== 'play')) return;
   const scene = currentScene();
   const feedback = $('#scene-feedback');
@@ -565,7 +643,8 @@ function submitScene() {
       saveProgress({ sceneIndex, stars, completed: false });
     }
     if (window.KakaSpeech?.speakWordThenEncourage) {
-      window.KakaSpeech.speakWordThenEncourage(spoken, { onEnd: onSpeechEnd });
+      const generation = ++readalongGeneration;
+      window.KakaSpeech.speakWordThenEncourage(spoken, { onEnd: onSpeechEnd, onBoundary: pageBoundaryHandler(scene, spoken, generation) });
     } else {
       speak(spoken, onSpeechEnd);
     }
@@ -582,6 +661,7 @@ function submitScene() {
   setTransitionControls(true);
   const onSpeechEnd = () => {
     if (token !== roundGeneration) return;
+    clearPageReadingHighlight();
     speechEnded = true;
     finish();
   };
@@ -628,12 +708,14 @@ document.querySelector('.scene-back')?.addEventListener('click', (event) => {
   (window.KakaNav || { goBackOr: (href) => { location.assign(href); } }).goBackOr('index.html#screen-topics');
 });
 $('#scene-listen').addEventListener('click', listenCurrentSentence);
+$('#scene-readalong-replay').addEventListener('click', playPageReading);
 $('#scene-submit').addEventListener('click', submitScene);
 $('#scene-start-quiz').addEventListener('click', startSentenceQuiz);
 $('#scene-review').addEventListener('click', reviewSentence);
 $('#scene-preview-prev').addEventListener('click', () => movePreviewPage(-1));
 $('#scene-preview-next').addEventListener('click', () => movePreviewPage(1));
 $('#scene-replay').addEventListener('click', () => {
+  readalongKey = '';
   roundGeneration += 1;
   window.KakaSpeech?.cancelAllSpeech?.();
   sceneIndex = 0;
@@ -653,5 +735,16 @@ $('#scene-replay').addEventListener('click', () => {
 });
 
 window.KakaSpeech?.warmVoices?.();
+window.addEventListener('pagehide', () => {
+  readalongGeneration++;
+  clearPageReadingHighlight();
+  window.KakaSpeech?.cancelAllSpeech?.();
+});
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) return;
+  readalongGeneration++;
+  clearPageReadingHighlight();
+  window.KakaSpeech?.cancelAllSpeech?.();
+});
 renderBookTabs();
 selectBook(book);
