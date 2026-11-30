@@ -399,7 +399,8 @@
   function renderReadingText(page) {
     const text = pageReadingText(page);
     const names = [...(current?.characters || []), ...(current?.extensionWords || []), ...(page.focusWords || []), ...(page.tiles || [])]
-      .filter(word => word && /[\p{L}\p{N}]/u.test(word)).sort((a, b) => b.length - a.length);
+      .filter(word => word && /[\p{L}\p{N}]/u.test(word) && !/[，。！？；、,.!?;\n]/u.test(word) && word !== page.sentence)
+      .sort((a, b) => b.length - a.length);
     const segmenter = typeof Intl.Segmenter === 'function' ? new Intl.Segmenter('zh-Hant', { granularity: 'word' }) : null;
     const fallback = segmenter ? [...segmenter.segment(text)] : [];
     const host = $('page-reading');
@@ -422,6 +423,7 @@
     clearReadingHighlight();
     for (const id of ['page-reading', 'task-sentence']) {
       const word = [...$(id).children].find(el => index >= Number(el.dataset.start) && index < Number(el.dataset.end));
+      if (word && word.classList.contains('word-slot') && word.dataset.wrong === 'true') continue;
       if (word && (word.classList.contains('word-slot') || /[\p{L}\p{N}]/u.test(word.textContent))) word.classList.add('reading-current');
     }
   }
@@ -658,6 +660,7 @@
       const slot = document.createElement('button');
       slot.type = 'button'; slot.className = 'word-slot'; slot.dataset.slot = String(index);
       slot.dataset.start = target.start; slot.dataset.end = target.start + target.word.length;
+      slot.dataset.wrong = String(Boolean(state.answers[index]) && state.answers[index] !== target.word);
       slot.textContent = state.answers[index] || '＿＿＿＿';
       slot.setAttribute('aria-label', state.answers[index] ? `空格 ${index+1}：${state.answers[index]}，按一下移除` : `第 ${index+1} 個詞語空格`);
       slot.disabled = !state.unlocked || state.solved || state.audioLocked;
