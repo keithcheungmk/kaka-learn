@@ -82,6 +82,7 @@ Cursor Chief、WorkBuddy（接棒時）、三位專科 Lead **同一套**開工�
 
 | 功能／範圍 | 認領人 | 主要檔案 | 開始日期 | 備註 |
 |---|---|---|---|---|
+| 寫字救火遊戲與 Profile 獎勵 | Codex（Keith 指派） | `fire-rescue.html`, `css/fire-rescue.css`, `js/fire-rescue.js`, `js/storage.js`, `hanzi-write-demo.html` | 2026-11-30 | 做緊；完結條件＝live |
 <!-- 範本（複製一行，填完刪走空表）：
 | 短描述 | Cursor／WorkBuddy | `path/a`, `path/b` | YYYY-MM-DD | 做緊；完結條件＝live |
 -->

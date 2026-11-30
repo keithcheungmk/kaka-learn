@@ -468,5 +468,35 @@ test('earnCoinForMode 會寫 activityLog；markStoriesRead 遷移讀過', () => 
   assert.equal(S.isStoryRead('missing'), false);
 });
 
+test('救火：跨日保留輪次，完成及每日幣一起保存，重試不重複', () => {
+  const { S, localStorage } = loadStorage();
+  S.setActiveProfile('kaka');
+  const chars = ['一', '二', '三', '十', '人', '大', '小', '口', '日', '月'];
+  S.updateState({ hanziWriteProgress: { chars: { yi: 4 }, warmups: {}, chapters: {} },
+    fireRescueProgress: { selected: chars, priority: ['一'], rounds: { estate: { id: 'r1', chars, index: 10 } } } });
+  let raw = JSON.parse(localStorage.getItem('kaka-learn-v1'));
+  raw.profiles.kaka.coinsDate = '2000-01-01';
+  raw.profiles.kaka.roundProgress = { old: ['x'] };
+  localStorage.setItem('kaka-learn-v1', JSON.stringify(raw));
+  assert.equal(S.loadState().fireRescueProgress.rounds.estate.index, 10);
+  assert.equal(S.loadState().roundProgress.old, undefined);
+  assert.equal(S.loadState().hanziWriteProgress.chars.yi, 4);
+  assert.equal(S.completeFireRescueRound('estate', 'wrong', 11).ok, false);
+  assert.equal(S.completeFireRescueRound('estate', 'r1', 11).gained, true);
+  assert.equal(S.loadState().fireRescueProgress.rounds.estate.index, 11);
+  assert.equal(S.loadState().coinsTotal, 1);
+  assert.equal(S.completeFireRescueRound('estate', 'r1', 11).gained, false);
+  assert.equal(S.loadState().coinsTotal, 1);
+  assert.equal(S.todayActivity()[0].kind, 'fire-rescue');
+  S.updateState({ fireRescueProgress: { selected: chars, priority: [], rounds: { school: { id: 'r2', chars, index: 9 } } } });
+  assert.equal(S.completeFireRescueRound('school', 'r2', 10).already, true);
+  assert.equal(S.loadState().coinsTotal, 1);
+  S.setActiveProfile('heihei');
+  assert.equal(S.loadState().fireRescueProgress, null);
+  assert.equal(S.loadState().coinsTotal, 0);
+  S.setActiveProfile('kaka');
+  assert.equal(S.loadState().hanziWriteProgress.chars.yi, 4);
+});
+
 console.log(`\n${passed} passed`);
 process.exit(0);

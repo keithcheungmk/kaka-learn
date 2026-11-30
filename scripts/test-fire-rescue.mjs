@@ -1,0 +1,76 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+
+class Element {
+  constructor() {
+    this.children = []; this.style = {}; this.hidden = false; this.disabled = false;
+    this.textContent = ''; this.attrs = {};
+    this.classList = { add() {}, remove() {}, toggle() {} };
+  }
+  setAttribute(key, value) { this.attrs[key] = value; }
+  append(...elements) { this.children.push(...elements); }
+  replaceChildren(...elements) { this.children = elements; }
+  addEventListener(event, fn) { this[event] = fn; }
+  getBoundingClientRect() { return { width: 300, height: 200, left: 0, top: 0 }; }
+}
+const ids = ['world','scene','fires','location','chapter-name','chapter-grid','count','bar','scene-message','route-action','tip-text','nozzle','target','board','status','write-overlay','write-title','water','stream','stream-shadow','spray','win','reward-note','residents','intro','chapters','win-chapters','turn','close','guide','retry','speak','reset','replay','pool-summary','open-pool','pool-overlay','pool-list','mode-pool','mode-priority','pool-instructions','pool-count','pool-error','pool-save','pool-close','pool-all','pool-clear','pool-default','profile-overlay','profile-kaka','profile-heihei'];
+const memory = new Map();
+const localStorage = { getItem: key => memory.get(key) ?? null, setItem: (key, value) => memory.set(key, String(value)), removeItem: key => memory.delete(key) };
+let timers = [], quiz;
+function boot() {
+  const els = Object.fromEntries(ids.map(id => [id, new Element()]));
+  els['write-overlay'].hidden = true;
+  const context = { window: { addEventListener() {} }, document: { getElementById: id => els[id], createElement: () => new Element() }, localStorage,
+    HanziWriter: { create: () => ({ cancelQuiz() {}, animateCharacter({ onComplete }) { onComplete(); }, quiz(callbacks) { quiz = callbacks; } }) },
+    requestAnimationFrame: fn => fn(), setTimeout: fn => timers.push(fn), clearTimeout() {}, confirm: () => true, console, Date, Math, JSON };
+  vm.createContext(context);
+  for (const file of ['js/storage.js', 'data/hanzi-write-chars.js', 'js/fire-rescue.js']) vm.runInContext(fs.readFileSync(file, 'utf8'), context);
+  return { els, storage: context.window.KakaStorage };
+}
+function tick() { const fn = timers.shift(); assert.ok(fn, 'expected game transition'); fn(); }
+let { els, storage } = boot();
+assert.equal(els['profile-overlay'].hidden, false);
+els['profile-kaka'].onclick();
+assert.equal(els['chapter-grid'].children.length, 5);
+els['open-pool'].onclick();
+els['pool-clear'].onclick();
+assert.equal(els['pool-save'].disabled, true);
+els['pool-default'].onclick();
+els['mode-priority'].onclick();
+els['pool-list'].children[0].children[1].children[0].click();
+els['pool-save'].onclick();
+assert.deepEqual(Array.from(storage.loadState().fireRescueProgress.priority), ['一']);
+els['chapter-grid'].children[0].click();
+let round = storage.loadState().fireRescueProgress.rounds.estate;
+assert.equal(round.chars.length, 10);
+assert.equal(new Set(round.chars).size, 10);
+assert.ok(round.chars.includes('一'));
+tick();
+els.fires.children[0].click(); quiz.onComplete(); tick(); tick();
+assert.equal(storage.loadState().fireRescueProgress.rounds.estate.index, 1);
+const original = Array.from(round.chars);
+timers = []; ({ els, storage } = boot());
+els['chapter-grid'].children[0].click();
+assert.deepEqual(Array.from(storage.loadState().fireRescueProgress.rounds.estate.chars), original);
+assert.equal(storage.loadState().fireRescueProgress.rounds.estate.index, 1);
+tick();
+for (let i = 1; i < 10; i++) {
+  if (i === 5) { assert.equal(els['route-action'].hidden, false); els.turn.onclick(); tick(); tick(); }
+  els.fires.children[0].click(); quiz.onComplete(); tick(); tick();
+}
+assert.equal(els.count.textContent, 10);
+assert.equal(els.win.hidden, false);
+assert.equal(storage.loadState().coinsTotal, 1);
+assert.equal(els['reward-note'].textContent, '＋1 AEON 幣');
+els.replay.onclick();
+round = storage.loadState().fireRescueProgress.rounds.estate;
+assert.equal(round.index, 0);
+assert.ok(round.chars.some(char => !original.includes(char)));
+assert.ok(round.chars.includes('一'));
+storage.setActiveProfile('heihei');
+assert.equal(storage.loadState().fireRescueProgress, null);
+assert.equal(storage.loadState().coinsTotal, 0);
+storage.setActiveProfile('kaka');
+assert.equal(storage.loadState().coinsTotal, 1);
+console.log('fire-rescue: profile selection, word pool, priority, ten unique characters, resume, corner, atomic reward, replay and isolation passed');

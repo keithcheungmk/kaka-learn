@@ -50,6 +50,7 @@ const DEFAULT_PROFILE_STATE = {
   storyReadIds: {}, // { [storyId]: true } 曾經讀完（長期進度，唔鎖今日獎勵）
   passedKeys: {}, // { "zoo": true, "red_series|rb_xiaoming": true }
   hanziWriteProgress: { chars: {}, warmups: {}, chapters: {} },
+  fireRescueProgress: null,
   economyVersion: 2,
 };
 
@@ -73,6 +74,7 @@ const COIN_MODE_LABELS = {
   'common-sense-comic-mtr': '面試四格・港鐵',
   'common-sense-comic-park': '面試四格・公園',
   'hanzi-write': '學寫字',
+  'fire-rescue': '寫字救火',
   'hanzi-write-ch1': '學寫字・第1章',
   'hanzi-write-ch2': '學寫字・第2章',
   'hanzi-write-ch3': '學寫字・第3章',
@@ -103,6 +105,7 @@ const EXTRA_COIN_MODES = [
   'common-sense-comic-mtr',
   'common-sense-comic-park',
   'hanzi-write',
+  'fire-rescue',
   'hanzi-write-ch1',
   'hanzi-write-ch2',
   'hanzi-write-ch3',
@@ -446,6 +449,30 @@ function earnCoinForMode(mode, label) {
   return { state, gained: true, already: false };
 }
 
+// Complete the round and award its daily coin in the same profile write.
+function completeFireRescueRound(chapterId, roundId, nextIndex) {
+  const finalIndices = { estate: 11, factory: 10, office: 10, school: 10, restaurant: 10 };
+  if (!hasActiveProfile() || finalIndices[chapterId] !== nextIndex) return { ok: false };
+  const state = loadState();
+  const progress = state.fireRescueProgress;
+  const round = progress?.rounds?.[chapterId];
+  if (!round || round.id !== roundId || !Array.isArray(round.chars) || round.chars.length !== 10) return { ok: false };
+  if (round.index === nextIndex) return { ok: true, gained: false, already: true };
+  if (round.index !== nextIndex - 1) return { ok: false };
+  state.fireRescueProgress = { ...progress, rounds: { ...progress.rounds, [chapterId]: { ...round, index: nextIndex } } };
+  const mode = 'fire-rescue';
+  const already = Boolean(state.coinsToday[mode]);
+  if (!already) {
+    const day = todayKey();
+    state.coinsToday = { ...state.coinsToday, [mode]: 1 };
+    state.coinsTotal = (state.coinsTotal || 0) + 1;
+    state.coinLog = { ...state.coinLog, [day]: ((state.coinLog || {})[day] || 0) + 1 };
+    appendActivityEntry(state, { kind: mode, label: COIN_MODE_LABELS[mode], coin: 1, id: mode });
+  }
+  saveState(state);
+  return { ok: true, gained: !already, already };
+}
+
 function hasStoryCoinToday(storyId) {
   if (!storyId) return false;
   const state = loadState();
@@ -706,6 +733,7 @@ function resetStars() {
     activityLog: {},
     passedKeys: {},
     hanziWriteProgress: { chars: {}, warmups: {}, chapters: {} },
+    fireRescueProgress: null,
   });
 }
 
@@ -730,6 +758,7 @@ window.KakaStorage = {
   coinsTodayCount,
   coinsEarnedToday,
   earnCoinForMode,
+  completeFireRescueRound,
   earnStoryCoin,
   hasStoryCoinToday,
   isStoryRead,

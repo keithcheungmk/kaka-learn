@@ -943,3 +943,6 @@ body.is-replay-writing .write-progress.is-aux {
 @media (min-width: 901px) and (orientation: landscape) {
   .write-view { overflow: hidden; }
 }
+
+.fire-rescue-entry { text-decoration: none; color: inherit; }
+.fire-rescue-entry:focus-visible { outline: 4px solid var(--focus, #f28a30); outline-offset: 3px; }

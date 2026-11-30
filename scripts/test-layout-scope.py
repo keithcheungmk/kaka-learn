@@ -35,7 +35,7 @@ for filename in ('css/styles.css', 'js/app.js', 'js/storage.js', 'js/speech.js',
     assert result.stdout == 'full=true\nhanzi=false\nlisten=false\nbook_dash=false\n', filename
 result = subprocess.run(['bash', str(script)], input='index.html\n', text=True, capture_output=True, check=True)
 assert result.stdout == 'full=true\nhanzi=false\nlisten=true\nbook_dash=false\n', result.stdout
-for filename in ('hanzi-write-demo.html', 'js/hanzi-write-demo.js', 'css/hanzi-write-demo.css', 'data/hanzi-write-chars.js', 'data/hanzi-family-names.js', 'scripts/test-hanzi-family-names.py', 'scripts/test-hanzi-replay.py'):
+for filename in ('hanzi-write-demo.html', 'fire-rescue.html', 'js/fire-rescue.js', 'css/fire-rescue.css', 'assets/fire-rescue/hose.webp', 'scripts/test-fire-rescue-browser.py', 'js/hanzi-write-demo.js', 'css/hanzi-write-demo.css', 'data/hanzi-write-chars.js', 'data/hanzi-family-names.js', 'scripts/test-hanzi-family-names.py', 'scripts/test-hanzi-replay.py'):
     result = subprocess.run(['bash', str(script)], input=filename + '\n', text=True, capture_output=True, check=True)
     assert result.stdout == 'full=false\nhanzi=true\nlisten=false\nbook_dash=false\n', filename
 for filename in ('book-dash-demo.html', 'book-dash-a-house-for-mouse.html', 'css/book-dash-demo.css', 'js/book-dash-demo.js', 'data/book-dash/its-my-birthday.js', 'scripts/test-three-book-dash.mjs', 'scripts/test-book-dash-layout.py'):
