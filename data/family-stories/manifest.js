@@ -1,6 +1,23 @@
 /* Original KAKA family stories. Book words are linked to verified red-series word cards. */
 window.FAMILY_STORIES = [
   {
+    id:'bunny-wonderland-trip', title:'小白兔農莊之旅', place:'元朗八鄉小白兔農莊', series:'卡卡日記',
+    coverImage:'assets/family-stories/scenes/bunny-wonderland-trip-map.webp',
+    characters:['卡卡','媽媽'], hidden:false, sourceBooks:[], bookWords:[],
+    extensionWords:["崇真學校","小白兔農莊","集合","大合照","旅遊巴","兒歌","草地","飛快","分享","豐富","滑草","微風","沙池","城堡","賽車場","出發","彩虹橋","風景","依依不捨","解散","泡泡圈","長枱","松鼠搬屋","追大灰狼"],
+    summary:"卡卡和同學去元朗八鄉小白兔農莊旅行，影大合照、玩集體遊戲、滑草、砌城堡、駕車，最後依依不捨地回校。",
+    pages:[
+      {sentence:"早上我們回到崇真學校禮堂集合，大家在樓梯上拍大合照，開心地準備出發！",tiles:["早上","我們","回到","崇真學校","禮堂","集合","，","大家","在","樓梯","上","拍","大合照","，","開心","地","準備","出發","！"],learn:["集合","大合照"],focusWords:["集合","大合照"],distractors:["睡覺","海底"],dialogue:{speaker:"卡卡",text:"排好隊，一起拍大合照！"},image:"assets/family-stories/scenes/bunny-wonderland-trip-p01.webp"},
+      {sentence:"在旅遊巴上，我們跟著老師大聲唱聖誕歌和開心的兒歌，一路駛向元朗八鄉的小白兔農莊。",tiles:["在","旅遊巴","上","，","我們","跟著","老師","大聲","唱","聖誕歌","和","開心","的","兒歌","，","一","路","駛向","元朗","八鄉","的","小白兔農莊","。"],learn:["旅遊巴","兒歌"],focusWords:["旅遊巴","兒歌"],distractors:["火車","游泳"],dialogue:{speaker:"卡卡",text:"我們一起唱聖誕歌吧！"},image:"assets/family-stories/scenes/bunny-wonderland-trip-p02.webp"},
+      {sentence:"來到農莊大草地，老師帶我們玩「松鼠搬屋」和「追大灰狼」，卡卡扮演大灰狼跑得飛快！",tiles:["來到","農莊","大","草地","，","老師","帶","我們","玩","「","松鼠搬屋","」","和","「","追大灰狼","」","，","卡卡","扮演","大灰狼","跑","得","飛快","！"],learn:["草地","飛快"],focusWords:["草地","飛快"],distractors:["雨傘","慢慢走"],dialogue:{speaker:"媽媽",text:"卡卡跑得真快！"},image:"assets/family-stories/scenes/bunny-wonderland-trip-p03.webp"},
+      {sentence:"玩累了，大家在營地把桌子併成一張長枱，一起分享豐富的食物，有藍莓、三文治、薯片和雞翼！",tiles:["玩累","了","，","大家","在","營地","把","桌子","併","成","一","張","長枱","，","一起","分享","豐富","的","食物","，","有","藍莓","、","三文治","、","薯片","和","雞翼","！"],learn:["分享","豐富"],focusWords:["分享","豐富"],distractors:["公園","傷心"],dialogue:{speaker:"卡卡",text:"我們一起分享食物！"},image:"assets/family-stories/scenes/bunny-wonderland-trip-p04.webp"},
+      {sentence:"吃飽後，卡卡和媽媽坐上大泡泡圈，從彩虹斜坡滑草下來，迎著微風一路衝下去！",tiles:["吃飽","後","，","卡卡","和","媽媽","坐上","大","泡泡圈","，","從","彩虹","斜坡","滑草","下","來","，","迎著","微風","一路","衝下去","！"],learn:["滑草","微風"],focusWords:["滑草","微風"],distractors:["雪花","睡覺"],dialogue:{speaker:"媽媽",text:"坐穩了，我們出發！"},image:"assets/family-stories/scenes/bunny-wonderland-trip-p05.webp"},
+      {sentence:"接著卡卡來到沙池，和小朋友一起同心協力，很快便砌出一座大城堡！",tiles:["接著","卡卡","來到","沙池","，","和","小朋友","一起","同心協力","，","很快","便","砌","出","一","座","大","城堡","！"],learn:["沙池","城堡"],focusWords:["沙池","城堡"],distractors:["廚房","飛機"],dialogue:{speaker:"卡卡",text:"我們一起砌大城堡！"},image:"assets/family-stories/scenes/bunny-wonderland-trip-p06.webp"},
+      {sentence:"爸爸買了遊戲套票，讓卡卡在小型賽車場裡駕車十五分鐘，就算碰到別人的車也會自己扶正再出發！",tiles:["爸爸","買","了","遊戲套票","，","讓","卡卡","在","小型賽車場","裡","駕車","十五分鐘","，","就","算","碰到","別人","的","車","也","會","自","己","扶正","再","出發","！"],learn:["賽車場","出發"],focusWords:["賽車場","出發"],distractors:["圖書館","回來"],dialogue:{speaker:"媽媽",text:"小心駕駛，慢慢開！"},image:"assets/family-stories/scenes/bunny-wonderland-trip-p07.webp"},
+      {sentence:"媽媽陪卡卡走上高高的彩虹橋，看完美麗的風景，我們就依依不捨地坐旅遊巴回校解散。",tiles:["媽媽","陪","卡卡","走上","高高","的","彩虹橋","，","看","完","美麗","的","風景","，","我們","就","依依不捨","地","坐","旅遊巴","回校","解散","。"],learn:["彩虹橋","風景"],focusWords:["彩虹橋","風景"],distractors:["生氣","害怕"],dialogue:{speaker:"卡卡",text:"橋上看到的風景真美麗！"},image:"assets/family-stories/scenes/bunny-wonderland-trip-p08.webp"}
+    ]
+  },
+  {
     id:'central-christmas-family', title:'中環的聖誕小聚', place:'海之戀、中環 IFC、皇后像廣場', series:'卡卡日記',
     characters:['卡卡','禧禧','喬喬','澄澄','虹姑姑','蛙蛙','耀叔叔'], hidden:false, sourceBooks:[], bookWords:[],
     extensionWords:['海之戀','出發','汽車','中環','商場','慢慢走','餐廳','一起','鰻魚飯','開心','聖誕樹','燈飾','廣場','合照','噴水池','拍照'],
