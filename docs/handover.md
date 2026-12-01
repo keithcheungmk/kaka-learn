@@ -1,5 +1,7 @@
 # 交接簿 — Cursor Chief ⇄ WorkBuddy 接棒（＋專科 Leads／Grok 顧問）
 
+**2026-12-01 Codex（Keith 指派）— 寫字救火分階段：** Keith 確認名字是「張峻浩」，先行加入三個字與屋邨救貓、開門任務；一輪仍寫十字，已開始的舊一輪維持原路線，儲存及每日救火幣規則保留。200 字擴充留在草稿 PR #241，尚欠逐字筆順及小一程度核對，不要將筆畫數一致或第一學習階段誤當小一／筆順驗收。原有「花、草、床」筆畫數與教育局參考不同，須比較字形及筆順再決定處理。先行版合併和部署狀態以 GitHub 及 live `version.json` 為準；真機 iPad 觸控、聲音及動畫未驗。
+
 **2026-12-01 Codex（Keith 指派）— 五科接手索引：** 基於 main `24baed6` 及當時 live 版本，已按實際程式和定向測試整理 [中文](subject-handover/chinese.md)、[英文](subject-handover/english.md)、[普通話](subject-handover/mandarin.md)、[數學](subject-handover/math.md) 和 [常識](subject-handover/common-sense.md)。當值 Cursor Chief 或 WorkBuddy 接手時先查最新 main、認領及部署狀態。特別留意普通話 guest 目前只存記憶體，可能與 Keith 希望訪客進度留在設備的方向不一致；英文和數學各有一項舊測試與目前入口／架構不符。紀錄包含未驗證範圍，不代表已逐題或實體 iPad 驗收。
 
 > **Keith 2026-11-22 更新：** Cursor 仍是常任 Chief；WorkBuddy 仍是 Cursor token 用盡時的臨時接棒者。Keith 明確指派時，Codex 可參與指定工作並向當值 Chief 交付；不取代 Chief 分工，也不自行擴大授權。按當次任務授權（包括明示授權或由任務合理涵蓋）完成部署等交付。舊 `ChatGPT／Codex` 署名只代表當時實際執行者。

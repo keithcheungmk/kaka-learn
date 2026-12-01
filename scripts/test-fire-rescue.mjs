@@ -25,7 +25,7 @@ function boot() {
     HanziWriter: { create: () => ({ cancelQuiz() {}, animateCharacter({ onComplete }) { onComplete(); }, quiz(callbacks) { quiz = callbacks; } }) },
     requestAnimationFrame: fn => fn(), setTimeout: fn => timers.push(fn), clearTimeout() {}, confirm: () => true, console, Date, Math, JSON };
   vm.createContext(context);
-  for (const file of ['js/storage.js', 'data/hanzi-write-chars.js', 'js/fire-rescue.js']) vm.runInContext(fs.readFileSync(file, 'utf8'), context);
+  for (const file of ['js/storage.js', 'data/hanzi-write-chars.js', 'data/hanzi-family-names.js', 'js/fire-rescue.js']) vm.runInContext(fs.readFileSync(file, 'utf8'), context);
   return { els, storage: context.window.KakaStorage };
 }
 function tick() { const fn = timers.shift(); assert.ok(fn, 'expected game transition'); fn(); }
@@ -34,6 +34,8 @@ assert.equal(els['profile-overlay'].hidden, false);
 els['profile-kaka'].onclick();
 assert.equal(els['chapter-grid'].children.length, 5);
 els['open-pool'].onclick();
+assert.equal(els['pool-list'].children.reduce((n, group) => n + group.children[1].children.length, 0), 88, '85 original characters plus family name');
+for (const char of ['張','峻','浩']) assert.ok(els['pool-list'].children.some(group => group.children[1].children.some(button => button.textContent === char)), `${char} is selectable`);
 els['pool-clear'].onclick();
 assert.equal(els['pool-save'].disabled, true);
 els['pool-default'].onclick();
@@ -63,7 +65,10 @@ for (let i = 1; i < 10; i++) {
     assert.equal(storage.loadState().fireRescueProgress.rounds.estate.index, 6, 'turn saved before animation');
     els.chapters.onclick(); timers = []; els['chapter-grid'].children[0].click(); tick();
   }
+  if (i === 2) assert.match(els.fires.children[0].attrs['aria-label'], /救小貓/);
+  if (i === 7) assert.match(els.fires.children[0].attrs['aria-label'], /打開門/);
   els.fires.children[0].click(); quiz.onComplete();
+  if (i === 2) { assert.equal(els.fires.children[1].className, 'rescue-hero approaching'); tick(); assert.equal(els.fires.children[1].className, 'rescue-hero carrying'); }
   if (i === 9) { assert.equal(storage.loadState().fireRescueProgress.rounds.estate.index, 11); assert.equal(storage.loadState().coinsTotal, 1, 'coin saved before spray animation'); }
   tick(); tick();
 }
