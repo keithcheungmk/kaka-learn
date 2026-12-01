@@ -135,7 +135,7 @@
     $('story-grid').innerHTML = stories.map((story, index) => {
       const read = storyWasRead(story.id);
       const todayCoin = storyCoinToday(story.id);
-      const image = `assets/family-stories/scenes/${story.id}-p01.webp`;
+      const image = story.coverImage || `assets/family-stories/scenes/${story.id}-p01.webp`;
       const hasBookWords = story.bookWords.length > 0;
       const displayedWords = hasBookWords
         ? story.bookWords.slice(0,4)
