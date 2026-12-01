@@ -1,7 +1,7 @@
 (() => {
   // 「← 學寫字」沿用全站逐級返回：有上一頁就 history.back()，直接開頁先 fallback 去學寫字頁。
   // 唔好重新載入學寫字頁，否則佢嘅 referrer 會變成救火頁，形成返唔到主頁嘅 loop。
-  document.querySelectorAll('a[href="hanzi-write-demo.html"]').forEach(link => {
+  document.querySelectorAll?.('a[href="hanzi-write-demo.html"]')?.forEach(link => {
     window.KakaNav?.bindBackLink?.(link, 'hanzi-write-demo.html');
   });
   const $=id=>document.getElementById(id), data=window.KAKA_HANZI_WRITE_CHARS;
