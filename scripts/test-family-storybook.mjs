@@ -65,6 +65,7 @@ for (const id of hiddenIds) {
   assert.ok(retired.hidden || retired.retired, `${id} 要 hidden/retired，唔好出現喺書架`);
 }
 const playable = context.window.FAMILY_STORIES.filter((item) => !item.hidden && !item.retired);
+const bunny = context.window.FAMILY_STORIES.find(story => story.id === 'bunny-wonderland-trip');
 assert.equal(playable.length, 22);
 assert.equal(context.window.FAMILY_STORIES.length, 30);
 const pizza = context.window.FAMILY_STORIES.find((item) => item.id === 'ma-on-shan-pizza');
@@ -204,7 +205,11 @@ assert.equal(kaiTak.hidden, false);
 assert.equal(kaiTak.pages.length, 6);
 assert.equal(JSON.stringify(kaiTak.characters), JSON.stringify(['卡卡', '禧禧', '謙謙']));
 assert.ok(playable.some((item) => item.id === 'kai-tak-cruise-terminal'), '新日記要出現喺書架');
-assert.equal(playable.at(-1).id, 'oli-reunion-day');
+// 最新日記按真實日期排最尾（Keith 2026-12-01 確認兩個日期）
+assert.equal(playable.at(-1).id, 'bunny-wonderland-trip');
+assert.equal(context.window.FAMILY_STORIES.at(-2).id, 'central-christmas-family');
+assert.equal(bunny.date, '2026-12-01');
+assert.equal(christmas.date, '2026-11-29');
 const oli = context.window.FAMILY_STORIES.find((item) => item.id === 'oli-reunion-day');
 assert.ok(oli && !oli.hidden && oli.series === '卡卡日記');
 assert.equal(oli.pages.length, 8);
