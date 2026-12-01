@@ -13,3 +13,17 @@
 .back-to-write{color:var(--light);font-weight:800;text-decoration:none;white-space:nowrap}.back-to-write:focus-visible{outline:4px solid var(--gold)}.profile-card{background:var(--paper);border-radius:22px;padding:24px;text-align:center}.profile-choices{display:flex;gap:16px}.profile-choices button{display:grid;gap:8px;padding:12px;border:2px solid var(--line);border-radius:14px;background:var(--light);font:inherit;font-weight:900;color:var(--ink)}.profile-choices img{width:120px;border-radius:12px}.reward-note{color:var(--red-dark);font-weight:900}@media(max-width:700px){.back-to-write{font-size:12px}.brand small{display:none}.profile-choices img{width:95px}}
 
 .chapter-back{display:inline-block;color:var(--light);font-weight:800;margin-bottom:8px;text-decoration:none}.profile-back{color:var(--ink);font-weight:800;text-decoration:none}.chapter-back:focus-visible,.profile-back:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+/* Rescue objectives reuse the same writing step and saved progress. */
+.rescue-object{display:grid;place-items:center;width:150px;height:150px;font-size:100px;line-height:1;filter:drop-shadow(0 6px 10px #17344188)}
+.rescue-object.door{font-size:125px}.door-opened .rescue-object{animation:rescue-door 1.2s ease forwards}.rescue-hero{position:absolute;left:50%;bottom:7%;height:min(48vh,380px);width:auto;transform:translateX(-50%);animation:rescue-carry 1.4s ease both;filter:drop-shadow(0 8px 12px #142e3988)}
+@keyframes rescue-door{to{transform:perspective(500px) rotateY(-75deg);opacity:.6}}@keyframes rescue-carry{from{transform:translate(-65%,6%) scale(.65);opacity:0}to{transform:translate(-50%,0) scale(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){.rescue-hero,.door-opened .rescue-object{animation:none}}
+.rescue-hero.approaching{left:75%;animation:rescue-approach .8s ease-out both}.rescue-hero.carrying{animation:rescue-carry 1.2s ease both}.rescue-tool{position:absolute;top:45%;right:24%;font-size:78px;transform-origin:bottom right;animation:rescue-tool-swing .75s ease-in-out 2 alternate}
+@keyframes rescue-approach{from{transform:translate(-30%,8%) scale(.6)}to{transform:translate(-85%,0) scale(1)}}@keyframes rescue-tool-swing{from{transform:rotate(-35deg)}to{transform:rotate(15deg)}}
+@media(prefers-reduced-motion:reduce){.rescue-hero.approaching,.rescue-hero.carrying,.rescue-tool{animation:none}.door-opened .rescue-object{transform:perspective(500px) rotateY(-75deg);opacity:.6}}
+.pool-difficulty{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0;color:var(--muted);font-weight:700}.pool-difficulty button{border:1px solid #a9b8b4;border-radius:9px;background:#fff;color:var(--ink);padding:5px 10px}.pool-difficulty button[aria-pressed=true]{background:var(--deep);color:var(--light)}
+.scene-message{top:28%}
+.door-opened .character{visibility:hidden}.door-opened .rescue-object{animation:rescue-door-visible 1.2s ease forwards}.rescue-hero.door-helper{left:30%;z-index:1}.door-opened .rescue-tool{top:43%;right:23%;z-index:4;font-size:90px}
+@keyframes rescue-door-visible{to{transform:perspective(500px) rotateY(-38deg);opacity:1}}
+@media(prefers-reduced-motion:reduce){.door-opened .rescue-object{animation:none;transform:perspective(500px) rotateY(-38deg);opacity:1}}
+.door-opened,.cat-rescued{pointer-events:none}
