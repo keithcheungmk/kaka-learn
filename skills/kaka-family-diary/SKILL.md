@@ -12,3 +12,15 @@ Write short, natural Traditional Chinese sentences suitable for young children. 
 Follow existing character designs. Protect children's privacy: depict bath or changing contexts with everyone fully clothed in bathrobes, and avoid identifiable personal details. Verify each image depicts the described action, and distinguish real source material from generated illustrations.
 
 Check the affected story's data, images, playback/fallback, word selection and progression silently, plus relevant device layouts. Report separately whether Cantonese pronunciation was heard on a real iPad. Prepare a reviewable commit and release only when authorized.
+
+
+## 故事時間線（真實發生日期）
+
+每本日記嘅 `date` 欄位必須如實填寫**事件真實發生嘅日期**，唔好寫創作／上傳日期，亦唔好自行推測。呢個就係日記嘅編號，方便多年之後按時間翻查。新增日記時要同時更新下表同 `data/family-stories/manifest.js` 嘅 `date`。
+
+| 故事 id | 標題 | **真實發生日期** | 事件 |
+|---|---|---|---|
+| `central-christmas-family` | 中環的聖誕小聚 | **2026-11-29（星期日）** | 睇聖誕燈飾：海之戀、中環 IFC、皇后像廣場 |
+| `bunny-wonderland-trip` | 小白兔農莊之旅 | **2026-12-01（星期二）** | 崇真學校親子旅行：元朗八鄉小白兔農莊 |
+
+以上兩個日期由 Keith 於 2026-12-01 確認（「聖誕睇燈飾就係啱啱過去嘅星期日、小白兔農莊就係今日發生嘅事情」）。

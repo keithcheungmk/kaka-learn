@@ -1,39 +1,6 @@
 /* Original KAKA family stories. Book words are linked to verified red-series word cards. */
 window.FAMILY_STORIES = [
-  {
-    id:'bunny-wonderland-trip', title:'小白兔農莊之旅', place:'元朗八鄉小白兔農莊', series:'卡卡日記',
-    coverImage:'assets/family-stories/scenes/bunny-wonderland-trip-map.webp',
-    characters:['卡卡','媽媽'], hidden:false, sourceBooks:[], bookWords:[],
-    extensionWords:["崇真學校","小白兔農莊","集合","大合照","旅遊巴","兒歌","草地","飛快","分享","豐富","滑草","微風","沙池","城堡","賽車場","出發","彩虹橋","風景","依依不捨","解散","泡泡圈","長枱","松鼠搬屋","追大灰狼"],
-    summary:"卡卡和同學去元朗八鄉小白兔農莊旅行，影大合照、玩集體遊戲、滑草、砌城堡、駕車，最後依依不捨地回校。",
-    pages:[
-      {sentence:"早上我們回到崇真學校禮堂集合，大家在樓梯上拍大合照，開心地準備出發！",tiles:["早上","我們","回到","崇真學校","禮堂","集合","，","大家","在","樓梯","上","拍","大合照","，","開心","地","準備","出發","！"],learn:["集合","大合照"],focusWords:["集合","大合照"],distractors:["睡覺","海底"],dialogue:{speaker:"卡卡",text:"排好隊，一起拍大合照！"},image:"assets/family-stories/scenes/bunny-wonderland-trip-p01.webp"},
-      {sentence:"在旅遊巴上，我們跟著老師大聲唱聖誕歌和開心的兒歌，一路駛向元朗八鄉的小白兔農莊。",tiles:["在","旅遊巴","上","，","我們","跟著","老師","大聲","唱","聖誕歌","和","開心","的","兒歌","，","一","路","駛向","元朗","八鄉","的","小白兔農莊","。"],learn:["旅遊巴","兒歌"],focusWords:["旅遊巴","兒歌"],distractors:["火車","游泳"],dialogue:{speaker:"卡卡",text:"我們一起唱聖誕歌吧！"},image:"assets/family-stories/scenes/bunny-wonderland-trip-p02.webp"},
-      {sentence:"來到農莊大草地，老師帶我們玩「松鼠搬屋」和「追大灰狼」，卡卡扮演大灰狼跑得飛快！",tiles:["來到","農莊","大","草地","，","老師","帶","我們","玩","「","松鼠搬屋","」","和","「","追大灰狼","」","，","卡卡","扮演","大灰狼","跑","得","飛快","！"],learn:["草地","飛快"],focusWords:["草地","飛快"],distractors:["雨傘","慢慢走"],dialogue:{speaker:"媽媽",text:"卡卡跑得真快！"},image:"assets/family-stories/scenes/bunny-wonderland-trip-p03.webp"},
-      {sentence:"玩累了，大家在營地把桌子併成一張長枱，一起分享豐富的食物，有藍莓、三文治、薯片和雞翼！",tiles:["玩累","了","，","大家","在","營地","把","桌子","併","成","一","張","長枱","，","一起","分享","豐富","的","食物","，","有","藍莓","、","三文治","、","薯片","和","雞翼","！"],learn:["分享","豐富"],focusWords:["分享","豐富"],distractors:["公園","傷心"],dialogue:{speaker:"卡卡",text:"我們一起分享食物！"},image:"assets/family-stories/scenes/bunny-wonderland-trip-p04.webp"},
-      {sentence:"吃飽後，卡卡和媽媽坐上大泡泡圈，從彩虹斜坡滑草下來，迎著微風一路衝下去！",tiles:["吃飽","後","，","卡卡","和","媽媽","坐上","大","泡泡圈","，","從","彩虹","斜坡","滑草","下","來","，","迎著","微風","一路","衝下去","！"],learn:["滑草","微風"],focusWords:["滑草","微風"],distractors:["雪花","睡覺"],dialogue:{speaker:"媽媽",text:"坐穩了，我們出發！"},image:"assets/family-stories/scenes/bunny-wonderland-trip-p05.webp"},
-      {sentence:"接著卡卡來到沙池，和小朋友一起同心協力，很快便砌出一座大城堡！",tiles:["接著","卡卡","來到","沙池","，","和","小朋友","一起","同心協力","，","很快","便","砌","出","一","座","大","城堡","！"],learn:["沙池","城堡"],focusWords:["沙池","城堡"],distractors:["廚房","飛機"],dialogue:{speaker:"卡卡",text:"我們一起砌大城堡！"},image:"assets/family-stories/scenes/bunny-wonderland-trip-p06.webp"},
-      {sentence:"爸爸買了遊戲套票，讓卡卡在小型賽車場裡駕車十五分鐘，就算碰到別人的車也會自己扶正再出發！",tiles:["爸爸","買","了","遊戲套票","，","讓","卡卡","在","小型賽車場","裡","駕車","十五分鐘","，","就","算","碰到","別人","的","車","也","會","自","己","扶正","再","出發","！"],learn:["賽車場","出發"],focusWords:["賽車場","出發"],distractors:["圖書館","回來"],dialogue:{speaker:"媽媽",text:"小心駕駛，慢慢開！"},image:"assets/family-stories/scenes/bunny-wonderland-trip-p07.webp"},
-      {sentence:"媽媽陪卡卡走上高高的彩虹橋，看完美麗的風景，我們就依依不捨地坐旅遊巴回校解散。",tiles:["媽媽","陪","卡卡","走上","高高","的","彩虹橋","，","看","完","美麗","的","風景","，","我們","就","依依不捨","地","坐","旅遊巴","回校","解散","。"],learn:["彩虹橋","風景"],focusWords:["彩虹橋","風景"],distractors:["生氣","害怕"],dialogue:{speaker:"卡卡",text:"橋上看到的風景真美麗！"},image:"assets/family-stories/scenes/bunny-wonderland-trip-p08.webp"}
-    ]
-  },
-  {
-    id:'central-christmas-family', title:'中環的聖誕小聚', place:'海之戀、中環 IFC、皇后像廣場', series:'卡卡日記',
-    characters:['卡卡','禧禧','喬喬','澄澄','虹姑姑','蛙蛙','耀叔叔'], hidden:false, sourceBooks:[], bookWords:[],
-    extensionWords:['海之戀','出發','汽車','中環','商場','慢慢走','餐廳','一起','鰻魚飯','開心','聖誕樹','燈飾','廣場','合照','噴水池','拍照'],
-    summary:'耀叔叔和蛙蛙接虹姑姑和卡卡出發，到中環與澄澄、喬喬相聚。四個小朋友一起吃飯、欣賞聖誕燈飾，最後和家人在廣場及噴水池前拍照。',
-    pages:[
-      {sentence:'耀叔叔和蛙蛙來到海之戀，接虹姑姑和卡卡出發。',tiles:['耀叔叔','和','蛙蛙','來到','海之戀','，','接','虹姑姑','和','卡卡','出發','。'],learn:['海之戀','出發'],focusWords:['海之戀','出發'],distractors:['動物園','睡覺'],dialogue:{speaker:'卡卡',text:'我們一起出發去中環吧！'},image:'assets/family-stories/scenes/central-christmas-family-p01.webp'},
-      {sentence:'大家坐着耀叔叔的汽車，一起前往中環。',tiles:['大家','坐着','耀叔叔','的','汽車','，','一起','前往','中環','。'],learn:['汽車','中環'],focusWords:['汽車','中環'],distractors:['火車','珠海'],dialogue:{speaker:'禧禧',text:'我們一起去中環！'},imageOverride:'assets/family-stories/scenes/central-christmas-family-p02-corrected.webp',image:'assets/family-stories/scenes/central-christmas-family-p02.webp'},
-      {sentence:'卡卡和禧禧在商場跑，蛙蛙和耀叔叔提醒他們慢慢走。',tiles:['卡卡','和','禧禧','在','商場','跑','，','蛙蛙','和','耀叔叔','提醒','他們','慢慢走','。'],learn:['商場','慢慢走'],focusWords:['商場','慢慢走'],distractors:['公園','游泳'],dialogue:{speaker:'蛙蛙',text:'小心撞到人，我們慢慢走。'},imageOverride:'assets/family-stories/scenes/central-christmas-family-p03-corrected.webp',image:'assets/family-stories/scenes/central-christmas-family-p03.webp'},
-      {sentence:'卡卡、禧禧、喬喬和澄澄在餐廳一起吃飯。',tiles:['卡卡','、','禧禧','、','喬喬','和','澄澄','在','餐廳','一起','吃飯','。'],learn:['餐廳','一起'],focusWords:['餐廳','一起'],distractors:['書店','分開'],dialogue:{speaker:'澄澄',text:'我們一起吃飯吧！'},imageOverride:'assets/family-stories/scenes/central-christmas-family-p04-corrected.webp',image:'assets/family-stories/scenes/central-christmas-family-p04.webp'},
-      {sentence:'卡卡吃鰻魚飯，吃得很開心。',tiles:['卡卡','吃','鰻魚飯','，','吃得','很','開心','。'],learn:['鰻魚飯','開心'],focusWords:['鰻魚飯','開心'],distractors:['麵包','傷心'],dialogue:{speaker:'卡卡',text:'鰻魚飯真好吃！'},imageOverride:'assets/family-stories/scenes/central-christmas-family-p05-corrected.webp',image:'assets/family-stories/scenes/central-christmas-family-p05.webp'},
-      {sentence:'四個小朋友看見聖誕樹和閃亮的燈飾。',tiles:['四個','小朋友','看見','聖誕樹','和','閃亮','的','燈飾','。'],learn:['聖誕樹','燈飾'],focusWords:['聖誕樹','燈飾'],distractors:['雨傘','雪糕'],dialogue:{speaker:'卡卡',text:'聖誕樹真漂亮！'},imageOverride:'assets/family-stories/scenes/central-christmas-family-p06-corrected.webp',image:'assets/family-stories/scenes/central-christmas-family-p06.webp'},
-      {sentence:'大家到皇后像廣場，和家人一起合照。',tiles:['大家','到','皇后像','廣場','，','和','家人','一起','合照','。'],learn:['廣場','合照'],focusWords:['廣場','合照'],distractors:['海底','睡覺'],dialogue:{speaker:'禧禧',text:'大家一起笑一笑！'},imageOverride:'assets/family-stories/scenes/central-christmas-family-p07-corrected.webp',image:'assets/family-stories/scenes/central-christmas-family-p07.webp'},
-      {sentence:'四個小朋友在噴水池旁邊，一起拍照。',tiles:['四個','小朋友','在','噴水池','旁邊','，','一起','拍照','。'],learn:['噴水池','拍照'],focusWords:['噴水池','拍照'],distractors:['游泳池','睡覺'],dialogue:{speaker:'澄澄',text:'我們一起拍照吧！'},imageOverride:'assets/family-stories/scenes/central-christmas-family-p08-corrected.webp',image:'assets/family-stories/scenes/central-christmas-family-p08.webp'}
-    ]
-  },
-  {
+{
     id:'park-kite', hidden:true, title:'公園裏的風箏', place:'香港公園', characters:['卡卡','禧禧','公園工作員（客串）'], sourceBooks:['rb_fengwan','rb_qiqiu'],
     bookWords:['風','風車','氣球','我的'], extensionWords:["風箏","草地","線","公園","吹起","跑","收好","工作員","取下","來到","拿着","長長的","幫忙","扶住","線軸"],
     summary:'一陣風吹起風箏，卡卡和禧禧學會一起拿穩風箏線。',
@@ -46,7 +13,7 @@ window.FAMILY_STORIES = [
       {"sentence":"卡卡和禧禧收好風箏。","tiles":["卡卡","和","禧禧","收好","風箏"],"learn":["收好","風箏"],"distractors":["飛走","貪吃"],"focusWords":["收好","風箏"],"dialogue":{"speaker":"卡卡","text":"下次我們交換工作，好嗎？"}}
     ]
   },
-  {
+{
     id:'fruit-sharing', title:'超市分水果', place:'超市和家中', characters:['卡卡','禧禧','傑叔叔'], sourceBooks:['rb_fenguo','rb_anan'],
     bookWords:['分','一個','橙','蘋果','水果','爸爸','香蕉','糖果'], extensionWords:["超市","購物袋","收銀台","一份","走進","選了","袋裏","每個人"],
     summary:'大家買了水果，回家後公平地分給家人。',
@@ -59,7 +26,7 @@ window.FAMILY_STORIES = [
       {"sentence":"每個人都拿到一份。","tiles":["每個人","都","拿到","一份"],"learn":["每個人","一份"],"distractors":["一束花","一把傘"],"focusWords":["每個人","一份"],"dialogue":{"speaker":"卡卡","text":"這一份給你，這一份給我。"}}
     ]
   },
-  {
+{
     id:'red-balloon', hidden:true, title:'紅氣球飛到樹上', place:'社區公園', characters:['卡卡','傑叔叔'], sourceBooks:['rb_qiqiu','rb_xiaoming'],
     bookWords:['紅','氣球','飛走','飛到','我的'], extensionWords:["樹枝","風大","打結","天空","方向","取回","指着","交給"],
     summary:'氣球被風吹走，父子沿着方向尋找，最後安全取回。',
@@ -72,7 +39,7 @@ window.FAMILY_STORIES = [
       {"sentence":"傑叔叔取回氣球，交給卡卡。","tiles":["傑叔叔","取回","氣球","交給","卡卡"],"learn":["取回","交給"],"distractors":["飛上月球","分水果"],"focusWords":["取回","交給"],"dialogue":{"speaker":"卡卡","text":"謝謝爸爸，我們找回它了！"}}
     ]
   },
-  {
+{
     id:'rainbow-umbrella', title:'雨停了，收起雨傘', place:'回家路上', characters:['禧禧','蛙蛙'], sourceBooks:['rb_yusan','rb_huangye'],
     bookWords:['雨傘','橙雨傘','藍雨傘','綠雨傘','太陽出來了','收起小雨傘','黃葉','秋天'], extensionWords:["雨點","水窪","放晴","下雨","一起","太陽","出來了","橙色","走","一個","回家"],
     summary:'禧禧和蛙蛙雨中同行；雨停後收傘，發現陽光出來了。',
@@ -85,7 +52,7 @@ window.FAMILY_STORIES = [
       {"sentence":"兩人收起小雨傘，回家。","tiles":["兩人","收起","小雨傘","回家"],"learn":["收起小雨傘","回家"],"distractors":["吹泡泡","飛上天"],"focusWords":["收起小雨傘","回家"],"dialogue":{"speaker":"禧禧","text":"我們把小雨傘收好再回家。"}}
     ]
   },
-  {
+{
     id:'garden-flowers', title:'公園裏的一束花', place:'香港動植物公園', characters:['卡卡','禧禧','虹姑姑'], sourceBooks:['rb_yishuhua','rb_huangye'],
     bookWords:['我','做','花兒','送給','一朵','媽媽','一束','花','黃葉','一片'], extensionWords:["花園","花瓣","照料","小花","一束花","收到","虹姑姑","走進","笑了"],
     summary:'卡卡和禧禧在花園觀察花草，做一束花送給虹姑姑。',
@@ -98,7 +65,7 @@ window.FAMILY_STORIES = [
       {"sentence":"虹姑姑收到花，笑了。","tiles":["虹姑姑","收到","花","笑了"],"learn":["收到","笑了"],"distractors":["跑了","叫了"],"focusWords":["收到","笑了"],"dialogue":{"speaker":"虹姑姑","text":"謝謝你們，我很喜歡。"}}
     ]
   },
-  {
+{
     id:'zhuhai-aquarium', hidden:true, title:'珠海水族館探險', place:'珠海水族館', characters:['卡卡','禧禧','耀叔叔'], sourceBooks:['rb_shuijiao','rb_dongdong','rb_xin'],
     bookWords:['魚','小狗','媽媽','爸爸'], extensionWords:["水族館","海豚","海龜","水母","水","海","小魚","看見","一起","帶","玻璃","一隻","一條","游來游去","拍照","留念"],
     summary:'耀叔叔帶兩個孩子在水族館觀察海洋動物，最後合照留念。',
@@ -111,7 +78,7 @@ window.FAMILY_STORIES = [
       {"sentence":"大家一起拍照留念。","tiles":["大家","一起","拍照","留念"],"learn":["拍照","留念"],"distractors":["分水果","收雨傘"],"focusWords":["拍照","留念"],"dialogue":{"speaker":"耀叔叔","text":"我們拍照留念吧。"}}
     ]
   },
-  {
+{
     id:'zhuhai-hotel', title:'珠海酒店的一天', place:'珠海度假酒店', characters:['卡卡','禧禧','虹姑姑'], sourceBooks:['rb_xiaoming','rb_shuijiao'],
     bookWords:['起牀','天亮了','快','去','爸爸'], extensionWords:["酒店","房間","早餐","電梯","吃","睡覺","媽媽","早上","孩子","下樓","晚上","洗漱後"],
     summary:'一家人住在酒店，從早上出發到晚上休息，安排得井井有條。',
@@ -124,7 +91,7 @@ window.FAMILY_STORIES = [
       {"sentence":"他們洗漱後安心睡覺。","tiles":["他們","洗漱後","安心","睡覺"],"learn":["洗漱後","睡覺"],"distractors":["跑步","游泳"],"focusWords":["洗漱後","睡覺"],"dialogue":{"speaker":"虹姑姑","text":"洗漱後就安心睡覺。"}}
     ]
   },
-  {
+{
     id:'chimelong-safari', hidden:true, title:'長隆野生動物世界', place:'廣州長隆', characters:['卡卡','禧禧','耀叔叔'], sourceBooks:['rb_kuaipao','rb_shuijiao','rb_dongdong'],
     bookWords:['小鹿','老虎','兔子','獅子','叫','誰','在'], extensionWords:["長頸鹿","大象","望遠鏡","動物園","斑馬","猴子","快跑","看見","走來","安全區","動物","參觀","遠處","慢慢","聽見","叫聲","觀看","記下","安靜地"],
     summary:'在安全區用望遠鏡安靜觀看，聽叫聲、記下今天看見的動物。',
@@ -137,7 +104,7 @@ window.FAMILY_STORIES = [
       {"sentence":"孩子們記下今天看見的動物。","tiles":["孩子們","記下","今天","看見","的","動物"],"learn":["記下","看見"],"distractors":["忘記","聽不見"],"focusWords":["記下","看見"],"dialogue":{"speaker":"耀叔叔","text":"今天大家看見很多動物。"}}
     ]
   },
-  {
+{
     id:'shenzhen-waterpark', title:'深圳水上樂園', place:'深圳水上樂園酒店', characters:['卡卡','禧禧','傑叔叔'], sourceBooks:['rb_dongdong','rb_qiqiu','rb_fengwan','rb_xiaoming'],
     bookWords:['玩','和','了','快','我','氣球','風'], extensionWords:["泳圈","滑水道","救生員","毛巾","水","水上樂園","玩水","帶","兩個","提醒","淺水區","開心","擦乾","陪着","輪流","回去"],
     summary:'孩子們先穿好救生裝備，在淺水區玩水，之後回酒店休息。',
@@ -152,7 +119,7 @@ window.FAMILY_STORIES = [
       ,{"sentence":"兩人用毛巾擦乾身體，開心地坐小火車回去。","tiles":["兩人","用","毛巾","擦乾","身體","，","開心地","坐","小火車","回去"],"learn":["擦乾","回去"],"distractors":["雨傘","睡覺"],"focusWords":["擦乾","回去"],"dialogue":{"speaker":"禧禧","text":"我們一起找到了小火車，也一起試了滑梯！"}}
     ]
   },
-  {
+{
     id:'library-search', title:'圖書館裏找一本書', place:'校園圖書館', characters:['卡卡','禧禧','老師','圖書館員'], sourceBooks:[], bookWords:[],
     extensionWords:['老師','帶','卡卡和禧禧','走進','圖書館','動物故事書','標籤','分類圖','書架','找不到','請教','第二格','找到','借書','閱讀','箭頭','安靜地','坐下'],
     summary:'卡卡和禧禧在圖書館學看分類圖，禮貌請教館員，最後找到動物故事書。',
@@ -165,7 +132,7 @@ window.FAMILY_STORIES = [
       {"sentence":"兩人一起借書，安靜地坐下閱讀。","tiles":["兩人","一起","借書","，","安靜地","坐下","閱讀","。"],"learn":["借書","閱讀"],"distractors":["借球","跑步"],"focusWords":["借書","閱讀"],"dialogue":{"speaker":"禧禧","text":"我們一起安靜地看故事書吧。"}}
     ]
   },
-  {
+{
     id:'paper-bridge', hidden:true, title:'紙橋挑戰', place:'幼稚園課室', characters:['卡卡','禧禧','老師'], sourceBooks:[], bookWords:[],
     extensionWords:['老師','請','大家','用','紙','積木','做','一座橋','放在','兩張桌子','中間','紙橋','倒下','一起','商量','摺好','站穩','承托','三塊積木','完成','分享'],
     summary:'卡卡和禧禧用紙和積木做橋，從倒下的第一次嘗試中學會商量和改進。',
@@ -178,7 +145,7 @@ window.FAMILY_STORIES = [
       {"sentence":"卡卡和禧禧完成紙橋，開心地向老師分享。","tiles":["卡卡和禧禧","完成","紙橋","，","開心地","向","老師","分享","。"],"learn":["完成","分享"],"distractors":["收起","忘記"],"focusWords":["完成","分享"],"dialogue":{"speaker":"老師","text":"你們觀察問題、一起商量，做得很好。"}}
     ]
   },
-  {
+{
     id:'bus-visit', hidden:true, title:'坐巴士去探望婆婆', place:'巴士站和婆婆家', characters:['卡卡','禧禧','傑叔叔','站務員','婆婆'], sourceBooks:[], bookWords:[],
     extensionWords:['巴士','探望','站牌','方向','兩個','停下來','看清楚','車頭號碼','不對','提醒','等一等','站務員','幫忙','正確','路線','到站','排隊','下車','門口','迎接','回家'],
     summary:'卡卡和禧禧跟傑叔叔坐巴士探望婆婆，學會看站牌和跟着大人確認路線。',
@@ -191,7 +158,7 @@ window.FAMILY_STORIES = [
       {"sentence":"婆婆在門口迎接他們，大家一起回家。","tiles":["婆婆","在","門口","迎接","他們","，","大家","一起","回家","。"],"learn":["迎接","回家"],"distractors":["等候","出發"],"focusWords":["迎接","回家"],"dialogue":{"speaker":"婆婆","text":"你們來了！路上順利嗎？"}}
     ]
   },
-  {
+{
     id:'power-outage', hidden:true, title:'停電的晚上', place:'家中客廳', characters:['卡卡','禧禧','傑叔叔','媽媽'], sourceBooks:[], bookWords:[],
     extensionWords:['晚飯後','客廳','燈','突然','熄了','房間','變黑了','害怕','陪着','一起','找','大人','手電筒','照亮','安心','坐在','等待','電力','恢復','電燈','亮了','放回','原位'],
     summary:'停電的晚上，卡卡和禧禧找大人，跟家人安全地等待電力恢復。',
@@ -204,7 +171,7 @@ window.FAMILY_STORIES = [
       {"sentence":"電燈亮了，卡卡把手電筒放回原位。","tiles":["電燈","亮了","，","卡卡","把","手電筒","放回","原位","。"],"learn":["電燈","原位"],"distractors":["窗戶","桌面"],"focusWords":["電燈","原位"],"dialogue":{"speaker":"卡卡","text":"下次我們也知道手電筒放在哪裏了。"}}
     ]
   },
-  {
+{
     id:'hongkong-disney', hidden:true, title:'香港迪士尼的一天', place:'香港迪士尼樂園', characters:['卡卡','禧禧','虹姑姑','蛙蛙','傑叔叔','耀叔叔'], sourceBooks:[], bookWords:[],
     extensionWords:["城堡","地圖","排隊","紀念品","巡遊","合照","樂園","來到","前行","找到","路旁","一張","照片","選了","送給"],
     summary:'兩家人看地圖排隊找城堡，欣賞巡遊，拍合照，再選紀念品留下照片。',
@@ -217,7 +184,7 @@ window.FAMILY_STORIES = [
       {"sentence":"卡卡選了紀念品，把照片送給虹姑姑。","tiles":["卡卡","選了","紀念品","，","把","照片","送給","虹姑姑"],"learn":["紀念品","照片"],"distractors":["糖果","地圖"],"focusWords":["紀念品","照片"],"dialogue":{"speaker":"耀叔叔","text":"把紀念品和照片送給虹姑姑看。"}}
     ]
   },
-  {
+{
     id:'future-careers', title:'長大以後，我想做甚麼？', place:'幼稚園職業分享日', characters:['卡卡','禧禧','卡卡和禧禧','分享日老師'], sourceBooks:[], bookWords:[],
     extensionWords:["幼稚園","職業分享日","拿起","消防員","圖卡","工程師","積木","設計","安全","橋","房子","極地探險家","冰雪地圖","探索","動物","洗街車","洗街車司機","清潔","街道","乾乾淨淨","醫生","聽診器","玩具診所","照顧","布偶","生病","獸醫","小狗","小貓","小動物","老師","太空人","星空圖","月亮","星星","職業圖卡","排在","一起","每一份","幫助","喜歡","危險","地方"],
     summary:'卡卡和禧禧在職業分享日輪流說出志願，發現不同工作都能幫助大家。',
@@ -232,7 +199,7 @@ window.FAMILY_STORIES = [
       {"sentence":"卡卡和禧禧把職業圖卡排在一起。","tiles":["卡卡","和","禧禧","把","職業圖卡","排在","一起"],"learn":["職業圖卡","一起"],"distractors":["洗澡","睡覺"],"focusWords":["職業圖卡","一起"],"dialogue":{"speaker":"卡卡和禧禧","text":"每一份工作都能幫助大家；長大後我們再選喜歡的工作！"}}
     ]
   },
-  {
+{
     id:'xiyu-newborn', title:'浠榆妹妹來了', place:'珠海月子中心', characters:['卡卡','傑叔叔','虹姑姑','浠榆','護士姐姐','阿姨','醫生','耀叔叔','蛙蛙','禧禧'], sourceBooks:[], bookWords:[],
     extensionWords:["浠榆","妹妹","出生了","迎接","高興","傑叔叔","卡卡","陪","送","媽媽","珠海","月子中心","休息","住進","行李","護士姐姐","阿姨","照顧","醫生","看看","放心","笑了","洗澡","毛巾","抱着","喝奶","喝飽","閉上","眼睛","睡覺","輕聲","唱歌","耀叔叔","蛙蛙","禧禧","探望","虹姑姑"],
     summary:'浠榆妹妹出生了；卡卡高興迎接，護士和阿姨照顧媽媽與妹妹，親友也來探望。',
@@ -247,7 +214,7 @@ window.FAMILY_STORIES = [
       {"sentence":"耀叔叔、蛙蛙和禧禧來探望虹姑姑和浠榆。","tiles":["耀叔叔","、","蛙蛙","和","禧禧","來","探望","虹姑姑","和","浠榆","。"],"learn":["探望","虹姑姑"],"distractors":["超市","公園"],"focusWords":["探望","虹姑姑"],"dialogue":{"speaker":"禧禧","text":"虹姑姑、浠榆妹妹，我和爸爸媽媽來看你們了！"}}
     ]
   },
-  {
+{
     id:'xiyu-national-day', title:'國慶假期，去珠海看妹妹', place:'珠海月子中心、室內遊樂場', characters:['卡卡','傑叔叔','虹姑姑','浠榆','工作人員'], sourceBooks:[], bookWords:[],
     extensionWords:["國慶節假期","上星期","道別","珠海","探望","媽媽","浠榆妹妹","到了","帶","來","看","第二天早上","起床","搖鈴","輕輕","陪","聽見","開心","開心地","房間裏","相機","拿起","工作人員","做好","手模","腳模","紀念盒","紀念品","放進","室內遊樂場","排隊","等候","玩具車","海綿","洗車","洗車遊戲","擦乾淨","攀爬架","爬過","滑梯","波波池","沿着","滑進","輪到","月子中心","回到","拿給","長大","一起","妹妹","爸爸","卡卡","笑","都很"],
     summary:'國慶假期，卡卡和爸爸到珠海探望媽媽與浠榆；卡卡玩室內遊樂場後，帶着手腳模紀念品回來分享。',
@@ -262,7 +229,7 @@ window.FAMILY_STORIES = [
       {"sentence":"卡卡和爸爸回到月子中心，把紀念品拿給媽媽看，大家都很開心。","tiles":["卡卡","和","爸爸","回到","月子中心","，","把","紀念品","拿給","媽媽","看","，","大家","都很","開心","。"],"learn":["紀念品","開心"],"distractors":["糖果","生氣"],"focusWords":["紀念品","開心"],"dialogue":{"speaker":"虹姑姑","text":"等妹妹長大，我們再一起看這些紀念品！"},"image":"assets/family-stories/scenes/xiyu-national-day-p08.webp"}
     ]
   },
-  {
+{
     id:'zhongshan-zoo-day', title:'中山動物園的一天', place:'中山動物園', characters:['卡卡','傑叔叔','動物園工作員（客串）'], sourceBooks:[], bookWords:[],
     extensionWords:['卡卡','爸爸','傑叔叔','中山','動物園','坐','電動高爾夫球車','進入','看見','獅子','老虎','斑馬','拿着','有','鮮嫩','樹葉','樹枝','餵','長頸鹿','小心地','把','蘿蔔','南瓜','甘蔗','放到','大象','面前','戴上','頭盔','騎馬馬甲','騎着','啡色','小馬','走了','兩圈','在','水塘','金魚','小鴨','還','天鵝','爸爸','請','吃','雪糕','臨走時','想用','五個幣','換','冰糖士多啤梨','回到家','交回','因為','他','很','守信用','和','進入','的','、','。','，','餵食區','準備','餵食盤','動物'],
     summary:'卡卡和爸爸在中山動物園坐電動車、餵食、騎小馬，最後用五個幣換冰糖士多啤梨，回家後守信用交回給爸爸。',
@@ -277,7 +244,7 @@ window.FAMILY_STORIES = [
       {"sentence":"回到家，卡卡把五個幣交回爸爸，因為他很守信用。","tiles":["回到家","，","卡卡","把","五個幣","交回","爸爸","，","因為","他","很","守信用","。"],"learn":["五個幣","守信用"],"distractors":["忘記","借走"],"focusWords":["五個幣","守信用"],"dialogue":{"speaker":"傑叔叔","text":"你答應交回來，真的做到了！"},"image":"assets/family-stories/scenes/zhongshan-zoo-day-p08.webp"}
     ]
   },
-  {
+{
     id:'zhuhai-grandparents-ep1', title:'珠海探妹妹（一）：和公公婆婆去珠海', place:'港珠澳大橋、珠海月子中心、餐廳和酒店', date:'2026-10-08', series:'珠海探妹妹', episode:1,
     characters:['卡卡','傑叔叔','公公','婆婆','虹姑姑','浠榆'], sourceBooks:[], bookWords:[],
     extensionWords:['十月八日','爸爸','駕駛','電動車','載','卡卡','公公','婆婆','出發','開上','港珠澳大橋','大橋','夜景','美麗','到了','珠海','大家','月子中心','看','媽媽','浠榆妹妹','坐在','沙發','扶着','讓','抱抱','妹妹','拿着','圖書','講故事','聽得','開心','休息','其他人','坐','的士','餐廳','吃晚飯','吃了','鮮蝦','紅米腸','還有','香香','榴槤','飛餅','吃飽','回到','酒店','一起','睡覺'],
@@ -293,7 +260,7 @@ window.FAMILY_STORIES = [
       {"sentence":"吃飽後，大家回到酒店一起睡覺。","tiles":["吃飽","後","，","大家","回到","酒店","一起","睡覺","。"],"learn":["酒店","睡覺"],"distractors":["學校","洗澡"],"focusWords":["酒店","睡覺"],"dialogue":{"speaker":"卡卡","text":"明天我還要來看妹妹！"},"image":"assets/family-stories/scenes/zhuhai-grandparents-ep1-p08.webp"}
     ]
   },
-  {
+{
     id:'zhuhai-yima-bathtub', title:'珠海探妹妹（二）：嬰兒水療', place:'珠海月子中心、酒店酒樓和澳門', date:'2026-10-09', series:'珠海探妹妹', episode:2,
     characters:['卡卡','公公','婆婆','虹姑姑','姨媽','浠榆'], sourceBooks:[], bookWords:[],
     extensionWords:['卡卡','公公','婆婆','來到','月子中心','拜望','妹妹','原來','今天','姑娘照顧','透明浴缸','戴着','游泳圈','浮水','踢水','浠榆','圈','在','裏','看完','水療','大家','懷抱','一起','玩耍','了一會兒','走到','樓下','的','酒店','酒樓','飲茶','桌上','有','蝦餃','燒賣','豆漿','油炸鬼','和','粟米蝦餅','覺得','點心','很好吃','之後','姨媽','公公婆婆','去','澳門','還到','郵政局','看一看','看了','很多','景點','過得','很','充實'],
@@ -309,7 +276,7 @@ window.FAMILY_STORIES = [
       {"sentence":"大家看了很多澳門景點，今天過得很充實。","tiles":["大家","看了","很多","澳門","景點","，","今天","過得","很","充實","。"],"learn":["景點","充實"],"distractors":["功課","無聊"],"focusWords":["景點","充實"],"dialogue":{"speaker":"婆婆","text":"今天真充實，我們都很開心。"},"image":"assets/family-stories/scenes/zhuhai-yima-bathtub-p08.webp"}
     ]
   },
-  {
+{
     id:'xiyu-fullmoon-party', title:'浠榆滿月派對', place:'珠海、拱北口岸和酒店', date:'2026-10-17', series:'珠海探妹妹', episode:3,
     characters:['卡卡','爸爸','傑叔叔','爺爺','婆婆','姨媽','虹姑姑','浠榆'], sourceBooks:[], bookWords:[],
     extensionWords:['爺爺','坐','飛機','從','福州','飛到','珠海','探望','浠榆','婆婆','姨媽','巴士','香港','來到','爸爸','開車','去','商場','停車場','很難找','晚上','大家','吃','番茄湯','火鍋','還有','最愛','肥牛','酒店','房間','裏','有','樓梯','開心地','上上落落','十月十八日','早上','滿月','滿月派對','播放','成長影片','爺爺婆婆','送來','利是','中午','拱北','口岸','附近','酒樓','吃飯','望見','澳門','傍晚','專車','一起','回港'],
@@ -325,7 +292,7 @@ window.FAMILY_STORIES = [
       {"sentence":"傍晚，爺爺、婆婆和姨媽坐專車一起回港。","tiles":["傍晚","，","爺爺","、","婆婆","和","姨媽","坐","專車","一起","回港","。"],"learn":["專車","回港"],"distractors":["巴士","留下"],"focusWords":["專車","回港"],"dialogue":{"speaker":"婆婆","text":"我們坐專車回去，下次再來看你！"},"image":"assets/family-stories/scenes/xiyu-fullmoon-party-p08.webp"}
     ]
   },
-  {
+{
     id:'zhongshan-happy-farm', title:'中山開心農莊', place:'中山',
     characters:['卡卡','禧禧','蛙蛙','傑叔叔','耀叔叔','媽媽','爸爸','叔叔（客串）'], sourceBooks:[], bookWords:[],
     extensionWords:['爸爸媽媽','帶','卡卡','坐車','去','中山','和','禧禧','蛙蛙','耀叔叔','一家','飲茶','吃','馬拉糕','蝦餃','還有','黃色','雨傘','果凍','修車','換','輪胎','傑叔叔','大家','開心農莊','農莊','買了','門票','一人','一架','電動','拖拉機','在','草地','來回','開','坐着','滑草板','從','草坡','滑下來','用','乾粟米','胡蘿蔔','豆子','餵','白鴿','然後','洗手','各摘','一串','葡萄','放進','籃子','看見','山羊','孔雀','鴕鳥','把','楊桃','交給','叔叔','回珠海','吃晚飯','再','回香港'],
@@ -346,7 +313,7 @@ window.FAMILY_STORIES = [
       {"sentence":"大家看見山羊、孔雀和鴕鳥，卡卡把楊桃交給叔叔去餵。","tiles":["大家","看見","山羊","、","孔雀","和","鴕鳥","，","卡卡","把","楊桃","交給","叔叔","去","餵","。"],"learn":["鴕鳥","楊桃"],"distractors":["大象","西瓜"],"focusWords":["鴕鳥","楊桃"],"dialogue":{"speaker":"卡卡","text":"我們回珠海吃晚飯，再回香港！"},"image":"assets/family-stories/scenes/zhongshan-happy-farm-p08.webp"}
     ]
   },
-  {
+{
     id:'tianye-happy-day', title:'田野部落開心日', place:'珠海月子中心、田野部落農莊', date:'2026-10-25', series:'卡卡日記',
     characters:['卡卡','爸爸','媽媽','浠榆妹妹','護士姐姐'], sourceBooks:[], bookWords:[],
     extensionWords:['今天','很忙','也很開心','早上','爸爸媽媽','去','月子中心','向','護士姐姐','學習','照顧','浠榆妹妹','教','大家','怎樣','替','妹妹','洗澡','抹身','穿衣','和','擦','潤膚霜','之後','一家','開車','田野部落','農莊','買了','大白菜','胡蘿蔔','做','飼料','溫柔地','餵','天鵝','小鴨','魚','山羊','小雞','一起','開','農夫','拖拉機','負責','方向盤','油門','坐','小黃鴨船','下湖','做','船長','說','要往','哪邊','走','用','小網','撈','金魚','肚子餓時','吃','自己帶來的','提子','餅乾','今天','學會','細心','溫柔','動物','和爸爸','安全','開車開船'],
@@ -362,7 +329,7 @@ window.FAMILY_STORIES = [
       {"sentence":"卡卡今天學會細心照顧妹妹、溫柔餵動物、和爸爸安全開車開船。","tiles":["卡卡","今天","學會","細心","照顧","妹妹","、","溫柔","餵","動物","、","和爸爸","安全","開車開船","。"],"learn":["細心","溫柔","安全"],"distractors":["粗心","用力"],"focusWords":["細心","溫柔","安全"],"dialogue":{"speaker":"卡卡","text":"細心照顧妹妹。溫柔餵動物。和爸爸安全開車開船。"},"image":"assets/family-stories/scenes/tianye-happy-day-p08.webp"}
     ]
   },
-  {
+{
     id:'sam-supermarket-zoo', title:'山姆超市和室內動物園', place:'珠海月子中心、山姆超市和室內動物園', date:'2026-10-24', series:'卡卡日記',
     characters:['卡卡','爸爸','傑叔叔','媽媽','虹姑姑','浠榆妹妹','禧禧'], sourceBooks:[], bookWords:[],
     extensionWords:['分開','一個星期','卡卡','和','爸爸','又來','珠海','月子中心','探望','媽媽','浠榆妹妹','早上','大家','去','很大的','山姆超市','選購','麵包','水果','小狗','毛公仔','說','自己會','認真','儲幣幣','換','心愛的','禮物','之後','商場','的','室內動物園','看見','小馬','乳牛','羊駝','小雞','小豬','推着','粉紅','手推車','載着','青菜','飼料','許多','小鳥','走過來','禧禧','輕輕','餵','小鸚鵡','吃','青菜葉','又','戴着','手套','捧起','今天','學會','超市','慢慢揀','溫柔','動物'],
@@ -378,7 +345,7 @@ window.FAMILY_STORIES = [
       {"sentence":"卡卡今天學會超市慢慢揀、溫柔餵動物、認真儲幣幣。","tiles":["卡卡","今天","學會","超市","慢慢揀","、","溫柔","餵","動物","、","認真","儲幣幣","。"],"learn":["慢慢揀","溫柔","儲幣幣"],"distractors":["匆匆忙忙","用力"],"focusWords":["慢慢揀","溫柔","儲幣幣"],"dialogue":{"speaker":"卡卡","text":"超市慢慢揀。溫柔餵動物。認真儲幣幣。"},"image":"assets/family-stories/scenes/sam-supermarket-zoo-p08.webp"}
     ]
   },
-  {
+{
   "id": "zhuhai-two-day",
   "title": "珠海兩日遊",
   "place": "珠海",
@@ -569,7 +536,7 @@ window.FAMILY_STORIES = [
     }
   ]
 },
-  {
+{
     id:'kai-tak-cruise-terminal', title:'啟德郵輪碼頭的一天', place:'香港啟德郵輪碼頭', date:'2026-11-15', series:'卡卡日記',
     characters:['卡卡','禧禧','謙謙'], hidden:false, sourceBooks:[], bookWords:[],
     extensionWords:['今天','是','2026年11月15日','卡卡','第一次','來到','香港','啟德','郵輪碼頭','看見','一艘','很大的','郵輪','碼頭兩邊','望見','大海','禧禧','和','謙謙','在','碼頭上面','的','空中花園','玩','滑板車','互相追逐','玩得很開心','他們','一起','泡泡槍','泡泡','沒有','玩具','大家','把','分享','給他','再一起玩','鋪開','露營的','毯子','野餐','水果','餅乾','有','菠蘿','蘋果','橙','栗子','最後','走進','裏的','親子餐廳','餐廳','裏面','還有','室內遊樂場','遊樂場','吃完飯','回家','的路上','已經','在車上','睡着了'],
@@ -952,7 +919,7 @@ window.FAMILY_STORIES = [
     }
   ]
 },
-  {
+{
     id:'oli-reunion-day', hidden:false, title:'好久不見，Oli！', place:'卡卡的家、荃灣西的商場', date:'2026-11-22', series:'卡卡日記', characters:['卡卡','Oli','輝叔叔','Oli媽媽','浠榆妹妹'], sourceBooks:[], bookWords:[],
     extensionWords:["Oli","Oli媽媽","輝叔叔","帶着","來到","家","輕輕","跟","浠榆妹妹","打招呼","他們","比賽","抽","字母咭","鬥快","拼出","很多個","字","用","積木","疊起","一座","高高的","塔","開動","工程車","把","運到","地盤","一起","吃了","蛋糕","和","糕點","傍晚","大家","在","商場","的","餐廳","薄餅","意粉","薯條","門口","長長","直路","開心地","奔跑"],
     summary:'輝叔叔和Oli媽媽帶Oli來探望卡卡，兩個好朋友一起玩字母咭、積木和工程車，又一起吃蛋糕和糕點，再到商場的餐廳吃薄餅、意粉和薯條，在商場門口的直路開心地奔跑，然後說再見。',
@@ -965,6 +932,39 @@ window.FAMILY_STORIES = [
       {"sentence":"他們一起吃了蛋糕和糕點。","tiles":["他們","一起","吃了","蛋糕","和","糕點"],"learn":["蛋糕","糕點"],"distractors":["蔬菜","海邊"],"focusWords":["蛋糕","糕點"],"dialogue":{"speaker":"Oli","text":"蛋糕甜甜的，真好吃！"},"image":"assets/family-stories/scenes/oli-reunion-day-p06.webp"},
       {"sentence":"傍晚，大家在商場的餐廳吃了薄餅、意粉和薯條。","tiles":["傍晚","大家","在","商場","的","餐廳","吃了","薄餅","意粉","和","薯條"],"learn":["薄餅","薯條"],"distractors":["早餐","燒烤"],"focusWords":["薄餅","薯條"],"dialogue":{"speaker":"卡卡","text":"薄餅和意粉都很好吃！"},"image":"assets/family-stories/scenes/oli-reunion-day-p07.webp"},
       {"sentence":"他們在商場門口的長長直路開心地奔跑。","tiles":["他們","在","商場","門口","的","長長","直路","開心地","奔跑"],"learn":["直路","奔跑"],"distractors":["飛機","潛水"],"focusWords":["直路","奔跑"],"dialogue":{"speaker":"Oli","text":"再見，卡卡！下次我們再一起玩！"},"image":"assets/family-stories/scenes/oli-reunion-day-p08.webp"}
+    ]
+  },
+{
+    id:'central-christmas-family', title:'中環的聖誕小聚', place:'海之戀、中環 IFC、皇后像廣場', date:'2026-11-29', series:'卡卡日記',
+    characters:['卡卡','禧禧','喬喬','澄澄','虹姑姑','蛙蛙','耀叔叔'], hidden:false, sourceBooks:[], bookWords:[],
+    extensionWords:['海之戀','出發','汽車','中環','商場','慢慢走','餐廳','一起','鰻魚飯','開心','聖誕樹','燈飾','廣場','合照','噴水池','拍照'],
+    summary:'耀叔叔和蛙蛙接虹姑姑和卡卡出發，到中環與澄澄、喬喬相聚。四個小朋友一起吃飯、欣賞聖誕燈飾，最後和家人在廣場及噴水池前拍照。',
+    pages:[
+      {sentence:'耀叔叔和蛙蛙來到海之戀，接虹姑姑和卡卡出發。',tiles:['耀叔叔','和','蛙蛙','來到','海之戀','，','接','虹姑姑','和','卡卡','出發','。'],learn:['海之戀','出發'],focusWords:['海之戀','出發'],distractors:['動物園','睡覺'],dialogue:{speaker:'卡卡',text:'我們一起出發去中環吧！'},image:'assets/family-stories/scenes/central-christmas-family-p01.webp'},
+      {sentence:'大家坐着耀叔叔的汽車，一起前往中環。',tiles:['大家','坐着','耀叔叔','的','汽車','，','一起','前往','中環','。'],learn:['汽車','中環'],focusWords:['汽車','中環'],distractors:['火車','珠海'],dialogue:{speaker:'禧禧',text:'我們一起去中環！'},imageOverride:'assets/family-stories/scenes/central-christmas-family-p02-corrected.webp',image:'assets/family-stories/scenes/central-christmas-family-p02.webp'},
+      {sentence:'卡卡和禧禧在商場跑，蛙蛙和耀叔叔提醒他們慢慢走。',tiles:['卡卡','和','禧禧','在','商場','跑','，','蛙蛙','和','耀叔叔','提醒','他們','慢慢走','。'],learn:['商場','慢慢走'],focusWords:['商場','慢慢走'],distractors:['公園','游泳'],dialogue:{speaker:'蛙蛙',text:'小心撞到人，我們慢慢走。'},imageOverride:'assets/family-stories/scenes/central-christmas-family-p03-corrected.webp',image:'assets/family-stories/scenes/central-christmas-family-p03.webp'},
+      {sentence:'卡卡、禧禧、喬喬和澄澄在餐廳一起吃飯。',tiles:['卡卡','、','禧禧','、','喬喬','和','澄澄','在','餐廳','一起','吃飯','。'],learn:['餐廳','一起'],focusWords:['餐廳','一起'],distractors:['書店','分開'],dialogue:{speaker:'澄澄',text:'我們一起吃飯吧！'},imageOverride:'assets/family-stories/scenes/central-christmas-family-p04-corrected.webp',image:'assets/family-stories/scenes/central-christmas-family-p04.webp'},
+      {sentence:'卡卡吃鰻魚飯，吃得很開心。',tiles:['卡卡','吃','鰻魚飯','，','吃得','很','開心','。'],learn:['鰻魚飯','開心'],focusWords:['鰻魚飯','開心'],distractors:['麵包','傷心'],dialogue:{speaker:'卡卡',text:'鰻魚飯真好吃！'},imageOverride:'assets/family-stories/scenes/central-christmas-family-p05-corrected.webp',image:'assets/family-stories/scenes/central-christmas-family-p05.webp'},
+      {sentence:'四個小朋友看見聖誕樹和閃亮的燈飾。',tiles:['四個','小朋友','看見','聖誕樹','和','閃亮','的','燈飾','。'],learn:['聖誕樹','燈飾'],focusWords:['聖誕樹','燈飾'],distractors:['雨傘','雪糕'],dialogue:{speaker:'卡卡',text:'聖誕樹真漂亮！'},imageOverride:'assets/family-stories/scenes/central-christmas-family-p06-corrected.webp',image:'assets/family-stories/scenes/central-christmas-family-p06.webp'},
+      {sentence:'大家到皇后像廣場，和家人一起合照。',tiles:['大家','到','皇后像','廣場','，','和','家人','一起','合照','。'],learn:['廣場','合照'],focusWords:['廣場','合照'],distractors:['海底','睡覺'],dialogue:{speaker:'禧禧',text:'大家一起笑一笑！'},imageOverride:'assets/family-stories/scenes/central-christmas-family-p07-corrected.webp',image:'assets/family-stories/scenes/central-christmas-family-p07.webp'},
+      {sentence:'四個小朋友在噴水池旁邊，一起拍照。',tiles:['四個','小朋友','在','噴水池','旁邊','，','一起','拍照','。'],learn:['噴水池','拍照'],focusWords:['噴水池','拍照'],distractors:['游泳池','睡覺'],dialogue:{speaker:'澄澄',text:'我們一起拍照吧！'},imageOverride:'assets/family-stories/scenes/central-christmas-family-p08-corrected.webp',image:'assets/family-stories/scenes/central-christmas-family-p08.webp'}
+    ]
+  },
+{
+    id:'bunny-wonderland-trip', title:'小白兔農莊之旅', place:'元朗八鄉小白兔農莊', date:'2026-12-01', series:'卡卡日記',
+    coverImage:'assets/family-stories/scenes/bunny-wonderland-trip-map.webp',
+    characters:['卡卡','媽媽'], hidden:false, sourceBooks:[], bookWords:[],
+    extensionWords:["崇真學校","小白兔農莊","集合","大合照","旅遊巴","兒歌","草地","飛快","分享","豐富","滑草","微風","沙池","城堡","賽車場","出發","彩虹橋","風景","依依不捨","解散","泡泡圈","長枱","松鼠搬屋","追大灰狼"],
+    summary:"卡卡和同學去元朗八鄉小白兔農莊旅行，影大合照、玩集體遊戲、滑草、砌城堡、駕車，最後依依不捨地回校。",
+    pages:[
+      {sentence:"早上我們回到崇真學校禮堂集合，大家在樓梯上拍大合照，開心地準備出發！",tiles:["早上","我們","回到","崇真學校","禮堂","集合","，","大家","在","樓梯","上","拍","大合照","，","開心","地","準備","出發","！"],learn:["集合","大合照"],focusWords:["集合","大合照"],distractors:["睡覺","海底"],dialogue:{speaker:"卡卡",text:"排好隊，一起拍大合照！"},image:"assets/family-stories/scenes/bunny-wonderland-trip-p01.webp"},
+      {sentence:"在旅遊巴上，我們跟著老師大聲唱聖誕歌和開心的兒歌，一路駛向元朗八鄉的小白兔農莊。",tiles:["在","旅遊巴","上","，","我們","跟著","老師","大聲","唱","聖誕歌","和","開心","的","兒歌","，","一","路","駛向","元朗","八鄉","的","小白兔農莊","。"],learn:["旅遊巴","兒歌"],focusWords:["旅遊巴","兒歌"],distractors:["火車","游泳"],dialogue:{speaker:"卡卡",text:"我們一起唱聖誕歌吧！"},image:"assets/family-stories/scenes/bunny-wonderland-trip-p02.webp"},
+      {sentence:"來到農莊大草地，老師帶我們玩「松鼠搬屋」和「追大灰狼」，卡卡扮演大灰狼跑得飛快！",tiles:["來到","農莊","大","草地","，","老師","帶","我們","玩","「","松鼠搬屋","」","和","「","追大灰狼","」","，","卡卡","扮演","大灰狼","跑","得","飛快","！"],learn:["草地","飛快"],focusWords:["草地","飛快"],distractors:["雨傘","慢慢走"],dialogue:{speaker:"媽媽",text:"卡卡跑得真快！"},image:"assets/family-stories/scenes/bunny-wonderland-trip-p03.webp"},
+      {sentence:"玩累了，大家在營地把桌子併成一張長枱，一起分享豐富的食物，有藍莓、三文治、薯片和雞翼！",tiles:["玩累","了","，","大家","在","營地","把","桌子","併","成","一","張","長枱","，","一起","分享","豐富","的","食物","，","有","藍莓","、","三文治","、","薯片","和","雞翼","！"],learn:["分享","豐富"],focusWords:["分享","豐富"],distractors:["公園","傷心"],dialogue:{speaker:"卡卡",text:"我們一起分享食物！"},image:"assets/family-stories/scenes/bunny-wonderland-trip-p04.webp"},
+      {sentence:"吃飽後，卡卡和媽媽坐上大泡泡圈，從彩虹斜坡滑草下來，迎著微風一路衝下去！",tiles:["吃飽","後","，","卡卡","和","媽媽","坐上","大","泡泡圈","，","從","彩虹","斜坡","滑草","下","來","，","迎著","微風","一路","衝下去","！"],learn:["滑草","微風"],focusWords:["滑草","微風"],distractors:["雪花","睡覺"],dialogue:{speaker:"媽媽",text:"坐穩了，我們出發！"},image:"assets/family-stories/scenes/bunny-wonderland-trip-p05.webp"},
+      {sentence:"接著卡卡來到沙池，和小朋友一起同心協力，很快便砌出一座大城堡！",tiles:["接著","卡卡","來到","沙池","，","和","小朋友","一起","同心協力","，","很快","便","砌","出","一","座","大","城堡","！"],learn:["沙池","城堡"],focusWords:["沙池","城堡"],distractors:["廚房","飛機"],dialogue:{speaker:"卡卡",text:"我們一起砌大城堡！"},image:"assets/family-stories/scenes/bunny-wonderland-trip-p06.webp"},
+      {sentence:"爸爸買了遊戲套票，讓卡卡在小型賽車場裡駕車十五分鐘，就算碰到別人的車也會自己扶正再出發！",tiles:["爸爸","買","了","遊戲套票","，","讓","卡卡","在","小型賽車場","裡","駕車","十五分鐘","，","就","算","碰到","別人","的","車","也","會","自","己","扶正","再","出發","！"],learn:["賽車場","出發"],focusWords:["賽車場","出發"],distractors:["圖書館","回來"],dialogue:{speaker:"媽媽",text:"小心駕駛，慢慢開！"},image:"assets/family-stories/scenes/bunny-wonderland-trip-p07.webp"},
+      {sentence:"媽媽陪卡卡走上高高的彩虹橋，看完美麗的風景，我們就依依不捨地坐旅遊巴回校解散。",tiles:["媽媽","陪","卡卡","走上","高高","的","彩虹橋","，","看","完","美麗","的","風景","，","我們","就","依依不捨","地","坐","旅遊巴","回校","解散","。"],learn:["彩虹橋","風景"],focusWords:["彩虹橋","風景"],distractors:["生氣","害怕"],dialogue:{speaker:"卡卡",text:"橋上看到的風景真美麗！"},image:"assets/family-stories/scenes/bunny-wonderland-trip-p08.webp"}
     ]
   }
 ];
