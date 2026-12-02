@@ -186,6 +186,12 @@ a.story-activity-card:link,a.story-activity-card:visited { color: var(--ink); te
   box-shadow: 0 0 0 4px rgba(253,230,138,.22), 0 6px 16px rgba(253,230,138,.25);
   transform: translateY(-2px);
 }
+.story-play-stage.wacky-ricky-word-highlight .story-sentence-token.is-audio-highlight {
+  text-decoration-line: underline;
+  text-decoration-color: #fde047;
+  text-decoration-thickness: .16em;
+  text-underline-offset: .14em;
+}
 .story-fill-blank {
   min-width: clamp(64px, 8vw, 110px);
   min-height: 44px;

@@ -20,6 +20,7 @@
   let solved = false;
   let reading = false;
   let questionPlan = [];
+  let activePageAudioWord = null;
 
   const PRAISE_LINES = [
     'Great job, Kaka! You got it right!',
@@ -246,7 +247,14 @@
   }
 
   function muted() { try { return !!window.KakaStorage?.loadState?.().muted; } catch { return false; } }
-  function stopAudio() { $$('audio[data-story-demo]').forEach((audio) => { audio.pause(); audio.currentTime = 0; }); }
+  function clearPageAudioHighlight() {
+    activePageAudioWord?.classList.remove('is-audio-highlight');
+    activePageAudioWord = null;
+  }
+  function stopAudio() {
+    $$('audio[data-story-demo]').forEach((audio) => { audio.pause(); audio.currentTime = 0; });
+    clearPageAudioHighlight();
+  }
   function invalidatePlayback() { viewGen += 1; readToken += 1; reading = false; stopAudio(); speech.cancelAllSpeech?.(); }
   function show(name) {
     invalidatePlayback();
@@ -360,8 +368,11 @@
     if (!audio) return;
     if (feedback) { feedback.textContent = 'Listening…'; feedback.className = 'feedback'; }
     if (listenBtn) listenBtn.disabled = true;
+    clearPageAudioHighlight();
     audio.currentTime = 0;
+    audio.ontimeupdate = () => updatePageAudioHighlight(audio, current());
     audio.onended = () => {
+      clearPageAudioHighlight();
       if (listenBtn) listenBtn.disabled = false;
       if (after) after();
       else if (feedback) {
@@ -369,6 +380,7 @@
       }
     };
     audio.onerror = () => {
+      clearPageAudioHighlight();
       if (listenBtn) listenBtn.disabled = false;
       if (feedback) { feedback.textContent = 'Audio could not play. Please try again.'; feedback.className = 'feedback retry'; }
     };
@@ -376,6 +388,33 @@
       if (listenBtn) listenBtn.disabled = false;
       if (feedback) { feedback.textContent = 'Tap Listen to play the story.'; feedback.className = 'feedback retry'; }
     });
+  }
+
+  function updatePageAudioHighlight(audio, item) {
+    if (currentSeriesId !== 'wacky-ricky' || activeBookId !== 'wr001' || !Array.isArray(item?.wordTimings)) {
+      clearPageAudioHighlight();
+      return;
+    }
+    const nowMs = audio.currentTime * 1000;
+    const index = item.wordTimings.findIndex((timing) => timing
+      && Number.isFinite(timing.startMs)
+      && Number.isFinite(timing.endMs)
+      && nowMs >= timing.startMs
+      && nowMs < timing.endMs);
+    const stage = $('#story-play-stage');
+    let target = index < 0 ? null : $(`.story-sentence-token[data-sentence-index="${index}"]`, stage);
+    if (!target && index >= 0 && item.blanks?.length >= 2) {
+      const phraseStart = lastPhraseIndex(item.sentence, item.blanks[0], item.blanks[1]);
+      if (index === phraseStart || index === phraseStart + 1) {
+        target = $(`.story-sentence-token[data-sentence-index="${phraseStart}"]`, stage);
+      }
+    }
+    if (target === activePageAudioWord) return;
+    clearPageAudioHighlight();
+    if (target) {
+      target.classList.add('is-audio-highlight');
+      activePageAudioWord = target;
+    }
   }
 
   function pageHasFill(item) {
@@ -604,6 +643,7 @@
         : (phrase ? '聽英文句子，揀兩個字，再按 Submit。' : '聽英文句子，揀字，再按 Submit。');
     $('#story-round-progress').textContent = `${pageIndex + 1}/${list.length}`;
     stage.classList.add('story-page-challenge');
+    stage.classList.toggle('wacky-ricky-word-highlight', currentSeriesId === 'wacky-ricky' && activeBookId === 'wr001');
     stage.classList.toggle('is-listening', locked);
     stage.classList.toggle('is-solved', solved);
     stage.innerHTML = `<div class="story-challenge-story">
