@@ -1,0 +1,1094 @@
+{
+  "source": "https://www.edbchinese.hk/lexlist_ch/",
+  "checked": "2026-12-01",
+  "scope": "EDB stroke count and presence of first learning stage examples only; stroke order and P1 level not verified",
+  "characters": [
+    {
+      "char": "張",
+      "edb_count": 11,
+      "ks1_words": 6
+    },
+    {
+      "char": "峻",
+      "edb_count": 10,
+      "ks1_words": 0
+    },
+    {
+      "char": "浩",
+      "edb_count": 10,
+      "ks1_words": 0
+    },
+    {
+      "char": "我",
+      "edb_count": 7,
+      "ks1_words": 2
+    },
+    {
+      "char": "家",
+      "edb_count": 10,
+      "ks1_words": 27
+    },
+    {
+      "char": "親",
+      "edb_count": 16,
+      "ks1_words": 14
+    },
+    {
+      "char": "奶",
+      "edb_count": 5,
+      "ks1_words": 6
+    },
+    {
+      "char": "公",
+      "edb_count": 4,
+      "ks1_words": 32
+    },
+    {
+      "char": "婆",
+      "edb_count": 11,
+      "ks1_words": 5
+    },
+    {
+      "char": "名",
+      "edb_count": 6,
+      "ks1_words": 22
+    },
+    {
+      "char": "字",
+      "edb_count": 6,
+      "ks1_words": 15
+    },
+    {
+      "char": "生",
+      "edb_count": 5,
+      "ks1_words": 29
+    },
+    {
+      "char": "友",
+      "edb_count": 4,
+      "ks1_words": 9
+    },
+    {
+      "char": "同",
+      "edb_count": 6,
+      "ks1_words": 18
+    },
+    {
+      "char": "學",
+      "edb_count": 16,
+      "ks1_words": 25
+    },
+    {
+      "char": "老",
+      "edb_count": 6,
+      "ks1_words": 12
+    },
+    {
+      "char": "師",
+      "edb_count": 10,
+      "ks1_words": 9
+    },
+    {
+      "char": "校",
+      "edb_count": 10,
+      "ks1_words": 7
+    },
+    {
+      "char": "班",
+      "edb_count": 10,
+      "ks1_words": 6
+    },
+    {
+      "char": "書",
+      "edb_count": 10,
+      "ks1_words": 24
+    },
+    {
+      "char": "本",
+      "edb_count": 5,
+      "ks1_words": 10
+    },
+    {
+      "char": "文",
+      "edb_count": 4,
+      "ks1_words": 14
+    },
+    {
+      "char": "見",
+      "edb_count": 7,
+      "ks1_words": 12
+    },
+    {
+      "char": "話",
+      "edb_count": 13,
+      "ks1_words": 14
+    },
+    {
+      "char": "讀",
+      "edb_count": 22,
+      "ks1_words": 6
+    },
+    {
+      "char": "寫",
+      "edb_count": 15,
+      "ks1_words": 5
+    },
+    {
+      "char": "紙",
+      "edb_count": 10,
+      "ks1_words": 7
+    },
+    {
+      "char": "筆",
+      "edb_count": 12,
+      "ks1_words": 6
+    },
+    {
+      "char": "畫",
+      "edb_count": 12,
+      "ks1_words": 10
+    },
+    {
+      "char": "唱",
+      "edb_count": 11,
+      "ks1_words": 4
+    },
+    {
+      "char": "歌",
+      "edb_count": 14,
+      "ks1_words": 14
+    },
+    {
+      "char": "故",
+      "edb_count": 9,
+      "ks1_words": 3
+    },
+    {
+      "char": "眼",
+      "edb_count": 11,
+      "ks1_words": 14
+    },
+    {
+      "char": "眉",
+      "edb_count": 9,
+      "ks1_words": 2
+    },
+    {
+      "char": "臉",
+      "edb_count": 17,
+      "ks1_words": 4
+    },
+    {
+      "char": "身",
+      "edb_count": 7,
+      "ks1_words": 17
+    },
+    {
+      "char": "足",
+      "edb_count": 7,
+      "ks1_words": 9
+    },
+    {
+      "char": "舌",
+      "edb_count": 6,
+      "ks1_words": 1
+    },
+    {
+      "char": "嘴",
+      "edb_count": 16,
+      "ks1_words": 3
+    },
+    {
+      "char": "飯",
+      "edb_count": 12,
+      "ks1_words": 8
+    },
+    {
+      "char": "米",
+      "edb_count": 6,
+      "ks1_words": 9
+    },
+    {
+      "char": "豆",
+      "edb_count": 7,
+      "ks1_words": 4
+    },
+    {
+      "char": "瓜",
+      "edb_count": 5,
+      "ks1_words": 7
+    },
+    {
+      "char": "果",
+      "edb_count": 8,
+      "ks1_words": 18
+    },
+    {
+      "char": "午",
+      "edb_count": 4,
+      "ks1_words": 7
+    },
+    {
+      "char": "夜",
+      "edb_count": 8,
+      "ks1_words": 14
+    },
+    {
+      "char": "年",
+      "edb_count": 6,
+      "ks1_words": 25
+    },
+    {
+      "char": "今",
+      "edb_count": 4,
+      "ks1_words": 6
+    },
+    {
+      "char": "明",
+      "edb_count": 8,
+      "ks1_words": 17
+    },
+    {
+      "char": "前",
+      "edb_count": 9,
+      "ks1_words": 15
+    },
+    {
+      "char": "後",
+      "edb_count": 9,
+      "ks1_words": 18
+    },
+    {
+      "char": "時",
+      "edb_count": 10,
+      "ks1_words": 25
+    },
+    {
+      "char": "分",
+      "edb_count": 4,
+      "ks1_words": 25
+    },
+    {
+      "char": "期",
+      "edb_count": 12,
+      "ks1_words": 11
+    },
+    {
+      "char": "多",
+      "edb_count": 6,
+      "ks1_words": 21
+    },
+    {
+      "char": "少",
+      "edb_count": 4,
+      "ks1_words": 10
+    },
+    {
+      "char": "高",
+      "edb_count": 10,
+      "ks1_words": 11
+    },
+    {
+      "char": "低",
+      "edb_count": 7,
+      "ks1_words": 4
+    },
+    {
+      "char": "長",
+      "edb_count": 8,
+      "ks1_words": 16
+    },
+    {
+      "char": "短",
+      "edb_count": 12,
+      "ks1_words": 3
+    },
+    {
+      "char": "快",
+      "edb_count": 7,
+      "ks1_words": 11
+    },
+    {
+      "char": "慢",
+      "edb_count": 14,
+      "ks1_words": 1
+    },
+    {
+      "char": "冷",
+      "edb_count": 7,
+      "ks1_words": 5
+    },
+    {
+      "char": "熱",
+      "edb_count": 15,
+      "ks1_words": 10
+    },
+    {
+      "char": "新",
+      "edb_count": 13,
+      "ks1_words": 14
+    },
+    {
+      "char": "舊",
+      "edb_count": 18,
+      "ks1_words": 1
+    },
+    {
+      "char": "好",
+      "edb_count": 6,
+      "ks1_words": 21
+    },
+    {
+      "char": "白",
+      "edb_count": 5,
+      "ks1_words": 10
+    },
+    {
+      "char": "黑",
+      "edb_count": 12,
+      "ks1_words": 9
+    },
+    {
+      "char": "紅",
+      "edb_count": 9,
+      "ks1_words": 11
+    },
+    {
+      "char": "黃",
+      "edb_count": 12,
+      "ks1_words": 6
+    },
+    {
+      "char": "藍",
+      "edb_count": 18,
+      "ks1_words": 3
+    },
+    {
+      "char": "四",
+      "edb_count": 5,
+      "ks1_words": 10
+    },
+    {
+      "char": "五",
+      "edb_count": 4,
+      "ks1_words": 2
+    },
+    {
+      "char": "六",
+      "edb_count": 4,
+      "ks1_words": 1
+    },
+    {
+      "char": "七",
+      "edb_count": 2,
+      "ks1_words": 3
+    },
+    {
+      "char": "八",
+      "edb_count": 2,
+      "ks1_words": 6
+    },
+    {
+      "char": "九",
+      "edb_count": 2,
+      "ks1_words": 1
+    },
+    {
+      "char": "百",
+      "edb_count": 6,
+      "ks1_words": 5
+    },
+    {
+      "char": "千",
+      "edb_count": 3,
+      "ks1_words": 8
+    },
+    {
+      "char": "萬",
+      "edb_count": 13,
+      "ks1_words": 6
+    },
+    {
+      "char": "個",
+      "edb_count": 10,
+      "ks1_words": 8
+    },
+    {
+      "char": "隻",
+      "edb_count": 10,
+      "ks1_words": 2
+    },
+    {
+      "char": "條",
+      "edb_count": 11,
+      "ks1_words": 6
+    },
+    {
+      "char": "你",
+      "edb_count": 7,
+      "ks1_words": 3
+    },
+    {
+      "char": "他",
+      "edb_count": 5,
+      "ks1_words": 6
+    },
+    {
+      "char": "她",
+      "edb_count": 6,
+      "ks1_words": 2
+    },
+    {
+      "char": "們",
+      "edb_count": 10,
+      "ks1_words": 8
+    },
+    {
+      "char": "是",
+      "edb_count": 9,
+      "ks1_words": 14
+    },
+    {
+      "char": "有",
+      "edb_count": 6,
+      "ks1_words": 21
+    },
+    {
+      "char": "沒",
+      "edb_count": 7,
+      "ks1_words": 7
+    },
+    {
+      "char": "去",
+      "edb_count": 5,
+      "ks1_words": 10
+    },
+    {
+      "char": "做",
+      "edb_count": 11,
+      "ks1_words": 7
+    },
+    {
+      "char": "玩",
+      "edb_count": 8,
+      "ks1_words": 7
+    },
+    {
+      "char": "愛",
+      "edb_count": 13,
+      "ks1_words": 15
+    },
+    {
+      "char": "開",
+      "edb_count": 12,
+      "ks1_words": 28
+    },
+    {
+      "char": "車",
+      "edb_count": 7,
+      "ks1_words": 40
+    },
+    {
+      "char": "船",
+      "edb_count": 11,
+      "ks1_words": 9
+    },
+    {
+      "char": "路",
+      "edb_count": 13,
+      "ks1_words": 17
+    },
+    {
+      "char": "街",
+      "edb_count": 12,
+      "ks1_words": 6
+    },
+    {
+      "char": "店",
+      "edb_count": 8,
+      "ks1_words": 8
+    },
+    {
+      "char": "房",
+      "edb_count": 8,
+      "ks1_words": 11
+    },
+    {
+      "char": "屋",
+      "edb_count": 9,
+      "ks1_words": 10
+    },
+    {
+      "char": "門",
+      "edb_count": 8,
+      "ks1_words": 10
+    },
+    {
+      "char": "窗",
+      "edb_count": 12,
+      "ks1_words": 3
+    },
+    {
+      "char": "桌",
+      "edb_count": 10,
+      "ks1_words": 2
+    },
+    {
+      "char": "狗",
+      "edb_count": 8,
+      "ks1_words": 1
+    },
+    {
+      "char": "貓",
+      "edb_count": 16,
+      "ks1_words": 3
+    },
+    {
+      "char": "蟲",
+      "edb_count": 18,
+      "ks1_words": 6
+    },
+    {
+      "char": "雞",
+      "edb_count": 18,
+      "ks1_words": 2
+    },
+    {
+      "char": "鴨",
+      "edb_count": 16,
+      "ks1_words": 1
+    },
+    {
+      "char": "豬",
+      "edb_count": 15,
+      "ks1_words": 1
+    },
+    {
+      "char": "海",
+      "edb_count": 10,
+      "ks1_words": 21
+    },
+    {
+      "char": "河",
+      "edb_count": 8,
+      "ks1_words": 4
+    },
+    {
+      "char": "樹",
+      "edb_count": 16,
+      "ks1_words": 11
+    }
+  ],
+  "existingCharacters": [
+    {
+      "char": "一",
+      "count": 1,
+      "edb_count": 1,
+      "ks1_words": 44
+    },
+    {
+      "char": "二",
+      "count": 2,
+      "edb_count": 2,
+      "ks1_words": 3
+    },
+    {
+      "char": "三",
+      "count": 3,
+      "edb_count": 3,
+      "ks1_words": 5
+    },
+    {
+      "char": "十",
+      "count": 2,
+      "edb_count": 2,
+      "ks1_words": 5
+    },
+    {
+      "char": "人",
+      "count": 2,
+      "edb_count": 2,
+      "ks1_words": 63
+    },
+    {
+      "char": "大",
+      "count": 3,
+      "edb_count": 3,
+      "ks1_words": 46
+    },
+    {
+      "char": "小",
+      "count": 3,
+      "edb_count": 3,
+      "ks1_words": 35
+    },
+    {
+      "char": "口",
+      "count": 3,
+      "edb_count": 3,
+      "ks1_words": 22
+    },
+    {
+      "char": "日",
+      "count": 4,
+      "edb_count": 4,
+      "ks1_words": 31
+    },
+    {
+      "char": "月",
+      "count": 4,
+      "edb_count": 4,
+      "ks1_words": 14
+    },
+    {
+      "char": "木",
+      "count": 4,
+      "edb_count": 4,
+      "ks1_words": 11
+    },
+    {
+      "char": "水",
+      "count": 4,
+      "edb_count": 4,
+      "ks1_words": 36
+    },
+    {
+      "char": "火",
+      "count": 4,
+      "edb_count": 4,
+      "ks1_words": 17
+    },
+    {
+      "char": "山",
+      "count": 3,
+      "edb_count": 3,
+      "ks1_words": 25
+    },
+    {
+      "char": "天",
+      "count": 4,
+      "edb_count": 4,
+      "ks1_words": 37
+    },
+    {
+      "char": "雨",
+      "count": 8,
+      "edb_count": 8,
+      "ks1_words": 6
+    },
+    {
+      "char": "風",
+      "count": 9,
+      "edb_count": 9,
+      "ks1_words": 20
+    },
+    {
+      "char": "花",
+      "count": 7,
+      "edb_count": 8,
+      "ks1_words": 33
+    },
+    {
+      "char": "土",
+      "count": 3,
+      "edb_count": 3,
+      "ks1_words": 3
+    },
+    {
+      "char": "田",
+      "count": 5,
+      "edb_count": 5,
+      "ks1_words": 6
+    },
+    {
+      "char": "石",
+      "count": 5,
+      "edb_count": 5,
+      "ks1_words": 8
+    },
+    {
+      "char": "里",
+      "count": 7,
+      "edb_count": 7,
+      "ks1_words": 4
+    },
+    {
+      "char": "金",
+      "count": 8,
+      "edb_count": 8,
+      "ks1_words": 16
+    },
+    {
+      "char": "玉",
+      "count": 5,
+      "edb_count": 5,
+      "ks1_words": 3
+    },
+    {
+      "char": "禾",
+      "count": 5,
+      "edb_count": 5,
+      "ks1_words": 1
+    },
+    {
+      "char": "川",
+      "count": 3,
+      "edb_count": 3,
+      "ks1_words": 0
+    },
+    {
+      "char": "上",
+      "count": 3,
+      "edb_count": 3,
+      "ks1_words": 30
+    },
+    {
+      "char": "下",
+      "count": 3,
+      "edb_count": 3,
+      "ks1_words": 21
+    },
+    {
+      "char": "左",
+      "count": 5,
+      "edb_count": 5,
+      "ks1_words": 2
+    },
+    {
+      "char": "右",
+      "count": 5,
+      "edb_count": 5,
+      "ks1_words": 2
+    },
+    {
+      "char": "中",
+      "count": 4,
+      "edb_count": 4,
+      "ks1_words": 21
+    },
+    {
+      "char": "東",
+      "count": 8,
+      "edb_count": 8,
+      "ks1_words": 5
+    },
+    {
+      "char": "西",
+      "count": 6,
+      "edb_count": 6,
+      "ks1_words": 9
+    },
+    {
+      "char": "南",
+      "count": 9,
+      "edb_count": 9,
+      "ks1_words": 3
+    },
+    {
+      "char": "北",
+      "count": 5,
+      "edb_count": 5,
+      "ks1_words": 4
+    },
+    {
+      "char": "雲",
+      "count": 12,
+      "edb_count": 12,
+      "ks1_words": 4
+    },
+    {
+      "char": "雪",
+      "count": 11,
+      "edb_count": 11,
+      "ks1_words": 9
+    },
+    {
+      "char": "星",
+      "count": 9,
+      "edb_count": 9,
+      "ks1_words": 11
+    },
+    {
+      "char": "光",
+      "count": 6,
+      "edb_count": 6,
+      "ks1_words": 17
+    },
+    {
+      "char": "早",
+      "count": 6,
+      "edb_count": 6,
+      "ks1_words": 8
+    },
+    {
+      "char": "晚",
+      "count": 11,
+      "edb_count": 11,
+      "ks1_words": 11
+    },
+    {
+      "char": "出",
+      "count": 5,
+      "edb_count": 5,
+      "ks1_words": 32
+    },
+    {
+      "char": "入",
+      "count": 2,
+      "edb_count": 2,
+      "ks1_words": 17
+    },
+    {
+      "char": "草",
+      "count": 9,
+      "edb_count": 10,
+      "ks1_words": 12
+    },
+    {
+      "char": "竹",
+      "count": 6,
+      "edb_count": 6,
+      "ks1_words": 3
+    },
+    {
+      "char": "魚",
+      "count": 11,
+      "edb_count": 11,
+      "ks1_words": 11
+    },
+    {
+      "char": "鳥",
+      "count": 11,
+      "edb_count": 11,
+      "ks1_words": 2
+    },
+    {
+      "char": "羊",
+      "count": 6,
+      "edb_count": 6,
+      "ks1_words": 5
+    },
+    {
+      "char": "牛",
+      "count": 4,
+      "edb_count": 4,
+      "ks1_words": 7
+    },
+    {
+      "char": "馬",
+      "count": 10,
+      "edb_count": 10,
+      "ks1_words": 11
+    },
+    {
+      "char": "兔",
+      "count": 8,
+      "edb_count": 8,
+      "ks1_words": 1
+    },
+    {
+      "char": "走",
+      "count": 7,
+      "edb_count": 7,
+      "ks1_words": 9
+    },
+    {
+      "char": "跑",
+      "count": 12,
+      "edb_count": 12,
+      "ks1_words": 6
+    },
+    {
+      "char": "飛",
+      "count": 9,
+      "edb_count": 9,
+      "ks1_words": 8
+    },
+    {
+      "char": "坐",
+      "count": 7,
+      "edb_count": 7,
+      "ks1_words": 2
+    },
+    {
+      "char": "立",
+      "count": 5,
+      "edb_count": 5,
+      "ks1_words": 9
+    },
+    {
+      "char": "來",
+      "count": 8,
+      "edb_count": 8,
+      "ks1_words": 28
+    },
+    {
+      "char": "回",
+      "count": 6,
+      "edb_count": 6,
+      "ks1_words": 14
+    },
+    {
+      "char": "看",
+      "count": 9,
+      "edb_count": 9,
+      "ks1_words": 16
+    },
+    {
+      "char": "手",
+      "count": 4,
+      "edb_count": 4,
+      "ks1_words": 37
+    },
+    {
+      "char": "目",
+      "count": 5,
+      "edb_count": 5,
+      "ks1_words": 11
+    },
+    {
+      "char": "耳",
+      "count": 6,
+      "edb_count": 6,
+      "ks1_words": 5
+    },
+    {
+      "char": "心",
+      "count": 4,
+      "edb_count": 4,
+      "ks1_words": 45
+    },
+    {
+      "char": "爸",
+      "count": 8,
+      "edb_count": 8,
+      "ks1_words": 1
+    },
+    {
+      "char": "媽",
+      "count": 13,
+      "edb_count": 13,
+      "ks1_words": 2
+    },
+    {
+      "char": "哥",
+      "count": 10,
+      "edb_count": 10,
+      "ks1_words": 4
+    },
+    {
+      "char": "弟",
+      "count": 7,
+      "edb_count": 7,
+      "ks1_words": 4
+    },
+    {
+      "char": "姐",
+      "count": 8,
+      "edb_count": 8,
+      "ks1_words": 4
+    },
+    {
+      "char": "妹",
+      "count": 8,
+      "edb_count": 8,
+      "ks1_words": 5
+    },
+    {
+      "char": "頭",
+      "count": 16,
+      "edb_count": 16,
+      "ks1_words": 38
+    },
+    {
+      "char": "面",
+      "count": 9,
+      "edb_count": 9,
+      "ks1_words": 23
+    },
+    {
+      "char": "鼻",
+      "count": 14,
+      "edb_count": 14,
+      "ks1_words": 3
+    },
+    {
+      "char": "牙",
+      "count": 4,
+      "edb_count": 4,
+      "ks1_words": 5
+    },
+    {
+      "char": "腳",
+      "count": 13,
+      "edb_count": 13,
+      "ks1_words": 6
+    },
+    {
+      "char": "肚",
+      "count": 7,
+      "edb_count": 7,
+      "ks1_words": 2
+    },
+    {
+      "char": "背",
+      "count": 9,
+      "edb_count": 9,
+      "ks1_words": 5
+    },
+    {
+      "char": "皮",
+      "count": 5,
+      "edb_count": 5,
+      "ks1_words": 14
+    },
+    {
+      "char": "衣",
+      "count": 6,
+      "edb_count": 6,
+      "ks1_words": 12
+    },
+    {
+      "char": "帽",
+      "count": 12,
+      "edb_count": 12,
+      "ks1_words": 1
+    },
+    {
+      "char": "鞋",
+      "count": 15,
+      "edb_count": 15,
+      "ks1_words": 4
+    },
+    {
+      "char": "褲",
+      "count": 15,
+      "edb_count": 15,
+      "ks1_words": 1
+    },
+    {
+      "char": "裙",
+      "count": 12,
+      "edb_count": 12,
+      "ks1_words": 1
+    },
+    {
+      "char": "襪",
+      "count": 20,
+      "edb_count": 20,
+      "ks1_words": 1
+    },
+    {
+      "char": "衫",
+      "count": 8,
+      "edb_count": 8,
+      "ks1_words": 3
+    },
+    {
+      "char": "床",
+      "count": 7,
+      "edb_count": 8,
+      "ks1_words": 0
+    }
+  ]
+}

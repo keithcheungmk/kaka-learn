@@ -14,7 +14,7 @@ class Element {
   addEventListener(event, fn) { this[event] = fn; }
   getBoundingClientRect() { return { width: 300, height: 200, left: 0, top: 0 }; }
 }
-const ids = ['world','scene','fires','location','chapter-name','chapter-grid','count','bar','scene-message','route-action','tip-text','nozzle','target','board','status','write-overlay','write-title','write-context','water','stream','stream-shadow','spray','win','reward-note','residents','intro','chapters','win-chapters','turn','close','guide','retry','speak','reset','replay','pool-summary','pool-head-note','pool-note','open-pool','pool-overlay','pool-list','mode-pool','mode-priority','mode-practice','pool-practice','practice-done','practice-done-close','round-choice','round-continue','round-new','round-cancel','pool-instructions','pool-count','pool-error','pool-save','pool-close','pool-all','pool-clear','pool-default','profile-overlay','profile-kaka','profile-heihei'];
+const ids = ['world','scene','fires','location','chapter-name','chapter-grid','count','bar','scene-message','route-action','tip-text','nozzle','target','board','status','write-overlay','write-title','write-context','water','stream','stream-shadow','spray','win','reward-note','residents','intro','chapters','win-chapters','turn','close','guide','retry','speak','reset','replay','pool-summary','pool-head-note','pool-note','open-pool','pool-overlay','pool-list','mode-pool','mode-priority','mode-practice','pool-practice','practice-done','practice-done-close','round-choice','round-continue','round-new','round-cancel','pool-instructions','pool-count','pool-error','pool-save','pool-close','pool-all','pool-clear','pool-default','difficulty-all','difficulty-easy','difficulty-advanced','profile-overlay','profile-kaka','profile-heihei'];
 const memory = new Map();
 const localStorage = { getItem: key => memory.get(key) ?? null, setItem: (key, value) => memory.set(key, String(value)), removeItem: key => memory.delete(key) };
 let timers = [], quiz, written = [];
@@ -26,10 +26,17 @@ function boot(random = Math.random) {
     HanziWriter: { create: (_, char) => { written.push(char); return { cancelQuiz() {}, animateCharacter({ onComplete }) { onComplete(); }, quiz(callbacks) { quiz = callbacks; } }; } },
     requestAnimationFrame: fn => fn(), setTimeout: fn => timers.push(fn), clearTimeout() {}, confirm: () => true, console, Date, Math: math, JSON };
   vm.createContext(context);
-  for (const file of ['js/storage.js', 'data/hanzi-write-chars.js', 'data/hanzi-family-names.js', 'js/fire-rescue.js']) vm.runInContext(fs.readFileSync(file, 'utf8'), context);
+  for (const file of ['js/storage.js', 'data/hanzi-write-chars.js', 'data/hanzi-family-names.js', 'data/fire-rescue-extra-chars.js', 'js/fire-rescue.js']) vm.runInContext(fs.readFileSync(file, 'utf8'), context);
   return { els, storage: context.window.KakaStorage };
 }
 function tick() { const fn = timers.shift(); assert.ok(fn, 'expected game transition'); fn(); }
+// 建立筆畫數參考表（從 data 檔案 parse，供難度篩選測試用）
+const strokeRef = {};
+for (const file of ['data/hanzi-write-chars.js', 'data/fire-rescue-extra-chars.js', 'data/hanzi-family-names.js']) {
+  const src = fs.readFileSync(file, 'utf8');
+  const m = src.match(/= (\{.*?\});/s);
+  if (m) for (const [char, obj] of Object.entries(JSON.parse(m[1]))) strokeRef[char] = (obj.strokes || []).length;
+}
 let { els, storage } = boot();
 for (const pet of ['cat','dog','parrot','hamster']) {
   assert.ok(fs.existsSync(`assets/fire-rescue/pet-${pet}.webp`));
@@ -46,8 +53,20 @@ assert.equal(els['profile-overlay'].hidden, false);
 els['profile-kaka'].onclick();
 assert.equal(els['chapter-grid'].children.length, 6);
 els['open-pool'].onclick();
-assert.equal(els['pool-list'].children.reduce((n, group) => n + group.children[1].children.length, 0), 88, '85 original characters plus family name');
+assert.equal(els['pool-list'].children.reduce((n, group) => n + group.children[1].children.length, 0), 200, '85 original plus 115 expanded characters');
 for (const char of ['張','峻','浩']) assert.ok(els['pool-list'].children.some(group => group.children[1].children.some(button => button.textContent === char)), `${char} is selectable`);
+// 難度篩選：1–8 畫只顯示少筆畫字，9 畫以上只顯示多筆畫字
+const allButtons = () => els['pool-list'].children.flatMap(group => group.children[1].children);
+const strokeCount = char => strokeRef[char];
+const allCount = allButtons().length;
+assert.equal(allCount, 200);
+els['difficulty-easy'].onclick();
+assert.ok(allButtons().every(button => strokeCount(button.textContent) <= 8), 'easy filter shows only <=8 strokes');
+assert.ok(allButtons().length > 0 && allButtons().length < allCount, 'easy filter narrows the list');
+els['difficulty-advanced'].onclick();
+assert.ok(allButtons().every(button => strokeCount(button.textContent) > 8), 'advanced filter shows only >8 strokes');
+els['difficulty-all'].onclick();
+assert.equal(allButtons().length, allCount, 'all filter restores the full list');
 els['pool-clear'].onclick();
 assert.equal(els['pool-save'].disabled, true);
 els['pool-default'].onclick();

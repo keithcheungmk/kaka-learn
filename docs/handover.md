@@ -1,5 +1,7 @@
 # 交接簿 — Cursor Chief ⇄ WorkBuddy 接棒（＋專科 Leads／Grok 顧問）
 
+**2026-12-03 WorkBuddy（Keith 指派）— 200 字擴充上線＋獎勵粒度：** PR #241 舊 branch 已被 #242–#248 超越，故唔直接 merge，改為手動整合其兩樣獨有價值：①115 字擴充字庫（`data/fire-rescue-extra-chars.js`，9 個新字組，與原有 85 字合共 200 字）②按筆畫難度篩選（全部／1–8 畫／9 畫以上）。「花、草、床」三字維持不變（筆畫數與教育局差 1 筆，屬既有字、留待逐筆核對）。另將寫字救火改為每章獨立一粒每日金幣（`fire-rescue-{章}`，六章），與 listen-find 一致。核對紀錄存 `docs/fire-rescue-character-audit.json`、`docs/fire-rescue-character-review.md`；新增 115 字筆畫數已同教育局一致，但**筆順未逐字驗收**，第一學習階段≠小一，真機 iPad 未驗。
+
 **2026-12-02 Codex（Keith 指派）— 農場救火：** 新增農場章節，十字路線含左、右轉彎，隨機救小牛、小羊、小豬、小雞；延用卡卡／禧禧救援、存檔與每日救火幣。農場完成 index 12 對應 `js/storage.js`，轉彎與待救援狀態需可續玩。部署以 GitHub 與 live `version.json` 為準；實體 iPad 觸控及聲音未驗證。
 
 **2026-12-02 Codex（Keith 指派）— 救火加入禧禧：** 新增禧禧消防員、四種寵物救援圖及兄弟合作慶祝圖。每次寵物事件以一半機會選卡卡或禧禧，連待處理事件保存，舊資料繼續可玩。部署以 GitHub 及 live `version.json` 為準；實體 iPad 與語音未驗證。

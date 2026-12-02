@@ -27,7 +27,7 @@
 
 未合併／待核：
 
-- **#241「200 字擴充」** 仍在草稿：尚欠逐字筆順及小一程度核對。不可只以筆畫數一致或「教育局第一學習階段」等同小一／筆順驗收；原「花、草、床」筆畫數與教育局參考不同，須比較字形及筆順再決定。
+- **#241「200 字擴充」**：舊 branch 已被 #242–#248 超越，12-03 改為手動整合其獨有部分——115 字擴充字庫（`data/fire-rescue-extra-chars.js`，9 個新字組，合共 200 字）＋按筆畫難度篩選。核對紀錄 `docs/fire-rescue-character-audit.json`、`docs/fire-rescue-character-review.md`。新增 115 字筆畫數已與教育局一致，但**筆順未逐字驗收**；第一學習階段≠小一；「花、草、床」三字筆畫數與教育局差 1 筆（7/8、9/10、7/8），屬既有字、維持不變，留待逐筆核對。
 - **#247 屬英文部分**（Wacky Ricky WR001 音頻逐字劃線），不在本中文索引；見 `subject-handover/english.md`。
 
 獎勵粒度（2026-12-03 調整）：`completeFireRescueRound` 由六章共用一粒每日金幣，改為**每章獨立一粒**（`fire-rescue-estate`／`factory`／`office`／`school`／`restaurant`／`farm`），與 listen-find 每章獨立一致。`COIN_MODE_LABELS`、`EXTRA_COIN_MODES` 已補六章標籤；`scripts/test-storage.mjs` 對應測試已更新（school 章改斷言 `gained: true`、`coinsTotal = 2`）。
