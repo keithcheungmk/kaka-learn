@@ -32,3 +32,48 @@ with sync_playwright() as p:
         print(f'{width}x{height}: pending pet resume, reveal, door and reward isolation passed',flush=True)
         page.close()
     browser.close()
+
+CHAPTERS = ['estate', 'factory', 'office', 'school', 'restaurant']
+CHARS = ['一','二','三','十','人','大','小','口','日','月']
+EVENTS = [{'after': 2, 'kind': 'pet', 'pet': 'cat'}, {'after': 3, 'kind': 'door'}, {'after': 4, 'kind': 'pet', 'pet': 'dog'}]
+
+with sync_playwright() as p:
+    browser = p.chromium.launch(headless=True, args=['--mute-audio'])
+    for i, chapter in enumerate(CHAPTERS):
+        page = browser.new_page(viewport={'width': 1210, 'height': 834}, reduced_motion='no-preference')
+        page.goto(BASE + '/fire-rescue.html')
+        page.locator('#profile-kaka').click()
+        page.evaluate('''({chars}) => KakaStorage.updateState({muted:true,fireRescueProgress:{selected:chars,priority:[],rounds:{}}})''', {'chars': CHARS})
+        page.reload()
+        page.locator('.chapter-card').nth(i).click()
+        round_data = page.evaluate('(id) => KakaStorage.loadState().fireRescueProgress.rounds[id]', chapter)
+        assert round_data['missionVersion'] == 2
+        assert len([e for e in round_data['events'] if e['kind'] == 'pet']) == 2
+        assert len([e for e in round_data['events'] if e['kind'] == 'door']) == 1
+        assert len({e['after'] for e in round_data['events']}) == 3
+        seeded = {'id':'resume-test','chars':CHARS,'index':2,'missionVersion':2,'events':EVENTS,'pendingEvent':EVENTS[0]}
+        page.evaluate('''({id, round}) => {const p=KakaStorage.loadState().fireRescueProgress;p.rounds[id]=round;KakaStorage.updateState({fireRescueProgress:p})}''', {'id':chapter, 'round':seeded})
+        page.reload()
+        page.locator('.chapter-card').nth(i).click()
+        page.locator('#round-continue').click()
+        page.locator('img[alt="卡卡帶小貓去安全地方"]').wait_for(timeout=8000)
+        assert page.locator('img[alt="卡卡帶小貓去安全地方"]').evaluate('(e) => getComputedStyle(e).animationDuration') == '2.4s'
+        if chapter != 'estate':
+            assert f'chapter-{chapter}.webp' in page.locator('#scene').evaluate('(e) => e.style.backgroundImage')
+        page.wait_for_timeout(1800)
+        if chapter == 'office' and os.environ.get('KAKA_TEST_SCREENSHOT'):
+            page.screenshot(path=os.environ['KAKA_TEST_SCREENSHOT'])
+        assert page.locator('img[alt="卡卡帶小貓去安全地方"]').is_visible()
+        assert page.evaluate('(id) => KakaStorage.loadState().fireRescueProgress.rounds[id].pendingEvent.pet', chapter) == 'cat'
+        page.wait_for_function('(id) => KakaStorage.loadState().fireRescueProgress.rounds[id].pendingEvent === null', arg=chapter, timeout=6000)
+        seeded.update(index=3, pendingEvent=EVENTS[1])
+        page.evaluate('''({id, round}) => {const p=KakaStorage.loadState().fireRescueProgress;p.rounds[id]=round;KakaStorage.updateState({fireRescueProgress:p})}''', {'id':chapter, 'round':seeded})
+        page.reload()
+        page.locator('.chapter-card').nth(i).click()
+        page.locator('#round-continue').click()
+        page.get_by_role('button', name='一齊打開障礙門').click()
+        page.wait_for_function('(id) => KakaStorage.loadState().fireRescueProgress.rounds[id].pendingEvent === null', arg=chapter, timeout=6000)
+        assert page.evaluate('KakaStorage.loadState().coinsTotal') == 0
+        print(f'{chapter}: new round, resumed pet and door, longer carry passed', flush=True)
+        page.close()
+    browser.close()
