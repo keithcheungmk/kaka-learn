@@ -51,6 +51,7 @@ with sync_playwright() as playwright:
         page.reload()
         assert page.locator('#pool-summary').inner_text().endswith('重點 1 個')
         page.locator('.chapter-card').first.click()
+        page.locator('#round-continue').click()
         assert page.locator('#count').inner_text() == '1'
         assert not errors, errors
         print(f'fire rescue {width}x{height}: actual stroke, board fit, priority and resume passed', flush=True)
