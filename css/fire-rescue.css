@@ -30,3 +30,5 @@
 .rescued-pet{position:absolute;left:50%;bottom:19%;width:min(22vw,210px);max-height:29vh;object-fit:contain;transform:translateX(-50%);filter:drop-shadow(0 6px 8px #142e3988);animation:arrive-people .5s ease-out}
 @media(max-width:700px){.rescued-pet{width:min(38vw,180px);bottom:25%;max-height:24vh}}
 @media(prefers-reduced-motion:reduce){.rescued-pet{animation:none}}
+
+@media(max-width:700px){.scene.team-scene{background-size:contain;background-position:center 28%;background-color:#173441}}

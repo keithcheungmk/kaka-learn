@@ -9,7 +9,7 @@ with sync_playwright() as p:
         page = browser.new_page(viewport={'width':width,'height':height}, reduced_motion='reduce')
         page.goto(BASE + '/fire-rescue.html')
         page.locator('#profile-kaka').click()
-        page.evaluate('''() => KakaStorage.updateState({muted:true,fireRescueProgress:{selected:['一','二','三','十','人','大','小','口','日','月'],priority:[],rounds:{estate:{id:'test-pets',chars:['一','二','三','十','人','大','小','口','日','月'],index:1,missionVersion:2,events:[{after:2,kind:'pet',pet:'cat'},{after:3,kind:'door'},{after:4,kind:'pet',pet:'dog'}],pendingEvent:null}}}})''')
+        page.evaluate('''() => KakaStorage.updateState({muted:true,fireRescueProgress:{selected:['一','二','三','十','人','大','小','口','日','月'],priority:[],rounds:{estate:{id:'test-pets',chars:['一','二','三','十','人','大','小','口','日','月'],index:1,missionVersion:2,events:[{after:2,kind:'pet',pet:'cat',rescuer:'kaka'},{after:3,kind:'door'},{after:4,kind:'pet',pet:'dog'}],pendingEvent:null}}}})''')
         page.reload(); page.locator('.chapter-card').first.click(); page.locator('#round-continue').click()
         page.evaluate('''() => {HanziWriter.create=(_,c)=>({cancelQuiz(){},animateCharacter({onComplete}){onComplete()},quiz(o){window.quizCallbacks=o}})}''')
         page.locator('.route-fire').wait_for(); page.locator('.route-fire').click(); page.wait_for_function('window.quizCallbacks'); page.evaluate('quizCallbacks.onComplete()')
@@ -51,22 +51,27 @@ with sync_playwright() as p:
         assert len([e for e in round_data['events'] if e['kind'] == 'pet']) == 2
         assert len([e for e in round_data['events'] if e['kind'] == 'door']) == 1
         assert len({e['after'] for e in round_data['events']}) == 3
-        seeded = {'id':'resume-test','chars':CHARS,'index':2,'missionVersion':2,'events':EVENTS,'pendingEvent':EVENTS[0]}
+        events = [dict(e) for e in EVENTS]
+        events[0]['rescuer'] = 'heihei' if i % 2 else 'kaka'
+        hero = '禧禧' if i % 2 else '卡卡'
+        seeded = {'id':'resume-test','chars':CHARS,'index':2,'missionVersion':2,'events':events,'pendingEvent':events[0]}
         page.evaluate('''({id, round}) => {const p=KakaStorage.loadState().fireRescueProgress;p.rounds[id]=round;KakaStorage.updateState({fireRescueProgress:p})}''', {'id':chapter, 'round':seeded})
         page.reload()
         page.locator('.chapter-card').nth(i).click()
         page.locator('#round-continue').click()
-        page.locator('img[alt="卡卡帶小貓去安全地方"]').wait_for(timeout=8000)
-        assert page.locator('img[alt="卡卡帶小貓去安全地方"]').evaluate('(e) => getComputedStyle(e).animationDuration') == '2.4s'
+        carried = page.locator(f'img[alt="{hero}帶小貓去安全地方"]')
+        carried.wait_for(timeout=8000)
+        page.wait_for_function('(name) => [...document.images].some(i => i.alt === name && i.naturalWidth > 0)', arg=f'{hero}帶小貓去安全地方', timeout=7000)
+        assert carried.evaluate('(e) => getComputedStyle(e).animationDuration') == '2.4s'
         if chapter != 'estate':
             assert f'chapter-{chapter}.webp' in page.locator('#scene').evaluate('(e) => e.style.backgroundImage')
         page.wait_for_timeout(1800)
         if chapter == 'office' and os.environ.get('KAKA_TEST_SCREENSHOT'):
             page.screenshot(path=os.environ['KAKA_TEST_SCREENSHOT'])
-        assert page.locator('img[alt="卡卡帶小貓去安全地方"]').is_visible()
+        assert carried.is_visible()
         assert page.evaluate('(id) => KakaStorage.loadState().fireRescueProgress.rounds[id].pendingEvent.pet', chapter) == 'cat'
         page.wait_for_function('(id) => KakaStorage.loadState().fireRescueProgress.rounds[id].pendingEvent === null', arg=chapter, timeout=6000)
-        seeded.update(index=3, pendingEvent=EVENTS[1])
+        seeded.update(index=3, pendingEvent=events[1])
         page.evaluate('''({id, round}) => {const p=KakaStorage.loadState().fireRescueProgress;p.rounds[id]=round;KakaStorage.updateState({fireRescueProgress:p})}''', {'id':chapter, 'round':seeded})
         page.reload()
         page.locator('.chapter-card').nth(i).click()

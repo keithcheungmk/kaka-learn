@@ -18,12 +18,13 @@ const ids = ['world','scene','fires','location','chapter-name','chapter-grid','c
 const memory = new Map();
 const localStorage = { getItem: key => memory.get(key) ?? null, setItem: (key, value) => memory.set(key, String(value)), removeItem: key => memory.delete(key) };
 let timers = [], quiz, written = [];
-function boot() {
+function boot(random = Math.random) {
+  const math = Object.create(Math); math.random = random;
   const els = Object.fromEntries(ids.map(id => [id, new Element()]));
   els['write-overlay'].hidden = true;
   const context = { window: { addEventListener() {} }, document: { getElementById: id => els[id], createElement: () => new Element() }, localStorage,
     HanziWriter: { create: (_, char) => { written.push(char); return { cancelQuiz() {}, animateCharacter({ onComplete }) { onComplete(); }, quiz(callbacks) { quiz = callbacks; } }; } },
-    requestAnimationFrame: fn => fn(), setTimeout: fn => timers.push(fn), clearTimeout() {}, confirm: () => true, console, Date, Math, JSON };
+    requestAnimationFrame: fn => fn(), setTimeout: fn => timers.push(fn), clearTimeout() {}, confirm: () => true, console, Date, Math: math, JSON };
   vm.createContext(context);
   for (const file of ['js/storage.js', 'data/hanzi-write-chars.js', 'data/hanzi-family-names.js', 'js/fire-rescue.js']) vm.runInContext(fs.readFileSync(file, 'utf8'), context);
   return { els, storage: context.window.KakaStorage };
@@ -33,7 +34,10 @@ let { els, storage } = boot();
 for (const pet of ['cat','dog','parrot','hamster']) {
   assert.ok(fs.existsSync(`assets/fire-rescue/pet-${pet}.webp`));
   assert.ok(fs.existsSync(`assets/fire-rescue/kaka-carry-${pet}.webp`));
+  assert.ok(fs.existsSync(`assets/fire-rescue/heihei-carry-${pet}.webp`));
 }
+assert.ok(fs.existsSync('assets/fire-rescue/heihei-firefighter.webp'));
+assert.ok(fs.existsSync('assets/fire-rescue/kaka-heihei-rescue-team.webp'));
 assert.equal(els['profile-overlay'].hidden, false);
 els['profile-kaka'].onclick();
 assert.equal(els['chapter-grid'].children.length, 5);
@@ -83,7 +87,7 @@ assert.equal(els['round-choice'].hidden, false, 'in-progress round offers a choi
 els['round-cancel'].onclick();
 assert.equal(JSON.stringify(storage.loadState().fireRescueProgress), savedBeforePractice, 'cancel keeps old round');
 const original = Array.from(round.chars);
-const fixedPlan = [{after:2,kind:'pet',pet:'cat'},{after:4,kind:'door'},{after:8,kind:'pet',pet:'dog'}];
+const fixedPlan = [{after:2,kind:'pet',pet:'cat',rescuer:'heihei'},{after:4,kind:'door'},{after:8,kind:'pet',pet:'dog',rescuer:'kaka'}];
 const beforeReload=storage.loadState().fireRescueProgress;
 storage.updateState({fireRescueProgress:{...beforeReload,rounds:{...beforeReload.rounds,estate:{...beforeReload.rounds.estate,events:fixedPlan}}}});
 round.events=fixedPlan;
@@ -107,6 +111,7 @@ for (let i = 1; i < 10; i++) {
       els.chapters.onclick(); timers=[]; ({ els, storage } = boot());
       els['chapter-grid'].children[0].click(); els['round-continue'].onclick();
       assert.equal(storage.loadState().fireRescueProgress.rounds.estate.pendingEvent.pet, 'cat', 'reload keeps pending pet and its identity');
+      assert.equal(storage.loadState().fireRescueProgress.rounds.estate.pendingEvent.rescuer, 'heihei', 'reload keeps the selected rescuer');
       assert.deepEqual(JSON.parse(JSON.stringify(storage.loadState().fireRescueProgress.rounds.estate.events)), fixedPlan, 'reload keeps the event plan');
     } else tick();
     if (event.kind === 'door') { assert.match(els.fires.children[0].attrs['aria-label'], /打開障礙門/); els.fires.children[0].click(); tick(); }
@@ -129,4 +134,14 @@ assert.equal(storage.loadState().fireRescueProgress, null);
 assert.equal(storage.loadState().coinsTotal, 0);
 storage.setActiveProfile('kaka');
 assert.equal(storage.loadState().coinsTotal, 1);
+
+for (const [randomValue, expected] of [[0.49, 'kaka'], [0.5, 'heihei']]) {
+  const progress = storage.loadState().fireRescueProgress;
+  const plan = [{after:2,kind:'pet',pet:'cat'},{after:4,kind:'door'},{after:8,kind:'pet',pet:'dog'}];
+  storage.updateState({fireRescueProgress:{...progress,rounds:{...progress.rounds,estate:{id:'random-rescuer',chars:original,index:1,missionVersion:2,events:plan,pendingEvent:null}}}});
+  timers=[]; ({els,storage}=boot(() => randomValue));
+  els['chapter-grid'].children[0].click(); els['round-continue'].onclick(); tick();
+  els.fires.children[0].click(); quiz.onComplete();
+  assert.equal(storage.loadState().fireRescueProgress.rounds.estate.pendingEvent.rescuer, expected, 'rescuer selected at the 50% boundary and saved with progress');
+}
 console.log('fire-rescue: profile selection, word pool, priority, ten unique characters, resume, corner, atomic reward, replay and isolation passed');
