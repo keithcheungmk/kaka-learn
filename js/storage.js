@@ -459,7 +459,7 @@ function earnCoinForMode(mode, label) {
 
 // Complete the round and award its daily coin in the same profile write.
 function completeFireRescueRound(chapterId, roundId, nextIndex) {
-  const finalIndices = { estate: 11, factory: 10, office: 10, school: 10, restaurant: 10 };
+  const finalIndices = { estate: 11, factory: 10, office: 10, school: 10, restaurant: 10, farm: 12 };
   if (!hasActiveProfile() || finalIndices[chapterId] !== nextIndex) return { ok: false };
   const state = loadState();
   const progress = state.fireRescueProgress;
