@@ -17,6 +17,8 @@
     {id:'restaurant',name:'餐廳',subtitle:'走進餐廳，救出食客',image:'assets/fire-rescue/chapter-restaurant.webp'}
   ];
   const storage=window.KakaStorage, speech=window.KakaSpeech||{};
+  const pets={cat:'小貓',dog:'小狗',parrot:'鸚鵡',hamster:'倉鼠'};
+  function validEvents(events){return Array.isArray(events)&&events.length===3&&events.every(e=>e&&typeof e==='object')&&new Set(events.map(e=>e.after)).size===3&&events.every(e=>Number.isInteger(e.after)&&e.after>=1&&e.after<=9&&(e.kind==='door'||e.kind==='pet'&&Object.prototype.hasOwnProperty.call(pets,e.pet)))&&events.filter(e=>e.kind==='door').length===1&&events.filter(e=>e.kind==='pet').length===2&&new Set(events.filter(e=>e.kind==='pet').map(e=>e.pet)).size===2}
   let settings={selected:defaultChars,priority:[]},rounds={},chapter=chapters[0],index=0,phase='intro',writer=null,epoch=0,writerToken=0,resizeTimer,draftSelected,draftPriority,draftPractice,poolMode='pool',profileId=null,rewardResult=null,practice=null,pendingChapter=null;
   function loadProfile(){
     settings={selected:defaultChars,priority:[]};rounds={};
@@ -24,12 +26,12 @@
     const selected=Array.isArray(saved?.selected)?[...new Set(saved.selected.filter(c=>allChars.includes(c)))]:[];
     if(selected.length>=10)settings.selected=selected;
     if(Array.isArray(saved?.priority))settings.priority=[...new Set(saved.priority.filter(c=>settings.selected.includes(c)))];
-    if(saved?.rounds&&typeof saved.rounds==='object')for(const c of chapters){const r=saved.rounds[c.id];const max=c.id==='estate'?11:10;if(r&&typeof r.id==='string'&&r.id&&Array.isArray(r.chars)&&r.chars.length===10&&new Set(r.chars).size===10&&r.chars.every(ch=>allChars.includes(ch))&&Number.isInteger(r.index)&&r.index>=0&&r.index<=max)rounds[c.id]={id:r.id,chars:r.chars,index:r.index,missionVersion:r.missionVersion===1?1:0}}
+    if(saved?.rounds&&typeof saved.rounds==='object')for(const c of chapters){const r=saved.rounds[c.id];const max=c.id==='estate'?11:10;if(r&&typeof r.id==='string'&&r.id&&Array.isArray(r.chars)&&r.chars.length===10&&new Set(r.chars).size===10&&r.chars.every(ch=>allChars.includes(ch))&&Number.isInteger(r.index)&&r.index>=0&&r.index<=max){const v2=c.id==='estate'&&r.missionVersion===2&&validEvents(r.events);const pending=v2&&r.pendingEvent&&r.events.find(e=>e.after===r.pendingEvent.after&&e.kind===r.pendingEvent.kind&&e.pet===r.pendingEvent.pet);rounds[c.id]={id:r.id,chars:r.chars,index:r.index,missionVersion:v2?2:r.missionVersion===1?1:0,...(v2?{events:r.events,pendingEvent:pending||null}:{})}}}
   }
   function isCurrentProfile(){return profileId&&storage.getActiveProfileId()===profileId}
   function persist(){if(!isCurrentProfile())return false;storage.updateState({fireRescueProgress:{selected:settings.selected,priority:settings.priority,rounds}});return true}
   function shuffle(items){const out=[...items];for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]]}return out}
-  function newRound(c){const preferred=shuffle(settings.priority.filter(ch=>settings.selected.includes(ch))).slice(0,5);const others=shuffle(settings.selected.filter(ch=>!preferred.includes(ch))).slice(0,10-preferred.length);let chars=shuffle([...preferred,...others]);const previous=rounds[c.id]?.chars;if(previous&&chars.every(ch=>previous.includes(ch))){const alternatives=settings.selected.filter(ch=>!chars.includes(ch));const replaceAt=chars.findIndex(ch=>!preferred.includes(ch));if(alternatives.length&&replaceAt>=0)chars[replaceAt]=shuffle(alternatives)[0];else if(chars.every((ch,i)=>ch===previous[i]))chars=[...chars.slice(1),chars[0]]}rounds[c.id]={id:`${Date.now()}-${Math.random().toString(36).slice(2)}`,chars,index:0,missionVersion:1};persist()}
+  function newRound(c){const preferred=shuffle(settings.priority.filter(ch=>settings.selected.includes(ch))).slice(0,5);const others=shuffle(settings.selected.filter(ch=>!preferred.includes(ch))).slice(0,10-preferred.length);let chars=shuffle([...preferred,...others]);const previous=rounds[c.id]?.chars;if(previous&&chars.every(ch=>previous.includes(ch))){const alternatives=settings.selected.filter(ch=>!chars.includes(ch));const replaceAt=chars.findIndex(ch=>!preferred.includes(ch));if(alternatives.length&&replaceAt>=0)chars[replaceAt]=shuffle(alternatives)[0];else if(chars.every((ch,i)=>ch===previous[i]))chars=[...chars.slice(1),chars[0]]}const positions=shuffle([2,3,4,5,6,7,8,9]).slice(0,3),animals=shuffle(Object.keys(pets)).slice(0,2);rounds[c.id]={id:`${Date.now()}-${Math.random().toString(36).slice(2)}`,chars,index:0,missionVersion:c.id==='estate'?2:1,...(c.id==='estate'?{events:[{after:positions[0],kind:'pet',pet:animals[0]},{after:positions[1],kind:'pet',pet:animals[1]},{after:positions[2],kind:'door'}],pendingEvent:null}:{})};persist()}
   function route(){const chars=rounds[chapter.id]?.chars||defaultChars.slice(0,10);if(chapter.id==='estate'){const first=chars.slice(0,5).map((char,i)=>({type:'fire',char,objective:rounds[chapter.id]?.missionVersion===1&&i===2?'cat':'fire',scene:'first',place:i?'第一段走廊':'走廊入口'}));const second=chars.slice(5).map((char,i)=>({type:'fire',char,objective:rounds[chapter.id]?.missionVersion===1&&i===2?'door':'fire',scene:'second',place:i===4?'居民門前':'轉角後的走廊'}));return [...first,{type:'turn',scene:'corner',place:'走廊轉角'},...second,{type:'finish',scene:'second',place:'居民門前'}]}return [...chars.map((char,i)=>({type:'fire',char,scene:'chapter',place:i===0?'場景入口':i===9?'安全出口附近':'救援途中'})),{type:'finish',scene:'chapter',place:'安全出口'}]}
   function save(){rounds[chapter.id].index=index;persist()}
   function say(text){speech.unlockSpeech?.();speech.speakTerm?.(text,{muted:!!storage.loadState()?.muted,rate:.92,pitch:1.08,lang:'zh-HK'})}
@@ -54,11 +56,14 @@
     if(practice){cancelWriter();practice.index++;if(practice.index>=practice.chars.length){practice=null;$('write-overlay').hidden=true;showChapters();$('practice-done').hidden=false}else{showPracticeChar()}return}
     phase='spraying';cancelWriter();$('write-overlay').hidden=true;
     const objective=route()[index].objective||'fire',next=index+1;
+    const round=rounds[chapter.id], completed=route().slice(0,index+1).filter(step=>step.type==='fire').length;
+    if(round.missionVersion===2)round.pendingEvent=round.events.find(event=>event.after===completed)||null;
     if(route()[next].type==='finish'){
       rewardResult=storage.completeFireRescueRound(chapter.id,rounds[chapter.id].id,next);
       if(!rewardResult.ok){$('scene-message').textContent='暫時未能儲存進度，請返回章節再試。';return}
       rounds[chapter.id].index=next;index=next;
     }else{index=next;save()}
+    updateHud();
     if(objective!=='fire'){
       const prop=$('fires').children[0];prop.setAttribute('aria-disabled','true');prop.classList.add(objective==='cat'?'cat-rescued':'door-opened');
       const token=++epoch;
@@ -73,7 +78,25 @@
     const rect=$('nozzle').getBoundingClientRect(),world=$('world').getBoundingClientRect(),fire=$('fires').children[0].getBoundingClientRect(),originX=(rect.left+rect.width*.16-world.left)/world.width*1000,originY=(rect.top+rect.height*.18-world.top)/world.height*600,targetX=(fire.left+fire.width*.5-world.left)/world.width*1000,targetY=(fire.top+fire.height*.65-world.top)/world.height*600;
     for(const id of ['stream','stream-shadow']){$(id).setAttribute('x1',String(originX));$(id).setAttribute('y1',String(originY));$(id).setAttribute('x2',String(targetX));$(id).setAttribute('y2',String(targetY))}
     $('spray').setAttribute('cx',String(targetX));$('spray').setAttribute('cy',String(targetY));$('water').classList.add('shooting');$('scene-message').textContent='射水！';say('好嘢！撲熄咗一團火！');
-    const token=++epoch;setTimeout(()=>{if(token!==epoch||!isCurrentProfile())return;$('water').classList.remove('shooting');walk()},1200)
+    const token=++epoch;setTimeout(()=>{if(token!==epoch||!isCurrentProfile())return;$('water').classList.remove('shooting');if(round.pendingEvent)showPendingEvent();else walk()},1200)
+  }
+  function showPendingEvent(){
+    const round=rounds[chapter.id],event=round?.pendingEvent;if(!event)return walk();
+    const token=++epoch,roundId=round.id;phase='rescue';$('water').classList.remove('shooting');$('fires').replaceChildren();$('route-action').hidden=true;
+    const active=()=>token===epoch&&isCurrentProfile()&&rounds[chapter.id]?.id===roundId;
+    const finish=()=>{if(!active())return;round.pendingEvent=null;persist();walk()};
+    if(event.kind==='door'){
+      $('tip-text').textContent='前面道門擋住咗，一齊打開佢！';say('前面道門擋住咗，我哋一齊打開佢，繼續去救援啦！');
+      const button=document.createElement('button');button.type='button';button.className='fire route-fire';button.setAttribute('aria-label','一齊打開障礙門');
+      const door=document.createElement('span');door.className='rescue-object door';door.setAttribute('aria-hidden','true');door.textContent='🚪';button.append(door);$('fires').append(button);
+      button.addEventListener('click',()=>{if(!active()||phase!=='rescue')return;phase='opening';button.setAttribute('aria-disabled','true');button.classList.add('door-opened');const tool=document.createElement('span');tool.className='rescue-tool';tool.setAttribute('aria-hidden','true');tool.textContent='🪓';button.append(tool);const hero=document.createElement('img');hero.src='assets/fire-rescue/kaka-firefighter.webp';hero.alt='卡卡幫手打開門';hero.className='rescue-hero approaching door-helper';$('fires').append(hero);$('scene-message').textContent='道門打開咗！';say('路開咗，我哋繼續前進！');setTimeout(finish,2200)});return;
+    }
+    const name=pets[event.pet];$('tip-text').textContent=`火熄咗，發現${name}！`;say(`火熄咗，發現${name}！`);
+    const animal=document.createElement('img');animal.alt=name;animal.className='rescued-pet';let started=false;
+    const begin=()=>{if(started||!active())return;started=true;setTimeout(()=>{if(!active())return;const hero=document.createElement('img');hero.src='assets/fire-rescue/kaka-firefighter.webp';hero.alt=`卡卡走近${name}`;hero.className='rescue-hero approaching';$('fires').append(hero);$('scene-message').textContent=`卡卡走近${name}！`;
+      setTimeout(()=>{if(!active())return;animal.hidden=true;hero.src=`assets/fire-rescue/kaka-carry-${event.pet}.webp`;hero.alt=`卡卡帶${name}去安全地方`;hero.className='rescue-hero carrying';$('scene-message').textContent=`${name}安全啦！`;say(`${name}安全啦！`);setTimeout(finish,1300)},900)
+    },900)};
+    animal.onload=begin;animal.onerror=begin;animal.src=`assets/fire-rescue/pet-${event.pet}.webp`;$('fires').append(animal);if(animal.complete)begin();else setTimeout(begin,2000);
   }
   function clearScene(){epoch++;practice=null;cancelWriter();speech.cancelAllSpeech?.();$('water').classList.remove('shooting');$('nozzle').classList.remove('is-walking');$('write-overlay').hidden=true;$('win').hidden=true;$('residents').hidden=true;$('route-action').hidden=true;$('fires').replaceChildren();$('scene-message').textContent=''}
   function showChapters(){clearScene();phase='intro';$('intro').hidden=false;$('pool-summary').textContent=`字庫 ${settings.selected.length} 個字 · 重點 ${settings.priority.length} 個`;const grid=$('chapter-grid');grid.replaceChildren(...chapters.map(c=>{const b=document.createElement('button');b.type='button';b.className='chapter-card';b.setAttribute('aria-label',`${c.name}，${c.subtitle}`);const img=document.createElement('img');img.src=c.image;img.alt='';const label=document.createElement('span');label.textContent=c.name;const small=document.createElement('small');const r=rounds[c.id],finish=c.id==='estate'?11:10;small.textContent=r?.index===finish?'已完成，開始新一輪':(r?.index>0?'繼續救援':c.subtitle);label.append(small);b.append(img,label);b.addEventListener('click',()=>chooseChapter(c));return b}))}
@@ -81,7 +104,7 @@
   $('round-continue').onclick=()=>{const c=pendingChapter;pendingChapter=null;$('round-choice').hidden=true;if(c)startChapter(c)};
   $('round-new').onclick=()=>{const c=pendingChapter;pendingChapter=null;$('round-choice').hidden=true;if(c&&isCurrentProfile()){newRound(c);startChapter(c)}};
   $('round-cancel').onclick=()=>{pendingChapter=null;$('round-choice').hidden=true};
-  function startChapter(c){if(!isCurrentProfile())return;clearScene();speech.warmAudio?.();rewardResult=null;chapter=c;const finish=c.id==='estate'?11:10;if(!rounds[c.id]||rounds[c.id].index===finish)newRound(c);index=rounds[c.id].index;$('intro').hidden=true;updateHud();if(route()[index].type==='turn'){setScene(route()[index].scene);showCurrent()}else walk()}
+  function startChapter(c){if(!isCurrentProfile())return;clearScene();speech.warmAudio?.();rewardResult=null;chapter=c;const finish=c.id==='estate'?11:10;if(!rounds[c.id]||rounds[c.id].index===finish)newRound(c);index=rounds[c.id].index;$('intro').hidden=true;updateHud();if(rounds[c.id].pendingEvent){setScene(index<=5?'first':'second');showPendingEvent()}else if(route()[index].type==='turn'){setScene(route()[index].scene);showCurrent()}else walk()}
   function renderPool(){
     $('pool-head-note').textContent=poolMode==='practice'?'揀想練嘅字，然後即刻開始。':'每輪從已揀嘅字中抽 10 個，最少要揀 10 個。';$('pool-note').textContent=poolMode==='practice'?'短練習不會改變已選字庫、救援進度或獎勵。':'新設定會用喺下一輪；玩緊嘅一輪不會改變。';$('pool-default').hidden=poolMode==='practice';
     $('mode-pool').setAttribute('aria-pressed',String(poolMode==='pool'));$('mode-priority').setAttribute('aria-pressed',String(poolMode==='priority'));$('mode-practice').setAttribute('aria-pressed',String(poolMode==='practice'));$('pool-practice').hidden=poolMode!=='practice';$('pool-save').hidden=poolMode==='practice';$('pool-practice').disabled=!draftPractice.size;
