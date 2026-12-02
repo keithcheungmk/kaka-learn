@@ -487,10 +487,14 @@ test('救火：跨日保留輪次，完成及每日幣一起保存，重試不�
   assert.equal(S.loadState().coinsTotal, 1);
   assert.equal(S.completeFireRescueRound('estate', 'r1', 11).gained, false);
   assert.equal(S.loadState().coinsTotal, 1);
-  assert.equal(S.todayActivity()[0].kind, 'fire-rescue');
+  assert.equal(S.todayActivity()[0].kind, 'fire-rescue-estate');
+  // 每章獨立一粒每日金幣：school 章係另一粒，唔再 shared already。
   S.updateState({ fireRescueProgress: { selected: chars, priority: [], rounds: { school: { id: 'r2', chars, index: 9 } } } });
-  assert.equal(S.completeFireRescueRound('school', 'r2', 10).already, true);
-  assert.equal(S.loadState().coinsTotal, 1);
+  assert.equal(S.completeFireRescueRound('school', 'r2', 10).gained, true);
+  assert.equal(S.loadState().coinsTotal, 2);
+  // 同一章重試不重複派幣。
+  assert.equal(S.completeFireRescueRound('school', 'r2', 10).gained, false);
+  assert.equal(S.loadState().coinsTotal, 2);
   S.setActiveProfile('heihei');
   assert.equal(S.loadState().fireRescueProgress, null);
   assert.equal(S.loadState().coinsTotal, 0);

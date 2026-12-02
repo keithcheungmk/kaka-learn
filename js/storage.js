@@ -75,6 +75,12 @@ const COIN_MODE_LABELS = {
   'common-sense-comic-park': '面試四格・公園',
   'hanzi-write': '學寫字',
   'fire-rescue': '寫字救火',
+  'fire-rescue-estate': '寫字救火・屋邨',
+  'fire-rescue-factory': '寫字救火・工廠大廈',
+  'fire-rescue-office': '寫字救火・寫字樓',
+  'fire-rescue-school': '寫字救火・學校',
+  'fire-rescue-restaurant': '寫字救火・餐廳',
+  'fire-rescue-farm': '寫字救火・農場',
   'hanzi-write-ch1': '學寫字・第1章',
   'hanzi-write-ch2': '學寫字・第2章',
   'hanzi-write-ch3': '學寫字・第3章',
@@ -110,6 +116,12 @@ const EXTRA_COIN_MODES = [
   'common-sense-comic-park',
   'hanzi-write',
   'fire-rescue',
+  'fire-rescue-estate',
+  'fire-rescue-factory',
+  'fire-rescue-office',
+  'fire-rescue-school',
+  'fire-rescue-restaurant',
+  'fire-rescue-farm',
   'hanzi-write-ch1',
   'hanzi-write-ch2',
   'hanzi-write-ch3',
@@ -468,7 +480,8 @@ function completeFireRescueRound(chapterId, roundId, nextIndex) {
   if (round.index === nextIndex) return { ok: true, gained: false, already: true };
   if (round.index !== nextIndex - 1) return { ok: false };
   state.fireRescueProgress = { ...progress, rounds: { ...progress.rounds, [chapterId]: { ...round, index: nextIndex } } };
-  const mode = 'fire-rescue';
+  // 每章獨立一粒每日金幣（與 listen-find 每章獨立一致）。
+  const mode = `fire-rescue-${chapterId}`;
   const already = Boolean(state.coinsToday[mode]);
   if (!already) {
     const day = todayKey();
