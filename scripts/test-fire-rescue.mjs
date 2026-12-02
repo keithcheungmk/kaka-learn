@@ -36,11 +36,15 @@ for (const pet of ['cat','dog','parrot','hamster']) {
   assert.ok(fs.existsSync(`assets/fire-rescue/kaka-carry-${pet}.webp`));
   assert.ok(fs.existsSync(`assets/fire-rescue/heihei-carry-${pet}.webp`));
 }
+for (const pet of ['calf','lamb','piglet','chick']) {
+  assert.ok(fs.existsSync(`assets/fire-rescue/pet-${pet}.webp`));
+  for (const hero of ['kaka','heihei']) assert.ok(fs.existsSync(`assets/fire-rescue/${hero}-carry-${pet}.webp`));
+}
 assert.ok(fs.existsSync('assets/fire-rescue/heihei-firefighter.webp'));
 assert.ok(fs.existsSync('assets/fire-rescue/kaka-heihei-rescue-team.webp'));
 assert.equal(els['profile-overlay'].hidden, false);
 els['profile-kaka'].onclick();
-assert.equal(els['chapter-grid'].children.length, 5);
+assert.equal(els['chapter-grid'].children.length, 6);
 els['open-pool'].onclick();
 assert.equal(els['pool-list'].children.reduce((n, group) => n + group.children[1].children.length, 0), 88, '85 original characters plus family name');
 for (const char of ['張','峻','浩']) assert.ok(els['pool-list'].children.some(group => group.children[1].children.some(button => button.textContent === char)), `${char} is selectable`);
@@ -144,4 +148,35 @@ for (const [randomValue, expected] of [[0.49, 'kaka'], [0.5, 'heihei']]) {
   els.fires.children[0].click(); quiz.onComplete();
   assert.equal(storage.loadState().fireRescueProgress.rounds.estate.pendingEvent.rescuer, expected, 'rescuer selected at the 50% boundary and saved with progress');
 }
+
+storage.updateState({coinsToday:{},coinsTotal:0});
+timers=[]; ({els,storage}=boot());
+els['chapter-grid'].children[5].click();
+let farm = storage.loadState().fireRescueProgress.rounds.farm;
+assert.equal(farm.events.filter(e => e.kind === 'pet').length, 2);
+assert.ok(farm.events.filter(e => e.kind === 'pet').every(e => ['calf','lamb','piglet','chick'].includes(e.pet)));
+const farmPlan=[{after:2,kind:'pet',pet:'calf',rescuer:'kaka'},{after:5,kind:'door'},{after:8,kind:'pet',pet:'lamb',rescuer:'heihei'}];
+let progress=storage.loadState().fireRescueProgress;
+storage.updateState({fireRescueProgress:{...progress,rounds:{...progress.rounds,farm:{...farm,events:farmPlan}}}});
+timers=[]; ({els,storage}=boot());els['chapter-grid'].children[5].click();els['round-continue'].onclick();tick();
+for(let i=0;i<10;i++){
+  if(i===4||i===7){
+    assert.equal(els['route-action'].hidden,false);
+    assert.match(els.turn.textContent,i===4?/轉左/:/轉右/);
+    els.chapters.onclick();timers=[];({els,storage}=boot());els['chapter-grid'].children[5].click();els['round-continue'].onclick();
+    assert.match(els.turn.textContent,i===4?/轉左/:/轉右/);
+    els.turn.onclick();tick();tick();
+  }
+  els.fires.children[0].click();quiz.onComplete();
+  const event=farmPlan.find(e=>e.after===i+1);
+  if(event){
+    assert.equal(storage.loadState().fireRescueProgress.rounds.farm.pendingEvent.kind,event.kind);
+    tick();
+    if(event.kind==='door'){els.fires.children[0].click();tick()}else{tick();tick();tick()}
+    tick();
+  }else{tick();tick()}
+}
+assert.equal(storage.loadState().fireRescueProgress.rounds.farm.index,12,'farm finishes after ten characters and two turns');
+assert.equal(els.win.hidden,false);
+assert.equal(storage.loadState().coinsTotal,1,'farm awards the daily rescue coin on completion');
 console.log('fire-rescue: profile selection, word pool, priority, ten unique characters, resume, corner, atomic reward, replay and isolation passed');

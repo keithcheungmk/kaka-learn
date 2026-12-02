@@ -17,7 +17,7 @@ with sync_playwright() as playwright:
         page.goto(URL + '/fire-rescue.html', wait_until='load')
         page.locator('#profile-heihei').click()
         page.evaluate('KakaStorage.updateState({muted:true})')
-        assert page.locator('.chapter-card').count() == 5
+        assert page.locator('.chapter-card').count() == 6
         page.locator('#open-pool').click()
         assert page.locator('#pool-save').is_enabled()
         page.locator('#mode-priority').click()

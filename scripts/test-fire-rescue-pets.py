@@ -82,3 +82,32 @@ with sync_playwright() as p:
         print(f'{chapter}: new round, resumed pet and door, longer carry passed', flush=True)
         page.close()
     browser.close()
+
+with sync_playwright() as p:
+    browser = p.chromium.launch(headless=True, args=['--mute-audio'])
+    for width, height in [(1210,834),(834,1210),(430,932)]:
+        page = browser.new_page(viewport={'width':width,'height':height}, reduced_motion='reduce')
+        page.goto(BASE + '/fire-rescue.html')
+        page.locator('#profile-kaka').click()
+        page.evaluate('''() => {let c=['一','二','三','十','人','大','小','口','日','月'],e=[{after:2,kind:'pet',pet:'calf',rescuer:'heihei'},{after:5,kind:'door'},{after:8,kind:'pet',pet:'lamb',rescuer:'kaka'}];KakaStorage.updateState({muted:true,fireRescueProgress:{selected:c,priority:[],rounds:{farm:{id:'farm-browser',chars:c,index:4,missionVersion:2,events:e,pendingEvent:null}}}})}''')
+        page.reload(); page.locator('.chapter-card').nth(5).click(); page.locator('#round-continue').click()
+        assert '轉左' in page.locator('#turn').inner_text()
+        assert 'farm-entry.webp' in page.locator('#scene').evaluate('(e) => e.style.backgroundImage')
+        page.locator('#turn').click(); page.locator('.route-fire').wait_for(timeout=7000)
+        assert 'farm-barn.webp' in page.locator('#scene').evaluate('(e) => e.style.backgroundImage')
+        page.evaluate('''() => {let p=KakaStorage.loadState().fireRescueProgress;p.rounds.farm.index=8;KakaStorage.updateState({fireRescueProgress:p})}''')
+        page.reload(); page.locator('.chapter-card').nth(5).click(); page.locator('#round-continue').click()
+        assert '轉右' in page.locator('#turn').inner_text()
+        page.locator('#turn').click(); page.locator('.route-fire').wait_for(timeout=7000)
+        assert 'farm-pasture.webp' in page.locator('#scene').evaluate('(e) => e.style.backgroundImage')
+        page.evaluate('''() => {let p=KakaStorage.loadState().fireRescueProgress;p.rounds.farm.index=2;p.rounds.farm.pendingEvent=p.rounds.farm.events[0];KakaStorage.updateState({fireRescueProgress:p})}''')
+        page.reload(); page.locator('.chapter-card').nth(5).click(); page.locator('#round-continue').click()
+        page.locator('img[alt="禧禧帶小牛去安全地方"]').wait_for(timeout=8000)
+        page.wait_for_function("[...document.images].some(i => i.alt === '禧禧帶小牛去安全地方' && i.naturalWidth > 0)")
+        if os.environ.get('KAKA_FARM_SCREENSHOT') and width==430:
+            page.screenshot(path=os.environ['KAKA_FARM_SCREENSHOT'])
+        assert page.evaluate("KakaStorage.loadState().fireRescueProgress.rounds.farm.pendingEvent.rescuer") == 'heihei'
+        page.wait_for_function("KakaStorage.loadState().fireRescueProgress.rounds.farm.pendingEvent === null",timeout=7000)
+        print(f'farm {width}x{height}: left and right turns, scene and resumed calf passed',flush=True)
+        page.close()
+    browser.close()
