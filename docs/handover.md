@@ -1,5 +1,7 @@
 # 交接簿 — Cursor Chief ⇄ WorkBuddy 接棒（＋專科 Leads／Grok 顧問）
 
+**2026-12-02 Codex（Keith 指派）— 救火易用性：** 章節卡顯示屋邨救貓／開門；未完成一輪時提供繼續、開始新一輪或返回。選字新增「揀字即刻練」：按選擇次序練字，不覆寫救援存檔、已選字庫或派救火幣。200 字仍在草稿 PR #241 核對，不可以將教育局第一學習階段等同小一，也不可只用筆畫數證明筆順。部署以 GitHub 與 live `version.json` 為準，實體 iPad 觸控與語音未驗證。
+
 **2026-12-01 Codex（Keith 指派）— 寫字救火分階段：** Keith 確認名字是「張峻浩」，先行加入三個字與屋邨救貓、開門任務；一輪仍寫十字，已開始的舊一輪維持原路線，儲存及每日救火幣規則保留。200 字擴充留在草稿 PR #241，尚欠逐字筆順及小一程度核對，不要將筆畫數一致或第一學習階段誤當小一／筆順驗收。原有「花、草、床」筆畫數與教育局參考不同，須比較字形及筆順再決定處理。先行版合併和部署狀態以 GitHub 及 live `version.json` 為準；真機 iPad 觸控、聲音及動畫未驗。
 
 **2026-12-01 Codex（Keith 指派）— 五科接手索引：** 基於 main `24baed6` 及當時 live 版本，已按實際程式和定向測試整理 [中文](subject-handover/chinese.md)、[英文](subject-handover/english.md)、[普通話](subject-handover/mandarin.md)、[數學](subject-handover/math.md) 和 [常識](subject-handover/common-sense.md)。當值 Cursor Chief 或 WorkBuddy 接手時先查最新 main、認領及部署狀態。特別留意普通話 guest 目前只存記憶體，可能與 Keith 希望訪客進度留在設備的方向不一致；英文和數學各有一項舊測試與目前入口／架構不符。紀錄包含未驗證範圍，不代表已逐題或實體 iPad 驗收。

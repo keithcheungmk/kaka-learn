@@ -14,15 +14,15 @@ class Element {
   addEventListener(event, fn) { this[event] = fn; }
   getBoundingClientRect() { return { width: 300, height: 200, left: 0, top: 0 }; }
 }
-const ids = ['world','scene','fires','location','chapter-name','chapter-grid','count','bar','scene-message','route-action','tip-text','nozzle','target','board','status','write-overlay','write-title','water','stream','stream-shadow','spray','win','reward-note','residents','intro','chapters','win-chapters','turn','close','guide','retry','speak','reset','replay','pool-summary','open-pool','pool-overlay','pool-list','mode-pool','mode-priority','pool-instructions','pool-count','pool-error','pool-save','pool-close','pool-all','pool-clear','pool-default','profile-overlay','profile-kaka','profile-heihei'];
+const ids = ['world','scene','fires','location','chapter-name','chapter-grid','count','bar','scene-message','route-action','tip-text','nozzle','target','board','status','write-overlay','write-title','write-context','water','stream','stream-shadow','spray','win','reward-note','residents','intro','chapters','win-chapters','turn','close','guide','retry','speak','reset','replay','pool-summary','pool-head-note','pool-note','open-pool','pool-overlay','pool-list','mode-pool','mode-priority','mode-practice','pool-practice','practice-done','practice-done-close','round-choice','round-continue','round-new','round-cancel','pool-instructions','pool-count','pool-error','pool-save','pool-close','pool-all','pool-clear','pool-default','profile-overlay','profile-kaka','profile-heihei'];
 const memory = new Map();
 const localStorage = { getItem: key => memory.get(key) ?? null, setItem: (key, value) => memory.set(key, String(value)), removeItem: key => memory.delete(key) };
-let timers = [], quiz;
+let timers = [], quiz, written = [];
 function boot() {
   const els = Object.fromEntries(ids.map(id => [id, new Element()]));
   els['write-overlay'].hidden = true;
   const context = { window: { addEventListener() {} }, document: { getElementById: id => els[id], createElement: () => new Element() }, localStorage,
-    HanziWriter: { create: () => ({ cancelQuiz() {}, animateCharacter({ onComplete }) { onComplete(); }, quiz(callbacks) { quiz = callbacks; } }) },
+    HanziWriter: { create: (_, char) => { written.push(char); return { cancelQuiz() {}, animateCharacter({ onComplete }) { onComplete(); }, quiz(callbacks) { quiz = callbacks; } }; } },
     requestAnimationFrame: fn => fn(), setTimeout: fn => timers.push(fn), clearTimeout() {}, confirm: () => true, console, Date, Math, JSON };
   vm.createContext(context);
   for (const file of ['js/storage.js', 'data/hanzi-write-chars.js', 'data/hanzi-family-names.js', 'js/fire-rescue.js']) vm.runInContext(fs.readFileSync(file, 'utf8'), context);
@@ -53,9 +53,28 @@ els.fires.children[0].click(); quiz.onComplete();
 assert.equal(storage.loadState().fireRescueProgress.rounds.estate.index, 1, 'completed stroke is saved before spray animation');
 els.chapters.onclick();
 assert.equal(storage.loadState().fireRescueProgress.rounds.estate.index, 1);
+const savedBeforePractice = JSON.stringify(storage.loadState().fireRescueProgress);
+const coinsBeforePractice = storage.loadState().coinsTotal;
+els['open-pool'].onclick(); els['mode-practice'].onclick();
+for (const char of ['張','峻','浩']) {
+  const button = els['pool-list'].children.flatMap(group => group.children[1].children).find(button => button.textContent === char);
+  button.click();
+}
+written = [];
+els['pool-practice'].onclick();
+for (let i = 0; i < 3; i++) quiz.onComplete();
+assert.deepEqual(written, ['張','峻','浩'], 'practice follows the chosen order');
+assert.equal(JSON.stringify(storage.loadState().fireRescueProgress), savedBeforePractice, 'short practice preserves rescue round');
+assert.equal(storage.loadState().coinsTotal, coinsBeforePractice, 'short practice does not award coins');
+assert.equal(els['practice-done'].hidden, false);
+els['practice-done-close'].onclick();
+els['chapter-grid'].children[0].click();
+assert.equal(els['round-choice'].hidden, false, 'in-progress round offers a choice');
+els['round-cancel'].onclick();
+assert.equal(JSON.stringify(storage.loadState().fireRescueProgress), savedBeforePractice, 'cancel keeps old round');
 const original = Array.from(round.chars);
 timers = []; ({ els, storage } = boot());
-els['chapter-grid'].children[0].click();
+els['chapter-grid'].children[0].click(); els['round-continue'].onclick();
 assert.deepEqual(Array.from(storage.loadState().fireRescueProgress.rounds.estate.chars), original);
 assert.equal(storage.loadState().fireRescueProgress.rounds.estate.index, 1);
 tick();
@@ -63,7 +82,7 @@ for (let i = 1; i < 10; i++) {
   if (i === 5) {
     assert.equal(els['route-action'].hidden, false); els.turn.onclick();
     assert.equal(storage.loadState().fireRescueProgress.rounds.estate.index, 6, 'turn saved before animation');
-    els.chapters.onclick(); timers = []; els['chapter-grid'].children[0].click(); tick();
+    els.chapters.onclick(); timers = []; els['chapter-grid'].children[0].click(); els['round-continue'].onclick(); tick();
   }
   if (i === 2) assert.match(els.fires.children[0].attrs['aria-label'], /救小貓/);
   if (i === 7) assert.match(els.fires.children[0].attrs['aria-label'], /打開門/);

@@ -13,6 +13,7 @@ cases = [
     ([], 'full=false\nhanzi=false\nlisten=false\nbook_dash=false\n'),
     (['data/hanzi-writer/life-word-data.js'], 'full=false\nhanzi=true\nlisten=false\nbook_dash=false\n'),
     (['data/hanzi-write-chars.js'], 'full=false\nhanzi=true\nlisten=false\nbook_dash=false\n'),
+    (['scripts/test-fire-rescue-quick.py'], 'full=false\nhanzi=true\nlisten=false\nbook_dash=false\n'),
     (['js/speech.js'], 'full=true\nhanzi=false\nlisten=false\nbook_dash=false\n'),
     (['.github/workflows/ci.yml'], 'full=true\nhanzi=false\nlisten=false\nbook_dash=false\n'),
     (['scripts/layout-scope.sh'], 'full=true\nhanzi=false\nlisten=false\nbook_dash=false\n'),
