@@ -127,6 +127,7 @@ jobs:
           python3 scripts/test-fire-rescue-browser.py
           python3 scripts/test-fire-rescue-quick.py
           python3 scripts/test-fire-rescue-quick-strokes.py
+          python3 scripts/test-fire-rescue-pets.py
           python3 scripts/test-hanzi-replay.py
           python3 scripts/test-hanzi-family-names.py
 

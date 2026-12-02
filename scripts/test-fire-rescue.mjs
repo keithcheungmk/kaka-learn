@@ -4,7 +4,7 @@ import vm from 'node:vm';
 
 class Element {
   constructor() {
-    this.children = []; this.style = {}; this.hidden = false; this.disabled = false;
+    this.children = []; this.style = {}; this.hidden = false; this.disabled = false; this.complete = true;
     this.textContent = ''; this.attrs = {};
     this.classList = { add() {}, remove() {}, toggle() {} };
   }
@@ -30,6 +30,10 @@ function boot() {
 }
 function tick() { const fn = timers.shift(); assert.ok(fn, 'expected game transition'); fn(); }
 let { els, storage } = boot();
+for (const pet of ['cat','dog','parrot','hamster']) {
+  assert.ok(fs.existsSync(`assets/fire-rescue/pet-${pet}.webp`));
+  assert.ok(fs.existsSync(`assets/fire-rescue/kaka-carry-${pet}.webp`));
+}
 assert.equal(els['profile-overlay'].hidden, false);
 els['profile-kaka'].onclick();
 assert.equal(els['chapter-grid'].children.length, 5);
@@ -48,6 +52,12 @@ let round = storage.loadState().fireRescueProgress.rounds.estate;
 assert.equal(round.chars.length, 10);
 assert.equal(new Set(round.chars).size, 10);
 assert.ok(round.chars.includes('一'));
+assert.equal(round.missionVersion, 2);
+assert.equal(round.events.length, 3);
+assert.equal(round.events.filter(event => event.kind === 'pet').length, 2);
+assert.equal(round.events.filter(event => event.kind === 'door').length, 1);
+assert.equal(new Set(round.events.map(event => event.after)).size, 3);
+assert.equal(new Set(round.events.filter(event => event.kind === 'pet').map(event => event.pet)).size, 2);
 tick();
 els.fires.children[0].click(); quiz.onComplete();
 assert.equal(storage.loadState().fireRescueProgress.rounds.estate.index, 1, 'completed stroke is saved before spray animation');
@@ -73,6 +83,10 @@ assert.equal(els['round-choice'].hidden, false, 'in-progress round offers a choi
 els['round-cancel'].onclick();
 assert.equal(JSON.stringify(storage.loadState().fireRescueProgress), savedBeforePractice, 'cancel keeps old round');
 const original = Array.from(round.chars);
+const fixedPlan = [{after:2,kind:'pet',pet:'cat'},{after:4,kind:'door'},{after:8,kind:'pet',pet:'dog'}];
+const beforeReload=storage.loadState().fireRescueProgress;
+storage.updateState({fireRescueProgress:{...beforeReload,rounds:{...beforeReload.rounds,estate:{...beforeReload.rounds.estate,events:fixedPlan}}}});
+round.events=fixedPlan;
 timers = []; ({ els, storage } = boot());
 els['chapter-grid'].children[0].click(); els['round-continue'].onclick();
 assert.deepEqual(Array.from(storage.loadState().fireRescueProgress.rounds.estate.chars), original);
@@ -84,12 +98,22 @@ for (let i = 1; i < 10; i++) {
     assert.equal(storage.loadState().fireRescueProgress.rounds.estate.index, 6, 'turn saved before animation');
     els.chapters.onclick(); timers = []; els['chapter-grid'].children[0].click(); els['round-continue'].onclick(); tick();
   }
-  if (i === 2) assert.match(els.fires.children[0].attrs['aria-label'], /救小貓/);
-  if (i === 7) assert.match(els.fires.children[0].attrs['aria-label'], /打開門/);
   els.fires.children[0].click(); quiz.onComplete();
-  if (i === 2) { assert.equal(els.fires.children[1].className, 'rescue-hero approaching'); tick(); assert.equal(els.fires.children[1].className, 'rescue-hero carrying'); }
   if (i === 9) { assert.equal(storage.loadState().fireRescueProgress.rounds.estate.index, 11); assert.equal(storage.loadState().coinsTotal, 1, 'coin saved before spray animation'); }
-  tick(); tick();
+  const event = round.events.find(item => item.after === i + 1);
+  if (event) {
+    assert.equal(storage.loadState().fireRescueProgress.rounds.estate.pendingEvent.kind, event.kind, 'pending event is saved with the written character');
+    if (i === 1) {
+      els.chapters.onclick(); timers=[]; ({ els, storage } = boot());
+      els['chapter-grid'].children[0].click(); els['round-continue'].onclick();
+      assert.equal(storage.loadState().fireRescueProgress.rounds.estate.pendingEvent.pet, 'cat', 'reload keeps pending pet and its identity');
+      assert.deepEqual(JSON.parse(JSON.stringify(storage.loadState().fireRescueProgress.rounds.estate.events)), fixedPlan, 'reload keeps the event plan');
+    } else tick();
+    if (event.kind === 'door') { assert.match(els.fires.children[0].attrs['aria-label'], /打開障礙門/); els.fires.children[0].click(); tick(); }
+    else { assert.equal(els.fires.children[0].alt, {cat:'小貓',dog:'小狗',parrot:'鸚鵡',hamster:'倉鼠'}[event.pet]); tick(); tick(); tick(); }
+    assert.equal(storage.loadState().fireRescueProgress.rounds.estate.pendingEvent, null);
+    tick();
+  } else { tick(); tick(); }
 }
 assert.equal(els.count.textContent, 10);
 assert.equal(els.win.hidden, false);
