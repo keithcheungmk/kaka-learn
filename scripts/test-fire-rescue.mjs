@@ -49,7 +49,7 @@ for (const pet of ['calf','lamb','piglet','chick']) {
 }
 assert.ok(fs.existsSync('assets/fire-rescue/heihei-firefighter.webp'));
 assert.ok(fs.existsSync('assets/fire-rescue/kaka-heihei-rescue-team.webp'));
-for (const scene of ['factory-warehouse','factory-workshop']) {
+for (const scene of ['factory-warehouse','factory-workshop','office-meeting','office-pantry','school-library','school-playground','restaurant-kitchen','restaurant-exit']) {
   assert.ok(fs.existsSync(`assets/fire-rescue/${scene}.webp`), `missing scene ${scene}.webp`);
 }
 assert.equal(els['profile-overlay'].hidden, false);
@@ -215,9 +215,12 @@ assert.equal(storage.loadState().fireRescueProgress.rounds.farm.index,12,'farm f
 assert.equal(els.win.hidden,false);
 assert.equal(storage.loadState().coinsTotal,1,'farm awards the daily rescue coin on completion');
 
-// 已上線多區域升級章節（工廠大廈）：3 區＋2 次轉彎（左→右）＋中斷續玩＋獨立派幣
+// 已上線多區域升級章節：3 區＋2 次轉彎＋中斷續玩＋獨立派幣
 const upgradedSpecs = [
-  { idx: 1, id: 'factory', turns: [/轉左/, /轉右/], scenes: ['chapter-factory', 'factory-warehouse', 'factory-workshop'], places: ['工廈貨廊', '貨倉通道', '包裝工場'] }
+  { idx: 1, id: 'factory', turns: [/轉左/, /轉右/], scenes: ['chapter-factory', 'factory-warehouse', 'factory-workshop'], places: ['工廈貨廊', '貨倉通道', '包裝工場'] },
+  { idx: 2, id: 'office', turns: [/轉右/, /轉左/], scenes: ['chapter-office', 'office-meeting', 'office-pantry'], places: ['辦公走廊', '會議室走廊', '茶水間與出口廊'] },
+  { idx: 3, id: 'school', turns: [/轉左/, /轉右/], scenes: ['chapter-school', 'school-library', 'school-playground'], places: ['課室走廊', '圖書活動室', '有蓋操場'] },
+  { idx: 4, id: 'restaurant', turns: [/轉右/, /轉左/], scenes: ['chapter-restaurant', 'restaurant-kitchen', 'restaurant-exit'], places: ['茶餐廳大堂', '廚房通道', '廚房安全後廊'] }
 ];
 storage.updateState({ coinsToday: {}, coinsTotal: 0 });
 for (let s = 0; s < upgradedSpecs.length; s++) {

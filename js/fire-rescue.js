@@ -12,9 +12,9 @@
   const chapters=[
     {id:'estate',name:'屋邨',subtitle:'救小貓・打開門',image:'assets/fire-rescue/corridor-clean.webp'},
     {id:'factory',name:'工廠大廈',subtitle:'工廈貨廊・貨倉・工場',image:'assets/fire-rescue/chapter-factory.webp'},
-    {id:'office',name:'寫字樓',subtitle:'穿過辦公室救援',image:'assets/fire-rescue/chapter-office.webp'},
-    {id:'school',name:'學校',subtitle:'走入校園，幫助大家',image:'assets/fire-rescue/chapter-school.webp'},
-    {id:'restaurant',name:'餐廳',subtitle:'走進餐廳，救出食客',image:'assets/fire-rescue/chapter-restaurant.webp'},
+    {id:'office',name:'寫字樓',subtitle:'辦公走廊・會議室・茶水間',image:'assets/fire-rescue/chapter-office.webp'},
+    {id:'school',name:'學校',subtitle:'課室走廊・圖書角・操場',image:'assets/fire-rescue/chapter-school.webp'},
+    {id:'restaurant',name:'餐廳',subtitle:'茶餐廳・廚房通道・後廊',image:'assets/fire-rescue/chapter-restaurant.webp'},
     {id:'farm',name:'農場',subtitle:'一齊救農場動物',image:'assets/fire-rescue/farm-entry.webp'}
   ];
   const multiZoneRoutes={
@@ -79,8 +79,8 @@
       finish:{scene:'farm-pasture',place:'農場安全出口'}
     }
   };
-  // 已補齊多區域圖的升級章節；補齊 office/school/restaurant 其餘 6 張 WebP 後加入此 Set 即可啟用。
-  const upgradedChapters=new Set(['factory']);
+  // 已補齊多區域圖的升級章節（工廠／寫字樓／學校／餐廳）；屋邨同農場各用自己路線。
+  const upgradedChapters=new Set(['factory','office','school','restaurant']);
   const storage=window.KakaStorage, speech=window.KakaSpeech||{};
   const pets={cat:'小貓',dog:'小狗',parrot:'鸚鵡',hamster:'倉鼠'};
   const farmAnimals={calf:'小牛',lamb:'小羊',piglet:'小豬',chick:'小雞'};
