@@ -488,13 +488,23 @@ test('救火：跨日保留輪次，完成及每日幣一起保存，重試不�
   assert.equal(S.completeFireRescueRound('estate', 'r1', 11).gained, false);
   assert.equal(S.loadState().coinsTotal, 1);
   assert.equal(S.todayActivity()[0].kind, 'fire-rescue-estate');
-  // 每章獨立一粒每日金幣：school 章係另一粒，唔再 shared already。
+  // 每章獨立一粒每日金幣：school 舊輪次（無 routeVersion）喺 index 10 正常領幣。
   S.updateState({ fireRescueProgress: { selected: chars, priority: [], rounds: { school: { id: 'r2', chars, index: 9 } } } });
+  assert.equal(S.completeFireRescueRound('school', 'r2', 12).ok, false);
   assert.equal(S.completeFireRescueRound('school', 'r2', 10).gained, true);
   assert.equal(S.loadState().coinsTotal, 2);
   // 同一章重試不重複派幣。
   assert.equal(S.completeFireRescueRound('school', 'r2', 10).gained, false);
   assert.equal(S.loadState().coinsTotal, 2);
+  // 升級多區域輪次（routeVersion: 2）喺 index 12 完成領幣，拒絕 index 10。
+  S.updateState({ fireRescueProgress: { selected: chars, priority: [], rounds: { factory: { id: 'r3', chars, index: 11, routeVersion: 2 } } } });
+  assert.equal(S.completeFireRescueRound('factory', 'r3', 10).ok, false);
+  assert.equal(S.completeFireRescueRound('factory', 'r3', 12).gained, true);
+  assert.equal(S.loadState().fireRescueProgress.rounds.factory.index, 12);
+  assert.equal(S.loadState().coinsTotal, 3);
+  assert.equal(S.todayActivity()[0].kind, 'fire-rescue-factory');
+  assert.equal(S.completeFireRescueRound('factory', 'r3', 12).gained, false);
+  assert.equal(S.loadState().coinsTotal, 3);
   S.setActiveProfile('heihei');
   assert.equal(S.loadState().fireRescueProgress, null);
   assert.equal(S.loadState().coinsTotal, 0);

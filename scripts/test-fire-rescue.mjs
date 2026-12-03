@@ -49,6 +49,9 @@ for (const pet of ['calf','lamb','piglet','chick']) {
 }
 assert.ok(fs.existsSync('assets/fire-rescue/heihei-firefighter.webp'));
 assert.ok(fs.existsSync('assets/fire-rescue/kaka-heihei-rescue-team.webp'));
+for (const scene of ['factory-warehouse','factory-workshop']) {
+  assert.ok(fs.existsSync(`assets/fire-rescue/${scene}.webp`), `missing scene ${scene}.webp`);
+}
 assert.equal(els['profile-overlay'].hidden, false);
 els['profile-kaka'].onclick();
 assert.equal(els['chapter-grid'].children.length, 6);
@@ -211,4 +214,77 @@ for(let i=0;i<10;i++){
 assert.equal(storage.loadState().fireRescueProgress.rounds.farm.index,12,'farm finishes after ten characters and two turns');
 assert.equal(els.win.hidden,false);
 assert.equal(storage.loadState().coinsTotal,1,'farm awards the daily rescue coin on completion');
-console.log('fire-rescue: profile selection, word pool, priority, ten unique characters, resume, corner, atomic reward, replay and isolation passed');
+
+// 已上線多區域升級章節（工廠大廈）：3 區＋2 次轉彎（左→右）＋中斷續玩＋獨立派幣
+const upgradedSpecs = [
+  { idx: 1, id: 'factory', turns: [/轉左/, /轉右/], scenes: ['chapter-factory', 'factory-warehouse', 'factory-workshop'], places: ['工廈貨廊', '貨倉通道', '包裝工場'] }
+];
+storage.updateState({ coinsToday: {}, coinsTotal: 0 });
+for (let s = 0; s < upgradedSpecs.length; s++) {
+  const spec = upgradedSpecs[s];
+  timers = []; ({ els, storage } = boot());
+  els['chapter-grid'].children[spec.idx].click();
+  const cur = storage.loadState().fireRescueProgress.rounds[spec.id];
+  assert.equal(cur.routeVersion, 2, `${spec.id} new round uses routeVersion 2`);
+  const plan = [{ after: 2, kind: 'pet', pet: 'cat', rescuer: 'kaka' }, { after: 5, kind: 'door' }, { after: 8, kind: 'pet', pet: 'hamster', rescuer: 'heihei' }];
+  const prog = storage.loadState().fireRescueProgress;
+  storage.updateState({ fireRescueProgress: { ...prog, rounds: { ...prog.rounds, [spec.id]: { ...cur, events: plan } } } });
+  timers = []; ({ els, storage } = boot());
+  els['chapter-grid'].children[spec.idx].click(); els['round-continue'].onclick(); tick();
+  const seenScenes = new Set();
+  const seenPlaces = new Set();
+  for (let i = 0; i < 10; i++) {
+    if (i === 4 || i === 7) {
+      assert.equal(els['route-action'].hidden, false, `${spec.id} shows turn button before char ${i + 1}`);
+      const expectedTurn = i === 4 ? spec.turns[0] : spec.turns[1];
+      assert.match(els.turn.textContent, expectedTurn, `${spec.id} turn direction matches`);
+      els.chapters.onclick(); timers = []; ({ els, storage } = boot());
+      els['chapter-grid'].children[spec.idx].click(); els['round-continue'].onclick();
+      assert.match(els.turn.textContent, expectedTurn, `${spec.id} turn persists across reload`);
+      els.turn.onclick(); tick(); tick();
+    }
+    seenScenes.add(els.scene.style.backgroundImage);
+    seenPlaces.add(els.location.textContent);
+    els.fires.children[0].click(); quiz.onComplete();
+    const ev = plan.find(e => e.after === i + 1);
+    if (ev) {
+      tick();
+      if (ev.kind === 'door') { els.fires.children[0].click(); tick(); }
+      else { tick(); tick(); tick(); }
+      tick();
+    } else { tick(); tick(); }
+  }
+  for (const sc of spec.scenes) assert.ok([...seenScenes].some(bg => bg.includes(`${sc}.webp`)), `${spec.id} visited scene ${sc}`);
+  for (const pl of spec.places) assert.ok(seenPlaces.has(pl), `${spec.id} visited place ${pl}`);
+  assert.equal(storage.loadState().fireRescueProgress.rounds[spec.id].index, 12, `${spec.id} finishes at index 12`);
+  assert.equal(els.win.hidden, false);
+  assert.equal(storage.loadState().coinsTotal, s + 1, `${spec.id} awards independent daily coin`);
+}
+
+// 舊存檔向後相容：無 routeVersion 的舊工廠輪次仍可沿 10 步路線正常完成至 index 10 並領幣
+storage.updateState({ coinsToday: {}, coinsTotal: 0 });
+const legacyProg = storage.loadState().fireRescueProgress;
+storage.updateState({
+  fireRescueProgress: {
+    ...legacyProg,
+    rounds: {
+      ...legacyProg.rounds,
+      factory: {
+        id: 'legacy-factory-r1',
+        chars: original,
+        index: 9,
+        missionVersion: 2,
+        events: [{ after: 2, kind: 'pet', pet: 'cat', rescuer: 'kaka' }, { after: 4, kind: 'door' }, { after: 7, kind: 'pet', pet: 'dog', rescuer: 'heihei' }],
+        pendingEvent: null
+      }
+    }
+  }
+});
+timers = []; ({ els, storage } = boot());
+els['chapter-grid'].children[1].click(); els['round-continue'].onclick(); tick();
+assert.equal(els['route-action'].hidden, true, 'legacy factory round has no turn step');
+els.fires.children[0].click(); quiz.onComplete();
+assert.equal(storage.loadState().fireRescueProgress.rounds.factory.index, 10, 'legacy factory round finishes at index 10');
+assert.equal(storage.loadState().coinsTotal, 1, 'legacy factory round awards daily coin');
+
+console.log('fire-rescue: profile selection, word pool, priority, ten unique characters, resume, corner, multi-zone chapters, legacy compat, atomic reward, replay and isolation passed');
