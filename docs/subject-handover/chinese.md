@@ -1,6 +1,6 @@
 # 中文交接
 
-基準：2026-12-03，main `26d4bfa9`，公開 `version.json` 同版。由 Codex 按 Keith 指派檢視（12-01 `24baed6`），下一位為 Cursor Chief 或 WorkBuddy（接棒時）。WorkBuddy 於 12-03 補回 #242–#248 寫字救火條目及獎勵粒度調整。這是範圍抽查，不代表逐頁人耳或實體 iPad 驗收。
+基準：2026-12-03，以 main 最新 commit 及公開 `version.json` 同版為準（12-03 當日多次部署，勿再引用單一舊 SHA `26d4bfa9`）。由 Codex 按 Keith 指派檢視（12-01 `24baed6`），下一位為 Cursor Chief 或 WorkBuddy（接棒時）。WorkBuddy 於 12-03 補回 #242–#248 寫字救火條目、獎勵粒度調整、#241 整合及字組分類重整。這是範圍抽查，不代表逐頁人耳或實體 iPad 驗收。
 
 ## 入口與程式
 
@@ -25,9 +25,10 @@
 - **#246 加入禧禧**：救援事件以一半機會選卡卡／禧禧，連待處理事件一起保存，中斷後以同一角色續玩；禧禧有消防員圖及四寵物救援圖；完成場景展示兄弟合照。
 - **#248 農場章節**：新增三個農場場景、兩次轉彎、四種隨機小農場動物及救援圖；十字路線含轉彎，完成 index 12（其他章 10、屋邨 11）；原子完成檢查識別農場 12 步路線。
 
-未合併／待核：
+12-03 已整合上線／待核：
 
-- **#241「200 字擴充」**：舊 branch 已被 #242–#248 超越，12-03 改為手動整合其獨有部分——115 字擴充字庫（`data/fire-rescue-extra-chars.js`，9 個新字組，合共 200 字）＋按筆畫難度篩選。核對紀錄 `docs/fire-rescue-character-audit.json`、`docs/fire-rescue-character-review.md`。新增 115 字筆畫數已與教育局一致，但**筆順未逐字驗收**；第一學習階段≠小一；「花、草、床」三字筆畫數與教育局差 1 筆（7/8、9/10、7/8），屬既有字、維持不變，留待逐筆核對。
+- **#241「200 字擴充」（已整合，PR 本身不 merge）**：舊 branch 已被 #242–#248 超越，改為手動整合其獨有部分——115 字擴充字庫（`data/fire-rescue-extra-chars.js`）＋按筆畫難度篩選（全部／1–8 畫／9 畫以上），合共 200 字。核對紀錄 `docs/fire-rescue-character-audit.json`、`docs/fire-rescue-character-review.md`。新增 115 字筆畫數已與教育局一致，但**筆順未逐字驗收**（Keith 已接受此風險）；第一學習階段≠小一；「花、草、床」三字筆畫數與教育局差 1 筆（7/8、9/10、7/8），屬既有字、維持不變，留待逐筆核對。
+- **字組分類重整（12-03 WorkBuddy）**：Keith 玩完覺得分類奇怪，批准「改名＋搬字＋分區」、一個字都唔減。原 9 組混雜代詞、地方、顏色同大自然景物，且與原有 10 章語義撞名；重整為 **15 組單一概念**（我的名字／家人稱呼／稱呼代詞／五官同身體／飲食食物／時間詞／相反詞／顏色／動作同常用字／交通同地方／室內物件／動物／大自然／學校生活／數字同量詞）。揀字頁喺原有 10 章後插入「進階字庫」分區標題（`groups` 加 `tier`、`css/fire-rescue.css` 加 `.pool-divider`），並清走失效嘅「我的名字」排序殘留。字集、筆畫資料、`defaultChars`、`allChars`、已存檔選字同救援進度**全部不變**；偏深字（生、故、分、期、舊、藍）全部保留，由家長用難度篩選／重點字控制出題。`scripts/test-fire-rescue.mjs` 已加分區位置、15 組標題、舊怪名移除、篩選時分區仍可見等斷言。
 - **#247 屬英文部分**（Wacky Ricky WR001 音頻逐字劃線），不在本中文索引；見 `subject-handover/english.md`。
 
 獎勵粒度（2026-12-03 調整）：`completeFireRescueRound` 由六章共用一粒每日金幣，改為**每章獨立一粒**（`fire-rescue-estate`／`factory`／`office`／`school`／`restaurant`／`farm`），與 listen-find 每章獨立一致。`COIN_MODE_LABELS`、`EXTRA_COIN_MODES` 已補六章標籤；`scripts/test-storage.mjs` 對應測試已更新（school 章改斷言 `gained: true`、`coinsTotal = 2`）。

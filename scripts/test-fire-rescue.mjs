@@ -53,16 +53,29 @@ assert.equal(els['profile-overlay'].hidden, false);
 els['profile-kaka'].onclick();
 assert.equal(els['chapter-grid'].children.length, 6);
 els['open-pool'].onclick();
-assert.equal(els['pool-list'].children.reduce((n, group) => n + group.children[1].children.length, 0), 200, '85 original plus 115 expanded characters');
-for (const char of ['張','峻','浩']) assert.ok(els['pool-list'].children.some(group => group.children[1].children.some(button => button.textContent === char)), `${char} is selectable`);
+const poolGroups = () => els['pool-list'].children.filter(el => el.className === 'pool-group');
+const groupTitles = () => poolGroups().map(group => group.children[0].textContent);
+const allButtons = () => poolGroups().flatMap(group => group.children[1].children);
+assert.equal(els['pool-list'].children.reduce((n, el) => n + (el.className === 'pool-group' ? el.children[1].children.length : 0), 0), 200, '85 original plus 115 expanded characters');
+for (const char of ['張','峻','浩']) assert.ok(allButtons().some(button => button.textContent === char), `${char} is selectable`);
+// 分區：原有 10 章之後先出現「進階字庫」，兩批標題唔再平鋪混淆
+const divider = els['pool-list'].children.find(el => el.className === 'pool-divider');
+assert.ok(divider, 'advanced section divider exists');
+assert.equal(divider.textContent, '進階字庫');
+assert.equal(els['pool-list'].children.indexOf(divider), 10, 'divider sits after the 10 basic chapters');
+const titles = groupTitles();
+assert.equal(titles.length, 25, '10 basic chapters plus 15 advanced groups');
+for (const title of ['我的名字','家人稱呼','稱呼代詞','五官同身體','飲食食物','相反詞','顏色','動作同常用字','交通同地方','室內物件','動物','大自然']) assert.ok(titles.includes(title), `${title} group exists`);
+for (const title of ['我的家人','身體與飲食','時間與方向','形容與顏色','常用動作','日常物件','自然與動物']) assert.ok(!titles.includes(title), `${title} misleading group removed`);
+assert.equal(titles[10], '我的名字', 'first advanced group is the child name group');
 // 難度篩選：1–8 畫只顯示少筆畫字，9 畫以上只顯示多筆畫字
-const allButtons = () => els['pool-list'].children.flatMap(group => group.children[1].children);
 const strokeCount = char => strokeRef[char];
 const allCount = allButtons().length;
 assert.equal(allCount, 200);
 els['difficulty-easy'].onclick();
 assert.ok(allButtons().every(button => strokeCount(button.textContent) <= 8), 'easy filter shows only <=8 strokes');
 assert.ok(allButtons().length > 0 && allButtons().length < allCount, 'easy filter narrows the list');
+assert.ok(els['pool-list'].children.some(el => el.className === 'pool-divider'), 'divider stays visible when filtered');
 els['difficulty-advanced'].onclick();
 assert.ok(allButtons().every(button => strokeCount(button.textContent) > 8), 'advanced filter shows only >8 strokes');
 els['difficulty-all'].onclick();
@@ -71,7 +84,7 @@ els['pool-clear'].onclick();
 assert.equal(els['pool-save'].disabled, true);
 els['pool-default'].onclick();
 els['mode-priority'].onclick();
-els['pool-list'].children[0].children[1].children[0].click();
+poolGroups()[0].children[1].children[0].click();
 els['pool-save'].onclick();
 assert.deepEqual(Array.from(storage.loadState().fireRescueProgress.priority), ['一']);
 els['chapter-grid'].children[0].click();
@@ -94,7 +107,7 @@ const savedBeforePractice = JSON.stringify(storage.loadState().fireRescueProgres
 const coinsBeforePractice = storage.loadState().coinsTotal;
 els['open-pool'].onclick(); els['mode-practice'].onclick();
 for (const char of ['張','峻','浩']) {
-  const button = els['pool-list'].children.flatMap(group => group.children[1].children).find(button => button.textContent === char);
+  const button = allButtons().find(button => button.textContent === char);
   button.click();
 }
 written = [];
