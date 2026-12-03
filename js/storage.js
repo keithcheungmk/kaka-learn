@@ -471,12 +471,15 @@ function earnCoinForMode(mode, label) {
 
 // Complete the round and award its daily coin in the same profile write.
 function completeFireRescueRound(chapterId, roundId, nextIndex) {
-  const finalIndices = { estate: 11, factory: 10, office: 10, school: 10, restaurant: 10, farm: 12 };
-  if (!hasActiveProfile() || finalIndices[chapterId] !== nextIndex) return { ok: false };
+  const legacyFinalIndices = { estate: 11, factory: 10, office: 10, school: 10, restaurant: 10, farm: 12 };
+  const upgradedChapters = new Set(['factory', 'office', 'school', 'restaurant']);
+  if (!hasActiveProfile() || !Object.prototype.hasOwnProperty.call(legacyFinalIndices, chapterId)) return { ok: false };
   const state = loadState();
   const progress = state.fireRescueProgress;
   const round = progress?.rounds?.[chapterId];
   if (!round || round.id !== roundId || !Array.isArray(round.chars) || round.chars.length !== 10) return { ok: false };
+  const expectedFinal = upgradedChapters.has(chapterId) && round.routeVersion === 2 ? 12 : legacyFinalIndices[chapterId];
+  if (expectedFinal !== nextIndex) return { ok: false };
   if (round.index === nextIndex) return { ok: true, gained: false, already: true };
   if (round.index !== nextIndex - 1) return { ok: false };
   state.fireRescueProgress = { ...progress, rounds: { ...progress.rounds, [chapterId]: { ...round, index: nextIndex } } };
