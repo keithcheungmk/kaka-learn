@@ -1,5 +1,7 @@
 # 交接簿 — Cursor Chief ⇄ WorkBuddy 接棒（＋專科 Leads／Grok 顧問）
 
+**2026-12-03 Anti-Gravity（Keith 指派）— 主頁野餐主圖加入禧禧與四位大人背景：** 按卡卡與 Keith 要求更新主頁插畫 `assets/home-learning-picnic.jpg`（`1400×788`）：前景保留卡卡與原本紫綠白小機械人，加入禧禧一同在野餐墊上開心看圖書玩積木；背景加入虹姑姑、蛙蛙、傑叔叔、耀叔叔四位大人微笑看他們玩（全部依 `docs/family-story-character-bible.md` 與官方參考圖生成並逐項人眼覆檢，圖內無文字）。同步更新 `index.html` 圖片 `alt` 與 `assets/image-formats.lock.json`。
+
 **2026-12-03 Anti-Gravity（Keith 指派）— 寫字救火全 6 章「撳掣救小動物＋5 秒動畫」：** 改良全部 6 個場景（屋邨／工廠大廈／寫字樓／學校／餐廳／農場）的卡卡／禧禧救小動物流程：火熄後先以粵語提示發現小動物並邀請小朋友撳掣（顯示小動物＋金黃「救小貓／小牛…」大掣，未撳前不自動跳過，中斷重載仍保留待救狀態）；撳掣後播放足 5 秒完整救援動畫（1.5s 走近＋3.5s 抱起帶去安全地方），播完再繼續前進。同步更新 `js/fire-rescue.js`、`css/fire-rescue.css`、`scripts/test-fire-rescue.mjs` 與 `scripts/test-fire-rescue-pets.py`（覆蓋全 6 章撳掣流程與 5000ms 動畫時長斷言）。真機 iPad 觸控及語音未驗。
 
 **2026-12-03 Cursor Chief — 修寫字救火多區域背景唔 cover：** `setScene` 以前只設 `backgroundImage`，喺部分 WebKit／iPad 會令 `background-size` 跌返 `auto`，1400×700 場景圖唔鋪滿，周圍露出藍色 `.world`。已改為寫齊 `background: center / cover no-repeat url(...)`（完成慶祝圖同樣處理）。
