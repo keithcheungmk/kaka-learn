@@ -1,5 +1,7 @@
 # 交接簿 — Cursor Chief ⇄ WorkBuddy 接棒（＋專科 Leads／Grok 顧問）
 
+**2026-12-03 Cursor Chief — 修寫字救火多區域背景唔 cover：** `setScene` 以前只設 `backgroundImage`，喺部分 WebKit／iPad 會令 `background-size` 跌返 `auto`，1400×700 場景圖唔鋪滿，周圍露出藍色 `.world`。已改為寫齊 `background: center / cover no-repeat url(...)`（完成慶祝圖同樣處理）。
+
 **2026-12-03 Cursor Chief — 寫字救火寫字樓／學校／餐廳多區域＋轉彎上線：** 接力 Anti-Gravity 工廠章（`998af20`），補齊其餘 3 章共 6 張 `1400×700` WebP（`office-meeting`／`office-pantry`、`school-library`／`school-playground`、`restaurant-kitchen`／`restaurant-exit`；人眼覆檢中央通道、無人物／動物／可讀文字；`office-pantry` 遠景出口標誌已清走）。`upgradedChapters` 改為 `factory/office/school/restaurant`；三章副標改為「辦公走廊・會議室・茶水間」「課室走廊・圖書角・操場」「茶餐廳・廚房通道・後廊」。`test-fire-rescue.mjs` 補 6 圖存在斷言及 office（右→左）／school（左→右）／restaurant（右→左）12 步＋轉彎續玩＋獨立派幣。未改 `js/storage.js`（已預留 routeVersion 2）。真機 iPad 觸控／語音未驗。
 
 **2026-12-03 Anti-Gravity（Keith 指派）— 寫字救火「工廠大廈」多區域＋轉彎升級（其餘 3 章已由 Cursor 接力完成）：** Keith 批准幫工廠大廈、寫字樓、學校、餐廳 4 個舊章補齊「3 區＋2 次轉彎」深度。已先完成並上線 **工廠大廈（`factory`）**：新增 2 張 `1400×700` 繪本 WebP（`assets/fire-rescue/factory-warehouse.webp` 貨倉通道、`factory-workshop.webp` 包裝工場，沿用 `chapter-factory.webp` 作第 1 區工廈貨廊，左→右兩次轉彎共 12 步）。`js/fire-rescue.js` 已改為資料驅動 `multiZoneRoutes` 並預寫好 `office`／`school`／`restaurant` 路線表；`js/storage.js` 的 `completeFireRescueRound` 已支援 4 章 `routeVersion: 2`（新輪次驗 index 12，舊 10 步輪次保持向後相容）。驗證：`test-storage.mjs`（24 項）、`test-fire-rescue.mjs`、`check-invariants.py`（60 項）及 iPad 直／橫、iPhone 靜音 Playwright 實測與截圖覆檢全過；真機 iPad 觸控及語音未驗。其餘 3 章 6 圖已由 Cursor 接力上線（見上條）。

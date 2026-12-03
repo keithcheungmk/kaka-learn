@@ -234,6 +234,8 @@ for (let s = 0; s < upgradedSpecs.length; s++) {
   storage.updateState({ fireRescueProgress: { ...prog, rounds: { ...prog.rounds, [spec.id]: { ...cur, events: plan } } } });
   timers = []; ({ els, storage } = boot());
   els['chapter-grid'].children[spec.idx].click(); els['round-continue'].onclick(); tick();
+  assert.match(els.scene.style.background || els.scene.style.backgroundImage, /url\(/, `${spec.id} sets scene background`);
+  assert.match(els.scene.style.background || '', /cover/, `${spec.id} forces background-size cover via shorthand`);
   const seenScenes = new Set();
   const seenPlaces = new Set();
   for (let i = 0; i < 10; i++) {
@@ -246,7 +248,7 @@ for (let s = 0; s < upgradedSpecs.length; s++) {
       assert.match(els.turn.textContent, expectedTurn, `${spec.id} turn persists across reload`);
       els.turn.onclick(); tick(); tick();
     }
-    seenScenes.add(els.scene.style.backgroundImage);
+    seenScenes.add(els.scene.style.background || els.scene.style.backgroundImage);
     seenPlaces.add(els.location.textContent);
     els.fires.children[0].click(); quiz.onComplete();
     const ev = plan.find(e => e.after === i + 1);
