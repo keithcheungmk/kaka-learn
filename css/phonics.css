@@ -1392,3 +1392,89 @@
 }
 
 /* 主頁品牌球淨係裝飾；字母隊入口喺主頁大掣 */
+
+/* Phonics 救援隊 & 換頭魔術箱入口卡 */
+.phonics-adventure-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0 0 18px;
+}
+
+.phonics-adventure-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: 20px;
+  text-decoration: none;
+  color: #fffdf5;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 8px 22px rgba(4, 15, 34, 0.32);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.phonics-adventure-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(4, 15, 34, 0.42);
+}
+
+.phonics-adventure-rescue {
+  background: linear-gradient(135deg, #c2410c, #dc543d 55%, #ea580c);
+  border-color: rgba(254, 215, 170, 0.65);
+}
+
+.phonics-adventure-magic {
+  background: linear-gradient(135deg, #5b21b6, #7c3aed 55%, #2563eb);
+  border-color: rgba(221, 214, 254, 0.65);
+}
+
+.phonics-adventure-icon {
+  font-size: 40px;
+  line-height: 1;
+  flex: none;
+}
+
+.phonics-adventure-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+
+.phonics-adventure-copy strong {
+  font-size: 1.12rem;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.phonics-adventure-copy strong small {
+  font-size: 0.78rem;
+  font-weight: 700;
+  opacity: 0.9;
+  margin-left: 4px;
+}
+
+.phonics-adventure-copy span {
+  font-size: 0.88rem;
+  line-height: 1.35;
+  color: rgba(255, 253, 245, 0.92);
+}
+
+.phonics-adventure-go {
+  flex: none;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 999px;
+  padding: 7px 13px;
+  font-size: 0.86rem;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  .phonics-adventure-strip {
+    grid-template-columns: 1fr;
+  }
+}

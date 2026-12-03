@@ -51,6 +51,7 @@ const DEFAULT_PROFILE_STATE = {
   passedKeys: {}, // { "zoo": true, "red_series|rb_xiaoming": true }
   hanziWriteProgress: { chars: {}, warmups: {}, chapters: {} },
   fireRescueProgress: null,
+  phonicsRescueProgress: null,
   economyVersion: 2,
 };
 
@@ -95,6 +96,10 @@ const COIN_MODE_LABELS = {
   'listen-find-farm': '聽聲搵圖・農場',
   'listen-find-zoo': '聽聲搵圖・動物園',
   'listen-find-construction-site': '聽聲搵圖・工程車工地',
+  'phonics-rescue-l1': 'Phonics 救援・Level 1',
+  'phonics-rescue-l2': 'Phonics 救援・Level 2',
+  'phonics-rescue-l3': 'Phonics 救援・Level 3',
+  'phonics-magic-swap': 'Phonics 換頭魔術箱',
 };
 
 /** 中文認字每日三個幣位（聽／配／砌） */
@@ -136,6 +141,10 @@ const EXTRA_COIN_MODES = [
   'listen-find-farm',
   'listen-find-zoo',
   'listen-find-construction-site',
+  'phonics-rescue-l1',
+  'phonics-rescue-l2',
+  'phonics-rescue-l3',
+  'phonics-magic-swap',
 ];
 const ALL_COIN_MODES = COIN_MODES.concat(EXTRA_COIN_MODES);
 

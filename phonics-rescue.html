@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#152f3c">
+  <meta name="description" content="卡卡 Phonics 救援冒險與換頭魔術箱：用音素方塊拖手合體拼出英文字，一齊射水救動物！">
+  <title>卡卡 Phonics 救援隊｜拼讀冒險 &amp; 換頭魔術箱</title>
+  <link rel="stylesheet" href="css/phonics-rescue.css?v=phonics-rescue-1">
+</head>
+<body>
+  <main class="game" id="game">
+    <!-- 3D / 第一人稱救援場景 -->
+    <div class="world" id="world">
+      <div class="scene" id="scene"></div>
+      <div class="scene-shade"></div>
+      <div class="fires" id="fires"></div>
+      <img class="nozzle" id="nozzle" src="assets/fire-rescue/hose.webp" alt="" aria-hidden="true">
+      <div class="water" id="water">
+        <svg class="water-svg" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true">
+          <line id="stream-shadow" x1="880" y1="600" x2="500" y2="310" />
+          <line id="stream" x1="880" y1="600" x2="500" y2="310" />
+          <circle id="spray" cx="500" cy="310" r="25" />
+        </svg>
+      </div>
+      <div class="scene-message" id="scene-message" aria-live="polite"></div>
+    </div>
+
+    <!-- 頂欄 -->
+    <header class="top">
+      <a class="back-link" id="back-top" href="index.html#screen-english-hub">← 英文學習</a>
+      <div class="brand">
+        <span class="shield" aria-hidden="true">✨</span>
+        <span><strong>Phonics 救援隊</strong><small>音素合體 · 拼字救火</small></span>
+      </div>
+      <div class="mission">
+        <span id="chapter-name">屋邨起步救援</span>
+        <strong>已完成 <b id="count">0</b> / <b id="total">8</b></strong>
+        <div class="meter"><div id="bar"></div></div>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="reset magic-shortcut" id="btn-open-magic">🪄 魔術箱</button>
+        <button type="button" class="reset" id="btn-chapters">選關卡</button>
+        <button type="button" class="reset" id="btn-reset">重來</button>
+      </div>
+    </header>
+
+    <div class="place">
+      <span class="place-icon" aria-hidden="true">⌖</span>
+      <div><small>救援路線</small><strong id="location">走廊入口</strong></div>
+    </div>
+    <div class="tip" id="tip">
+      <span class="tip-icon" aria-hidden="true">!</span>
+      <span id="tip-text">向前行，準備拼字救火！</span>
+    </div>
+    <div class="route-action" id="route-action" hidden>
+      <button type="button" class="turn-btn" id="btn-turn">↶　轉左繼續救援</button>
+    </div>
+
+    <!-- 關卡／模式選擇頁 -->
+    <div class="intro" id="intro">
+      <div class="chapter-screen">
+        <div class="chapter-head">
+          <div>
+            <a class="chapter-back" id="back-intro" href="index.html#screen-english-hub">← 英文學習</a>
+            <span class="chapter-kicker">ALPHABLOCKS STYLE · PHONICS ADVENTURE</span>
+            <h1>Phonics 救援隊</h1>
+            <p>撳音素方塊、一齊拖手合體拼字，變出 Word Magic 救動物！</p>
+          </div>
+          <span class="mini-shield" aria-hidden="true">🚒</span>
+        </div>
+
+        <div class="mode-banner">
+          <div class="mode-banner-copy">
+            <span class="mode-pill">🪄 互動玩具</span>
+            <h2>換頭魔術箱 <small>Word Family Magic Swap</small></h2>
+            <p>鎖住 <b>-at / -an / -ig / -og</b>，換開頭音素即刻變魔術，仲有 5 題魔術挑戰！</p>
+          </div>
+          <button type="button" class="primary magic-launch-btn" id="btn-intro-magic">玩換頭魔術箱 <span>›</span></button>
+        </div>
+
+        <h2 class="section-subhead">🚒 揀一個 Phonics 救援關卡</h2>
+        <div class="chapter-grid" id="chapter-grid"></div>
+      </div>
+    </div>
+
+    <!-- 角色選擇 -->
+    <div id="profile-overlay" class="modal-overlay" hidden>
+      <section class="profile-card" aria-labelledby="profile-title" role="dialog" aria-modal="true">
+        <a class="profile-back" id="back-profile" href="index.html#screen-english-hub">← 英文學習</a>
+        <h2 id="profile-title">邊個出動拼字救援？</h2>
+        <div class="profile-choices">
+          <button type="button" id="profile-kaka"><img src="assets/profile-kaka.jpg" alt="">卡卡</button>
+          <button type="button" id="profile-heihei"><img src="assets/profile-heihei.jpg" alt="">禧禧</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- 繼續或重新開始提示 -->
+    <div class="modal-overlay" id="round-choice" hidden>
+      <section class="profile-card" role="dialog" aria-modal="true" aria-labelledby="round-choice-title">
+        <h2 id="round-choice-title">繼續救援？</h2>
+        <p>開始新一輪會取代呢關未完成嘅進度。</p>
+        <div class="win-actions">
+          <button type="button" class="primary" id="round-continue">繼續救援</button>
+          <button type="button" class="secondary-win" id="round-new">開始新一輪</button>
+          <button type="button" class="secondary-win" id="round-cancel">返回</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- Alphablocks 音素合體台 Overlay -->
+    <div class="blend-overlay" id="blend-overlay" hidden>
+      <section class="blend-card" role="dialog" aria-modal="true" aria-labelledby="blend-title">
+        <div class="blend-head">
+          <div>
+            <span class="blend-kicker" id="blend-kicker">PHONICS BLEND MISSION</span>
+            <h2 id="blend-title">拼好呢個字去救火！</h2>
+          </div>
+          <button type="button" class="close" id="btn-blend-close" aria-label="返回場景">✕</button>
+        </div>
+
+        <div class="blend-clue">
+          <div class="blend-picture" id="blend-picture" aria-hidden="true">🐱</div>
+          <div class="blend-clue-actions">
+            <button type="button" class="clue-btn clue-word" id="btn-blend-word">🔊 聽個字</button>
+            <button type="button" class="clue-btn clue-hint" id="btn-blend-hint">💡 聽逐個音</button>
+          </div>
+        </div>
+
+        <!-- 三格磁吸拖手軌道 -->
+        <div class="blend-track-wrap">
+          <div class="blend-track" id="blend-track" aria-label="拼讀方塊軌道"></div>
+          <div class="blend-magic-burst" id="blend-magic-burst" hidden>
+            <span class="magic-spark" aria-hidden="true">✨</span>
+            <strong id="blend-magic-word">cat</strong>
+            <span class="magic-emoji" id="blend-magic-emoji" aria-hidden="true">🐱</span>
+            <span class="magic-spark" aria-hidden="true">✨</span>
+          </div>
+        </div>
+
+        <p class="status" id="blend-status" role="status">撳下面嘅音素方塊，逐個放上軌道！</p>
+
+        <!-- 拖手合體按鈕（3 粒齊晒先出現） -->
+        <div class="blend-go-wrap" id="blend-go-wrap" hidden>
+          <button type="button" class="primary blend-go-btn" id="btn-blend-go">✨ 拖手合體！Blend!</button>
+        </div>
+
+        <!-- 音素方塊池 -->
+        <div class="tile-tray" id="blend-tray" aria-label="音素方塊選擇"></div>
+      </section>
+    </div>
+
+    <!-- 換頭魔術箱 Overlay -->
+    <div class="magic-overlay" id="magic-overlay" hidden>
+      <section class="magic-card" role="dialog" aria-modal="true" aria-labelledby="magic-title">
+        <div class="magic-head">
+          <div>
+            <span class="blend-kicker">WORD FAMILY MAGIC SWAP</span>
+            <h2 id="magic-title">🪄 換頭魔術箱</h2>
+          </div>
+          <div class="magic-head-actions">
+            <button type="button" class="magic-mode-btn" id="btn-magic-free" aria-pressed="true">自由變魔術</button>
+            <button type="button" class="magic-mode-btn" id="btn-magic-quiz" aria-pressed="false">🎩 5 題挑戰</button>
+            <button type="button" class="close" id="btn-magic-close" aria-label="關閉魔術箱">✕</button>
+          </div>
+        </div>
+
+        <div class="family-tabs" id="magic-family-tabs" role="tablist" aria-label="選擇詞族"></div>
+
+        <!-- 魔術挑戰目標條（只在挑戰模式顯示） -->
+        <div class="magic-quiz-bar" id="magic-quiz-bar" hidden>
+          <span id="magic-quiz-prompt">請變出：</span>
+          <button type="button" class="clue-btn clue-word" id="btn-magic-speak-target">🔊 再聽一次</button>
+          <strong class="magic-quiz-score" id="magic-quiz-score">0 / 5 ⭐</strong>
+        </div>
+
+        <!-- 魔術舞台 -->
+        <div class="magic-stage" id="magic-stage">
+          <div class="magic-reveal" id="magic-reveal">
+            <span class="magic-reveal-emoji" id="magic-reveal-emoji">🪄</span>
+            <strong class="magic-reveal-word" id="magic-reveal-word">揀個開頭音！</strong>
+            <small class="magic-reveal-zh" id="magic-reveal-zh">撳下面藍色方塊撞埋去</small>
+          </div>
+
+          <div class="magic-blocks" id="magic-blocks">
+            <div class="magic-onset-slot" id="magic-onset-slot" aria-label="開頭音素">?</div>
+            <span class="magic-plus" aria-hidden="true">+</span>
+            <button type="button" class="magic-rime-pair" id="btn-magic-rime" aria-label="聽韻尾音">
+              <span class="p-block is-vowel" id="magic-rime-1">a</span>
+              <span class="p-block is-consonant" id="magic-rime-2">t</span>
+            </button>
+          </div>
+        </div>
+
+        <p class="status" id="magic-status" role="status">撳任何一粒藍色方塊，睇下變出乜嘢！</p>
+        <div class="tile-tray magic-onset-tray" id="magic-onset-tray" aria-label="開頭音素選擇"></div>
+      </section>
+    </div>
+
+    <!-- 過關慶祝 -->
+    <div class="win" id="win" hidden>
+      <section class="win-card" role="dialog" aria-modal="true" aria-labelledby="win-title">
+        <div class="win-icon">✦</div>
+        <h2 id="win-title">大家安全啦！</h2>
+        <p>你用 Phonics 拼字完成救援，<br>救出所有小動物！</p>
+        <p id="reward-note" class="reward-note" role="status"></p>
+        <div class="win-actions">
+          <button type="button" class="primary" id="btn-replay">再玩一次 <span>›</span></button>
+          <button type="button" class="secondary-win" id="btn-win-chapters">選其他關卡</button>
+        </div>
+      </section>
+    </div>
+
+    <noscript>請開啟 JavaScript 才可以玩 Phonics 救援隊。</noscript>
+  </main>
+
+  <script src="js/no-zoom.js?v=phonics-rescue-1"></script>
+  <script src="js/nav-back.js?v=phonics-rescue-1"></script>
+  <script src="js/storage.js?v=phonics-rescue-1"></script>
+  <script src="js/speech.js?v=phonics-rescue-1"></script>
+  <script src="data/phonics-rescue-words.js?v=phonics-rescue-1"></script>
+  <script src="js/phonics-rescue.js?v=phonics-rescue-1"></script>
+</body>
+</html>

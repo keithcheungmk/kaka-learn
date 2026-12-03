@@ -1,5 +1,7 @@
 # 交接簿 — Cursor Chief ⇄ WorkBuddy 接棒（＋專科 Leads／Grok 顧問）
 
+**2026-12-04 Anti-Gravity（Keith 指派）— Phonics 救援隊 & 換頭魔術箱上線：** 針對卡卡近期對 Alphablocks 產生興趣，結合寫字救火成功架構推出 `phonics-rescue.html`（配套 `css/phonics-rescue.css`、`js/phonics-rescue.js`、`data/phonics-rescue-words.js`），並喺 `index.html` 英文「字母音挑戰 Phonics」區加入入口卡（`css/phonics.css`）。內含兩大玩法：①**Phonics 救援隊**（Level 1 `s,a,t,p,i,n` 屋邨、Level 2 `m,d,g,o,c,k` 農場、Level 3 `e,u,r,h,b,f,l` 校園，每關 8 個 CVC 字，沿用媽媽錄製 49 個純淨音素 MP3，支援音素方塊磁吸上軌→拖手合體連讀→Word Magic 變實物→射水救火＋撳掣救動物／破門＋轉角推進）；②**換頭魔術箱**（8 組詞族 `-at/-an/-ap/-in/-ig/-ot/-og/-ug`，支援自由變魔術同 5 題挑戰）。`js/storage.js` 新增獨立每日幣 `phonics-rescue-l1/l2/l3` 及 `phonics-magic-swap`，並寫入 `phonicsSkillStats`。已過 `check-invariants.py`（60 項）、`test-phonics-flow.mjs`、`test-storage.mjs`（24 項）及 iPad 直／橫、iPhone 靜音 Playwright 實測與截圖檢查（含修正 iPhone 頂欄折行及 WebKit `background: center / cover`）。真機 iPad 觸控及語音未驗。
+
 **2026-12-03 Anti-Gravity（Keith 指派）— 主頁野餐主圖加入禧禧與四位大人背景：** 按卡卡與 Keith 要求更新主頁插畫 `assets/home-learning-picnic.jpg`（`1400×788`）：前景保留卡卡與原本紫綠白小機械人，加入禧禧一同在野餐墊上開心看圖書玩積木；背景加入虹姑姑、蛙蛙、傑叔叔、耀叔叔四位大人微笑看他們玩（全部依 `docs/family-story-character-bible.md` 與官方參考圖生成並逐項人眼覆檢，圖內無文字）。同步更新 `index.html` 圖片 `alt` 與 `assets/image-formats.lock.json`。
 
 **2026-12-03 Anti-Gravity（Keith 指派）— 寫字救火全 6 章「撳掣救小動物＋5 秒動畫」：** 改良全部 6 個場景（屋邨／工廠大廈／寫字樓／學校／餐廳／農場）的卡卡／禧禧救小動物流程：火熄後先以粵語提示發現小動物並邀請小朋友撳掣（顯示小動物＋金黃「救小貓／小牛…」大掣，未撳前不自動跳過，中斷重載仍保留待救狀態）；撳掣後播放足 5 秒完整救援動畫（1.5s 走近＋3.5s 抱起帶去安全地方），播完再繼續前進。同步更新 `js/fire-rescue.js`、`css/fire-rescue.css`、`scripts/test-fire-rescue.mjs` 與 `scripts/test-fire-rescue-pets.py`（覆蓋全 6 章撳掣流程與 5000ms 動畫時長斷言）。真機 iPad 觸控及語音未驗。
