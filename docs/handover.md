@@ -1,5 +1,7 @@
 # 交接簿 — Cursor Chief ⇄ WorkBuddy 接棒（＋專科 Leads／Grok 顧問）
 
+**2026-12-03 Anti-Gravity（Keith 指派）— 寫字救火全 6 章「撳掣救小動物＋5 秒動畫」：** 改良全部 6 個場景（屋邨／工廠大廈／寫字樓／學校／餐廳／農場）的卡卡／禧禧救小動物流程：火熄後先以粵語提示發現小動物並邀請小朋友撳掣（顯示小動物＋金黃「救小貓／小牛…」大掣，未撳前不自動跳過，中斷重載仍保留待救狀態）；撳掣後播放足 5 秒完整救援動畫（1.5s 走近＋3.5s 抱起帶去安全地方），播完再繼續前進。同步更新 `js/fire-rescue.js`、`css/fire-rescue.css`、`scripts/test-fire-rescue.mjs` 與 `scripts/test-fire-rescue-pets.py`（覆蓋全 6 章撳掣流程與 5000ms 動畫時長斷言）。真機 iPad 觸控及語音未驗。
+
 **2026-12-03 Cursor Chief — 修寫字救火多區域背景唔 cover：** `setScene` 以前只設 `backgroundImage`，喺部分 WebKit／iPad 會令 `background-size` 跌返 `auto`，1400×700 場景圖唔鋪滿，周圍露出藍色 `.world`。已改為寫齊 `background: center / cover no-repeat url(...)`（完成慶祝圖同樣處理）。
 
 **2026-12-03 Cursor Chief — 寫字救火寫字樓／學校／餐廳多區域＋轉彎上線：** 接力 Anti-Gravity 工廠章（`998af20`），補齊其餘 3 章共 6 張 `1400×700` WebP（`office-meeting`／`office-pantry`、`school-library`／`school-playground`、`restaurant-kitchen`／`restaurant-exit`；人眼覆檢中央通道、無人物／動物／可讀文字；`office-pantry` 遠景出口標誌已清走）。`upgradedChapters` 改為 `factory/office/school/restaurant`；三章副標改為「辦公走廊・會議室・茶水間」「課室走廊・圖書角・操場」「茶餐廳・廚房通道・後廊」。`test-fire-rescue.mjs` 補 6 圖存在斷言及 office（右→左）／school（左→右）／restaurant（右→左）12 步＋轉彎續玩＋獨立派幣。未改 `js/storage.js`（已預留 routeVersion 2）。真機 iPad 觸控／語音未驗。
