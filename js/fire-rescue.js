@@ -161,12 +161,20 @@
       button.addEventListener('click',()=>{if(!active()||phase!=='rescue')return;phase='opening';button.setAttribute('aria-disabled','true');button.classList.add('door-opened');const tool=document.createElement('span');tool.className='rescue-tool';tool.setAttribute('aria-hidden','true');tool.textContent='🪓';button.append(tool);const hero=document.createElement('img');hero.src='assets/fire-rescue/kaka-firefighter.webp';hero.alt='卡卡幫手打開門';hero.className='rescue-hero approaching door-helper';$('fires').append(hero);$('scene-message').textContent='道門打開咗！';say('路開咗，我哋繼續前進！');setTimeout(finish,2200)});return;
     }
     if(!event.rescuer){event.rescuer=Math.random()<.5?'kaka':'heihei';persist()}
-    const rescuer=event.rescuer, heroName=rescuer==='heihei'?'禧禧':'卡卡',name=animals[event.pet];$('tip-text').textContent=`火熄咗，發現${name}！`;say(`火熄咗，發現${name}！`);
-    const animal=document.createElement('img');animal.alt=name;animal.className='rescued-pet';let started=false;
-    const begin=()=>{if(started||!active())return;started=true;setTimeout(()=>{if(!active())return;const hero=document.createElement('img');hero.src=`assets/fire-rescue/${rescuer}-firefighter.webp`;hero.alt=`${heroName}走近${name}`;hero.className='rescue-hero approaching';$('fires').append(hero);$('scene-message').textContent=`${heroName}走近${name}！`;
-      setTimeout(()=>{if(!active())return;animal.hidden=true;hero.src=`assets/fire-rescue/${rescuer}-carry-${event.pet}.webp`;hero.alt=`${heroName}帶${name}去安全地方`;hero.className='rescue-hero carrying';$('scene-message').textContent=`${name}安全啦！`;say(`${name}安全啦！`);setTimeout(finish,2600)},900)
-    },900)};
-    animal.onload=begin;animal.onerror=begin;animal.src=`assets/fire-rescue/pet-${event.pet}.webp`;$('fires').append(animal);if(animal.complete)begin();else setTimeout(begin,2000);
+    const rescuer=event.rescuer, heroName=rescuer==='heihei'?'禧禧':'卡卡',name=animals[event.pet];
+    $('tip-text').textContent=`火熄咗，發現${name}！撳一下救${name}！`;
+    say(`火熄咗，發現${name}！撳一撳個掣去救${name}啦！`);
+    const button=document.createElement('button');button.type='button';button.className='rescue-pet-btn';button.setAttribute('aria-label',`救${name}`);
+    const animal=document.createElement('img');animal.alt=name;animal.className='rescued-pet';animal.src=`assets/fire-rescue/pet-${event.pet}.webp`;
+    const cta=document.createElement('span');cta.className='rescue-pet-cta';cta.textContent=`救${name}！`;
+    button.append(animal,cta);$('fires').append(button);
+    button.addEventListener('click',()=>{
+      if(!active()||phase!=='rescue')return;
+      phase='rescuing';button.disabled=true;button.setAttribute('aria-disabled','true');cta.hidden=true;
+      const hero=document.createElement('img');hero.src=`assets/fire-rescue/${rescuer}-firefighter.webp`;hero.alt=`${heroName}走近${name}`;hero.className='rescue-hero approaching';$('fires').append(hero);
+      $('tip-text').textContent=`${heroName}去救${name}！`;$('scene-message').textContent=`${heroName}走近${name}！`;say(`${heroName}去救${name}啦！`);
+      setTimeout(()=>{if(!active())return;button.hidden=true;hero.src=`assets/fire-rescue/${rescuer}-carry-${event.pet}.webp`;hero.alt=`${heroName}帶${name}去安全地方`;hero.className='rescue-hero carrying';$('tip-text').textContent=`${heroName}救咗${name}！`;$('scene-message').textContent=`${name}安全啦！`;say(`${name}安全啦！`);setTimeout(finish,3500)},1500);
+    });
   }
   function clearScene(){epoch++;practice=null;cancelWriter();speech.cancelAllSpeech?.();$('water').classList.remove('shooting');$('nozzle').classList.remove('is-walking');$('nozzle').hidden=false;$('write-overlay').hidden=true;$('win').hidden=true;$('residents').hidden=true;$('route-action').hidden=true;$('fires').replaceChildren();$('scene-message').textContent=''}
   function showChapters(){clearScene();phase='intro';$('intro').hidden=false;$('pool-summary').textContent=`字庫 ${settings.selected.length} 個字 · 重點 ${settings.priority.length} 個`;const grid=$('chapter-grid');grid.replaceChildren(...chapters.map(c=>{const b=document.createElement('button');b.type='button';b.className='chapter-card';b.setAttribute('aria-label',`${c.name}，${c.subtitle}`);const img=document.createElement('img');img.src=c.image;img.alt='';const label=document.createElement('span');label.textContent=c.name;const small=document.createElement('small');const r=rounds[c.id],finish=finishIndex(c);small.textContent=r?.index===finish?'已完成，開始新一輪':(r?.index>0?'繼續救援':c.subtitle);label.append(small);b.append(img,label);b.addEventListener('click',()=>chooseChapter(c));return b}))}

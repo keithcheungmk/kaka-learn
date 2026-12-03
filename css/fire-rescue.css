@@ -19,7 +19,7 @@
 .rescue-object.door{font-size:125px}.door-opened .rescue-object{animation:rescue-door 1.2s ease forwards}.rescue-hero{position:absolute;left:50%;bottom:7%;height:min(48vh,380px);width:auto;transform:translateX(-50%);animation:rescue-carry 1.4s ease both;filter:drop-shadow(0 8px 12px #142e3988)}
 @keyframes rescue-door{to{transform:perspective(500px) rotateY(-75deg);opacity:.6}}@keyframes rescue-carry{from{transform:translate(-65%,6%) scale(.65);opacity:0}to{transform:translate(-50%,0) scale(1);opacity:1}}
 @media(prefers-reduced-motion:reduce){.rescue-hero,.door-opened .rescue-object{animation:none}}
-.rescue-hero.approaching{left:75%;animation:rescue-approach .8s ease-out both}.rescue-hero.carrying{animation:rescue-carry 2.4s ease both}.rescue-tool{position:absolute;top:45%;right:24%;font-size:78px;transform-origin:bottom right;animation:rescue-tool-swing .75s ease-in-out 2 alternate}
+.rescue-hero.approaching{left:75%;animation:rescue-approach 1.5s ease-out both}.rescue-hero.carrying{animation:rescue-carry 3.5s ease both}.rescue-tool{position:absolute;top:45%;right:24%;font-size:78px;transform-origin:bottom right;animation:rescue-tool-swing .75s ease-in-out 2 alternate}
 @keyframes rescue-approach{from{transform:translate(-30%,8%) scale(.6)}to{transform:translate(-85%,0) scale(1)}}@keyframes rescue-tool-swing{from{transform:rotate(-35deg)}to{transform:rotate(15deg)}}
 @media(prefers-reduced-motion:reduce){.rescue-hero.approaching,.rescue-hero.carrying,.rescue-tool{animation:none}.door-opened .rescue-object{transform:perspective(500px) rotateY(-75deg);opacity:.6}}
 .scene-message{top:28%}
@@ -28,7 +28,10 @@
 @media(prefers-reduced-motion:reduce){.door-opened .rescue-object{animation:none;transform:perspective(500px) rotateY(-38deg);opacity:1}}
 .door-opened,.cat-rescued{pointer-events:none}
 .rescued-pet{position:absolute;left:50%;bottom:19%;width:min(22vw,210px);max-height:29vh;object-fit:contain;transform:translateX(-50%);filter:drop-shadow(0 6px 8px #142e3988);animation:arrive-people .5s ease-out}
-@media(max-width:700px){.rescued-pet{width:min(38vw,180px);bottom:25%;max-height:24vh}}
+.rescue-pet-btn{position:absolute;left:50%;bottom:11%;transform:translateX(-50%);border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:12px;pointer-events:auto;padding:8px;z-index:4}
+.rescue-pet-btn .rescued-pet{position:static;transform:none}
+.rescue-pet-cta{background:var(--gold);color:var(--ink);border:4px solid var(--light);border-radius:16px;padding:12px 26px;font-size:22px;font-weight:900;white-space:nowrap;box-shadow:0 5px 18px var(--shadow)}
+@media(max-width:700px){.rescued-pet{width:min(38vw,180px);bottom:25%;max-height:24vh}.rescue-pet-btn{bottom:16%}.rescue-pet-cta{font-size:18px;padding:10px 20px}}
 @media(prefers-reduced-motion:reduce){.rescued-pet{animation:none}}
 
 @media(max-width:700px){.scene.team-scene{background-size:contain;background-position:center 28%;background-color:#173441}}

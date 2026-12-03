@@ -18,8 +18,12 @@ with sync_playwright() as p:
         page.reload(); page.locator('.chapter-card').first.click(); page.locator('#round-continue').click()
         assert page.locator('img.rescued-pet').get_attribute('alt') == '小貓'
         page.wait_for_function("document.querySelector('img.rescued-pet')?.naturalWidth > 0")
+        rescue_btn = page.get_by_role('button', name='救小貓')
+        assert rescue_btn.is_visible()
+        assert '撳一下' in page.locator('#tip-text').inner_text()
+        rescue_btn.click()
         page.wait_for_selector('img[alt="卡卡帶小貓去安全地方"]',timeout=7000)
-        page.wait_for_function('KakaStorage.loadState().fireRescueProgress.rounds.estate.pendingEvent === null',timeout=7000)
+        page.wait_for_function('KakaStorage.loadState().fireRescueProgress.rounds.estate.pendingEvent === null',timeout=8000)
         page.locator('.route-fire').wait_for(timeout=7000); page.locator('.route-fire').click()
         page.evaluate('''() => {HanziWriter.create=(_,c)=>({cancelQuiz(){},animateCharacter({onComplete}){onComplete()},quiz(o){window.quizCallbacks=o}});document.querySelector('#guide').click()}''')
         page.wait_for_function('window.quizCallbacks');page.evaluate('quizCallbacks.onComplete()')
@@ -59,18 +63,21 @@ with sync_playwright() as p:
         page.reload()
         page.locator('.chapter-card').nth(i).click()
         page.locator('#round-continue').click()
+        rescue_btn = page.get_by_role('button', name='救小貓')
+        rescue_btn.wait_for(timeout=5000)
+        rescue_btn.click()
         carried = page.locator(f'img[alt="{hero}帶小貓去安全地方"]')
         carried.wait_for(timeout=8000)
         page.wait_for_function('(name) => [...document.images].some(i => i.alt === name && i.naturalWidth > 0)', arg=f'{hero}帶小貓去安全地方', timeout=7000)
-        assert carried.evaluate('(e) => getComputedStyle(e).animationDuration') == '2.4s'
+        assert carried.evaluate('(e) => getComputedStyle(e).animationDuration') == '3.5s'
         if chapter != 'estate':
             assert f'chapter-{chapter}.webp' in page.locator('#scene').evaluate('(e) => e.style.backgroundImage')
-        page.wait_for_timeout(1800)
+        page.wait_for_timeout(2600)
         if chapter == 'office' and os.environ.get('KAKA_TEST_SCREENSHOT'):
             page.screenshot(path=os.environ['KAKA_TEST_SCREENSHOT'])
         assert carried.is_visible()
         assert page.evaluate('(id) => KakaStorage.loadState().fireRescueProgress.rounds[id].pendingEvent.pet', chapter) == 'cat'
-        page.wait_for_function('(id) => KakaStorage.loadState().fireRescueProgress.rounds[id].pendingEvent === null', arg=chapter, timeout=6000)
+        page.wait_for_function('(id) => KakaStorage.loadState().fireRescueProgress.rounds[id].pendingEvent === null', arg=chapter, timeout=8000)
         seeded.update(index=3, pendingEvent=events[1])
         page.evaluate('''({id, round}) => {const p=KakaStorage.loadState().fireRescueProgress;p.rounds[id]=round;KakaStorage.updateState({fireRescueProgress:p})}''', {'id':chapter, 'round':seeded})
         page.reload()
@@ -102,12 +109,15 @@ with sync_playwright() as p:
         assert 'farm-pasture.webp' in page.locator('#scene').evaluate('(e) => e.style.backgroundImage')
         page.evaluate('''() => {let p=KakaStorage.loadState().fireRescueProgress;p.rounds.farm.index=2;p.rounds.farm.pendingEvent=p.rounds.farm.events[0];KakaStorage.updateState({fireRescueProgress:p})}''')
         page.reload(); page.locator('.chapter-card').nth(5).click(); page.locator('#round-continue').click()
+        farm_rescue = page.get_by_role('button', name='救小牛')
+        farm_rescue.wait_for(timeout=5000)
+        farm_rescue.click()
         page.locator('img[alt="禧禧帶小牛去安全地方"]').wait_for(timeout=8000)
         page.wait_for_function("[...document.images].some(i => i.alt === '禧禧帶小牛去安全地方' && i.naturalWidth > 0)")
         if os.environ.get('KAKA_FARM_SCREENSHOT') and width==430:
             page.screenshot(path=os.environ['KAKA_FARM_SCREENSHOT'])
         assert page.evaluate("KakaStorage.loadState().fireRescueProgress.rounds.farm.pendingEvent.rescuer") == 'heihei'
-        page.wait_for_function("KakaStorage.loadState().fireRescueProgress.rounds.farm.pendingEvent === null",timeout=7000)
+        page.wait_for_function("KakaStorage.loadState().fireRescueProgress.rounds.farm.pendingEvent === null",timeout=8000)
         print(f'farm {width}x{height}: left and right turns, scene and resumed calf passed',flush=True)
         page.close()
     browser.close()

@@ -24,12 +24,12 @@ function boot(random = Math.random) {
   els['write-overlay'].hidden = true;
   const context = { window: { addEventListener() {} }, document: { getElementById: id => els[id], createElement: () => new Element() }, localStorage,
     HanziWriter: { create: (_, char) => { written.push(char); return { cancelQuiz() {}, animateCharacter({ onComplete }) { onComplete(); }, quiz(callbacks) { quiz = callbacks; } }; } },
-    requestAnimationFrame: fn => fn(), setTimeout: fn => timers.push(fn), clearTimeout() {}, confirm: () => true, console, Date, Math: math, JSON };
+    requestAnimationFrame: fn => fn(), setTimeout: (fn, ms = 0) => timers.push({ fn, ms }), clearTimeout() {}, confirm: () => true, console, Date, Math: math, JSON };
   vm.createContext(context);
   for (const file of ['js/storage.js', 'data/hanzi-write-chars.js', 'data/hanzi-family-names.js', 'data/fire-rescue-extra-chars.js', 'js/fire-rescue.js']) vm.runInContext(fs.readFileSync(file, 'utf8'), context);
   return { els, storage: context.window.KakaStorage };
 }
-function tick() { const fn = timers.shift(); assert.ok(fn, 'expected game transition'); fn(); }
+function tick() { const item = timers.shift(); assert.ok(item, 'expected game transition'); item.fn(); return item.ms; }
 // 建立筆畫數參考表（從 data 檔案 parse，供難度篩選測試用）
 const strokeRef = {};
 for (const file of ['data/hanzi-write-chars.js', 'data/fire-rescue-extra-chars.js', 'data/hanzi-family-names.js']) {
@@ -154,7 +154,15 @@ for (let i = 1; i < 10; i++) {
       assert.deepEqual(JSON.parse(JSON.stringify(storage.loadState().fireRescueProgress.rounds.estate.events)), fixedPlan, 'reload keeps the event plan');
     } else tick();
     if (event.kind === 'door') { assert.match(els.fires.children[0].attrs['aria-label'], /打開障礙門/); els.fires.children[0].click(); tick(); }
-    else { assert.equal(els.fires.children[0].alt, {cat:'小貓',dog:'小狗',parrot:'鸚鵡',hamster:'倉鼠'}[event.pet]); tick(); tick(); tick(); }
+    else {
+      const petName = {cat:'小貓',dog:'小狗',parrot:'鸚鵡',hamster:'倉鼠'}[event.pet];
+      assert.equal(timers.length, 0, 'pet rescue waits for tap before starting animation');
+      assert.equal(els.fires.children[0].attrs['aria-label'], `救${petName}`);
+      assert.equal(els.fires.children[0].children[0].alt, petName);
+      els.fires.children[0].click();
+      const totalMs = tick() + tick();
+      assert.equal(totalMs, 5000, 'pet rescue animation runs for 5 seconds total');
+    }
     assert.equal(storage.loadState().fireRescueProgress.rounds.estate.pendingEvent, null);
     tick();
   } else { tick(); tick(); }
@@ -207,7 +215,7 @@ for(let i=0;i<10;i++){
   if(event){
     assert.equal(storage.loadState().fireRescueProgress.rounds.farm.pendingEvent.kind,event.kind);
     tick();
-    if(event.kind==='door'){els.fires.children[0].click();tick()}else{tick();tick();tick()}
+    if(event.kind==='door'){els.fires.children[0].click();tick()}else{assert.equal(timers.length,0,'farm pet waits for tap');els.fires.children[0].click();assert.equal(tick()+tick(),5000,'farm pet rescue runs 5 seconds')}
     tick();
   }else{tick();tick()}
 }
@@ -255,7 +263,7 @@ for (let s = 0; s < upgradedSpecs.length; s++) {
     if (ev) {
       tick();
       if (ev.kind === 'door') { els.fires.children[0].click(); tick(); }
-      else { tick(); tick(); tick(); }
+      else { assert.equal(timers.length, 0, `${spec.id} pet waits for tap`); els.fires.children[0].click(); assert.equal(tick() + tick(), 5000, `${spec.id} pet rescue runs 5 seconds`); }
       tick();
     } else { tick(); tick(); }
   }
