@@ -1427,6 +1427,8 @@ def walk(pg, url, shots: Path | None, tag: str):
         ok = pg.evaluate("() => window.KakaCommonSense.answerCurrentCorrect()")
         if not ok:
             raise RuntimeError("Could not click the correct common-sense answer")
+        if pg.evaluate("() => window.KakaCommonSense.isWhyVisible()"):
+            pg.evaluate("() => window.KakaCommonSense.skipWhy()")
     pg.wait_for_selector("#view-finish:not(.hidden) #finish-msg")
     finish_msg = pg.text_content("#finish-msg") or ""
     if "攞到一個 AEON 幣" not in finish_msg and "今日已攞" not in finish_msg:
@@ -1452,6 +1454,8 @@ def walk(pg, url, shots: Path | None, tag: str):
         ok = pg.evaluate("() => window.KakaCommonSense.answerCurrentCorrect()")
         if not ok:
             raise RuntimeError("Could not finish the replay common-sense round")
+        if pg.evaluate("() => window.KakaCommonSense.isWhyVisible()"):
+            pg.evaluate("() => window.KakaCommonSense.skipWhy()")
     pg.wait_for_selector("#view-finish:not(.hidden) #finish-msg")
     replay_msg = pg.text_content("#finish-msg") or ""
     if "今日已攞" not in replay_msg:
