@@ -17,13 +17,13 @@ class Element {
 const ids = ['world','scene','fires','location','chapter-name','chapter-grid','count','bar','scene-message','route-action','tip-text','nozzle','target','board','status','write-overlay','write-title','write-context','water','stream','stream-shadow','spray','win','reward-note','residents','intro','chapters','win-chapters','turn','close','guide','retry','speak','reset','replay','pool-summary','pool-head-note','pool-note','open-pool','pool-overlay','pool-list','mode-pool','mode-priority','mode-practice','pool-practice','practice-done','practice-done-close','round-choice','round-continue','round-new','round-cancel','pool-instructions','pool-count','pool-error','pool-save','pool-close','pool-all','pool-clear','pool-default','difficulty-all','difficulty-easy','difficulty-advanced','profile-overlay','profile-kaka','profile-heihei'];
 const memory = new Map();
 const localStorage = { getItem: key => memory.get(key) ?? null, setItem: (key, value) => memory.set(key, String(value)), removeItem: key => memory.delete(key) };
-let timers = [], quiz, written = [];
+let timers = [], quiz, written = [], lastWriterOpts = null;
 function boot(random = Math.random) {
   const math = Object.create(Math); math.random = random;
   const els = Object.fromEntries(ids.map(id => [id, new Element()]));
   els['write-overlay'].hidden = true;
   const context = { window: { addEventListener() {} }, document: { getElementById: id => els[id], createElement: () => new Element() }, localStorage,
-    HanziWriter: { create: (_, char) => { written.push(char); return { cancelQuiz() {}, animateCharacter({ onComplete }) { onComplete(); }, quiz(callbacks) { quiz = callbacks; } }; } },
+    HanziWriter: { create: (_, char, opts) => { written.push(char); lastWriterOpts = opts; return { cancelQuiz() {}, animateCharacter({ onComplete }) { onComplete(); }, quiz(callbacks) { quiz = callbacks; } }; } },
     requestAnimationFrame: fn => fn(), setTimeout: (fn, ms = 0) => timers.push({ fn, ms }), clearTimeout() {}, confirm: () => true, console, Date, Math: math, JSON };
   vm.createContext(context);
   for (const file of ['js/storage.js', 'data/hanzi-write-chars.js', 'data/hanzi-family-names.js', 'data/fire-rescue-extra-chars.js', 'js/fire-rescue.js']) vm.runInContext(fs.readFileSync(file, 'utf8'), context);
@@ -102,7 +102,9 @@ assert.equal(round.events.filter(event => event.kind === 'door').length, 1);
 assert.equal(new Set(round.events.map(event => event.after)).size, 3);
 assert.equal(new Set(round.events.filter(event => event.kind === 'pet').map(event => event.pet)).size, 2);
 tick();
-els.fires.children[0].click(); quiz.onComplete();
+els.fires.children[0].click();
+assert.equal(lastWriterOpts.drawingWidth, Math.max(56, Math.round(26 / ((300 - 24) / 1024))), 'drawingWidth scales to match hanzi-write 26px stroke thickness');
+quiz.onComplete();
 assert.equal(storage.loadState().fireRescueProgress.rounds.estate.index, 1, 'completed stroke is saved before spray animation');
 els.chapters.onclick();
 assert.equal(storage.loadState().fireRescueProgress.rounds.estate.index, 1);
@@ -141,7 +143,9 @@ for (let i = 1; i < 10; i++) {
     assert.equal(storage.loadState().fireRescueProgress.rounds.estate.index, 6, 'turn saved before animation');
     els.chapters.onclick(); timers = []; els['chapter-grid'].children[0].click(); els['round-continue'].onclick(); tick();
   }
-  els.fires.children[0].click(); quiz.onComplete();
+  els.fires.children[0].click();
+assert.equal(lastWriterOpts.drawingWidth, Math.max(56, Math.round(26 / ((300 - 24) / 1024))), 'drawingWidth scales to match hanzi-write 26px stroke thickness');
+quiz.onComplete();
   if (i === 9) { assert.equal(storage.loadState().fireRescueProgress.rounds.estate.index, 11); assert.equal(storage.loadState().coinsTotal, 1, 'coin saved before spray animation'); }
   const event = round.events.find(item => item.after === i + 1);
   if (event) {
@@ -188,7 +192,9 @@ for (const [randomValue, expected] of [[0.49, 'kaka'], [0.5, 'heihei']]) {
   storage.updateState({fireRescueProgress:{...progress,rounds:{...progress.rounds,estate:{id:'random-rescuer',chars:original,index:1,missionVersion:2,events:plan,pendingEvent:null}}}});
   timers=[]; ({els,storage}=boot(() => randomValue));
   els['chapter-grid'].children[0].click(); els['round-continue'].onclick(); tick();
-  els.fires.children[0].click(); quiz.onComplete();
+  els.fires.children[0].click();
+assert.equal(lastWriterOpts.drawingWidth, Math.max(56, Math.round(26 / ((300 - 24) / 1024))), 'drawingWidth scales to match hanzi-write 26px stroke thickness');
+quiz.onComplete();
   assert.equal(storage.loadState().fireRescueProgress.rounds.estate.pendingEvent.rescuer, expected, 'rescuer selected at the 50% boundary and saved with progress');
 }
 
@@ -258,7 +264,9 @@ for (let s = 0; s < upgradedSpecs.length; s++) {
     }
     seenScenes.add(els.scene.style.background || els.scene.style.backgroundImage);
     seenPlaces.add(els.location.textContent);
-    els.fires.children[0].click(); quiz.onComplete();
+    els.fires.children[0].click();
+assert.equal(lastWriterOpts.drawingWidth, Math.max(56, Math.round(26 / ((300 - 24) / 1024))), 'drawingWidth scales to match hanzi-write 26px stroke thickness');
+quiz.onComplete();
     const ev = plan.find(e => e.after === i + 1);
     if (ev) {
       tick();
@@ -296,7 +304,9 @@ storage.updateState({
 timers = []; ({ els, storage } = boot());
 els['chapter-grid'].children[1].click(); els['round-continue'].onclick(); tick();
 assert.equal(els['route-action'].hidden, true, 'legacy factory round has no turn step');
-els.fires.children[0].click(); quiz.onComplete();
+els.fires.children[0].click();
+assert.equal(lastWriterOpts.drawingWidth, Math.max(56, Math.round(26 / ((300 - 24) / 1024))), 'drawingWidth scales to match hanzi-write 26px stroke thickness');
+quiz.onComplete();
 assert.equal(storage.loadState().fireRescueProgress.rounds.factory.index, 10, 'legacy factory round finishes at index 10');
 assert.equal(storage.loadState().coinsTotal, 1, 'legacy factory round awards daily coin');
 
