@@ -314,6 +314,91 @@
     if (cta) cta.classList.toggle('hidden', !show);
   }
 
+  const CHOICE_ICONS = [
+    [/紅燈|綠燈|馬路|斑馬線/, '🚦'],
+    [/救護車|急救/, '🚑'],
+    [/救火|水喉|火警|火大/, '🚒'],
+    [/警察|指揮交通|制服/, '👮'],
+    [/睇症|醫病|醫院|診所|藥/, '🩺'],
+    [/打針|體溫|照顧病人/, '💉'],
+    [/老師|學校|課室|認字|畫畫|課堂/, '🏫'],
+    [/司機|開車|巴士|的士|車軌|坐車|安全帶|短程車|飛機|渡輪|過山車/, '🚗'],
+    [/廚師|煮飯|廚房/, '👨‍🍳'],
+    [/郵差|送信|包裹/, '📮'],
+    [/售貨員|舖頭|買嘢|街市|超市|貨架|收錢/, '🛒'],
+    [/港鐵|地鐵|車廂|黃線|月台|荃灣西|深水埗|沙田|馬鞍山|尖沙咀|旺角|羅湖|山頂|機場|赤柱|牧場|碼頭/, '🚇'],
+    [/迪士尼|城堡/, '🏰'],
+    [/優先座|讓座|有位|坐低|坐定|沙發/, '💺'],
+    [/紙箱|報紙|廢紙|乾淨紙|紙堆|紙巾/, '📦'],
+    [/塑膠|膠樽|膠袋|布袋|膠水/, '🛍️'],
+    [/金屬|鋁罐/, '🥫'],
+    [/玻璃/, '🫙'],
+    [/蕉皮|香蕉|蘋果|水果/, '🍌'],
+    [/熄燈|電燈|最大燈/, '💡'],
+    [/花|樹|草|公園/, '🌸'],
+    [/牛奶|奶牛/, '🥛'],
+    [/麵包|小麥|麵粉/, '🍞'],
+    [/白飯|稻米|正餐|午飯|飯菜/, '🍚'],
+    [/洗手|抹乾|番梘|乾手機|洗頭水/, '🧼'],
+    [/刷牙|牙齒|牙膏/, '🪥'],
+    [/飲水|清水|水渠|凍水|游水|海|落雨/, '💧'],
+    [/汽水|糖果|甜|食糖/, '🍬'],
+    [/早餐|餅/, '🥐'],
+    [/唔該|謝謝|多謝|對唔住|早晨|微笑/, '🙏'],
+    [/排隊|插隊/, '🚶'],
+    [/咳|乞嗤/, '🤧'],
+    [/拖鞋|街鞋|泥鞋|入屋|客廳/, '🩴'],
+    [/電梯|門/, '🛗'],
+    [/熱湯|熱飯|湯/, '🍲'],
+    [/石頭/, '🪨'],
+    [/橡皮擦/, '✏️'],
+    [/窗/, '🪟'],
+    [/被|忍住/, '🛏️'],
+    [/跑|衝|跳|賽跑|推開/, '🏃'],
+    [/匿|低頭|睇唔到/, '🙈'],
+    [/玩具|積木|波仔|貼紙/, '🧸'],
+    [/受傷|大人|職員|朋友|同學|陌生|唔識/, '🤝'],
+    [/眼睛|睇/, '👀'],
+    [/耳朵|聽/, '👂'],
+    [/鼻|聞/, '👃'],
+    [/舌頭|嘴巴|食/, '👅'],
+    [/手|摸|拎|搬|搶/, '✋'],
+    [/腳|踩|行/, '🦶'],
+    [/利是|過年|新年|春節/, '🧧'],
+    [/燈籠|月餅|中秋/, '🏮'],
+    [/龍舟|粽|端午/, '🐉'],
+    [/聖誕/, '🎄'],
+    [/生日|蛋糕/, '🎂'],
+    [/春天|潮濕|回南/, '🌱'],
+    [/夏天|好熱|泳|防曬/, '☀️'],
+    [/秋天|涼|風箏/, '🍂'],
+    [/冬天|好凍|厚衫/, '❄️'],
+    [/唔扣|唔好|唔可以|唔存在|唔見|醜樣|嬲/, '🙅'],
+  ];
+
+  function choiceEmoji(text) {
+    const s = String(text || '');
+    for (const [re, icon] of CHOICE_ICONS) {
+      if (re.test(s)) return icon;
+    }
+    return '💬';
+  }
+
+  function packCoinModes(meta) {
+    if (Array.isArray(meta?.coinModes) && meta.coinModes.length) return meta.coinModes;
+    if (meta?.coinMode) return [meta.coinMode];
+    const pack = packMap[meta?.packId];
+    return pack?.coinMode ? [pack.coinMode] : [];
+  }
+
+  function commonSenseCoinsSummary() {
+    const today = storage.loadState?.()?.coinsToday || {};
+    const packs = (Array.isArray(catalog.packs) ? catalog.packs : []).filter((p) => p.status === 'playable');
+    const allModes = [...new Set(packs.flatMap((p) => packCoinModes(p)))];
+    const earned = allModes.filter((m) => Boolean(today[m])).length;
+    return { earned, total: allModes.length || 13, today };
+  }
+
   function showView(next) {
     view = next;
     VIEWS.forEach((id) => {
@@ -324,7 +409,9 @@
     if (next === 'packs') {
       setBrand('常識樂園', '卡卡常識樂園');
       setBack('← 主頁', HOME_HREF);
-      setPill('揀主題');
+      renderPackWall();
+      const { earned, total } = commonSenseCoinsSummary();
+      setPill(`🪙 今日 ${earned}／${total} 幣`);
     } else if (next === 'learn') {
       setBrand('常識樂園', title);
       if (currentSeason) {
@@ -352,28 +439,74 @@
     const grid = $('pack-grid');
     if (!grid) return;
     const packs = Array.isArray(catalog.packs) ? catalog.packs : [];
-    const lineA = packs.filter((p) => p.line !== 'B' && p.status === 'playable');
-    const lineB = packs.filter((p) => p.line === 'B' && p.status === 'playable');
+    const playable = packs.filter((p) => p.status === 'playable');
+    const featured = playable.filter((p) => p.featured);
+    const shelves = Array.isArray(catalog.shelves) ? catalog.shelves : [];
+    const { today } = commonSenseCoinsSummary();
+
+    const coinBadge = (meta) => {
+      const modes = packCoinModes(meta);
+      if (!modes.length) return '';
+      const got = modes.filter((m) => Boolean(today[m])).length;
+      if (modes.length > 1) {
+        const done = got >= modes.length;
+        return `<span class="pack-coin-badge${done ? ' is-done' : ''}">${done ? `✓ ${got}／${modes.length} 幣` : `🪙 ${got}／${modes.length} 幣`}</span>`;
+      }
+      return got > 0
+        ? '<span class="pack-coin-badge is-done">✓ 今日幣</span>'
+        : '<span class="pack-coin-badge">🪙 可攞幣</span>';
+    };
+
+    const renderFeaturedCard = (meta, index) => {
+      const extraClass = meta.line === 'B' ? ' is-comics' : '';
+      return (
+        `<a class="cs-featured-card${extraClass}" id="${meta.buttonId || ''}" href="${meta.href}" aria-label="${meta.kicker}，${meta.blurb}">` +
+        `<span class="cs-featured-media"><img src="${meta.cover}" alt="" width="480" height="300" loading="eager" fetchpriority="high" decoding="async"></span>` +
+        `<span class="cs-featured-body">` +
+        `<span class="cs-featured-top"><span class="cs-featured-badge">${meta.badge || '互動體驗'}</span>${coinBadge(meta)}</span>` +
+        `<strong>${meta.kicker}</strong>` +
+        `<span class="cs-featured-blurb">${meta.blurb}</span>` +
+        `</span></a>`
+      );
+    };
+
     const renderCard = (meta, index) => {
       const cover = meta.cover
-        ? `<img class="pack-art" src="${meta.cover}" alt="" width="256" height="256" loading="${index < FIRST_EAGER ? 'eager' : 'lazy'}" decoding="async"${index < 4 ? ' fetchpriority="high"' : ''}>`
+        ? `<img class="pack-art" src="${meta.cover}" alt="" width="400" height="250" loading="${index < FIRST_EAGER ? 'eager' : 'lazy'}" decoding="async"${index < 4 ? ' fetchpriority="high"' : ''}>`
         : `<span class="pack-art pack-soon-icon" aria-hidden="true">${meta.emoji || '📖'}</span>`;
-      const inner = `${cover}<span class="pack-meta"><strong>${meta.kicker}</strong><span>${meta.blurb}</span></span>`;
+      const inner = `<span class="pack-cover-wrap">${cover}${coinBadge(meta)}</span><span class="pack-meta"><strong>${meta.kicker}</strong><span>${meta.blurb}</span></span>`;
       if (meta.href) {
         return `<a class="pack pack-playable" id="${meta.buttonId || ''}" href="${meta.href}" aria-label="${meta.kicker}">${inner}</a>`;
       }
       const countLabel = hanRoundLabel(packRoundSize(meta.packId));
       return `<button type="button" class="pack pack-playable" id="${meta.buttonId || ''}" data-pack="${meta.packId}" aria-label="${meta.kicker}，學完再答${countLabel}">${inner}</button>`;
     };
-    grid.innerHTML =
-      `<p class="pack-line-label">${catalog.lineATitle || '常識答題'}</p>` +
-      lineA.map((meta, i) => renderCard(meta, i)).join('') +
-      `<p class="pack-line-label">${catalog.lineBTitle || '面試四格'}</p>` +
-      lineB.map((meta, i) => renderCard(meta, lineA.length + i)).join('');
+
+    const featuredHtml = featured.length
+      ? `<section class="cs-featured-block" aria-label="皇牌互動基地">` +
+        `<p class="pack-line-label">✨ ${catalog.lineBTitle || '皇牌互動基地'}</p>` +
+        `<div class="cs-featured-grid">${featured.map((meta, i) => renderFeaturedCard(meta, i)).join('')}</div>` +
+        `</section>`
+      : '';
+
+    let cardIdx = 0;
+    const shelvesHtml = shelves.map((shelf) => {
+      const items = playable.filter((p) => !p.featured && p.shelf === shelf.id);
+      if (!items.length) return '';
+      const cards = items.map((meta) => renderCard(meta, cardIdx++)).join('');
+      return (
+        `<section class="cs-shelf cs-shelf-${shelf.tone || 'blue'}" aria-label="${shelf.title}">` +
+        `<div class="cs-shelf-head"><h3 class="cs-shelf-title"><span aria-hidden="true">${shelf.icon || '🌟'}</span>${shelf.title}</h3></div>` +
+        `<div class="cs-shelf-grid">${cards}</div>` +
+        `</section>`
+      );
+    }).join('');
+
+    grid.innerHTML = featuredHtml + shelvesHtml;
     grid.querySelectorAll('[data-pack]').forEach((btn) => {
       btn.addEventListener('click', () => openPack(btn.dataset.pack));
     });
-    setPreloads(lineA.concat(lineB).slice(0, 8).map((meta) => meta.cover));
+    setPreloads(featured.concat(playable.filter((p) => !p.featured)).slice(0, 8).map((meta) => meta.cover));
   }
 
   function renderLearnWall() {
@@ -671,9 +804,14 @@
       btn.type = 'button';
       btn.className = 'choice';
       btn.dataset.answer = text;
+      const icon = document.createElement('span');
+      icon.className = 'choice-icon';
+      icon.setAttribute('aria-hidden', 'true');
+      icon.textContent = choiceEmoji(text);
       const label = document.createElement('span');
       label.className = 'choice-text';
       label.textContent = text;
+      btn.appendChild(icon);
       btn.appendChild(label);
       btn.addEventListener('click', () => onAnswer(btn, text === q.correct, q));
 

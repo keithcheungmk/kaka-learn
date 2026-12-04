@@ -214,13 +214,25 @@ for (const id of playableA) {
   assert.equal(items.length, expectedRound, `${id} 要有 ${expectedRound} 個學習項`);
   for (const entry of items) {
     assertQuizEntry(id, entry);
-    if (id === 'body-senses') {
-      assert.ok(entry.whyYue, `${id}/${entry.id} 要有 whyYue`);
-      const whyN = hanLen(entry.whyYue);
-      assert.ok(whyN >= 8 && whyN <= 28, `${id}/${entry.id} whyYue 字數 ${whyN} 要短句`);
-    }
+    assert.ok(entry.whyYue, `${id}/${entry.id} 要有 whyYue 粵語點解`);
+    const whyN = hanLen(entry.whyYue);
+    assert.ok(whyN >= 8 && whyN <= 28, `${id}/${entry.id} whyYue 字數 ${whyN} 要短句`);
   }
 }
+
+assert.equal((catalog.shelves || []).length, 3, '常識樂園要有 3 條生活書架');
+for (const shelf of catalog.shelves) {
+  const count = (catalog.packs || []).filter((p) => p.status === 'playable' && !p.featured && p.shelf === shelf.id).length;
+  assert.equal(count, 3, `${shelf.id} 書架要滿格 3 張主題卡`);
+}
+for (const meta of (catalog.packs || []).filter((p) => p.status === 'playable')) {
+  assert.doesNotMatch(meta.kicker, /^[AB]\s*[·・]/, `${meta.packId} 唔好顯示工程前綴 A/B：${meta.kicker}`);
+}
+assert.match(js, /choiceEmoji/);
+assert.match(js, /choice-icon/);
+assert.match(css, /\.cs-featured-grid/);
+assert.match(css, /\.cs-shelf-grid/);
+assert.match(css, /\.choice-icon/);
 
 const recycle = packs['recycle-green'];
 assert.equal(recycle.items.length, 9);
