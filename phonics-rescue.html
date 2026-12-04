@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#152f3c">
   <meta name="description" content="卡卡 Phonics 救援冒險與換頭魔術箱：用音素方塊拖手合體拼出英文字，一齊射水救動物！">
   <title>卡卡 Phonics 救援隊｜拼讀冒險 &amp; 換頭魔術箱</title>
-  <link rel="stylesheet" href="css/phonics-rescue.css?v=phonics-rescue-1">
+  <link rel="stylesheet" href="css/phonics-rescue.css?v=phonics-rescue-2">
 </head>
 <body>
   <main class="game" id="game">
@@ -177,24 +177,71 @@
 
         <!-- 魔術舞台 -->
         <div class="magic-stage" id="magic-stage">
-          <div class="magic-reveal" id="magic-reveal">
-            <span class="magic-reveal-emoji" id="magic-reveal-emoji">🪄</span>
-            <strong class="magic-reveal-word" id="magic-reveal-word">揀個開頭音！</strong>
-            <small class="magic-reveal-zh" id="magic-reveal-zh">撳下面藍色方塊撞埋去</small>
+          <div class="magic-confetti" id="magic-confetti" aria-hidden="true"></div>
+
+          <!-- 魔術寶箱 + 彈出實物區 -->
+          <div class="magic-box-stage">
+            <div class="magic-reveal" id="magic-reveal">
+              <span class="magic-reveal-emoji" id="magic-reveal-emoji">✨</span>
+              <strong class="magic-reveal-word" id="magic-reveal-word">揀一粒藍色方塊！</strong>
+              <small class="magic-reveal-zh" id="magic-reveal-zh">撞埋去魔術箱度變魔術</small>
+            </div>
+            <div class="magic-box" id="magic-box" aria-hidden="true">
+              <svg viewBox="0 0 180 112" width="100%" height="100%">
+                <defs>
+                  <linearGradient id="mboxBody" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#7c3aed"/>
+                    <stop offset="100%" stop-color="#4c1d95"/>
+                  </linearGradient>
+                  <linearGradient id="mboxLid" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#a855f7"/>
+                    <stop offset="100%" stop-color="#6d28d9"/>
+                  </linearGradient>
+                  <linearGradient id="mboxGold" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#fde047"/>
+                    <stop offset="100%" stop-color="#f59e0b"/>
+                  </linearGradient>
+                </defs>
+                <!-- 箱身 -->
+                <g class="magic-box-body">
+                  <rect x="22" y="46" width="136" height="60" rx="14" fill="url(#mboxBody)" stroke="#fde047" stroke-width="4"/>
+                  <rect x="78" y="48" width="24" height="56" fill="url(#mboxGold)" opacity="0.9"/>
+                  <polygon points="90,58 95,70 108,71 98,79 101,92 90,85 79,92 82,79 72,71 85,70" fill="#fffbeb"/>
+                </g>
+                <!-- 箱蓋（會抖動同揭開） -->
+                <g class="magic-box-lid">
+                  <rect x="14" y="22" width="152" height="28" rx="10" fill="url(#mboxLid)" stroke="#fde047" stroke-width="4"/>
+                  <rect x="78" y="24" width="24" height="24" fill="url(#mboxGold)"/>
+                  <circle cx="90" cy="36" r="7" fill="#fffbeb"/>
+                </g>
+              </svg>
+            </div>
           </div>
 
+          <!-- 撞擊合體軌道：藍色開頭格 ➔ 紫色鎖定韻尾 -->
           <div class="magic-blocks" id="magic-blocks">
             <div class="magic-onset-slot" id="magic-onset-slot" aria-label="開頭音素">?</div>
-            <span class="magic-plus" aria-hidden="true">+</span>
-            <button type="button" class="magic-rime-pair" id="btn-magic-rime" aria-label="聽韻尾音">
-              <span class="p-block is-vowel" id="magic-rime-1">a</span>
-              <span class="p-block is-consonant" id="magic-rime-2">t</span>
+            <span class="magic-arrow" id="magic-arrow" aria-hidden="true">➔</span>
+            <span class="magic-impact-spark" id="magic-impact-spark" aria-hidden="true">💥</span>
+            <button type="button" class="magic-rime-locked" id="btn-magic-rime" aria-label="聽鎖定韻尾音">
+              <span class="magic-lock-badge" aria-hidden="true">🔒</span>
+              <span class="magic-rime-letter" id="magic-rime-1">a</span>
+              <span class="magic-rime-letter" id="magic-rime-2">t</span>
             </button>
           </div>
         </div>
 
-        <p class="status" id="magic-status" role="status">撳任何一粒藍色方塊，睇下變出乜嘢！</p>
+        <p class="status" id="magic-status" role="status">揀一粒藍色方塊，撞埋去魔術箱度變魔術！</p>
         <div class="tile-tray magic-onset-tray" id="magic-onset-tray" aria-label="開頭音素選擇"></div>
+
+        <!-- 魔術收藏架（自由模式顯示） -->
+        <div class="magic-shelf" id="magic-shelf" aria-label="魔術收藏架">
+          <div class="magic-shelf-head">
+            <span>✨ 魔術收藏架</span>
+            <strong id="magic-shelf-count">已變 0 / 5</strong>
+          </div>
+          <div class="magic-shelf-cards" id="magic-shelf-cards"></div>
+        </div>
       </section>
     </div>
 
@@ -220,6 +267,6 @@
   <script src="js/storage.js?v=phonics-rescue-1"></script>
   <script src="js/speech.js?v=phonics-rescue-1"></script>
   <script src="data/phonics-rescue-words.js?v=phonics-rescue-1"></script>
-  <script src="js/phonics-rescue.js?v=phonics-rescue-1"></script>
+  <script src="js/phonics-rescue.js?v=phonics-rescue-2"></script>
 </body>
 </html>

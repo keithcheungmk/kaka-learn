@@ -639,25 +639,180 @@
     $('fires').append(btn);
   }
 
-  /* ── 模式二：換頭魔術箱（Word Family Magic Swap） ── */
+  /* ── 模式二：換頭魔術箱（Step 1：飛入撞擊 + 三短音效 + 開箱彩紙 + 魔術收藏架 + 防連點） ── */
   let magicFamilyIdx = 0;
   let magicMode = 'free'; // 'free' | 'quiz'
   let magicQuizTarget = null;
   let magicQuizScore = 0;
   let magicToken = 0;
+  let magicAnimating = false;
+  let magicWelcomeSpoken = false;
+  const magicCollected = Object.create(null); // { [fam.id]: Set<word> }
+
+  /* Web Audio 合成短音效：飛「咻」/ 撞「咚」/ 開箱「叮」/ 變齊大慶祝 */
+  let sfxCtx = null;
+  function getSfxCtx() {
+    if (isMuted()) return null;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      if (!sfxCtx) sfxCtx = new AC();
+      if (sfxCtx.state === 'suspended') sfxCtx.resume().catch(() => {});
+      return sfxCtx;
+    } catch { return null; }
+  }
+
+  function playSfxWhoosh() {
+    const ctx = getSfxCtx();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(240, now);
+    osc.frequency.exponentialRampToValueAtTime(680, now + 0.19);
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(0.16, now + 0.04);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.21);
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.start(now); osc.stop(now + 0.22);
+  }
+
+  function playSfxImpact() {
+    const ctx = getSfxCtx();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(220, now);
+    osc.frequency.exponentialRampToValueAtTime(92, now + 0.13);
+    gain.gain.setValueAtTime(0.24, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.start(now); osc.stop(now + 0.16);
+  }
+
+  function playSfxMagicDing() {
+    const ctx = getSfxCtx();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      const t = now + i * 0.06;
+      osc.frequency.setValueAtTime(freq, t);
+      gain.gain.setValueAtTime(0.001, t);
+      gain.gain.linearRampToValueAtTime(0.15, t + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(t); osc.stop(t + 0.3);
+    });
+  }
+
+  function playSfxFanfare() {
+    const ctx = getSfxCtx();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((freq, i) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'triangle';
+      const t = now + i * 0.09;
+      osc.frequency.setValueAtTime(freq, t);
+      gain.gain.setValueAtTime(0.001, t);
+      gain.gain.linearRampToValueAtTime(0.18, t + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.36);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(t); osc.stop(t + 0.38);
+    });
+  }
+
+  function spawnMagicConfetti(count = 16) {
+    const host = $('magic-confetti');
+    if (!host) return;
+    host.replaceChildren();
+    const colors = ['#f59e0b', '#ec4899', '#3b82f6', '#10b981', '#a855f7', '#ef4444'];
+    for (let i = 0; i < count; i++) {
+      const bit = document.createElement('span');
+      bit.className = 'confetti-bit';
+      const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+      const dist = 70 + Math.random() * 110;
+      bit.style.setProperty('--c', colors[i % colors.length]);
+      bit.style.setProperty('--dx', `${Math.round(Math.cos(angle) * dist)}px`);
+      bit.style.setProperty('--dy', `${Math.round(Math.sin(angle) * dist - 28)}px`);
+      bit.style.setProperty('--rot', `${Math.round(140 + Math.random() * 260)}deg`);
+      host.appendChild(bit);
+    }
+    setTimeout(() => { if (host) host.replaceChildren(); }, 1050);
+  }
+
+  function setMagicTrayLocked(locked) {
+    magicAnimating = locked;
+    const tray = $('magic-onset-tray');
+    if (!tray) return;
+    tray.classList.toggle('is-animating', locked);
+    tray.querySelectorAll('button').forEach((b) => { b.disabled = locked; });
+  }
+
+  function getFamilyCollectedSet(famId) {
+    if (!magicCollected[famId]) magicCollected[famId] = new Set();
+    return magicCollected[famId];
+  }
+
+  function clearFlyers() {
+    document.querySelectorAll('.magic-flyer').forEach((el) => el.remove());
+  }
+
+  function animateFlyToSlot(sourceBtn, letter) {
+    const slot = $('magic-onset-slot');
+    if (!sourceBtn || !slot) return Promise.resolve();
+    const from = sourceBtn.getBoundingClientRect();
+    const to = slot.getBoundingClientRect();
+    if (!from.width || !to.width) return Promise.resolve();
+
+    clearFlyers();
+    const flyer = document.createElement('div');
+    flyer.className = 'magic-flyer';
+    flyer.textContent = letter;
+    flyer.style.left = `${from.left}px`;
+    flyer.style.top = `${from.top}px`;
+    flyer.style.width = `${from.width}px`;
+    flyer.style.height = `${from.height}px`;
+    document.body.appendChild(flyer);
+
+    const dx = to.left + to.width / 2 - (from.left + from.width / 2);
+    const dy = to.top + to.height / 2 - (from.top + from.height / 2);
+    void flyer.offsetWidth;
+    flyer.style.transform = `translate(${dx}px, ${dy}px) scale(1.08)`;
+    return wait(280).then(() => { flyer.remove(); });
+  }
 
   function openMagicBox() {
     magicToken++;
+    clearFlyers();
+    setMagicTrayLocked(false);
     stopPhoneme();
     speech.warmAudio?.();
     speech.warmEnglishVoice?.();
     $('magic-overlay').hidden = false;
     renderMagicTabs();
     selectMagicFamily(magicFamilyIdx);
+    if (magicMode === 'free' && !magicWelcomeSpoken) {
+      magicWelcomeSpoken = true;
+      setTimeout(() => {
+        if (!$('magic-overlay').hidden && magicMode === 'free') {
+          sayYue('揀一粒藍色方塊，撞埋去魔術箱度變魔術啦！');
+        }
+      }, 260);
+    }
   }
 
   function closeMagicBox() {
     magicToken++;
+    clearFlyers();
+    setMagicTrayLocked(false);
     stopPhoneme();
     $('magic-overlay').hidden = true;
   }
@@ -667,11 +822,64 @@
     tabs.replaceChildren(...MAGIC_FAMILIES.map((fam, idx) => {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'family-tab';
+      const set = getFamilyCollectedSet(fam.id);
+      const isComplete = set.size >= fam.items.length;
+      btn.className = `family-tab${isComplete ? ' is-complete' : ''}`;
       btn.setAttribute('role', 'tab');
       btn.setAttribute('aria-selected', String(idx === magicFamilyIdx));
-      btn.textContent = fam.label;
-      btn.addEventListener('click', () => selectMagicFamily(idx));
+      const repEmoji = fam.items[0]?.emoji || '✨';
+      btn.textContent = `${repEmoji} ${fam.label}${isComplete ? ' ✓' : ''}`;
+      btn.addEventListener('click', () => {
+        if (magicAnimating) return;
+        selectMagicFamily(idx);
+      });
+      return btn;
+    }));
+  }
+
+  function renderMagicShelf() {
+    const fam = MAGIC_FAMILIES[magicFamilyIdx];
+    const shelf = $('magic-shelf');
+    const cardsHost = $('magic-shelf-cards');
+    const countEl = $('magic-shelf-count');
+    if (!shelf || !cardsHost || !countEl) return;
+    shelf.hidden = magicMode !== 'free';
+    const set = getFamilyCollectedSet(fam.id);
+    countEl.textContent = set.size >= fam.items.length
+      ? `🎉 全部變齊 ${fam.items.length} / ${fam.items.length}`
+      : `已變 ${set.size} / ${fam.items.length}`;
+
+    cardsHost.replaceChildren(...fam.items.map((item) => {
+      const unlocked = set.has(item.word);
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = `shelf-card${unlocked ? ' is-unlocked' : ''}`;
+      card.dataset.shelfWord = item.word;
+      card.disabled = !unlocked;
+      card.setAttribute('aria-label', unlocked ? `${item.word} ${item.zh}` : '未變出嘅魔術');
+      card.innerHTML = unlocked
+        ? `<span class="shelf-emoji" aria-hidden="true">${item.emoji}</span><span class="shelf-word">${item.word}</span>`
+        : `<span class="shelf-emoji" aria-hidden="true">?</span><span class="shelf-word">???</span>`;
+      if (unlocked) {
+        card.addEventListener('click', () => speakEnglish(item.word));
+      }
+      return card;
+    }));
+  }
+
+  function renderMagicOnsetTray() {
+    const fam = MAGIC_FAMILIES[magicFamilyIdx];
+    const set = getFamilyCollectedSet(fam.id);
+    const tray = $('magic-onset-tray');
+    tray.replaceChildren(...fam.items.map((item) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      const collected = magicMode === 'free' && set.has(item.word);
+      btn.className = `p-tile is-consonant${collected ? ' is-collected' : ''}`;
+      btn.textContent = item.onset;
+      btn.disabled = magicAnimating;
+      btn.setAttribute('aria-label', `開頭音 ${item.onset}`);
+      btn.addEventListener('click', () => onMagicOnsetTap(item, btn));
       return btn;
     }));
   }
@@ -679,43 +887,43 @@
   function selectMagicFamily(idx) {
     magicFamilyIdx = idx;
     magicToken++;
+    clearFlyers();
+    setMagicTrayLocked(false);
     const fam = MAGIC_FAMILIES[idx];
     renderMagicTabs();
     $('magic-rime-1').textContent = fam.rime[0];
     $('magic-rime-2').textContent = fam.rime[1];
     $('magic-blocks').classList.remove('is-merged');
+    $('magic-box')?.classList.remove('is-shaking', 'is-open');
     $('magic-onset-slot').className = 'magic-onset-slot';
     $('magic-onset-slot').textContent = '?';
+    $('magic-reveal').classList.remove('is-pop', 'is-hiding');
     $('magic-reveal-emoji').textContent = '🪄';
     $('magic-reveal-word').textContent = `詞族 ${fam.label}`;
-    $('magic-reveal-zh').textContent = '撳下面藍色方塊撞埋去變魔術！';
+    $('magic-reveal-zh').textContent = '揀下面藍色方塊撞埋去變魔術！';
 
-    const tray = $('magic-onset-tray');
-    tray.replaceChildren(...fam.items.map((item) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'p-tile is-consonant';
-      btn.textContent = item.onset;
-      btn.setAttribute('aria-label', `開頭音 ${item.onset}`);
-      btn.addEventListener('click', () => onMagicOnsetTap(item));
-      return btn;
-    }));
-
+    renderMagicOnsetTray();
+    renderMagicShelf();
     if (magicMode === 'quiz') startMagicQuizPrompt();
   }
 
   function setMagicMode(mode) {
     magicMode = mode;
+    magicToken++;
+    clearFlyers();
+    setMagicTrayLocked(false);
     $('btn-magic-free').setAttribute('aria-pressed', String(mode === 'free'));
     $('btn-magic-quiz').setAttribute('aria-pressed', String(mode === 'quiz'));
     $('magic-quiz-bar').hidden = mode !== 'quiz';
+    renderMagicOnsetTray();
+    renderMagicShelf();
     if (mode === 'quiz') {
       magicQuizScore = 0;
       $('magic-quiz-score').textContent = '0 / 5 ⭐';
       startMagicQuizPrompt();
     } else {
       magicQuizTarget = null;
-      $('magic-status').textContent = '自由換頭模式：撳任何一粒藍色方塊變魔術！';
+      $('magic-status').textContent = '自由換頭模式：揀一粒藍色方塊撞埋去變魔術！';
     }
   }
 
@@ -728,73 +936,144 @@
     setTimeout(() => speakEnglish(magicQuizTarget.word), 200);
   }
 
-  async function onMagicOnsetTap(item) {
+  async function celebrateCompleteFamily(fam, token) {
+    playSfxFanfare();
+    spawnMagicConfetti(26);
+    $('magic-status').textContent = `🎉 詞族 ${fam.label} 全部變齊！聽一次所有魔術字！`;
+    const cards = [...document.querySelectorAll('#magic-shelf-cards .shelf-card')];
+    for (let i = 0; i < fam.items.length; i++) {
+      if (token !== magicToken) return;
+      const card = cards[i];
+      card?.classList.remove('is-celebrating');
+      void card?.offsetWidth;
+      card?.classList.add('is-celebrating');
+      speakEnglish(fam.items[i].word);
+      await wait(680);
+    }
+    if (token !== magicToken) return;
+    sayYue('太好啦！成組詞族全部變晒出嚟喇！');
+  }
+
+  async function onMagicOnsetTap(item, sourceBtn) {
+    if (magicAnimating) return;
     const token = ++magicToken;
     const fam = MAGIC_FAMILIES[magicFamilyIdx];
     const slot = $('magic-onset-slot');
     const blocks = $('magic-blocks');
+    const rimeBox = $('btn-magic-rime');
     const r1 = $('magic-rime-1');
     const r2 = $('magic-rime-2');
-
-    blocks.classList.remove('is-merged');
-    slot.className = 'magic-onset-slot is-filled is-bouncing';
-    slot.textContent = item.onset;
-
-    await playPhoneme(item.onset);
-    if (token !== magicToken) return;
-    slot.classList.remove('is-bouncing');
-
-    r1.classList.add('is-bouncing');
-    await playPhoneme(fam.rime[0]);
-    if (token !== magicToken) return;
-    r1.classList.remove('is-bouncing');
-
-    r2.classList.add('is-bouncing');
-    await playPhoneme(fam.rime[1]);
-    if (token !== magicToken) return;
-    r2.classList.remove('is-bouncing');
-
-    // 拖手合體 + Word Magic!
-    blocks.classList.add('is-merged');
+    const spark = $('magic-impact-spark');
+    const magicBox = $('magic-box');
     const reveal = $('magic-reveal');
-    reveal.classList.remove('is-pop');
-    void reveal.offsetWidth;
-    reveal.classList.add('is-pop');
-    $('magic-reveal-emoji').textContent = item.emoji;
-    $('magic-reveal-word').textContent = item.word;
-    $('magic-reveal-zh').textContent = item.zh;
-    speakEnglish(item.word);
-    storage.recordPhonicsSkillResult?.('blending', item.word, true);
 
-    if (magicMode === 'quiz' && magicQuizTarget) {
-      if (item.word === magicQuizTarget.word) {
-        speech.playCorrectCue?.();
-        magicQuizScore++;
-        $('magic-quiz-score').textContent = `${magicQuizScore} / 5 ⭐`;
-        if (magicQuizScore >= 5) {
-          const res = storage.earnCoinForMode?.('phonics-magic-swap', 'Phonics 換頭魔術箱');
-          $('magic-status').textContent = res?.gained
-            ? '🎉 魔術大師！賺到 ＋1 AEON 幣！'
-            : '🎉 變啱 5 次啦！好叻呀，可以轉其他詞族繼續玩！';
-          sayYue('魔術大師，全部變啱晒！');
-          magicQuizScore = 0;
-          setTimeout(() => {
+    setMagicTrayLocked(true);
+    try {
+      // 1. 重設舞台準備開箱，開頭方塊飛過去「咻！」
+      blocks.classList.remove('is-merged');
+      magicBox?.classList.remove('is-open', 'is-shaking');
+      reveal.classList.remove('is-pop');
+      reveal.classList.add('is-hiding');
+      slot.className = 'magic-onset-slot';
+      slot.textContent = '?';
+
+      playSfxWhoosh();
+      await animateFlyToSlot(sourceBtn, item.onset);
+      if (token !== magicToken) return;
+
+      // 2. 撞落去「咚！」+ 壓扁回彈 + 星光爆發
+      slot.className = 'magic-onset-slot is-filled is-impact';
+      slot.textContent = item.onset;
+      blocks.classList.add('is-merged');
+      rimeBox?.classList.remove('is-impact');
+      void rimeBox?.offsetWidth;
+      rimeBox?.classList.add('is-impact');
+      spark?.classList.remove('is-flash');
+      void spark?.offsetWidth;
+      spark?.classList.add('is-flash');
+      playSfxImpact();
+      await wait(160);
+      if (token !== magicToken) return;
+
+      // 3. 逐音朗讀 + 字母發光跳起
+      slot.classList.remove('is-impact');
+      slot.classList.add('is-bouncing');
+      await playPhoneme(item.onset);
+      if (token !== magicToken) return;
+      slot.classList.remove('is-bouncing');
+
+      r1.classList.add('is-lit');
+      await playPhoneme(fam.rime[0]);
+      if (token !== magicToken) return;
+      r1.classList.remove('is-lit');
+
+      r2.classList.add('is-lit');
+      await playPhoneme(fam.rime[1]);
+      if (token !== magicToken) return;
+      r2.classList.remove('is-lit');
+
+      // 4. 魔術箱期待抖動兩下 → 揭蓋「叮！」彈出實物 + 撒彩紙
+      magicBox?.classList.add('is-shaking');
+      await wait(360);
+      if (token !== magicToken) return;
+      magicBox?.classList.remove('is-shaking');
+      magicBox?.classList.add('is-open');
+
+      reveal.classList.remove('is-hiding', 'is-pop');
+      void reveal.offsetWidth;
+      reveal.classList.add('is-pop');
+      $('magic-reveal-emoji').textContent = item.emoji;
+      $('magic-reveal-word').textContent = item.word;
+      $('magic-reveal-zh').textContent = item.zh;
+      playSfxMagicDing();
+      spawnMagicConfetti(16);
+      speakEnglish(item.word);
+      storage.recordPhonicsSkillResult?.('blending', item.word, true);
+
+      if (magicMode === 'quiz' && magicQuizTarget) {
+        if (item.word === magicQuizTarget.word) {
+          speech.playCorrectCue?.();
+          magicQuizScore++;
+          $('magic-quiz-score').textContent = `${magicQuizScore} / 5 ⭐`;
+          if (magicQuizScore >= 5) {
+            const res = storage.earnCoinForMode?.('phonics-magic-swap', 'Phonics 換頭魔術箱');
+            $('magic-status').textContent = res?.gained
+              ? '🎉 魔術大師！賺到 ＋1 AEON 幣！'
+              : '🎉 變啱 5 次啦！好叻呀，可以轉其他詞族繼續玩！';
+            sayYue('魔術大師，全部變啱晒！');
+            magicQuizScore = 0;
+            await wait(1600);
             if (token === magicToken && magicMode === 'quiz') {
               $('magic-quiz-score').textContent = '0 / 5 ⭐';
               startMagicQuizPrompt();
             }
-          }, 2200);
-        } else {
-          $('magic-status').textContent = `好嘢！變出 ${item.word} 喇！下一題！`;
-          setTimeout(() => {
+          } else {
+            $('magic-status').textContent = `好嘢！變出 ${item.word} 喇！下一題！`;
+            await wait(1000);
             if (token === magicToken && magicMode === 'quiz') startMagicQuizPrompt();
-          }, 1300);
+          }
+        } else {
+          $('magic-status').textContent = `啱啱變出咗 ${item.word}（${item.zh}），再試下變 ${magicQuizTarget.emoji}！`;
+          await wait(400);
         }
       } else {
-        $('magic-status').textContent = `啱啱變出咗 ${item.word}（${item.zh}），再試下變 ${magicQuizTarget.emoji}！`;
+        const set = getFamilyCollectedSet(fam.id);
+        const wasComplete = set.size >= fam.items.length;
+        set.add(item.word);
+        const justFinished = !wasComplete && set.size >= fam.items.length;
+        renderMagicTabs();
+        renderMagicShelf();
+        renderMagicOnsetTray();
+        $('magic-status').textContent = `Word Magic! ${item.onset} ➔ ${fam.label.slice(1)} = ${item.word}！`;
+        if (justFinished) {
+          await wait(750);
+          if (token === magicToken) await celebrateCompleteFamily(fam, token);
+        } else {
+          await wait(350);
+        }
       }
-    } else {
-      $('magic-status').textContent = `Word Magic! ${item.onset} + ${fam.label.slice(1)} = ${item.word}！`;
+    } finally {
+      if (token === magicToken) setMagicTrayLocked(false);
     }
   }
 
