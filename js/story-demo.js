@@ -292,21 +292,32 @@
       <strong>${FAMILY_STORIES_CARD.title}</strong><small>${FAMILY_STORIES_CARD.meta}</small>
       <span class="story-activity-description">${FAMILY_STORIES_CARD.description}</span><span class="story-activity-status">Open stories →</span>
     </a>`;
-    grid.innerHTML = littleFoxCards + familyCard;
-    grid.insertAdjacentHTML('beforeend', `<a class="story-activity-card story-activity-card--read" data-series-id="${BOOK_DASH_CARD.id}" href="${BOOK_DASH_CARD.href}">
-      <img class="story-activity-image" src="${BOOK_DASH_CARD.image}" alt="" loading="lazy" decoding="async">
-      <strong>${BOOK_DASH_CARD.title}</strong><small>${BOOK_DASH_CARD.meta}</small>
-      <span class="story-activity-description">${BOOK_DASH_CARD.description}</span><span class="story-activity-status">Open book →</span>
-    </a>`);
-    [
-      ['a-house-for-mouse', 'A House for Mouse', '03'],
-      ['a-beautiful-day', 'A Beautiful Day', '05'],
-      ['a-tiny-seed', 'A Tiny Seed', '05'],
-      ['egg', 'Egg', '02'],
-      ['who-is-our-friend', 'Who is our friend?', '02'],
-      ['catch-that-cat', 'Catch That Cat!', '05'],
-      ['hippo-wants-to-dance', 'Hippo Wants to Dance', '05'],
-    ].forEach(([id, title, page]) => grid.insertAdjacentHTML('beforeend', `<a class="story-activity-card story-activity-card--read" data-series-id="book-dash-${id}" href="./book-dash-${id}.html"><img class="story-activity-image" src="./assets/book-dash/${id}/page-${page}.webp" alt="" loading="lazy" decoding="async"><strong>${title} · Book Dash</strong><small>CC BY 4.0</small><span class="story-activity-description">Tap a word to hear it, and follow the story</span><span class="story-activity-status">Open book →</span></a>`));
+    const primaryCards = littleFoxCards + familyCard;
+    const bookDashCards = [
+      `<a class="story-activity-card story-activity-card--read" data-series-id="${BOOK_DASH_CARD.id}" href="${BOOK_DASH_CARD.href}">
+        <img class="story-activity-image" src="${BOOK_DASH_CARD.image}" alt="" loading="lazy" decoding="async">
+        <strong>${BOOK_DASH_CARD.title}</strong><small>${BOOK_DASH_CARD.meta}</small>
+        <span class="story-activity-description">${BOOK_DASH_CARD.description}</span><span class="story-activity-status">Open book →</span>
+      </a>`,
+      ...[
+        ['a-house-for-mouse', 'A House for Mouse', '03'],
+        ['a-beautiful-day', 'A Beautiful Day', '05'],
+        ['a-tiny-seed', 'A Tiny Seed', '05'],
+        ['egg', 'Egg', '02'],
+        ['who-is-our-friend', 'Who is our friend?', '02'],
+        ['catch-that-cat', 'Catch That Cat!', '05'],
+        ['hippo-wants-to-dance', 'Hippo Wants to Dance', '05'],
+      ].map(([id, title, page]) => `<a class="story-activity-card story-activity-card--read" data-series-id="book-dash-${id}" href="./book-dash-${id}.html"><img class="story-activity-image" src="./assets/book-dash/${id}/page-${page}.webp" alt="" loading="lazy" decoding="async"><strong>${title} · Book Dash</strong><small>CC BY 4.0</small><span class="story-activity-description">Tap a word to hear it, and follow the story</span><span class="story-activity-status">Open book →</span></a>`),
+    ].join('');
+    grid.innerHTML = `
+      <div class="story-series-section">
+        <div class="story-series-primary">${primaryCards}</div>
+      </div>
+      <div class="story-series-section">
+        <h2 class="story-series-subhead">📖 Book Dash 精選繪本 <small>8 本獨立故事 · 點字聽讀音</small></h2>
+        <div class="story-series-bookdash">${bookDashCards}</div>
+      </div>
+    `;
     $$('button[data-series-id]', grid).forEach((button) => button.addEventListener('click', () => openHub(button.dataset.seriesId)));
   }
 

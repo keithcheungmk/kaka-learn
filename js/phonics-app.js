@@ -219,9 +219,8 @@
     const topics = $('#screen-phonics-topics');
     const title = $('#english-topic-screen-title');
     const kicker = topics?.querySelector('.phonics-mission-kicker');
-    if (title) title.textContent = '圖像拼讀';
-    if (kicker) kicker.textContent = 'WORD MISSION';
-    if (kicker && pActiveEnglishTrack === 'phonics') kicker.textContent = 'SOUND MISSION';
+    if (title) title.textContent = pActiveEnglishTrack === 'phonics' ? 'Phonics 拼音樂園' : '主題詞語拼字';
+    if (kicker) kicker.textContent = 'SOUND MISSION';
     $$('.phonics-screen').forEach((screen) => {
       const label = screen.getAttribute('aria-label');
       if (label) screen.setAttribute('aria-label', label.replace('SPACE RANGER PHONICS', 'SPACE RANGER ENGLISH'));
@@ -544,8 +543,13 @@
       };
     }
     $('#btn-back-english-home')?.addEventListener('click', goHome);
+    $('#btn-english-phonics')?.addEventListener('click', () => openPhonicsTopics('phonics'));
     $('#btn-english-words')?.addEventListener('click', () => openPhonicsTopics('sight'));
     $('#btn-english-story')?.addEventListener('click', () => window.KakaStoryDemo?.open?.());
+    $('#btn-phonics-sounds-featured')?.addEventListener('click', () => {
+      pActiveTopicId = 'letters_rev';
+      openPhonicsSounds();
+    });
   }
 
   function bindPhonicsTopics() {
@@ -562,43 +566,130 @@
     showPScreen('topics');
   }
 
-  function renderPhonicsTopics() {
-    const grids = {
-      sight: $('#phonics-sight-grid'),
-      phonics: $('#phonics-topic-grid'),
+  const SIGHT_SHELVES = [
+    {
+      id: 'nature',
+      icon: '🐾',
+      title: '動物與自然',
+      en: 'Animals & Nature',
+      ids: ['animal_spelling', 'sight_weather', 'hk_festivals'],
+    },
+    {
+      id: 'food',
+      icon: '🍎',
+      title: '食物與生活',
+      en: 'Food & Everyday Life',
+      ids: ['sight_food', 'sight_fruit', 'sight_veg', 'sight_household', 'sight_clothes', 'sight_toys'],
+    },
+    {
+      id: 'world',
+      icon: '🏘️',
+      title: '身邊的人與世界',
+      en: 'People & Places',
+      ids: ['sight_family_people', 'sight_body', 'sight_feelings', 'sight_jobs', 'sight_places', 'sight_school_items', 'sight_vehicles'],
+    },
+    {
+      id: 'basics',
+      icon: '🎨',
+      title: '顏色・數字・形狀・動作',
+      en: 'Colors, Numbers & Actions',
+      ids: ['sight_colors', 'sight_numbers', 'sight_shapes', 'sight_actions'],
+    },
+  ];
+
+  function topicProgressBadgeHtml(topic) {
+    try {
+      const state = loadState();
+      const wordStats = state?.wordStats || {};
+      const words = Array.isArray(topic.collections)
+        ? topic.collections.flatMap((c) => c.words || [])
+        : (topic.words || []);
+      if (!words.length) return '';
+      const done = words.filter((w) => (wordStats[w.id]?.right || 0) > 0).length;
+      if (done === 0) return `<span class="topic-word-count">${words.length} 詞</span>`;
+      if (done >= words.length) return `<span class="topic-progress-star is-done">★ ${words.length}/${words.length}</span>`;
+      return `<span class="topic-progress-star">★ ${done}/${words.length}</span>`;
+    } catch {
+      return '';
+    }
+  }
+
+  function createTopicCard(topic, track) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'topic-card';
+    btn.dataset.topicId = topic.id;
+    const badgeHtml = track === 'sight' ? topicProgressBadgeHtml(topic) : '';
+    btn.innerHTML = `
+      ${badgeHtml}
+      ${phonicsTopicCoverHtml(topic)}
+      <span class="topic-title topic-title-zh">${topic.title}</span>
+      ${track === 'sight' && topic.titleEn ? `<span class="topic-title topic-title-en term-en">${topic.titleEn}</span>` : ''}
+      <span class="topic-blurb term-en">${topic.blurb}</span>
+    `;
+    btn.onclick = () => {
+      if (!topic.soundMissions && !topic.collections && window.KakaEmojiSpelling?.openTopicById?.(topic.id, null, track)) return;
+      if (topic.soundMissions) openPhonicsSounds();
+      else if (topic.collections) openPhonicsCollections(topic.id);
+      else openPhonicsLearn(topic.id);
     };
-    Object.values(grids).forEach((grid) => { if (grid) grid.innerHTML = ''; });
-    const counters = { sight: 0, phonics: 0 };
-    PHONICS_TOPICS.forEach((topic) => {
-      const track = topic.section === 'sight' ? 'sight' : 'phonics';
-      const grid = grids[track];
-      if (!grid) return;
-      counters[track] += 1;
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'topic-card';
-      btn.dataset.topicId = topic.id;
-      btn.innerHTML = `
-        <span class="phonics-mission-number" aria-hidden="true">${track === 'sight' ? 'WORD' : 'MISSION'} ${String(counters[track]).padStart(2, '0')}</span>
-        ${phonicsTopicCoverHtml(topic)}
-        <span class="topic-title topic-title-zh">${topic.title}</span>
-        ${track === 'sight' && topic.titleEn ? `<span class="topic-title topic-title-en term-en">${topic.titleEn}</span>` : ''}
-        <span class="topic-blurb term-en">${topic.blurb}</span>
-      `;
-      btn.onclick = () => {
-        if (!topic.soundMissions && !topic.collections && window.KakaEmojiSpelling?.openTopicById?.(topic.id, null, track)) return;
-        if (topic.soundMissions) openPhonicsSounds();
-        else if (topic.collections) openPhonicsCollections(topic.id);
-        else openPhonicsLearn(topic.id);
-      };
-      grid.appendChild(btn);
-    });
+    return btn;
+  }
+
+  function renderPhonicsTopics() {
+    const sightHost = $('#phonics-sight-grid');
+    const phonicsGrid = $('#phonics-topic-grid');
+    if (sightHost) sightHost.innerHTML = '';
+    if (phonicsGrid) phonicsGrid.innerHTML = '';
+
+    const sightTopics = PHONICS_TOPICS.filter((t) => t.section === 'sight');
+    const phonicsTopics = PHONICS_TOPICS.filter((t) => t.section !== 'sight');
+
+    if (sightHost) {
+      const assigned = new Set();
+      SIGHT_SHELVES.forEach((shelf) => {
+        const items = shelf.ids
+          .map((id) => sightTopics.find((t) => t.id === id))
+          .filter(Boolean);
+        if (!items.length) return;
+        items.forEach((t) => assigned.add(t.id));
+        const sec = document.createElement('section');
+        sec.className = `sight-shelf sight-shelf--${shelf.id}`;
+        sec.innerHTML = `
+          <header class="sight-shelf-head">
+            <span class="sight-shelf-icon" aria-hidden="true">${shelf.icon}</span>
+            <h3>${shelf.title} <small>${shelf.en}</small></h3>
+            <span class="sight-shelf-count">${items.length} 組</span>
+          </header>
+          <div class="topic-grid sight-shelf-grid"></div>
+        `;
+        const grid = sec.querySelector('.sight-shelf-grid');
+        items.forEach((topic) => grid.appendChild(createTopicCard(topic, 'sight')));
+        sightHost.appendChild(sec);
+      });
+      const leftovers = sightTopics.filter((t) => !assigned.has(t.id));
+      if (leftovers.length) {
+        const grid = document.createElement('div');
+        grid.className = 'topic-grid sight-shelf-grid';
+        leftovers.forEach((topic) => grid.appendChild(createTopicCard(topic, 'sight')));
+        sightHost.appendChild(grid);
+      }
+    }
+
+    if (phonicsGrid) {
+      // 49 音訓練基地已獨立做成頂部特色寬卡（#btn-phonics-sounds-featured），呢度只列 CVC 詞族練習卡
+      phonicsTopics
+        .filter((topic) => topic.id !== 'letters_rev')
+        .forEach((topic) => {
+          phonicsGrid.appendChild(createTopicCard(topic, 'phonics'));
+        });
+    }
   }
 
   function phonicsTopicCoverHtml(topic) {
     return topic.coverPhoto
-      ? `<span class="topic-cover topic-cover-photo" aria-hidden="true"><img src="${topic.coverPhoto}" alt="" loading="lazy" decoding="async"></span>`
-      : `<span class="topic-cover" aria-hidden="true">${topic.cover || ''}</span>`;
+      ? `<span class="topic-cover topic-cover-medallion topic-cover-photo" aria-hidden="true"><img src="${topic.coverPhoto}" alt="" loading="lazy" decoding="async"></span>`
+      : `<span class="topic-cover topic-cover-medallion" aria-hidden="true">${topic.cover || ''}</span>`;
   }
 
   function bindPhonicsCollections() {
@@ -638,7 +729,7 @@
 
   function bindPhonicsSounds() {
     const back = $('#btn-back-phonics-sounds');
-    if (back) back.onclick = () => openPhonicsTopics();
+    if (back) back.onclick = () => openPhonicsTopics('phonics');
   }
 
   function soundDisplay(sound) {

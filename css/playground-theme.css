@@ -65,9 +65,11 @@ body::before {
 .topic-group-title,
 .learn-hear,
 .learn-pair-vs,
+.english-track-kicker,
 .phonics-mission-kicker,
-.phonics-mission-number {
-  color: #b76a08;
+.phonics-mission-number,
+.story-activity-status {
+  color: #b45309;
   text-shadow: none;
 }
 

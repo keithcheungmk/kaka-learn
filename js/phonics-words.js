@@ -330,7 +330,7 @@ const PHONICS_TOPICS = [
       : [word, emoji])),
   }),
   spellingTopic({
-    id: 'sight_family_people', title: '家庭與身邊的人', titleEn: 'Family & People', blurb: '睇圖 · 聽音 · 詞塊拼讀 · 12 個家庭及學校人物詞語', cover: '👨‍👩‍👧‍👦',
+    id: 'sight_family_people', title: '家庭成員', titleEn: 'Family & People', blurb: '睇圖 · 聽音 · 詞塊拼讀 · 12 個家庭及學校人物詞語', cover: '👨‍👩‍👧‍👦',
     words: [
       ['father', '👨', '#1a3050', {
         soundChunks: ['f', 'a', 'th', 'er'],
@@ -375,7 +375,7 @@ const PHONICS_TOPICS = [
     ],
   }),
   sightWordTopic({
-    id: 'sight_weather', title: '天氣', titleEn: 'Weather', blurb: '睇圖 · 聽音 · 逐格砌字 · 12 個天氣詞語', cover: '🌈', plate: '#0f3550',
+    id: 'sight_weather', title: '天氣', titleEn: 'Weather', blurb: '睇圖 · 聽音 · 逐格砌字 · 12 個天氣詞語', cover: '☀️', plate: '#0f3550',
     words: [
       ['sunny', '☀️'], ['cloudy', '☁️'], ['rainy', '🌧️'], ['windy', '💨'], ['stormy', '⚡'], ['hot', '🥵'],
       ['cold', '🥶'], ['snowy', '❄️'], ['rain', '🌂'], ['snow', '🌨️'], ['rainbow', '🌈'], ['umbrella', '☂️'],

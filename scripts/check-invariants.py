@@ -582,10 +582,10 @@ def check_three_entries() -> None:
     phonics_css = read("css/phonics.css")
     if "openPhonicsTopics('sight')" not in phonics or "openPhonicsTopics('phonics')" not in phonics:
         fail("entries", "圖像拼讀須保留主題及字母音內容")
-    if 'id="btn-english-phonics"' in html:
-        fail("entries", "圖像拼字與 Phonics 應合併為一個入口")
-    if 'data-english-track="sight"] .english-track-phonics' in phonics_css:
-        fail("entries", "合併後應能在同一頁看到圖像主題和字母音挑戰")
+    if 'id="btn-english-phonics"' not in html or 'id="btn-english-words"' not in html:
+        fail("entries", "英文 hub 須提供獨立 Phonics 拼音樂園及主題詞語拼字入口（2×2 四世界）")
+    if 'data-english-track="sight"] .english-track-phonics' not in phonics_css or 'data-english-track="phonics"] .english-track-sight' not in phonics_css:
+        fail("entries", "Phonics 與主題詞語拼字分流後應各自顯示對應軌道")
     story = read("js/story-demo.js")
     if "window.KakaPhonics?.openEnglishHub" not in story:
         fail("entries", "故事系列返回按鈕未返回共用英文入口")

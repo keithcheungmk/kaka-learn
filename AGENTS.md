@@ -28,7 +28,7 @@
 
 ### English learning structure
 
-- 主頁只放一個「英文學習・English Learning」入口；入面分為「故事閱讀／Story Reading」、「圖像拼字／Emoji Spelling」（主題詞語）及「字母音・拼讀／Phonics」三條路線。
+- 主頁只放一個「英文學習・English Learning」入口；入面以 **2×2 四大學習世界** 呈現：「Phonics 拼音樂園」（Phonics 救援隊、換頭魔術箱、49 音訓練基地、傳統 CVC 小測驗）、「故事閱讀／Story Reading」（上 2×2 系列＋家庭故事，下 Book Dash 8 本繪本）、「主題詞語拼字／Topic Words & Spelling」（20 主題分 4 條粉彩生活書架）及「聽聲搵圖／Listen & Find」；主頁最底保留精簡一行「Karl, HeiHei and Froggie」家庭故事捷徑條。
 - 「圖像拼字／Emoji Spelling」以完整詞語配圖、聽音及逐字母拼字；主題詞語唔統稱做 Sight Words。獨立字母音學習仍保留，詞語拼字進度同 Phonics 解碼能力分開記錄。
 - 故事系列（Carter Family、Magic Marker、Wacky Ricky 及日後 Little Fox）共用 Story Reading 入口；唔為同類故事再開主頁捷徑。Space Patrol／Little Fox Pilot 放喺共用入口穩定後第二階段接入。
 - 英文家庭故事（Karl & HeiHei／卡卡和禧禧）喺 Story Reading 系列揀選頁排喺 Wacky Ricky **下面**，同一風格第四張卡，連去 `family-storybook-en.html`。唔好只收喺英文 hub。Little Fox 三張卡同 catalogue 唔改、唔當第四個 Little Fox 系列。系列揀選頁頂欄只留「← 英文學習」＋「英文故事書」＋幣 pill；唔好再寫「選擇故事系列」「Little Fox 系列」或 LITTLE FOX eyebrow。
