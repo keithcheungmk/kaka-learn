@@ -19,7 +19,7 @@ assert.equal(families.length, 8, '應有 8 組詞族');
 const COMMON_REAL = new Set([
   'cat', 'hat', 'bat', 'rat', 'mat', 'sat', 'pat', 'fat', 'vat',
   'can', 'pan', 'man', 'van', 'fan', 'ran', 'tan', 'ban',
-  'cap', 'map', 'tap', 'nap', 'lap', 'sap', 'gap', 'rap', 'zap',
+  'cap', 'map', 'tap', 'nap', 'lap', 'sap', 'gap', 'rap', 'zap', 'jap', 'yap',
   'pin', 'tin', 'bin', 'win', 'fin', 'din',
   'pig', 'dig', 'big', 'wig', 'fig', 'jig', 'rig', 'zig',
   'pot', 'hot', 'cot', 'dot', 'lot', 'got', 'not', 'rot',

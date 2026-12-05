@@ -130,7 +130,7 @@
         { onset: 't', word: 'tap', emoji: '🚰', zh: '水龍頭' },
         { onset: 'n', word: 'nap', emoji: '😴', zh: '午睡' },
       ],
-      silly: { onset: 'j', word: 'jap' },
+      silly: { onset: 'v', word: 'vap' },
     },
     {
       id: 'in',

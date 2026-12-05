@@ -33,6 +33,7 @@
   const phonemeCache = Object.create(null);
   let activePhonemeAudio = null;
   let phonemeTimer = null;
+  let phonemeDone = null; // 中斷時必須 settle，否則 await playPhoneme 會卡住並鎖死開頭盤
 
   function isMuted() {
     try { return !!storage.loadState()?.muted; } catch { return false; }
@@ -44,6 +45,9 @@
       try { activePhonemeAudio.pause(); activePhonemeAudio.currentTime = 0; } catch {}
       activePhonemeAudio = null;
     }
+    const done = phonemeDone;
+    phonemeDone = null;
+    if (done) done();
   }
 
   function playPhoneme(letter, { stopOthers = true } = {}) {
@@ -66,9 +70,12 @@
       const done = () => {
         if (doneFlag) return;
         doneFlag = true;
+        if (phonemeDone === done) phonemeDone = null;
+        if (phonemeTimer) { clearTimeout(phonemeTimer); phonemeTimer = null; }
         if (activePhonemeAudio === audio) activePhonemeAudio = null;
         resolve();
       };
+      phonemeDone = done;
       audio.addEventListener('ended', done, { once: true });
       audio.addEventListener('error', done, { once: true });
       phonemeTimer = setTimeout(done, 1500);
@@ -1353,7 +1360,9 @@
   $('btn-magic-free').onclick = () => setMagicMode('free');
   $('btn-magic-quiz').onclick = () => setMagicMode('quiz');
   $('btn-magic-speak-target').onclick = () => {
-    if (magicQuizTarget) speakEnglish(magicQuizTarget.word);
+    // 動畫中唔好插播整詞，避免 stopPhoneme 打斷連讀節奏；中斷路徑已會 settle promise
+    if (magicAnimating || !magicQuizTarget) return;
+    speakEnglish(magicQuizTarget.word);
   };
   $('btn-magic-rime').onclick = async () => {
     if (magicAnimating) return;
