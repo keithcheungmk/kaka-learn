@@ -47,9 +47,9 @@ window.COMMON_SENSE_PACKS["emotions"] = {
       "image": "assets/common-sense/scenes/angry.webp",
       "wallLine": "嬲——停一停，唔好打人",
       "ask": "積木倒咗卡卡好嬲，應該點？",
-      "correct": "停一停，唔好打人摔嘢",
+      "correct": "先停一停，唔打人摔嘢",
       "wrong": [
-        "即刻打身邊嘅小朋友",
+        "即刻打身邊其他小朋友",
         "掟晒積木去別人面",
         "大聲鬧大人趕佢哋走"
       ],
@@ -94,9 +94,9 @@ window.COMMON_SENSE_PACKS["emotions"] = {
       "ask": "心情亂到唔知點算，應該搵邊個？",
       "correct": "搵身邊信任嘅大人幫手",
       "wrong": [
-        "跟唔識嘅街外人走",
+        "跟陌生街外人一齊走",
         "自己匿商場永遠唔出",
-        "打電話鬧爆所有朋友"
+        "打電話鬧爆所有同學"
       ],
       "audio": "心情亂就搵身邊信任嘅大人，講清楚發生咩事。",
       "whyYue": "信任嘅大人會聽你講同幫手，唔使一個人硬撐。"

@@ -245,6 +245,29 @@ assert.ok(metaById.emotions?.buttonId === 'btn-pack-emotions');
 for (const meta of (catalog.packs || []).filter((p) => p.status === 'playable')) {
   assert.doesNotMatch(meta.kicker, /^[AB]\s*[·・]/, `${meta.packId} 唔好顯示工程前綴 A/B：${meta.kicker}`);
 }
+{
+  const iconBlock = js.match(/const CHOICE_ICONS = \[([\s\S]*?)\];/);
+  assert.ok(iconBlock, '要有 CHOICE_ICONS');
+  const CHOICE_ICONS = new Function(`return [${iconBlock[1]}];`)();
+  const choiceEmoji = (text) => {
+    const s = String(text || '');
+    for (const [re, icon] of CHOICE_ICONS) {
+      if (re.test(s)) return icon;
+    }
+    return '💬';
+  };
+  const emotionIconCases = [
+    ['先停一停，唔打人摔嘢', '😮‍💨'],
+    ['即刻打身邊其他小朋友', '💢'],
+    ['搵身邊信任嘅大人幫手', '🤝'],
+    ['跟陌生街外人一齊走', '🚫'],
+    ['用力打枕頭當深呼吸', '💢'],
+    ['慢慢吸氣再慢慢呼氣', '😮‍💨'],
+  ];
+  for (const [text, want] of emotionIconCases) {
+    assert.equal(choiceEmoji(text), want, `情緒選項圖示「${text}」應為 ${want}`);
+  }
+}
 assert.match(js, /choiceEmoji/);
 assert.match(js, /choice-icon/);
 assert.match(js, /quizType/);
