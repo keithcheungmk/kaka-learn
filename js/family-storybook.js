@@ -132,7 +132,8 @@
   const shuffle = values => [...values].map(value => [Math.random(), value]).sort((a,b) => a[0]-b[0]).map(pair => pair[1]);
   function renderLibrary() {
     migrateLegacyFinished();
-    $('story-grid').innerHTML = stories.map((story, index) => {
+    const shelfStories = stories.map((story, index) => ({ story, number: index + 1 })).reverse();
+    $('story-grid').innerHTML = shelfStories.map(({ story, number }) => {
       const read = storyWasRead(story.id);
       const todayCoin = storyCoinToday(story.id);
       const image = story.coverImage || `assets/family-stories/scenes/${story.id}-p01.webp`;
@@ -153,7 +154,7 @@
       const aria = parentMode
         ? `檢視全書：${story.title}`
         : `開始故事：${story.title}${todayCoin ? '，今日幣已攞' : '，今日可攞幣'}`;
-      return `<button class="story-card" type="button" data-story="${story.id}" aria-label="${aria}"><img class="story-cover" src="${image}" alt="${story.title}插圖" onerror="this.src='assets/family-stories/characters/family-height-lineup.webp'"><span><strong class="story-title">${String(index+1).padStart(2,'0')}・${story.title}</strong><p class="card-badges">${badges}</p><p>${story.place} · ${story.pages.length}頁</p><p>${story.summary}</p><p class="card-words">${wordLabel}：${displayedWords.join('、')}</p>${story.artNote?`<p class="art-note">${story.artNote}</p>`:''}<p class="card-cta">${cta}</p></span></button>`;
+      return `<button class="story-card" type="button" data-story="${story.id}" aria-label="${aria}"><img class="story-cover" src="${image}" alt="${story.title}插圖" onerror="this.src='assets/family-stories/characters/family-height-lineup.webp'"><span><strong class="story-title">${String(number).padStart(2,'0')}・${story.title}</strong><p class="card-badges">${badges}</p><p>${story.place} · ${story.pages.length}頁</p><p>${story.summary}</p><p class="card-words">${wordLabel}：${displayedWords.join('、')}</p>${story.artNote?`<p class="art-note">${story.artNote}</p>`:''}<p class="card-cta">${cta}</p></span></button>`;
     }).join('');
     const castGrid = $('cast-grid');
     if (castGrid) castGrid.innerHTML = cast.map(([name,height,traits,file]) => `<article class="cast-card"><img src="assets/family-stories/characters/${file}" alt="${name}角色三視圖"><div><strong>${name}</strong><p>${height} · ${traits}</p></div></article>`).join('');

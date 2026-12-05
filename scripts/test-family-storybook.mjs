@@ -66,8 +66,8 @@ for (const id of hiddenIds) {
 }
 const playable = context.window.FAMILY_STORIES.filter((item) => !item.hidden && !item.retired);
 const bunny = context.window.FAMILY_STORIES.find(story => story.id === 'bunny-wonderland-trip');
-assert.equal(playable.length, 22);
-assert.equal(context.window.FAMILY_STORIES.length, 30);
+assert.equal(playable.length, 23);
+assert.equal(context.window.FAMILY_STORIES.length, 31);
 const pizza = context.window.FAMILY_STORIES.find((item) => item.id === 'ma-on-shan-pizza');
 assert.ok(pizza, '要有馬鞍山搓薄餅的一天');
 assert.equal(pizza.pages.length, 8);
@@ -107,10 +107,12 @@ for (const pair of farm.warmupPairs) {
   assert.ok(farmFocus.has(pair.word), `熱身詞 ${pair.word} 要喺該篇填空 focusWords`);
   assert.match(pair.image, new RegExp(`scenes/${farm.id}-p0[0-9]\\.webp$`));
 }
-assert.equal(context.window.FAMILY_STORIES.filter((item) => item.id !== 'zhongshan-happy-farm' && item.warmupPairs).length, 0);
+const warmupIds = context.window.FAMILY_STORIES.filter((item) => item.warmupPairs).map((item) => item.id);
+assert.deepStrictEqual(Array.from(warmupIds), ['zhongshan-happy-farm', 'ocean-pride-tsuen-wan-day']);
 assert.match(html, /id="warmup"/);
 assert.match(html, /圖字配對熱身/);
 assert.doesNotMatch(html, /图字|配对|热身/);
+assert.match(html, /每個故事有 6 至 10 頁/);
 const warmupHtml = html.split('id="warmup"')[1].split('id="reader"')[0];
 assert.doesNotMatch(warmupHtml, /檢查|Check|生命|愛心|lives|heart/i);
 assert.match(js, /function beginWarmup/);
@@ -205,9 +207,10 @@ assert.equal(kaiTak.hidden, false);
 assert.equal(kaiTak.pages.length, 6);
 assert.equal(JSON.stringify(kaiTak.characters), JSON.stringify(['卡卡', '禧禧', '謙謙']));
 assert.ok(playable.some((item) => item.id === 'kai-tak-cruise-terminal'), '新日記要出現喺書架');
-// 最新日記按真實日期排最尾（Keith 2026-12-01 確認兩個日期）
-assert.equal(playable.at(-1).id, 'bunny-wonderland-trip');
-assert.equal(context.window.FAMILY_STORIES.at(-2).id, 'central-christmas-family');
+// 資料按真實日期由舊到新排；書架渲染時倒轉，最新一本顯示喺最上面。
+assert.equal(playable.at(-1).id, 'ocean-pride-tsuen-wan-day');
+assert.equal(context.window.FAMILY_STORIES.at(-2).id, 'bunny-wonderland-trip');
+assert.equal(context.window.FAMILY_STORIES.at(-3).id, 'central-christmas-family');
 assert.equal(bunny.date, '2026-12-01');
 assert.equal(christmas.date, '2026-11-29');
 const oli = context.window.FAMILY_STORIES.find((item) => item.id === 'oli-reunion-day');
@@ -305,5 +308,23 @@ for (const item of context.window.FAMILY_STORIES) {
   ].join('\n');
   assert.doesNotMatch(blob, oralRe, `${item.id} 故事學習欄位要用書面中文`);
 }
+
+// 2026-12-05 日記：10 頁、三組圖字配對、倒轉書架但保留原有編號。
+const ocean = context.window.FAMILY_STORIES.find((item) => item.id === 'ocean-pride-tsuen-wan-day');
+assert.ok(ocean, '要有 2026-12-05 海之戀、葵芳運動場、荃灣廣場日記');
+assert.equal(ocean.date, '2026-12-05');
+assert.equal(ocean.series, '卡卡日記');
+assert.equal(ocean.pages.length, 10);
+assert.ok(ocean.pages.every((page) => page.focusWords.length === 2));
+assert.ok(ocean.pages.every((page) => page.image && fs.existsSync(path.join(root, page.image))));
+assert.equal(ocean.warmupPairs.length, 3);
+assert.deepStrictEqual(Array.from(ocean.warmupPairs.map((pair) => pair.word)), ['運動場', '火鍋', '遊樂場']);
+assert.ok(ocean.warmupPairs.every((pair) => pair.image.startsWith(`assets/family-stories/scenes/${ocean.id}-`) && fs.existsSync(path.join(root, pair.image))));
+assert.match(js, /const shelfStories = stories\.map\([\s\S]*?\.reverse\(\)/);
+assert.match(js, /String\(number\)\.padStart\(2, ?'0'\)/);
+assert.match(js, /current\.pages\.length/);
+assert.match(read('scripts/draft-family-story.mjs'), /pages must contain 6–10 pages/);
+assert.equal(playable.at(-1), ocean);
+assert.equal(playable.indexOf(ocean) + 1, 23);
 
 console.log('test-family-storybook: ok');

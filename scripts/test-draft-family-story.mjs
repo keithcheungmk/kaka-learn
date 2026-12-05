@@ -30,4 +30,6 @@ for (const bad of [
   assert.notEqual(result.status, 0); assert.equal(result.stdout, '');
 }
 result = run({...story,pages:story.pages.slice(0,5)}); assert.notEqual(result.status, 0);
-console.log('family story draft: valid story and invalid input cases passed');
+result = run({...story,pages:Array.from({length:10}, () => ({...page}))}); assert.equal(result.status, 0, result.stderr);
+result = run({...story,pages:Array.from({length:11}, () => ({...page}))}); assert.notEqual(result.status, 0); assert.equal(result.stdout, '');
+console.log('family story draft: 6–10 pages and invalid input cases passed');
