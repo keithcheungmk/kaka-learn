@@ -16,7 +16,7 @@ function draftStory(input) {
   }
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(input.id)) throw new Error('id must use lowercase letters, numbers and hyphens');
   requireStrings(input.characters, 'characters', 1);
-  if (!Array.isArray(input.pages) || input.pages.length < 6 || input.pages.length > 8) throw new Error('pages must contain 6–8 pages');
+  if (!Array.isArray(input.pages) || input.pages.length < 6 || input.pages.length > 10) throw new Error('pages must contain 6–10 pages');
   const bookWords = requireStrings(input.bookWords ?? [], 'bookWords');
   const pages = input.pages.map((page, i) => {
     const label = `page ${i + 1}`;

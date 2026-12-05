@@ -56,9 +56,13 @@ if oral_hits('我們的雨停了。'):
 if oral_hits('這是系統關係。'):
     errors.append('oral-scanner: must not flag 係 inside 關係／系統')
 HIDDEN_IDS={'park-kite','red-balloon','zhuhai-aquarium','chimelong-safari','paper-bridge','bus-visit','power-outage','hongkong-disney'}
-if len(stories)!=30: errors.append(f'Expected 29 stories in catalog, found {len(stories)}')
+if len(stories)!=31: errors.append(f'Expected 31 stories in catalog, found {len(stories)}')
 playable=[story for story in stories if not story.get('hidden') and not story.get('retired')]
-if len(playable)!=22: errors.append(f'Expected 21 playable stories, found {len(playable)}')
+if len(playable)!=23: errors.append(f'Expected 23 playable stories, found {len(playable)}')
+if stories[-1].get('id')!='ocean-pride-tsuen-wan-day': errors.append('Latest catalog story must be ocean-pride-tsuen-wan-day')
+if stories[-1].get('date')!='2026-12-05': errors.append('2026-12-05 diary must record its real event date')
+if stories[-2].get('id')!='bunny-wonderland-trip' or stories[-2].get('date')!='2026-12-01': errors.append('Bunny farm diary order and real date must be preserved')
+if stories[-3].get('id')!='central-christmas-family' or stories[-3].get('date')!='2026-11-29': errors.append('Christmas diary order and real date must be preserved')
 for hid in sorted(HIDDEN_IDS):
     story=next((item for item in stories if item.get('id')==hid), None)
     if not story: errors.append(f'missing retired story {hid}')
@@ -67,7 +71,7 @@ if any(story.get('id') in HIDDEN_IDS for story in playable):
     errors.append('hidden/retired stories must not appear in the playable shelf list')
 for story in stories:
     label=story.get('id','?')
-    if len(story.get('pages',[])) not in range(6,9): errors.append(f'{label}: page count must be 6-8')
+    if len(story.get('pages',[])) not in range(6,11): errors.append(f'{label}: page count must be 6-10')
     zh_blob=' '.join([
         str(story.get('title','')),
         str(story.get('summary','')),
@@ -143,8 +147,8 @@ for story in stories:
     focus_words={word for page in story.get('pages',[]) for word in page.get('focusWords',[])}
     if label=='zhongshan-happy-farm':
         if not warmup or len(warmup)!=3: errors.append(f'{label}: farm pilot must have exactly 3 warmupPairs')
-    elif warmup:
-        errors.append(f'{label}: warmupPairs is a farm-only pilot')
+    if label=='ocean-pride-tsuen-wan-day':
+        if not warmup or len(warmup)!=3: errors.append(f'{label}: 2026-12-05 diary must have exactly 3 warmupPairs')
     if warmup:
         seen=set()
         for pair in warmup:
@@ -158,4 +162,4 @@ for story in stories:
 if errors:
     print('\n'.join('FAIL: '+e for e in errors));sys.exit(1)
 total_pages=sum(len(story.get('pages',[])) for story in stories)
-print(f'PASS: {len(stories)} stories in catalog ({len(playable)} playable, {len(stories)-len(playable)} hidden); {total_pages} pages total (6-8 each); source words, classified learning words, answer tiles, written Chinese and art paths validated.')
+print(f'PASS: {len(stories)} stories in catalog ({len(playable)} playable, {len(stories)-len(playable)} hidden); {total_pages} pages total (6-10 each); source words, classified learning words, answer tiles, written Chinese and art paths validated.')

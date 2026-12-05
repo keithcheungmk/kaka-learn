@@ -7,7 +7,9 @@ description: Create or update KAKA Learn family diary stories and their child-fr
 
 Use the current `data/family-stories/manifest.js`, `js/family-storybook.js`, and project handover as the implementation model. Preserve existing stories, progress keys, and unrelated changes. Use only events supplied or confirmed by the family; do not invent people, actions, dates, or outcomes.
 
-Write short, natural Traditional Chinese sentences suitable for young children. The on-screen text is written Chinese; read that text aloud using Cantonese rather than rewriting it into colloquial text. Provide a small set of relevant clickable listening words on each page and use the existing simple word-recognition activity: listen to the page first, then work towards reading it independently. Each target must appear unambiguously in its page sentence, and every answer and distractor must match the image and text.
+Write short, natural Traditional Chinese sentences suitable for young children. Each story must contain **6–10 pages**; use `pages.length` for page progress and completion rather than hard-coding a page count. The on-screen text is written Chinese; read that text aloud using Cantonese rather than rewriting it into colloquial text. Provide a small set of relevant clickable listening words on each page and use the existing simple word-recognition activity: listen to the page first, then work towards reading it independently. Each target must appear unambiguously in its page sentence, and every answer and distractor must match the image and text.
+
+新日記一律追加至 `FAMILY_STORIES` 末尾；書架渲染時先按可見故事順序保留 `01、02…` 編號，再倒轉顯示，令最新故事喺最上面、01 號最舊故事喺最下面。唔好改動底層資料順序或舊故事編號。
 
 Follow existing character designs. Protect children's privacy: depict bath or changing contexts with everyone fully clothed in bathrobes, and avoid identifiable personal details. Verify each image depicts the described action, and distinguish real source material from generated illustrations.
 
@@ -22,5 +24,6 @@ Check the affected story's data, images, playback/fallback, word selection and p
 |---|---|---|---|
 | `central-christmas-family` | 中環的聖誕小聚 | **2026-11-29（星期日）** | 睇聖誕燈飾：海之戀、中環 IFC、皇后像廣場 |
 | `bunny-wonderland-trip` | 小白兔農莊之旅 | **2026-12-01（星期二）** | 崇真學校親子旅行：元朗八鄉小白兔農莊 |
+| `ocean-pride-tsuen-wan-day` | 海之戀、葵芳運動場、荃灣廣場：充實快樂的一天 | **2026-12-05（星期六）** | 海之戀探親、葵芳運動場跑步、荃灣火鍋及荃灣廣場遊樂場 |
 
-以上兩個日期由 Keith 於 2026-12-01 確認（「聖誕睇燈飾就係啱啱過去嘅星期日、小白兔農莊就係今日發生嘅事情」）。
+首兩個日期由 Keith 於 2026-12-01 確認（「聖誕睇燈飾就係啱啱過去嘅星期日、小白兔農莊就係今日發生嘅事情」）。`ocean-pride-tsuen-wan-day` 嘅真實日期由 Keith 於 2026-12-05 提供當日日記素材包時確認；唔好改寫成創作、上傳或部署日期。
