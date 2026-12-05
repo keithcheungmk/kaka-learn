@@ -192,6 +192,7 @@ test('常識樂園獨立幣位：一日一次，唔佔中文聽配砌三個幣�
   assert.ok(S.EXTRA_COIN_MODES.includes('common-sense-comic-rain'));
   assert.ok(S.EXTRA_COIN_MODES.includes('common-sense-body'));
   assert.ok(S.EXTRA_COIN_MODES.includes('common-sense-emotions'));
+  assert.ok(S.EXTRA_COIN_MODES.includes('common-sense-animals'));
   assert.ok(S.EXTRA_COIN_MODES.includes('common-sense-daily-mix'));
   assert.ok(S.EXTRA_COIN_MODES.includes('hanzi-write'));
   assert.ok(S.EXTRA_COIN_MODES.includes('hanzi-write-ch1'));

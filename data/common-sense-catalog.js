@@ -149,11 +149,13 @@ window.COMMON_SENSE_CATALOG = {
     {
       "packId": "animals-plants",
       "line": "A",
-      "status": "soon",
+      "shelf": "nature-fest",
+      "coinMode": "common-sense-animals",
+      "status": "playable",
       "kicker": "動物同植物",
-      "blurb": "即將推出",
-      "cover": "",
-      "emoji": "🌱"
+      "blurb": "郊野公園・種子同蝴蝶",
+      "cover": "assets/common-sense/scenes/animals-cover.webp",
+      "buttonId": "btn-pack-animals"
     },
     {
       "packId": "body-senses",
