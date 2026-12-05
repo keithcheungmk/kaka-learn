@@ -1,5 +1,7 @@
 # 交接簿 — Cursor Chief ⇄ WorkBuddy 接棒（＋專科 Leads／Grok 顧問）
 
+**2026-12-05 Cursor Chief（Keith 指派常識樂園 v2 Phase 2）— 混合玩法＋每日小博士＋14 幣：** 按 `docs/common-sense-phase2-plan.md` 實作：①單題級 `quizType`（`choice`／`recycle-bins` 四色回收桶／`yes-no` 超大「做得／唔做得」，正反題平衡）；②皇牌互動基地升 3 欄，新增「⚡ 每日 5 題常識小博士」跨主題抽 5 題並保證含互動題；③`js/storage.js` 新增獨立每日幣 `common-sense-daily-mix`，頂欄進度 `今日 X／14 幣`。定向測試與 invariants 後經 PR／CI 合併上線。真機 iPad 觸控及語音未驗。
+
 **2026-12-05 Anti-Gravity（Keith 批准常識樂園 v2 Phase 1）— 卡卡常識樂園門面重構＋59 題粵語「點解」＋選項圖示：** 按 Keith 批准嘅 gstack v2 Phase 1 全面升級 `common-sense.html`、`css/common-sense.css`、`js/common-sense.js`、`data/common-sense-catalog.js` 及 6 個核心常識題庫（零改動 `js/storage.js`）。①**門面大改造**：徹底告別單欄長條白磚並移除 `A ·`/`B ·` 工程前綴；上方拉出「皇牌互動基地」2 欄大卡（工程車小隊＋面試四格），下方將 9 個主題包排成 **3+3+3 滿格粉彩書架**（香港生活與安全、節日與大自然、身體與好習慣），頂欄與每張卡即時顯示今日 13 粒常識幣進度（`✓ 今日幣`／`🪙 可攞幣`）；②**知識吸收度升級**：為 6 個核心單層包共 **59 條題目**補齊 10–24 漢字地道香港粵語 `whyYue` 因果解說（加上原有身體五感 8 題，7 個核心包 67/67 題全覆蓋）；③**幼兒易讀**：全部四選一選項前置直覺生活圖示（`.choice-icon`，唔影響讀音或文字）。`test-common-sense.mjs` 已同步鎖實 3+3+3 書架、去 `A/B` 前綴、全核心包 `whyYue` 及選項圖示。真機 iPad 觸控及語音未驗。
 
 **2026-12-05 Anti-Gravity（Keith 批准第一步）— 換頭魔術箱互動與動畫升級：** 升級 `phonics-rescue.html`、`css/phonics-rescue.css`、`js/phonics-rescue.js` 的換頭魔術箱：①新增 SVG 魔術寶箱（期待抖動→揭蓋彈出實物→撒彩紙）、開頭方塊飛入軌道撞擊壓扁回彈＋星光特效，以及 Web Audio 合成三短音效（飛「咻」、撞「咚」、開箱「叮」＋變齊慶祝旋律，全程遵守靜音設定）；②鎖定韻尾改為同色紫色連體塊＋🔒徽章、「+」改流動箭咀 `➔`、8 個詞族標籤加上代表圖示；③自由模式新增「魔術收藏架」（顯示已變 `X/N`、已變開頭方塊亮 `✓`、變齊整組詞族全卡跳起慶祝並順次朗讀）；④開箱自動播粵語語音指引，動畫期間鎖住下方開頭方塊防連點打斷。已過 `check-invariants.py`（60 項）及 iPad 直／橫、iPhone 靜音 Playwright 實測與截圖覆檢。真機 iPad 觸控及語音未驗。

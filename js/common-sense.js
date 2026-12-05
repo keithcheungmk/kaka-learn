@@ -25,8 +25,31 @@
   let answerSpeakId = 0;
   let finishAwarded = false;
   let whyPending = false;
+  let dailyMixMode = false;
   const preloadLinks = [];
   const FIRST_EAGER = 6;
+  const RECYCLE_BINS = [
+    { id: 'paper', label: '廢紙', emoji: '📄', speak: '廢紙箱' },
+    { id: 'plastic', label: '塑膠', emoji: '🧴', speak: '塑膠箱' },
+    { id: 'metal', label: '金屬', emoji: '🥫', speak: '金屬箱' },
+    { id: 'glass', label: '玻璃', emoji: '🫙', speak: '玻璃箱' },
+  ];
+  const DAILY_MIX_PACK = {
+    packId: 'daily-mix',
+    title: '每日常識小博士',
+    coinMode: 'common-sense-daily-mix',
+    roundSize: 5,
+    wrongHint: FALLBACK_HINT,
+  };
+  const DAILY_MIX_SOURCE_PACKS = [
+    'community-heroes',
+    'safe-outing',
+    'manners-hygiene',
+    'transport-hk',
+    'recycle-green',
+    'food-health',
+    'body-senses',
+  ];
 
   function hanLen(text) {
     return (String(text || '').match(/[\u4e00-\u9fff]/g) || []).length;
@@ -201,6 +224,29 @@
     });
   }
 
+  function findAnswerButton(q, wantCorrect) {
+    const type = resolveQuizType(q);
+    const buttons = [...document.querySelectorAll('#quiz-choices .choice')];
+    if (type === 'yes-no') {
+      const want = q.yesNoAnswer ? 'yes' : 'no';
+      return buttons.find((el) => {
+        const match = el.dataset.yn === want;
+        return wantCorrect ? match : !match && !el.disabled;
+      }) || null;
+    }
+    if (type === 'recycle-bins') {
+      return buttons.find((el) => {
+        const match = el.dataset.bin === q.binAnswer;
+        return wantCorrect ? match : !match && !el.disabled;
+      }) || null;
+    }
+    return buttons.find((el) => {
+      const text = el.dataset.answer || el.querySelector('.choice-text')?.textContent;
+      const match = text === q.correct;
+      return wantCorrect ? match : !match && !el.disabled;
+    }) || null;
+  }
+
   function unlockChoices() {
     clearUnlockTimer();
     setChoicesLocked(false);
@@ -284,6 +330,60 @@
     const items = packItems(currentPack);
     const size = Math.min(currentPack?.roundSize || 10, items.length);
     return shuffle(items).slice(0, size);
+  }
+
+  function resolveQuizType(q) {
+    const type = q?.quizType;
+    if (type === 'recycle-bins' || type === 'yes-no' || type === 'choice') return type;
+    return 'choice';
+  }
+
+  function flatPackQuizItems(pack) {
+    if (!pack) return [];
+    if (Array.isArray(pack.items) && pack.items.length) return pack.items;
+    if (Array.isArray(pack.careers) && pack.careers.length) return pack.careers;
+    return [];
+  }
+
+  function collectCrossTopicPool() {
+    const out = [];
+    DAILY_MIX_SOURCE_PACKS.forEach((packId) => {
+      const pack = packMap[packId];
+      flatPackQuizItems(pack).forEach((item) => {
+        if (!item?.id) return;
+        out.push({ ...item, _sourcePackId: packId });
+      });
+    });
+    return out;
+  }
+
+  function sampleDailyMixRound() {
+    const pool = collectCrossTopicPool();
+    const bins = shuffle(pool.filter((q) => resolveQuizType(q) === 'recycle-bins'));
+    const yesNo = shuffle(pool.filter((q) => resolveQuizType(q) === 'yes-no'));
+    const interactive = shuffle(pool.filter((q) => {
+      const type = resolveQuizType(q);
+      return type === 'recycle-bins' || type === 'yes-no';
+    }));
+    const picked = [];
+    const seen = new Set();
+    const take = (q) => {
+      if (!q || seen.has(q.id)) return false;
+      seen.add(q.id);
+      picked.push(q);
+      return true;
+    };
+    take(bins[0]);
+    take(yesNo[0]);
+    interactive.forEach((q) => {
+      if (picked.length >= 3) return;
+      take(q);
+    });
+    shuffle(pool).forEach((q) => {
+      if (picked.length >= 5) return;
+      take(q);
+    });
+    return shuffle(picked).slice(0, 5);
   }
 
   function currentQuestion() {
@@ -396,7 +496,7 @@
     const packs = (Array.isArray(catalog.packs) ? catalog.packs : []).filter((p) => p.status === 'playable');
     const allModes = [...new Set(packs.flatMap((p) => packCoinModes(p)))];
     const earned = allModes.filter((m) => Boolean(today[m])).length;
-    return { earned, total: allModes.length || 13, today };
+    return { earned, total: allModes.length || 14, today };
   }
 
   function showView(next) {
@@ -426,11 +526,13 @@
       }
     } else if (next === 'quiz') {
       setBrand('答題挑戰', title);
-      setBack(currentSeason ? `← ${currentSeason.name}` : (currentFestival ? '← 生字' : '← 學習牆'), HOME_HREF);
+      if (dailyMixMode) setBack('← 常識', HOME_HREF);
+      else setBack(currentSeason ? `← ${currentSeason.name}` : (currentFestival ? '← 生字' : '← 學習牆'), HOME_HREF);
       setPill(`已答啱 ${correctCount}／${quizGoal()}`);
     } else if (next === 'finish') {
       setBrand('過關', title);
-      setBack(currentSeason ? `← ${currentSeason.name}` : (currentFestival ? '← 生字' : '← 學習牆'), HOME_HREF);
+      if (dailyMixMode) setBack('← 常識', HOME_HREF);
+      else setBack(currentSeason ? `← ${currentSeason.name}` : (currentFestival ? '← 生字' : '← 學習牆'), HOME_HREF);
       setPill(`${quizGoal()}／${quizGoal()}`);
     }
   }
@@ -458,15 +560,25 @@
     };
 
     const renderFeaturedCard = (meta, index) => {
-      const extraClass = meta.line === 'B' ? ' is-comics' : '';
-      return (
-        `<a class="cs-featured-card${extraClass}" id="${meta.buttonId || ''}" href="${meta.href}" aria-label="${meta.kicker}，${meta.blurb}">` +
+      const extraClass = meta.action === 'daily-mix'
+        ? ' is-daily'
+        : (meta.line === 'B' ? ' is-comics' : '');
+      const body =
         `<span class="cs-featured-media"><img src="${meta.cover}" alt="" width="480" height="300" loading="eager" fetchpriority="high" decoding="async"></span>` +
         `<span class="cs-featured-body">` +
         `<span class="cs-featured-top"><span class="cs-featured-badge">${meta.badge || '互動體驗'}</span>${coinBadge(meta)}</span>` +
         `<strong>${meta.kicker}</strong>` +
         `<span class="cs-featured-blurb">${meta.blurb}</span>` +
-        `</span></a>`
+        `</span>`;
+      if (meta.action === 'daily-mix') {
+        return (
+          `<button type="button" class="cs-featured-card${extraClass}" id="${meta.buttonId || ''}" ` +
+          `data-daily-mix="1" aria-label="${meta.kicker}，${meta.blurb}">${body}</button>`
+        );
+      }
+      return (
+        `<a class="cs-featured-card${extraClass}" id="${meta.buttonId || ''}" href="${meta.href}" aria-label="${meta.kicker}，${meta.blurb}">` +
+        `${body}</a>`
       );
     };
 
@@ -505,6 +617,9 @@
     grid.innerHTML = featuredHtml + shelvesHtml;
     grid.querySelectorAll('[data-pack]').forEach((btn) => {
       btn.addEventListener('click', () => openPack(btn.dataset.pack));
+    });
+    grid.querySelectorAll('[data-daily-mix]').forEach((btn) => {
+      btn.addEventListener('click', () => startDailyMix());
     });
     setPreloads(featured.concat(playable.filter((p) => !p.featured)).slice(0, 8).map((meta) => meta.cover));
   }
@@ -756,46 +871,7 @@
     if (view === 'quiz') setPill(`已答啱 ${correctCount}／${quizGoal()}`);
   }
 
-  function renderQuiz() {
-    const q = currentQuestion();
-    if (!q) return;
-    answering = false;
-    answerSpeakId += 1;
-    $('btn-quiz-listen')?.removeAttribute('disabled');
-    const img = $('quiz-img');
-    const frame = img?.closest('.quiz-frame, .cs-media');
-    if (img) {
-      img.classList.remove('is-ready', 'is-instant');
-      frame?.classList.remove('is-ready');
-      img.loading = 'eager';
-      img.fetchPriority = 'high';
-      img.decoding = 'async';
-      img.src = q.image || '';
-      img.alt = q.name || '';
-      img.classList.toggle('hidden', !q.image);
-      const ready = (instant) => revealMedia(img, frame, instant);
-      if (q.image) {
-        if (img.complete && img.naturalWidth > 0) ready(true);
-        else {
-          img.addEventListener('load', () => ready(false), { once: true });
-          img.addEventListener('error', () => markMediaReady(img, frame, true), { once: true });
-        }
-        setPreloads([q.image]);
-      } else {
-        ready();
-      }
-    }
-    const ask = $('quiz-q');
-    if (ask) ask.textContent = q.ask;
-    hideWhy();
-    const fb = $('quiz-feedback');
-    if (fb) {
-      fb.textContent = '';
-      fb.className = 'feedback';
-    }
-    const box = $('quiz-choices');
-    if (!box) return;
-    box.innerHTML = '';
+  function renderChoiceRows(box, q) {
     shuffle([q.correct, ...q.wrong]).forEach((text) => {
       const row = document.createElement('div');
       row.className = 'choice-row';
@@ -831,6 +907,104 @@
       row.appendChild(speakBtn);
       box.appendChild(row);
     });
+  }
+
+  function renderYesNoRows(box, q) {
+    const options = [
+      { yn: 'yes', ok: q.yesNoAnswer === true, label: '✅ 做得', speak: '做得', cls: 'yes-no-yes' },
+      { yn: 'no', ok: q.yesNoAnswer === false, label: '❌ 唔做得', speak: '唔做得', cls: 'yes-no-no' },
+    ];
+    shuffle(options).forEach((opt) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `choice yes-no-btn ${opt.cls}`;
+      btn.dataset.answer = opt.speak;
+      btn.dataset.yn = opt.yn;
+      btn.setAttribute('aria-label', opt.speak);
+      const label = document.createElement('span');
+      label.className = 'choice-text';
+      label.textContent = opt.label;
+      btn.appendChild(label);
+      btn.addEventListener('click', () => onAnswer(btn, opt.ok, q));
+      box.appendChild(btn);
+    });
+  }
+
+  function renderRecycleBinRows(box, q) {
+    const answer = q.binAnswer;
+    shuffle(RECYCLE_BINS).forEach((bin) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `choice bin-btn bin-${bin.id}`;
+      btn.dataset.answer = bin.speak;
+      btn.dataset.bin = bin.id;
+      btn.setAttribute('aria-label', bin.speak);
+      const icon = document.createElement('span');
+      icon.className = 'choice-icon';
+      icon.setAttribute('aria-hidden', 'true');
+      icon.textContent = bin.emoji;
+      const label = document.createElement('span');
+      label.className = 'choice-text';
+      label.textContent = bin.label;
+      btn.appendChild(icon);
+      btn.appendChild(label);
+      btn.addEventListener('click', () => onAnswer(btn, bin.id === answer, q));
+      box.appendChild(btn);
+    });
+  }
+
+  function renderQuiz() {
+    const q = currentQuestion();
+    if (!q) return;
+    answering = false;
+    answerSpeakId += 1;
+    const quizType = resolveQuizType(q);
+    $('view-quiz')?.classList.toggle('is-interactive', quizType !== 'choice');
+    $('btn-quiz-listen')?.removeAttribute('disabled');
+    const img = $('quiz-img');
+    const frame = img?.closest('.quiz-frame, .cs-media');
+    if (img) {
+      img.classList.remove('is-ready', 'is-instant');
+      frame?.classList.remove('is-ready');
+      img.loading = 'eager';
+      img.fetchPriority = 'high';
+      img.decoding = 'async';
+      img.src = q.image || '';
+      img.alt = q.name || '';
+      img.classList.toggle('hidden', !q.image);
+      const ready = (instant) => revealMedia(img, frame, instant);
+      if (q.image) {
+        if (img.complete && img.naturalWidth > 0) ready(true);
+        else {
+          img.addEventListener('load', () => ready(false), { once: true });
+          img.addEventListener('error', () => markMediaReady(img, frame, true), { once: true });
+        }
+        setPreloads([q.image]);
+      } else {
+        ready();
+      }
+    }
+    const ask = $('quiz-q');
+    if (ask) ask.textContent = q.ask;
+    hideWhy();
+    const fb = $('quiz-feedback');
+    if (fb) {
+      fb.textContent = '';
+      fb.className = 'feedback';
+    }
+    const box = $('quiz-choices');
+    if (!box) return;
+    box.innerHTML = '';
+    box.classList.remove('is-yes-no', 'is-bins');
+    if (quizType === 'yes-no') {
+      box.classList.add('is-yes-no');
+      renderYesNoRows(box, q);
+    } else if (quizType === 'recycle-bins') {
+      box.classList.add('is-bins');
+      renderRecycleBinRows(box, q);
+    } else {
+      renderChoiceRows(box, q);
+    }
     updateProgress();
     startAskUnlockGate();
     speak(q.ask, unlockChoices);
@@ -929,7 +1103,22 @@
 
   function startQuiz() {
     if (isFestivalsPack(currentPack) && !currentFestival) return;
+    dailyMixMode = false;
     quizOrder = sampleRound();
+    quizIndex = 0;
+    correctCount = 0;
+    finishAwarded = false;
+    resetQuizSpeech();
+    showView('quiz');
+    renderQuiz();
+  }
+
+  function startDailyMix() {
+    dailyMixMode = true;
+    currentPack = { ...DAILY_MIX_PACK };
+    currentFestival = null;
+    currentSeason = null;
+    quizOrder = sampleDailyMixRound();
     quizIndex = 0;
     correctCount = 0;
     finishAwarded = false;
@@ -976,6 +1165,7 @@
 
   function goPacks() {
     resetQuizSpeech();
+    dailyMixMode = false;
     currentPack = null;
     currentFestival = null;
     currentSeason = null;
@@ -985,6 +1175,7 @@
   function openPack(packId) {
     const pack = packMap[packId];
     if (!pack) return;
+    dailyMixMode = false;
     currentPack = pack;
     currentFestival = null;
     currentSeason = null;
@@ -1015,7 +1206,7 @@
 
   function goLearn() {
     resetQuizSpeech();
-    if (!currentPack) {
+    if (dailyMixMode || !currentPack || currentPack.packId === 'daily-mix') {
       goPacks();
       return;
     }
@@ -1027,6 +1218,10 @@
     event.preventDefault();
     if (view === 'quiz' || view === 'finish') {
       resetQuizSpeech();
+      if (dailyMixMode) {
+        goPacks();
+        return;
+      }
       goLearn();
       return;
     }
@@ -1078,6 +1273,8 @@
     packMap,
     hanLen,
     sampleRound,
+    sampleDailyMixRound,
+    resolveQuizType,
     currentQuestion,
     getProgress: () => ({
       view,
@@ -1087,8 +1284,10 @@
       quizIndex,
       correctCount,
       total: quizOrder.length,
+      dailyMixMode,
     }),
     startQuiz,
+    startDailyMix,
     openPack,
     openFestival,
     openSeason,
@@ -1105,8 +1304,7 @@
     answerCurrentCorrect() {
       const q = currentQuestion();
       if (!q) return false;
-      const btn = [...document.querySelectorAll('#quiz-choices .choice')]
-        .find((el) => (el.dataset.answer || el.querySelector('.choice-text')?.textContent) === q.correct);
+      const btn = findAnswerButton(q, true);
       if (!btn) return false;
       btn.click();
       return true;
@@ -1114,8 +1312,7 @@
     answerCurrentWrong() {
       const q = currentQuestion();
       if (!q) return false;
-      const btn = [...document.querySelectorAll('#quiz-choices .choice')]
-        .find((el) => (el.dataset.answer || el.querySelector('.choice-text')?.textContent) !== q.correct && !el.disabled);
+      const btn = findAnswerButton(q, false);
       if (!btn) return false;
       btn.click();
       return true;

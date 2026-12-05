@@ -42,11 +42,13 @@ window.COMMON_SENSE_PACKS["manners-hygiene"] = {
       "whyYue": "講對唔住同關心對方，可以化解誤會做有禮貌小朋友。"
     },
     {
+      "quizType": "yes-no",
+      "yesNoAnswer": true,
       "id": "morning",
       "name": "見老師講早晨",
       "image": "assets/common-sense/scenes/laoshi_job.webp",
       "wallLine": "朝早見老師——微笑講早晨",
-      "ask": "朝早返崇真幼稚園見到老師，應該講咩？",
+      "ask": "朝早見到老師講早晨，做得唔做得？",
       "correct": "微笑同老師講早晨",
       "wrong": [
         "低頭衝入課室唔講",
@@ -57,11 +59,13 @@ window.COMMON_SENSE_PACKS["manners-hygiene"] = {
       "whyYue": "朝早微笑講早晨，代表尊重老師，開開心心開始一日。"
     },
     {
+      "quizType": "yes-no",
+      "yesNoAnswer": true,
       "id": "wash-before-eat",
       "name": "食飯前洗手",
       "image": "assets/common-sense/scenes/wash-before-eat.webp",
       "wallLine": "食飯前——先洗手再食",
-      "ask": "坐低食飯之前，卡卡要先做咩？",
+      "ask": "食飯之前洗手，做得唔做得？",
       "correct": "先洗手再坐定食飯",
       "wrong": [
         "手有泥都即刻攞餸",
@@ -72,11 +76,13 @@ window.COMMON_SENSE_PACKS["manners-hygiene"] = {
       "whyYue": "雙手摸過好多嘢會有細菌，飯前洗手先唔會肚痛。"
     },
     {
+      "quizType": "yes-no",
+      "yesNoAnswer": true,
       "id": "cover-cough",
       "name": "咳要遮口",
       "image": "assets/common-sense/scenes/cover-cough.webp",
       "wallLine": "咳同打乞嗤——遮口",
-      "ask": "喺課室忽然想咳，應該點做？",
+      "ask": "咳嘅時候遮住口鼻，做得唔做得？",
       "correct": "用紙巾或者手肘遮口",
       "wrong": [
         "對住同學面咳出嚟",
@@ -87,6 +93,8 @@ window.COMMON_SENSE_PACKS["manners-hygiene"] = {
       "whyYue": "遮住口鼻先唔會把飛沫同病菌傳開去，保護身邊朋友。"
     },
     {
+      "quizType": "yes-no",
+      "yesNoAnswer": false,
       "id": "queue",
       "name": "要排隊",
       "image": "assets/common-sense/scenes/queue.webp",

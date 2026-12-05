@@ -108,6 +108,7 @@ assert.match(storage, /common-sense-transport/);
 assert.match(storage, /common-sense-food/);
 assert.match(storage, /common-sense-body/);
 assert.match(storage, /common-sense-comic-rain/);
+assert.match(storage, /common-sense-daily-mix/);
 assert.match(storage, /COIN_MODES = \['listen', 'match', 'build'\]/);
 
 assert.match(css, /--answer-ink/);
@@ -230,9 +231,30 @@ for (const meta of (catalog.packs || []).filter((p) => p.status === 'playable'))
 }
 assert.match(js, /choiceEmoji/);
 assert.match(js, /choice-icon/);
+assert.match(js, /quizType/);
+assert.match(js, /recycle-bins/);
+assert.match(js, /yes-no/);
+assert.match(js, /startDailyMix/);
+assert.match(js, /sampleDailyMixRound/);
+assert.match(js, /common-sense-daily-mix/);
+assert.match(js, /今日 \$\{earned\}／\$\{total\} 幣/);
+assert.match(js, /\|\| 14/);
+assert.match(js, /✅ 做得/);
+assert.match(js, /❌ 唔做得/);
+assert.match(js, /binAnswer/);
+assert.match(js, /yesNoAnswer/);
 assert.match(css, /\.cs-featured-grid/);
+assert.match(css, /grid-template-columns:\s*repeat\(3/);
+assert.match(css, /\.cs-featured-card\.is-daily/);
 assert.match(css, /\.cs-shelf-grid/);
 assert.match(css, /\.choice-icon/);
+assert.match(css, /\.choices\.is-yes-no/);
+assert.match(css, /\.choices\.is-bins/);
+assert.match(css, /\.choice\.yes-no-btn/);
+assert.match(css, /\.choice\.bin-btn/);
+assert.match(catalogSrc, /daily-mix/);
+assert.match(catalogSrc, /btn-daily-mix/);
+assert.match(catalogSrc, /每日常識小博士|常識小博士/);
 
 const recycle = packs['recycle-green'];
 assert.equal(recycle.items.length, 9);
@@ -243,6 +265,31 @@ assert.equal(lights.name, '走人要熄燈');
 assert.equal(lights.wallLine, '離開房間——記得熄燈');
 assert.match(lights.ask, /冇人/);
 assert.match(lights.correct, /熄/);
+assert.equal(lights.quizType, 'yes-no');
+assert.equal(lights.yesNoAnswer, true);
+for (const id of ['paper', 'plastic', 'metal', 'glass']) {
+  const entry = recycle.items.find((item) => item.id === id);
+  assert.equal(entry.quizType, 'recycle-bins', `${id} 要用回收桶玩法`);
+  assert.equal(entry.binAnswer, id, `${id} binAnswer 要對`);
+}
+const featuredPlayable = (catalog.packs || []).filter((p) => p.status === 'playable' && p.featured);
+assert.equal(featuredPlayable.length, 3, '皇牌互動基地要有 3 欄');
+assert.ok(featuredPlayable.some((p) => p.packId === 'daily-mix' && p.coinMode === 'common-sense-daily-mix'));
+const interactivePool = [];
+for (const id of ['community-heroes', 'safe-outing', 'manners-hygiene', 'transport-hk', 'recycle-green', 'food-health', 'body-senses']) {
+  const pack = packs[id];
+  const items = pack.items || pack.careers || [];
+  for (const entry of items) {
+    if (entry.quizType === 'recycle-bins' || entry.quizType === 'yes-no') interactivePool.push(entry);
+  }
+}
+assert.ok(interactivePool.some((e) => e.quizType === 'recycle-bins'), '要有回收桶互動題');
+assert.ok(interactivePool.some((e) => e.quizType === 'yes-no'), '要有做得／唔做得互動題');
+const yesNoItems = interactivePool.filter((e) => e.quizType === 'yes-no');
+const yesCount = yesNoItems.filter((e) => e.yesNoAnswer === true).length;
+const noCount = yesNoItems.filter((e) => e.yesNoAnswer === false).length;
+assert.ok(yesCount >= 3 && noCount >= 3, `yes-no 正反要平衡（做得 ${yesCount}／唔做得 ${noCount}）`);
+assert.ok(Math.abs(yesCount - noCount) <= 2, `yes-no 正反差距唔好太大（做得 ${yesCount}／唔做得 ${noCount}）`);
 assert.match(js, /whyYue/);
 assert.match(js, /skipWhyAndAdvance/);
 assert.match(js, /btn-quiz-next/);
@@ -264,6 +311,8 @@ const LATIN_JUNK = /[A-Za-z]{2,}/;
 const SKIP_LATIN_KEYS = new Set([
   'id', 'packId', 'topicId', 'coinMode', 'image', 'cover', 'src', 'type',
   'href', 'buttonId', 'status', 'line', 'emoji', 'pth', 'kind',
+  'quizType', 'binAnswer', 'yesNoAnswer', 'action', 'badge', 'shelf', 'tone',
+  'featured', 'coinModes',
 ]);
 function walkKidCopy(node, path, visit) {
   if (!node || typeof node !== 'object') return;

@@ -9,6 +9,19 @@ window.COMMON_SENSE_CATALOG = {
   ],
   "packs": [
     {
+      "packId": "daily-mix",
+      "line": "B",
+      "featured": true,
+      "badge": "每日五題",
+      "coinMode": "common-sense-daily-mix",
+      "status": "playable",
+      "kicker": "⚡ 每日 5 題常識小博士",
+      "blurb": "跨主題快答，必有互動題",
+      "cover": "assets/common-sense/scenes/paper.webp",
+      "buttonId": "btn-daily-mix",
+      "action": "daily-mix"
+    },
+    {
       "packId": "community-heroes",
       "line": "A",
       "shelf": "hk-life",

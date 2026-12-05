@@ -12,6 +12,8 @@ window.COMMON_SENSE_PACKS["recycle-green"] = {
   "wrongHint": "唔係呢個喎，再諗吓○○啦，可以再試。",
   "items": [
     {
+      "quizType": "recycle-bins",
+      "binAnswer": "paper",
       "id": "paper",
       "name": "報紙去紙箱",
       "image": "assets/common-sense/scenes/paper.webp",
@@ -27,6 +29,8 @@ window.COMMON_SENSE_PACKS["recycle-green"] = {
       "whyYue": "乾淨報紙入藍色廢紙箱，回收後可以再造成新紙張。"
     },
     {
+      "quizType": "recycle-bins",
+      "binAnswer": "plastic",
       "id": "plastic",
       "name": "膠樽去膠箱",
       "image": "assets/common-sense/scenes/plastic.webp",
@@ -42,6 +46,8 @@ window.COMMON_SENSE_PACKS["recycle-green"] = {
       "whyYue": "洗乾淨嘅空膠樽入塑膠箱，可以循環再造減少堆填垃圾。"
     },
     {
+      "quizType": "recycle-bins",
+      "binAnswer": "metal",
       "id": "metal",
       "name": "汽水罐金屬",
       "image": "assets/common-sense/scenes/metal.webp",
@@ -57,6 +63,8 @@ window.COMMON_SENSE_PACKS["recycle-green"] = {
       "whyYue": "汽水鋁罐係金屬，放入金屬箱回收再造可以慳好多能源。"
     },
     {
+      "quizType": "recycle-bins",
+      "binAnswer": "glass",
       "id": "glass",
       "name": "玻璃瓶玻璃箱",
       "image": "assets/common-sense/scenes/glass.webp",
@@ -72,6 +80,8 @@ window.COMMON_SENSE_PACKS["recycle-green"] = {
       "whyYue": "玻璃好易碎，請大人小心放入玻璃箱先唔會鎅傷手。"
     },
     {
+      "quizType": "yes-no",
+      "yesNoAnswer": false,
       "id": "banana",
       "name": "蕉皮唔入玻璃",
       "image": "assets/common-sense/scenes/banana.webp",
@@ -87,11 +97,13 @@ window.COMMON_SENSE_PACKS["recycle-green"] = {
       "whyYue": "蕉皮係廚餘會整污糟回收箱，唔可以丟入玻璃箱。"
     },
     {
+      "quizType": "yes-no",
+      "yesNoAnswer": true,
       "id": "reuse-bag",
       "name": "出街帶重用袋",
       "image": "assets/common-sense/scenes/reuse-bag.webp",
       "wallLine": "買嘢——帶可重用袋",
-      "ask": "同大人去超市，點樣減少用膠袋？",
+      "ask": "出街買嘢帶可重用布袋，做得唔做得？",
       "correct": "出街帶可重用布袋",
       "wrong": [
         "每次都要新膠袋十個",
@@ -102,11 +114,13 @@ window.COMMON_SENSE_PACKS["recycle-green"] = {
       "whyYue": "自備環保布袋可以少用即棄膠袋，幫地球減少垃圾。"
     },
     {
+      "quizType": "yes-no",
+      "yesNoAnswer": true,
       "id": "lights-off",
       "name": "走人要熄燈",
       "image": "assets/common-sense/scenes/lights-off.webp",
       "wallLine": "離開房間——記得熄燈",
-      "ask": "出咗房冇人，電燈應該點？",
+      "ask": "出咗房冇人就熄燈，做得唔做得？",
       "correct": "冇人房就要熄咗燈",
       "wrong": [
         "燈日夜都開住最靚",
@@ -117,6 +131,8 @@ window.COMMON_SENSE_PACKS["recycle-green"] = {
       "whyYue": "冇人嘅房記得熄燈，既可以慳電保護地球又更安全。"
     },
     {
+      "quizType": "yes-no",
+      "yesNoAnswer": false,
       "id": "park-flower",
       "name": "公園花唔摘",
       "image": "assets/common-sense/scenes/park-flower.webp",
@@ -132,6 +148,8 @@ window.COMMON_SENSE_PACKS["recycle-green"] = {
       "whyYue": "公園花草係畀大家一齊欣賞，唔摘花佢哋先繼續開得靚。"
     },
     {
+      "quizType": "yes-no",
+      "yesNoAnswer": false,
       "id": "clean-paper",
       "name": "乾淨紙先回收",
       "image": "assets/common-sense/scenes/clean-paper.webp",

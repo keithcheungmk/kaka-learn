@@ -1842,6 +1842,10 @@ def check_common_sense() -> None:
     html = read("common-sense.html")
     if "earnCoinForMode" not in js or "common-sense-heroes" not in js:
         fail("common-sense", "完成一輪要呼叫 earnCoinForMode")
+    if "common-sense-daily-mix" not in read("js/storage.js") or "startDailyMix" not in js:
+        fail("common-sense", "Phase 2 要有每日小博士幣位同 startDailyMix")
+    if "recycle-bins" not in js or "yes-no" not in js:
+        fail("common-sense", "Phase 2 要支援 recycle-bins／yes-no 混合題型")
     if "今日已攞" not in js:
         fail("common-sense", "同一日重玩要講今日已攞，唔好誤導再領幣")
     if "← 包牆" in js or "view === 'learn' || view === 'finish'" in js:

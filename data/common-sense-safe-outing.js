@@ -42,11 +42,13 @@ window.COMMON_SENSE_PACKS["safe-outing"] = {
       "whyYue": "綠燈都要睇清左右再慢慢行，跑步好易跌親。"
     },
     {
+      "quizType": "yes-no",
+      "yesNoAnswer": false,
       "id": "stranger-candy",
       "name": "唔跟陌生人",
       "image": "assets/common-sense/scenes/stranger-candy.webp",
       "wallLine": "陌生人請食糖——唔好跟，同大人講",
-      "ask": "出街有唔識嘅人請卡卡食糖，應該點？",
+      "ask": "唔識嘅人請食糖就跟佢走，做得唔做得？",
       "correct": "唔好跟，快啲同大人講",
       "wrong": [
         "跟佢去拎多啲糖果",
@@ -87,6 +89,8 @@ window.COMMON_SENSE_PACKS["safe-outing"] = {
       "whyYue": "火警要分秒必爭，跟大人即刻離開，玩具唔可以返去拎。"
     },
     {
+      "quizType": "yes-no",
+      "yesNoAnswer": false,
       "id": "lift-door",
       "name": "唔玩電梯門",
       "image": "assets/common-sense/scenes/lift-door.webp",
