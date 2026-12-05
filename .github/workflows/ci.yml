@@ -34,6 +34,7 @@ jobs:
           python3 scripts/test-qa-report.py
           python3 scripts/test-pth-audio-safety.py
           node scripts/test-draft-family-story.mjs
+          node scripts/test-interview-prep.mjs
 
       - name: storage.js 單元測試
         run: |
