@@ -34,12 +34,14 @@
   let activePhonemeAudio = null;
   let phonemeTimer = null;
   let phonemeDone = null; // 中斷時必須 settle，否則 await playPhoneme 會卡住並鎖死開頭盤
+  let phonemeEpoch = 0; // 外部中斷（關箱／插播）推進 epoch，取消未完成嘅 rime 連播
 
   function isMuted() {
     try { return !!storage.loadState()?.muted; } catch { return false; }
   }
 
-  function stopPhoneme() {
+  function stopPhoneme({ advanceEpoch = true } = {}) {
+    if (advanceEpoch) phonemeEpoch += 1;
     if (phonemeTimer) { clearTimeout(phonemeTimer); phonemeTimer = null; }
     if (activePhonemeAudio) {
       try { activePhonemeAudio.pause(); activePhonemeAudio.currentTime = 0; } catch {}
@@ -54,9 +56,11 @@
     const ch = String(letter || '').trim().toLowerCase();
     if (!ch || isMuted()) return Promise.resolve();
     if (stopOthers) {
-      stopPhoneme();
+      // 只停上一粒音，唔當外部取消——否則同一次 rime 連播會自我取消
+      stopPhoneme({ advanceEpoch: false });
       speech.cancelAllSpeech?.();
     }
+    const epochAtStart = phonemeEpoch;
     let audio = phonemeCache[ch];
     if (!audio) {
       audio = new Audio(`./assets/phonemes/${ch}.mp3?v=${PHONEME_ASSET_VERSION}`);
@@ -75,6 +79,11 @@
         if (activePhonemeAudio === audio) activePhonemeAudio = null;
         resolve();
       };
+      // 開播前已被外部取消
+      if (epochAtStart !== phonemeEpoch) {
+        done();
+        return;
+      }
       phonemeDone = done;
       audio.addEventListener('ended', done, { once: true });
       audio.addEventListener('error', done, { once: true });
@@ -94,17 +103,24 @@
     return rimeAudioProbe[rimeId];
   }
 
-  async function playRimeChunk(rimeLetters, { gapMs = 40 } = {}) {
+  async function playRimeChunk(rimeLetters, { gapMs = 40, isAlive } = {}) {
     const letters = (rimeLetters || []).map((ch) => String(ch || '').trim().toLowerCase()).filter(Boolean);
     if (!letters.length || isMuted()) return;
+    const epoch = phonemeEpoch;
+    const alive = () => epoch === phonemeEpoch
+      && (typeof isAlive !== 'function' || isAlive());
     const rimeId = letters.join('');
     const hasWhole = await probeRimeAudio(rimeId);
+    if (!alive()) return;
     if (hasWhole) {
       await playPhoneme(rimeId);
       return;
     }
     for (let i = 0; i < letters.length; i++) {
-      await playPhoneme(letters[i], { stopOthers: i === 0 });
+      if (!alive()) return;
+      // 每粒都 stopOthers，避免中斷後用 stopOthers:false 疊住新語音
+      await playPhoneme(letters[i], { stopOthers: true });
+      if (!alive()) return;
       if (i < letters.length - 1 && gapMs > 0) await wait(gapMs);
     }
   }
@@ -121,7 +137,7 @@
     await wait(160);
     if (!alive()) return;
     onRime?.();
-    await playRimeChunk(rimeLetters, { gapMs: 55 });
+    await playRimeChunk(rimeLetters, { gapMs: 55, isAlive: alive });
     if (!alive()) return;
     await wait(220);
     if (!alive()) return;
@@ -132,7 +148,7 @@
     await wait(40);
     if (!alive()) return;
     onRime?.();
-    await playRimeChunk(rimeLetters, { gapMs: 18 });
+    await playRimeChunk(rimeLetters, { gapMs: 18, isAlive: alive });
     if (!alive()) return;
     await wait(90);
     if (!alive()) return;
