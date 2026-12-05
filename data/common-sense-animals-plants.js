@@ -178,8 +178,8 @@ window.COMMON_SENSE_PACKS["animals-plants"] = {
             },
             {
               "image": "assets/common-sense/process/seed-2.webp",
-              "caption": "然後：喝啲水，慢慢脹大。",
-              "audio": "落雨或者澆水之後，種子喝飽水慢慢脹大。"
+              "caption": "然後：飲啲水，慢慢脹大。",
+              "audio": "落雨或者澆水之後，種子飲飽水慢慢脹大。"
             },
             {
               "image": "assets/common-sense/process/seed-3.webp",
