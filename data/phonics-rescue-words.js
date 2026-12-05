@@ -104,6 +104,8 @@
         { onset: 'r', word: 'rat', emoji: '🐀', zh: '老鼠' },
         { onset: 'm', word: 'mat', emoji: '🟫', zh: '地墊' },
       ],
+      // 搞笑假字：唔係常用英文、唔撞同組真字開頭
+      silly: { onset: 'z', word: 'zat' },
     },
     {
       id: 'an',
@@ -116,6 +118,7 @@
         { onset: 'v', word: 'van', emoji: '🚐', zh: '客貨車' },
         { onset: 'f', word: 'fan', emoji: '🪭', zh: '風扇' },
       ],
+      silly: { onset: 'z', word: 'zan' },
     },
     {
       id: 'ap',
@@ -127,6 +130,7 @@
         { onset: 't', word: 'tap', emoji: '🚰', zh: '水龍頭' },
         { onset: 'n', word: 'nap', emoji: '😴', zh: '午睡' },
       ],
+      silly: { onset: 'j', word: 'jap' },
     },
     {
       id: 'in',
@@ -138,6 +142,7 @@
         { onset: 'b', word: 'bin', emoji: '🗑️', zh: '垃圾桶' },
         { onset: 'w', word: 'win', emoji: '🏆', zh: '贏咗' },
       ],
+      silly: { onset: 'z', word: 'zin' },
     },
     {
       id: 'ig',
@@ -149,6 +154,7 @@
         { onset: 'b', word: 'big', emoji: '🐘', zh: '好大' },
         { onset: 'w', word: 'wig', emoji: '💇', zh: '假髮' },
       ],
+      silly: { onset: 'm', word: 'mig' },
     },
     {
       id: 'ot',
@@ -160,6 +166,7 @@
         { onset: 'c', word: 'cot', emoji: '🛏️', zh: 'BB床' },
         { onset: 'd', word: 'dot', emoji: '🔴', zh: '圓點' },
       ],
+      silly: { onset: 'z', word: 'zot' },
     },
     {
       id: 'og',
@@ -171,6 +178,7 @@
         { onset: 'l', word: 'log', emoji: '🪵', zh: '木頭' },
         { onset: 'j', word: 'jog', emoji: '🏃', zh: '慢跑' },
       ],
+      silly: { onset: 'v', word: 'vog' },
     },
     {
       id: 'ug',
@@ -182,6 +190,7 @@
         { onset: 'h', word: 'hug', emoji: '🤗', zh: '抱抱' },
         { onset: 'r', word: 'rug', emoji: '🧶', zh: '地毯' },
       ],
+      silly: { onset: 'z', word: 'zug' },
     },
   ];
 

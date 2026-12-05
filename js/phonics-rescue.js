@@ -46,11 +46,13 @@
     }
   }
 
-  function playPhoneme(letter) {
+  function playPhoneme(letter, { stopOthers = true } = {}) {
     const ch = String(letter || '').trim().toLowerCase();
     if (!ch || isMuted()) return Promise.resolve();
-    stopPhoneme();
-    speech.cancelAllSpeech?.();
+    if (stopOthers) {
+      stopPhoneme();
+      speech.cancelAllSpeech?.();
+    }
     let audio = phonemeCache[ch];
     if (!audio) {
       audio = new Audio(`./assets/phonemes/${ch}.mp3?v=${PHONEME_ASSET_VERSION}`);
@@ -73,6 +75,63 @@
       const p = audio.play();
       if (p && typeof p.catch === 'function') p.catch(done);
     });
+  }
+
+  /* 韻尾音檔：優先完整 rime MP3（at/an/…），否則兩個純音素收密連播（唔 fallback TTS） */
+  const rimeAudioProbe = Object.create(null);
+  function probeRimeAudio(rimeId) {
+    if (rimeId in rimeAudioProbe) return rimeAudioProbe[rimeId];
+    rimeAudioProbe[rimeId] = fetch(`./assets/phonemes/${rimeId}.mp3?v=${PHONEME_ASSET_VERSION}`, { method: 'HEAD' })
+      .then((res) => !!res.ok)
+      .catch(() => false);
+    return rimeAudioProbe[rimeId];
+  }
+
+  async function playRimeChunk(rimeLetters, { gapMs = 40 } = {}) {
+    const letters = (rimeLetters || []).map((ch) => String(ch || '').trim().toLowerCase()).filter(Boolean);
+    if (!letters.length || isMuted()) return;
+    const rimeId = letters.join('');
+    const hasWhole = await probeRimeAudio(rimeId);
+    if (hasWhole) {
+      await playPhoneme(rimeId);
+      return;
+    }
+    for (let i = 0; i < letters.length; i++) {
+      await playPhoneme(letters[i], { stopOthers: i === 0 });
+      if (i < letters.length - 1 && gapMs > 0) await wait(gapMs);
+    }
+  }
+
+  /** Alphablocks 式開頭音＋韻尾：慢讀一輪 → 快讀收密 → 完整單字 */
+  async function playOnsetRimeBlend(onset, rimeLetters, word, {
+    onOnset, onRime, onWord, isAlive,
+  } = {}) {
+    const alive = typeof isAlive === 'function' ? isAlive : () => true;
+    // 第 1 輪慢讀：/c/（短拍）→ 韻尾 at
+    onOnset?.();
+    await playPhoneme(onset);
+    if (!alive()) return;
+    await wait(160);
+    if (!alive()) return;
+    onRime?.();
+    await playRimeChunk(rimeLetters, { gapMs: 55 });
+    if (!alive()) return;
+    await wait(220);
+    if (!alive()) return;
+    // 第 2 輪快讀：c-at → cat!
+    onOnset?.();
+    await playPhoneme(onset);
+    if (!alive()) return;
+    await wait(40);
+    if (!alive()) return;
+    onRime?.();
+    await playRimeChunk(rimeLetters, { gapMs: 18 });
+    if (!alive()) return;
+    await wait(90);
+    if (!alive()) return;
+    onWord?.();
+    speakEnglish(word);
+    await wait(520);
   }
 
   function speakEnglish(word) {
@@ -644,6 +703,7 @@
   let magicMode = 'free'; // 'free' | 'quiz'
   let magicQuizTarget = null;
   let magicQuizScore = 0;
+  let magicQuizMisses = 0;
   let magicToken = 0;
   let magicAnimating = false;
   let magicWelcomeSpoken = false;
@@ -727,6 +787,52 @@
       osc.connect(gain); gain.connect(ctx.destination);
       osc.start(t); osc.stop(t + 0.38);
     });
+  }
+
+  /** 搞笑假字：滑稽 wobble 音效 */
+  function playSfxSilly() {
+    const ctx = getSfxCtx();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    [220, 180, 260, 140, 300, 110].forEach((freq, i) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = i % 2 ? 'square' : 'triangle';
+      const t = now + i * 0.07;
+      osc.frequency.setValueAtTime(freq, t);
+      osc.frequency.linearRampToValueAtTime(freq * (i % 2 ? 1.35 : 0.72), t + 0.08);
+      gain.gain.setValueAtTime(0.001, t);
+      gain.gain.linearRampToValueAtTime(0.11, t + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(t); osc.stop(t + 0.13);
+    });
+  }
+
+  function clearMagicLit() {
+    const slot = $('magic-onset-slot');
+    const rimeBox = $('btn-magic-rime');
+    slot?.classList.remove('is-bouncing', 'is-word-glow');
+    rimeBox?.classList.remove('is-bouncing', 'is-rime-lit', 'is-word-glow');
+    $('magic-blocks')?.classList.remove('is-word-shake');
+  }
+
+  function litMagicOnset() {
+    clearMagicLit();
+    $('magic-onset-slot')?.classList.add('is-bouncing');
+  }
+
+  function litMagicRime() {
+    clearMagicLit();
+    const rimeBox = $('btn-magic-rime');
+    rimeBox?.classList.add('is-bouncing', 'is-rime-lit');
+  }
+
+  function litMagicWord() {
+    clearMagicLit();
+    $('magic-onset-slot')?.classList.add('is-word-glow');
+    $('btn-magic-rime')?.classList.add('is-word-glow', 'is-rime-lit');
+    $('magic-blocks')?.classList.add('is-word-shake');
   }
 
   function spawnMagicConfetti(count = 16) {
@@ -871,40 +977,83 @@
     const fam = MAGIC_FAMILIES[magicFamilyIdx];
     const set = getFamilyCollectedSet(fam.id);
     const tray = $('magic-onset-tray');
-    tray.replaceChildren(...fam.items.map((item) => {
+    const tiles = fam.items.map((item) => ({ ...item, silly: false }));
+    // 自由模式先加搞笑假字；挑戰模式唔出假字目標，亦唔顯示假字方塊免混淆聽音
+    if (magicMode === 'free' && fam.silly?.onset && fam.silly?.word) {
+      tiles.push({
+        onset: fam.silly.onset,
+        word: fam.silly.word,
+        emoji: '🤪',
+        zh: '假字',
+        silly: true,
+      });
+    }
+    tray.replaceChildren(...tiles.map((item) => {
       const btn = document.createElement('button');
       btn.type = 'button';
-      const collected = magicMode === 'free' && set.has(item.word);
-      btn.className = `p-tile is-consonant${collected ? ' is-collected' : ''}`;
-      btn.textContent = item.onset;
+      const collected = !item.silly && magicMode === 'free' && set.has(item.word);
+      btn.className = `p-tile is-consonant${collected ? ' is-collected' : ''}${item.silly ? ' is-silly' : ''}`;
+      btn.dataset.onset = item.onset;
+      btn.dataset.silly = item.silly ? '1' : '0';
+      const letter = document.createElement('span');
+      letter.className = 'tile-letter';
+      letter.textContent = item.onset;
+      btn.appendChild(letter);
       btn.disabled = magicAnimating;
-      btn.setAttribute('aria-label', `開頭音 ${item.onset}`);
+      btn.setAttribute('aria-label', item.silly
+        ? `搞笑假字開頭音 ${item.onset}`
+        : `開頭音 ${item.onset}`);
+      if (item.silly) {
+        const badge = document.createElement('span');
+        badge.className = 'silly-badge';
+        badge.setAttribute('aria-hidden', 'true');
+        badge.textContent = '🤪';
+        btn.appendChild(badge);
+      }
       btn.addEventListener('click', () => onMagicOnsetTap(item, btn));
       return btn;
     }));
+  }
+
+  function resetMagicRevealIdle(fam) {
+    const reveal = $('magic-reveal');
+    reveal?.classList.remove('is-pop', 'is-hiding', 'is-mystery', 'is-silly-reveal');
+    $('magic-reveal-emoji').textContent = '🪄';
+    $('magic-reveal-word').textContent = `詞族 ${fam.label}`;
+    $('magic-reveal-zh').textContent = '揀下面藍色方塊撞埋去變魔術！';
   }
 
   function selectMagicFamily(idx) {
     magicFamilyIdx = idx;
     magicToken++;
     clearFlyers();
+    clearMagicLit();
     setMagicTrayLocked(false);
     const fam = MAGIC_FAMILIES[idx];
     renderMagicTabs();
     $('magic-rime-1').textContent = fam.rime[0];
     $('magic-rime-2').textContent = fam.rime[1];
-    $('magic-blocks').classList.remove('is-merged');
+    $('magic-blocks').classList.remove('is-merged', 'is-word-shake');
     $('magic-box')?.classList.remove('is-shaking', 'is-open');
     $('magic-onset-slot').className = 'magic-onset-slot';
     $('magic-onset-slot').textContent = '?';
-    $('magic-reveal').classList.remove('is-pop', 'is-hiding');
-    $('magic-reveal-emoji').textContent = '🪄';
-    $('magic-reveal-word').textContent = `詞族 ${fam.label}`;
-    $('magic-reveal-zh').textContent = '揀下面藍色方塊撞埋去變魔術！';
+    resetMagicRevealIdle(fam);
 
     renderMagicOnsetTray();
     renderMagicShelf();
     if (magicMode === 'quiz') startMagicQuizPrompt();
+  }
+
+  function resetMagicStageVisuals() {
+    clearMagicLit();
+    clearFlyers();
+    $('magic-blocks')?.classList.remove('is-merged', 'is-word-shake');
+    $('magic-box')?.classList.remove('is-shaking', 'is-open');
+    const slot = $('magic-onset-slot');
+    if (slot) {
+      slot.className = 'magic-onset-slot';
+      slot.textContent = '?';
+    }
   }
 
   function setMagicMode(mode) {
@@ -912,6 +1061,7 @@
     magicToken++;
     clearFlyers();
     setMagicTrayLocked(false);
+    resetMagicStageVisuals();
     $('btn-magic-free').setAttribute('aria-pressed', String(mode === 'free'));
     $('btn-magic-quiz').setAttribute('aria-pressed', String(mode === 'quiz'));
     $('magic-quiz-bar').hidden = mode !== 'quiz';
@@ -919,21 +1069,47 @@
     renderMagicShelf();
     if (mode === 'quiz') {
       magicQuizScore = 0;
+      magicQuizMisses = 0;
       $('magic-quiz-score').textContent = '0 / 5 ⭐';
       startMagicQuizPrompt();
     } else {
       magicQuizTarget = null;
+      magicQuizMisses = 0;
+      const fam = MAGIC_FAMILIES[magicFamilyIdx];
+      resetMagicRevealIdle(fam);
       $('magic-status').textContent = '自由換頭模式：揀一粒藍色方塊撞埋去變魔術！';
     }
   }
 
   function startMagicQuizPrompt() {
     const fam = MAGIC_FAMILIES[magicFamilyIdx];
-    const choices = fam.items.filter((it) => !magicQuizTarget || it.word !== magicQuizTarget.word);
-    magicQuizTarget = choices[Math.floor(Math.random() * choices.length)] || fam.items[0];
-    $('magic-quiz-prompt').textContent = `請變出：${magicQuizTarget.emoji} ${magicQuizTarget.zh}`;
-    $('magic-status').textContent = '聽清楚開頭音，揀啱藍色方塊！';
-    setTimeout(() => speakEnglish(magicQuizTarget.word), 200);
+    // 只抽真字；假字永遠唔做挑戰目標
+    const realItems = fam.items;
+    const choices = realItems.filter((it) => !magicQuizTarget || it.word !== magicQuizTarget.word);
+    magicQuizTarget = choices[Math.floor(Math.random() * choices.length)] || realItems[0];
+    magicQuizMisses = 0;
+    const reveal = $('magic-reveal');
+    reveal?.classList.remove('is-pop', 'is-hiding', 'is-silly-reveal');
+    reveal?.classList.add('is-mystery');
+    $('magic-reveal-emoji').textContent = '🌑';
+    $('magic-reveal-word').textContent = '🔊 聽下要變邊個字？';
+    $('magic-reveal-zh').textContent = '先聽開頭音，唔好睇圖！';
+    $('magic-quiz-prompt').textContent = '🔊 聽下要變邊個字？';
+    $('magic-status').textContent = '聽清楚英文開頭音，揀啱藍色方塊！隨時可撳「再聽一次」。';
+    $('magic-box')?.classList.remove('is-shaking', 'is-open');
+    setTimeout(() => {
+      if (magicMode === 'quiz' && magicQuizTarget) speakEnglish(magicQuizTarget.word);
+    }, 220);
+  }
+
+  function hintCorrectOnsetTile() {
+    if (!magicQuizTarget) return;
+    const hintBtn = $('magic-onset-tray')?.querySelector(
+      `button[data-onset="${magicQuizTarget.onset}"][data-silly="0"]`,
+    );
+    if (!hintBtn) return;
+    hintBtn.classList.add('is-hint-glow');
+    setTimeout(() => hintBtn.classList.remove('is-hint-glow'), 1600);
   }
 
   async function celebrateCompleteFamily(fam, token) {
@@ -961,25 +1137,36 @@
     const slot = $('magic-onset-slot');
     const blocks = $('magic-blocks');
     const rimeBox = $('btn-magic-rime');
-    const r1 = $('magic-rime-1');
-    const r2 = $('magic-rime-2');
     const spark = $('magic-impact-spark');
     const magicBox = $('magic-box');
     const reveal = $('magic-reveal');
+    const isSilly = !!item.silly;
+    const alive = () => token === magicToken;
 
     setMagicTrayLocked(true);
     try {
-      // 1. 重設舞台準備開箱，開頭方塊飛過去「咻！」
-      blocks.classList.remove('is-merged');
+      // 1. 重設舞台，開頭方塊飛過去「咻！」
+      blocks.classList.remove('is-merged', 'is-word-shake');
+      clearMagicLit();
       magicBox?.classList.remove('is-open', 'is-shaking');
-      reveal.classList.remove('is-pop');
-      reveal.classList.add('is-hiding');
+      reveal.classList.remove('is-pop', 'is-silly-reveal');
+      if (magicMode === 'quiz') {
+        // 挑戰模式：開箱前繼續保持神秘剪影，唔提早洩露答案圖
+        reveal.classList.add('is-mystery');
+        $('magic-reveal-emoji').textContent = '🌑';
+        $('magic-reveal-word').textContent = '🔊 聽下要變邊個字？';
+        $('magic-reveal-zh').textContent = '變出嚟先揭曉！';
+        reveal.classList.add('is-hiding');
+      } else {
+        reveal.classList.remove('is-mystery');
+        reveal.classList.add('is-hiding');
+      }
       slot.className = 'magic-onset-slot';
       slot.textContent = '?';
 
       playSfxWhoosh();
       await animateFlyToSlot(sourceBtn, item.onset);
-      if (token !== magicToken) return;
+      if (!alive()) return;
 
       // 2. 撞落去「咚！」+ 壓扁回彈 + 星光爆發
       slot.className = 'magic-onset-slot is-filled is-impact';
@@ -993,47 +1180,58 @@
       spark?.classList.add('is-flash');
       playSfxImpact();
       await wait(160);
-      if (token !== magicToken) return;
-
-      // 3. 逐音朗讀 + 字母發光跳起
+      if (!alive()) return;
       slot.classList.remove('is-impact');
-      slot.classList.add('is-bouncing');
-      await playPhoneme(item.onset);
-      if (token !== magicToken) return;
-      slot.classList.remove('is-bouncing');
 
-      r1.classList.add('is-lit');
-      await playPhoneme(fam.rime[0]);
-      if (token !== magicToken) return;
-      r1.classList.remove('is-lit');
+      // 3. Onset-Rime 兩段式連讀（慢→快）＋方塊同步亮燈
+      await playOnsetRimeBlend(item.onset, fam.rime, item.word, {
+        isAlive: alive,
+        onOnset: litMagicOnset,
+        onRime: litMagicRime,
+        onWord: litMagicWord,
+      });
+      if (!alive()) return;
+      clearMagicLit();
 
-      r2.classList.add('is-lit');
-      await playPhoneme(fam.rime[1]);
-      if (token !== magicToken) return;
-      r2.classList.remove('is-lit');
-
-      // 4. 魔術箱期待抖動兩下 → 揭蓋「叮！」彈出實物 + 撒彩紙
+      // 4. 魔術箱抖動開箱
       magicBox?.classList.add('is-shaking');
       await wait(360);
-      if (token !== magicToken) return;
+      if (!alive()) return;
       magicBox?.classList.remove('is-shaking');
       magicBox?.classList.add('is-open');
 
       reveal.classList.remove('is-hiding', 'is-pop');
       void reveal.offsetWidth;
       reveal.classList.add('is-pop');
-      $('magic-reveal-emoji').textContent = item.emoji;
-      $('magic-reveal-word').textContent = item.word;
-      $('magic-reveal-zh').textContent = item.zh;
+
+      if (isSilly) {
+        // 搞笑假字：滑稽反應，唔入收藏架、唔計挑戰
+        reveal.classList.remove('is-mystery');
+        reveal.classList.add('is-silly-reveal');
+        $('magic-reveal-emoji').textContent = '🤪';
+        $('magic-reveal-word').textContent = item.word;
+        $('magic-reveal-zh').textContent = `咦？冇「${item.word}」呢個字喎！`;
+        playSfxSilly();
+        $('magic-status').textContent = `🤪 咦？冇「${item.word}」呢個字喎！真字先會入收藏架呀！`;
+        sayYue(`咦？冇${item.word}呢個字喎！`);
+        await wait(900);
+        return;
+      }
+
+      // 真字開箱
       playSfxMagicDing();
       spawnMagicConfetti(16);
-      speakEnglish(item.word);
       storage.recordPhonicsSkillResult?.('blending', item.word, true);
 
       if (magicMode === 'quiz' && magicQuizTarget) {
         if (item.word === magicQuizTarget.word) {
+          reveal.classList.remove('is-mystery');
+          $('magic-reveal-emoji').textContent = item.emoji;
+          $('magic-reveal-word').textContent = item.word;
+          $('magic-reveal-zh').textContent = item.zh;
           speech.playCorrectCue?.();
           magicQuizScore++;
+          magicQuizMisses = 0;
           $('magic-quiz-score').textContent = `${magicQuizScore} / 5 ⭐`;
           if (magicQuizScore >= 5) {
             const res = storage.earnCoinForMode?.('phonics-magic-swap', 'Phonics 換頭魔術箱');
@@ -1043,23 +1241,45 @@
             sayYue('魔術大師，全部變啱晒！');
             magicQuizScore = 0;
             await wait(1600);
-            if (token === magicToken && magicMode === 'quiz') {
+            if (alive() && magicMode === 'quiz') {
               $('magic-quiz-score').textContent = '0 / 5 ⭐';
               startMagicQuizPrompt();
             }
           } else {
             $('magic-status').textContent = `好嘢！變出 ${item.word} 喇！下一題！`;
             await wait(1000);
-            if (token === magicToken && magicMode === 'quiz') startMagicQuizPrompt();
+            if (alive() && magicMode === 'quiz') startMagicQuizPrompt();
           }
         } else {
-          $('magic-status').textContent = `啱啱變出咗 ${item.word}（${item.zh}），再試下變 ${magicQuizTarget.emoji}！`;
-          await wait(400);
+          // 錯：照樣開箱顯示所揀字，溫柔提示再聽；第 2 次錯輕微亮正確開頭
+          reveal.classList.remove('is-mystery');
+          $('magic-reveal-emoji').textContent = item.emoji;
+          $('magic-reveal-word').textContent = item.word;
+          $('magic-reveal-zh').textContent = item.zh;
+          magicQuizMisses++;
+          $('magic-status').textContent =
+            `啱啱變出咗 ${item.word}，再聽多次要搵邊個開頭音？`;
+          sayYue(`啱啱變出咗${item.zh}，再聽多次啦！`);
+          if (magicQuizMisses >= 2) hintCorrectOnsetTile();
+          await wait(700);
+          // 回復神秘提示，方便再試（目標字不變）
+          if (alive() && magicMode === 'quiz') {
+            reveal.classList.add('is-mystery');
+            reveal.classList.remove('is-pop');
+            $('magic-reveal-emoji').textContent = '🌑';
+            $('magic-reveal-word').textContent = '🔊 聽下要變邊個字？';
+            $('magic-reveal-zh').textContent = '再聽一次開頭音啦！';
+            magicBox?.classList.remove('is-open');
+          }
         }
       } else {
+        reveal.classList.remove('is-mystery');
+        $('magic-reveal-emoji').textContent = item.emoji;
+        $('magic-reveal-word').textContent = item.word;
+        $('magic-reveal-zh').textContent = item.zh;
         const set = getFamilyCollectedSet(fam.id);
         const wasComplete = set.size >= fam.items.length;
-        set.add(item.word);
+        set.add(item.word); // 假字唔入呢度（上面已 return）
         const justFinished = !wasComplete && set.size >= fam.items.length;
         renderMagicTabs();
         renderMagicShelf();
@@ -1067,13 +1287,13 @@
         $('magic-status').textContent = `Word Magic! ${item.onset} ➔ ${fam.label.slice(1)} = ${item.word}！`;
         if (justFinished) {
           await wait(750);
-          if (token === magicToken) await celebrateCompleteFamily(fam, token);
+          if (alive()) await celebrateCompleteFamily(fam, token);
         } else {
           await wait(350);
         }
       }
     } finally {
-      if (token === magicToken) setMagicTrayLocked(false);
+      if (alive()) setMagicTrayLocked(false);
     }
   }
 
@@ -1132,14 +1352,16 @@
   $('btn-magic-close').onclick = closeMagicBox;
   $('btn-magic-free').onclick = () => setMagicMode('free');
   $('btn-magic-quiz').onclick = () => setMagicMode('quiz');
-  $('btn-magic-speak-target').onclick = () => { if (magicQuizTarget) speakEnglish(magicQuizTarget.word); };
+  $('btn-magic-speak-target').onclick = () => {
+    if (magicQuizTarget) speakEnglish(magicQuizTarget.word);
+  };
   $('btn-magic-rime').onclick = async () => {
+    if (magicAnimating) return;
     const fam = MAGIC_FAMILIES[magicFamilyIdx];
     const token = ++magicToken;
-    await playPhoneme(fam.rime[0]);
-    if (token !== magicToken) return;
-    await wait(80);
-    await playPhoneme(fam.rime[1]);
+    litMagicRime();
+    await playRimeChunk(fam.rime, { gapMs: 40 });
+    if (token === magicToken) clearMagicLit();
   };
 
   function startProfile() {

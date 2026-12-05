@@ -122,6 +122,7 @@ Cursor Chief、WorkBuddy（接棒時）、三位專科 Lead **同一套**開工�
 
 | 功能／範圍 | 認領人 | 主要檔案 | 開始日期 | 備註 |
 |---|---|---|---|---|
+| 換頭魔術箱 Phase 2（onset-rime／先聽唔睇／假字） | Cursor Chief | `phonics-rescue.html`, `css/phonics-rescue.css`, `js/phonics-rescue.js`, `data/phonics-rescue-words.js`, `docs/handover.md` | 2026-12-05 | 做緊；完結條件＝live |
 <!-- 範本（複製一行，填完刪走空表）：
 | 短描述 | Cursor／WorkBuddy | `path/a`, `path/b` | YYYY-MM-DD | 做緊；完結條件＝live |
 -->
