@@ -125,7 +125,6 @@ Cursor Chief、WorkBuddy（接棒時）、三位專科 Lead **同一套**開工�
 | 功能／範圍 | 認領人 | 主要檔案 | 開始日期 | 備註 |
 |---|---|---|---|---|
 | 常識樂園 v2 Phase 3A 情緒小達人 | Cursor Chief | `data/common-sense-emotions.js`, `data/common-sense-catalog.js`, `js/storage.js`, `js/common-sense.js`, `css/common-sense.css`, `scripts/smoke-shots.py` | 2026-12-05 | 做緊；完結條件＝live |
-| 小一面試班練習室（方案 A：集中練習＋家長陪考） | WorkBuddy（Keith 指派） | `interview-prep.html`, `css/interview-prep.css`, `js/interview-prep.js`, `data/interview-prep-data.js`, `scripts/test-interview-prep.mjs`, `index.html`, `css/hallmark-home.css`, `js/storage.js`, `scripts/check-invariants.py` | 2026-12-05 | 做緊；`js/storage.js` 只加新 modeKey（純新增，唔改現有幣位）；主科詞庫（`js/words.js`／`js/phonics-words.js`／常識 packs）不改；完結條件＝live |
 <!-- 範本（複製一行，填完刪走空表）：
 | 短描述 | Cursor／WorkBuddy | `path/a`, `path/b` | YYYY-MM-DD | 做緊；完結條件＝live |
 -->
@@ -188,6 +187,19 @@ Cursor、WorkBuddy（接棒時）、Keith 指派的 Codex 同專科 Leads 都可
   唔係 CI 會紅。任何專科 Lead 換圖都要交 Chief 更新 lock，唔好自行改 lock 規則。
 
 ## 最近改動
+
+### 2026-12-05 · WorkBuddy（Keith 指派）— 小一面試班練習室上線（9ba4bc4）
+
+Keith 2026-12-05 指派方案 A：集中練習＋家長陪考，**不改主科詞庫**（`js/words.js`／`js/phonics-words.js`／常識 packs 全部原封不動，留待 Phase 2 反哺）。
+
+- **新獨立頁** `interview-prep.html`（＋`css/interview-prep.css`、`js/interview-prep.js`、`data/interview-prep-data.js`），主頁新增同級大捷徑卡「🎯 小一面試班練習室」。
+- **三模組**（全部對照三份面試班工作紙核實內容）：① 常識 — 6 面國旗／區旗配對（☆ 英／韓／日／美）＋ 14 地名「國家 vs 城市／地區」點擊分類；② 中文 — 12 對相反詞連線配對（☆ 深／開／新）＋ 9 色（金／銀質感色卡）＋ 24 動物／昆蟲連部首小貼士；③ 英文 — 睇字認圖（16 主題，大字英文＋四圖揀一，答啱播發音＋顯示中文）。
+- **雙模式**：👦 卡卡自玩（TTS 引導＋慶祝音效）／👩‍👦 媽媽陪考（預設唔自動讀字、底部家長引導小貼士、手動「🔊 讀一次」）。另有「⭐ 只溫弱項」篩選集中練 ☆ 同劃線題。
+- **互動**：全點擊／配對，**無 drag-and-drop**；iPad 直／橫＋iPhone 靜音 Playwright 檢查一屏可用、無重疊裁切、無 console error／404。
+- **進度**：獨立 `modeKey` `interview-prep-{flags,zh,en}` 註冊入 `js/storage.js`（純新增）；`kaka-learn-v1` Profile 隔離；同日重玩唔重複派幣（實測過）。
+- **素材**：全部自製乾淨 SVG 旗幟／插圖＋系統 Emoji，**無複製工作紙掃描圖**。
+- **驗證**：`scripts/test-interview-prep.mjs`（資料完整性、無重複答案、雙模式、弱項篩選、進度／幣隔離、無拖曳）已加入 CI；`check-invariants.py` 新增 `check_interview_prep`；invariants exit 0；CI 綠；live `version.json`＝`9ba4bc4`，新頁及四個新資源 HTTP 200。
+- 未驗：粵語／英文 TTS 實際發音、iPad 真機手感要 Keith 自己玩。
 
 ### 2026-12-01 · WorkBuddy — 聽聲搵圖四項改善上線（a4531af）
 
