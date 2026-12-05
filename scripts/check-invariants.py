@@ -2031,6 +2031,72 @@ def check_emoji_spelling_release() -> None:
             fail(label, (result.stderr or result.stdout or "檢查失敗").strip()[-1200:])
 
 
+def check_interview_prep() -> None:
+    """Keith 2026-12-05：小一面試班練習室（方案 A）獨立頁＋主頁捷徑卡＋獨立 modeKey。"""
+    for path in (
+        "interview-prep.html",
+        "css/interview-prep.css",
+        "js/interview-prep.js",
+        "data/interview-prep-data.js",
+        "scripts/test-interview-prep.mjs",
+    ):
+        if not Path(path).is_file():
+            fail("interview-prep", f"缺少 {path}")
+            return
+    html = read("interview-prep.html")
+    js = read("js/interview-prep.js")
+    css = read("css/interview-prep.css")
+    index = read("index.html")
+    storage = read("js/storage.js")
+
+    if 'href="index.html#screen-home"' not in html or "nav-back.js" not in html:
+        fail("interview-prep", "練習室頂欄無 history 時要返主頁畫面，唔好重載跌去揀小朋友")
+    if "interview-comics.html" not in html:
+        fail("interview-prep", "練習室要有面試四格直通捷徑")
+    if re.search(r"draggable|ondrop|ondragstart|DragEvent", html + js, flags=re.I):
+        fail("interview-prep", "練習室嚴禁 drag-and-drop（iPad 觸控＋TV 大掣）")
+    for needle in ('id="mode-kid"', 'id="mode-parent"', 'id="weak-toggle"', 'id="btn-speak"', "家長引導小貼士"):
+        if needle not in html:
+            fail("interview-prep", f"練習室缺少 {needle}（雙模式／弱項／手動讀一次／家長貼士）")
+    if "earnCoinForMode" not in js or "tryEarnStar" not in js:
+        fail("interview-prep", "完成一輪要派幣、答啱要記星")
+    if "今日已經攞咗呢一關嘅幣" not in js:
+        fail("interview-prep", "已攞過唔可以誤導再派幣")
+    if "speakEnglishTerm" not in js:
+        fail("interview-prep", "英文答啱要播標準英文發音")
+
+    home = index.split('id="screen-home"', 1)[1].split("</section>", 1)[0] if 'id="screen-home"' in index else ""
+    if 'id="btn-start-interview-prep"' not in home or "interview-prep.html" not in home:
+        fail("interview-prep", "主頁要有「小一面試班練習室」捷徑卡連去獨立頁")
+    if "小一面試班練習室" not in home:
+        fail("interview-prep", "主頁捷徑卡要寫「小一面試班練習室」")
+    topics = index.split('id="screen-topics"', 1)[1] if 'id="screen-topics"' in index else ""
+    if "interview-prep" in topics:
+        fail("interview-prep", "練習室唔可以掛喺中文主題頁下面")
+
+    for key in (
+        "interview-prep-flags",
+        "interview-prep-places",
+        "interview-prep-opposites",
+        "interview-prep-colors",
+        "interview-prep-animals",
+        "interview-prep-english",
+    ):
+        if f"'{key}'" not in storage:
+            fail("interview-prep", f"storage.js 要註冊 modeKey：{key}")
+
+    if "@media" not in css:
+        fail("interview-prep", "練習室 CSS 要有響應式斷點（iPad 直／橫、iPhone）")
+
+    node = shutil.which("node")
+    if node:
+        result = subprocess.run([node, "scripts/test-interview-prep.mjs"], capture_output=True, text=True)
+        if result.returncode:
+            fail("interview-prep", (result.stdout or result.stderr or "練習室定向測試失敗").strip()[-1200:])
+    else:
+        notes.append("冇 node，跳過練習室定向測試")
+
+
 CHECKS = [
     check_pth_contract,
     check_chinese_mandarin,
@@ -2085,6 +2151,7 @@ CHECKS = [
     check_hanzi_write_demo,
     check_family_storybook_en_entry,
     check_common_sense,
+    check_interview_prep,
     check_one_level_back,
     check_family_names,
     check_family_story_written_chinese,

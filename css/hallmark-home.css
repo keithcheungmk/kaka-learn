@@ -421,6 +421,19 @@ body:has(#screen-home.active)::before {
   background: var(--color-subject-cs);
   --subject-deep: var(--color-subject-cs-deep);
 }
+/* 小一面試班練習室（Keith 2026-12-05 指派）：獨立大捷徑卡，同五大科同級 */
+#screen-home .home-entry-interview-prep {
+  background: oklch(56% 0.15 350);
+  --subject-deep: oklch(46% 0.14 348);
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+}
+#screen-home .home-entry-interview-prep .home-entry-copy {
+  gap: var(--space-2xs);
+}
+#screen-home .home-entry-interview-prep strong {
+  font-size: clamp(1.15rem, 1.9vw, 1.55rem);
+}
 
 #screen-home .home-friend-link {
   align-self: start;

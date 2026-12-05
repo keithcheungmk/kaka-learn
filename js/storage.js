@@ -102,6 +102,12 @@ const COIN_MODE_LABELS = {
   'phonics-rescue-l2': 'Phonics 救援・Level 2',
   'phonics-rescue-l3': 'Phonics 救援・Level 3',
   'phonics-magic-swap': 'Phonics 換頭魔術箱',
+  'interview-prep-flags': '面試練習室・國旗區旗',
+  'interview-prep-places': '面試練習室・國家定地區',
+  'interview-prep-opposites': '面試練習室・相反詞',
+  'interview-prep-colors': '面試練習室・顏色',
+  'interview-prep-animals': '面試練習室・動物昆蟲',
+  'interview-prep-english': '面試練習室・英文睇字認圖',
 };
 
 /** 中文認字每日三個幣位（聽／配／砌） */
@@ -149,6 +155,12 @@ const EXTRA_COIN_MODES = [
   'phonics-rescue-l2',
   'phonics-rescue-l3',
   'phonics-magic-swap',
+  'interview-prep-flags',
+  'interview-prep-places',
+  'interview-prep-opposites',
+  'interview-prep-colors',
+  'interview-prep-animals',
+  'interview-prep-english',
 ];
 const ALL_COIN_MODES = COIN_MODES.concat(EXTRA_COIN_MODES);
 

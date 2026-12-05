@@ -125,6 +125,7 @@ Cursor Chief、WorkBuddy（接棒時）、三位專科 Lead **同一套**開工�
 | 功能／範圍 | 認領人 | 主要檔案 | 開始日期 | 備註 |
 |---|---|---|---|---|
 | 常識樂園 v2 Phase 3A 情緒小達人 | Cursor Chief | `data/common-sense-emotions.js`, `data/common-sense-catalog.js`, `js/storage.js`, `js/common-sense.js`, `css/common-sense.css`, `scripts/smoke-shots.py` | 2026-12-05 | 做緊；完結條件＝live |
+| 小一面試班練習室（方案 A：集中練習＋家長陪考） | WorkBuddy（Keith 指派） | `interview-prep.html`, `css/interview-prep.css`, `js/interview-prep.js`, `data/interview-prep-data.js`, `scripts/test-interview-prep.mjs`, `index.html`, `css/hallmark-home.css`, `js/storage.js`, `scripts/check-invariants.py` | 2026-12-05 | 做緊；`js/storage.js` 只加新 modeKey（純新增，唔改現有幣位）；主科詞庫（`js/words.js`／`js/phonics-words.js`／常識 packs）不改；完結條件＝live |
 <!-- 範本（複製一行，填完刪走空表）：
 | 短描述 | Cursor／WorkBuddy | `path/a`, `path/b` | YYYY-MM-DD | 做緊；完結條件＝live |
 -->
