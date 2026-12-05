@@ -1,6 +1,8 @@
 # 交接簿 — Cursor Chief ⇄ WorkBuddy 接棒（＋專科 Leads／Grok 顧問）
 
-**2026-12-05 Cursor Chief（Keith 指派常識樂園 v2 Phase 3A）— 解鎖情緒小達人：** 按 `docs/common-sense-phase3-plan.md` 解鎖 `emotions`：10 題＋`whyYue`、三步冷靜連環圖、獨立幣 `common-sense-emotions`；`habits-body` 書架 4 卡用 `cols-2` 防孤兒；`smoke-shots.py` 改為要求顯示情緒包。頂欄今日幣跟 catalog 升至 15。真機 iPad 觸控及語音未驗。
+**2026-12-05 Cursor Chief（Keith 指派常識樂園 v2 Phase 3B）— 解鎖動物同植物：** 按 `docs/common-sense-phase3-plan.md` 解鎖 `animals-plants`：10 題＋`whyYue`、種子發芽／蝴蝶變身各 4 格連環圖、獨立幣 `common-sense-animals`；`nature-fest` 書架 4 卡用 `cols-2`；頂欄今日幣升至 16。真機 iPad 觸控及語音未驗。
+
+**2026-12-05 Cursor Chief（Keith 指派常識樂園 v2 Phase 3A）— 解鎖情緒小達人：** 已 merge `main`（`0c487285`）；Pages 部署後 `version.json` 應對齊 `0c48728`。解鎖 `emotions`：10 題＋`whyYue`、三步冷靜連環圖、獨立幣 `common-sense-emotions`；`habits-body` 書架 4 卡用 `cols-2`；修正情緒／陌生人／求助 `choiceEmoji` 優先序。頂欄今日幣 15。真機 iPad 觸控及語音未驗。[試玩](https://keithcheungmk.github.io/kaka-learn/common-sense.html)
 
 **2026-12-05 Cursor Chief（Keith 指派常識樂園 v2 Phase 2）— 混合玩法＋每日小博士＋14 幣：** 按 `docs/common-sense-phase2-plan.md` 實作：①單題級 `quizType`（`choice`／`recycle-bins` 四色回收桶／`yes-no` 超大「做得／唔做得」，正反題平衡）；②皇牌互動基地升 3 欄，新增「⚡ 每日 5 題常識小博士」跨主題抽 5 題並保證含互動題；③`js/storage.js` 新增獨立每日幣 `common-sense-daily-mix`，頂欄進度 `今日 X／14 幣`。定向測試與 invariants 後經 PR／CI 合併上線。真機 iPad 觸控及語音未驗。
 
@@ -124,7 +126,7 @@ Cursor Chief、WorkBuddy（接棒時）、三位專科 Lead **同一套**開工�
 
 | 功能／範圍 | 認領人 | 主要檔案 | 開始日期 | 備註 |
 |---|---|---|---|---|
-| 常識樂園 v2 Phase 3A 情緒小達人 | Cursor Chief | `data/common-sense-emotions.js`, `data/common-sense-catalog.js`, `js/storage.js`, `js/common-sense.js`, `css/common-sense.css`, `scripts/smoke-shots.py` | 2026-12-05 | 做緊；完結條件＝live |
+| 常識樂園 v2 Phase 3B 動物同植物 | Cursor Chief | `data/common-sense-animals-plants.js`, `data/common-sense-catalog.js`, `js/storage.js`, `js/common-sense.js` | 2026-12-05 | 做緊；完結條件＝live |
 <!-- 範本（複製一行，填完刪走空表）：
 | 短描述 | Cursor／WorkBuddy | `path/a`, `path/b` | YYYY-MM-DD | 做緊；完結條件＝live |
 -->
