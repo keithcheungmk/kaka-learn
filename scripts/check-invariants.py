@@ -1812,6 +1812,7 @@ def check_common_sense() -> None:
         "data/common-sense-recycle-green.js",
         "data/common-sense-food-health.js",
         "data/common-sense-body-senses.js",
+        "data/common-sense-emotions.js",
         "construction-trucks.html",
         "css/construction-trucks.css",
         "js/construction-trucks.js",
@@ -1846,6 +1847,10 @@ def check_common_sense() -> None:
         fail("common-sense", "Phase 2 要有每日小博士幣位同 startDailyMix")
     if "recycle-bins" not in js or "yes-no" not in js:
         fail("common-sense", "Phase 2 要支援 recycle-bins／yes-no 混合題型")
+    if "common-sense-emotions" not in read("js/storage.js") or "common-sense-emotions.js" not in html:
+        fail("common-sense", "Phase 3A 要解鎖情緒小達人幣位同題庫")
+    if "cols-2" not in js or ".cs-shelf-grid.cols-2" not in read("css/common-sense.css"):
+        fail("common-sense", "4 卡書架要用 cols-2 防孤兒卡")
     if "今日已攞" not in js:
         fail("common-sense", "同一日重玩要講今日已攞，唔好誤導再領幣")
     if "← 包牆" in js or "view === 'learn' || view === 'finish'" in js:

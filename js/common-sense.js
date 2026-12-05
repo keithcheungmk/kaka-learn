@@ -49,6 +49,7 @@
     'recycle-green',
     'food-health',
     'body-senses',
+    'emotions',
   ];
 
   function hanLen(text) {
@@ -496,7 +497,7 @@
     const packs = (Array.isArray(catalog.packs) ? catalog.packs : []).filter((p) => p.status === 'playable');
     const allModes = [...new Set(packs.flatMap((p) => packCoinModes(p)))];
     const earned = allModes.filter((m) => Boolean(today[m])).length;
-    return { earned, total: allModes.length || 14, today };
+    return { earned, total: allModes.length || 15, today };
   }
 
   function showView(next) {
@@ -606,10 +607,11 @@
       const items = playable.filter((p) => !p.featured && p.shelf === shelf.id);
       if (!items.length) return '';
       const cards = items.map((meta) => renderCard(meta, cardIdx++)).join('');
+      const gridClass = items.length === 4 ? 'cs-shelf-grid cols-2' : 'cs-shelf-grid';
       return (
         `<section class="cs-shelf cs-shelf-${shelf.tone || 'blue'}" aria-label="${shelf.title}">` +
         `<div class="cs-shelf-head"><h3 class="cs-shelf-title"><span aria-hidden="true">${shelf.icon || '🌟'}</span>${shelf.title}</h3></div>` +
-        `<div class="cs-shelf-grid">${cards}</div>` +
+        `<div class="${gridClass}">${cards}</div>` +
         `</section>`
       );
     }).join('');

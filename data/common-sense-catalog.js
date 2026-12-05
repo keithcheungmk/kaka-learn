@@ -138,11 +138,13 @@ window.COMMON_SENSE_CATALOG = {
     {
       "packId": "emotions",
       "line": "A",
-      "status": "soon",
+      "shelf": "habits-body",
+      "coinMode": "common-sense-emotions",
+      "status": "playable",
       "kicker": "情緒小達人",
-      "blurb": "即將推出",
-      "cover": "",
-      "emoji": "😊"
+      "blurb": "開心唔開心・三步冷靜",
+      "cover": "assets/common-sense/scenes/emotions-cover.webp",
+      "buttonId": "btn-pack-emotions"
     },
     {
       "packId": "animals-plants",

@@ -1318,8 +1318,10 @@ def walk(pg, url, shots: Path | None, tag: str):
     pg.wait_for_selector("#view-packs:not(.hidden) #btn-pack-heroes")
     soon = pg.evaluate("() => [...document.querySelectorAll('.pack-soon')].map((el) => el.textContent).join(' ')")
     hub_text = pg.evaluate("() => document.querySelector('#view-packs')?.innerText || ''")
-    if soon.strip() or "即將推出" in hub_text or "情緒小達人" in hub_text:
+    if soon.strip() or "即將推出" in hub_text:
         raise RuntimeError("Common-sense hub must hide unimplemented packs, not show coming soon")
+    if "情緒小達人" not in hub_text or not pg.query_selector("#btn-pack-emotions"):
+        raise RuntimeError("Common-sense hub must show playable 情緒小達人")
     if not pg.query_selector("#btn-pack-comics"):
         raise RuntimeError("Common-sense hub must link to playable 面試四格")
     pg.click("#btn-pack-heroes")

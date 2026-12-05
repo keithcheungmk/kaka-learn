@@ -107,6 +107,7 @@ assert.match(storage, /common-sense-heroes/);
 assert.match(storage, /common-sense-transport/);
 assert.match(storage, /common-sense-food/);
 assert.match(storage, /common-sense-body/);
+assert.match(storage, /common-sense-emotions/);
 assert.match(storage, /common-sense-comic-rain/);
 assert.match(storage, /common-sense-daily-mix/);
 assert.match(storage, /COIN_MODES = \['listen', 'match', 'build'\]/);
@@ -154,6 +155,7 @@ for (const rel of [
   'data/common-sense-recycle-green.js',
   'data/common-sense-food-health.js',
   'data/common-sense-body-senses.js',
+  'data/common-sense-emotions.js',
 ]) {
   vm.runInNewContext(read(rel), context);
 }
@@ -170,9 +172,9 @@ const playableA = [
   'recycle-green',
   'food-health',
   'body-senses',
+  'emotions',
 ];
 const soonA = [
-  'emotions',
   'animals-plants',
   'family-roles',
   'school-day',
@@ -224,8 +226,22 @@ for (const id of playableA) {
 assert.equal((catalog.shelves || []).length, 3, '常識樂園要有 3 條生活書架');
 for (const shelf of catalog.shelves) {
   const count = (catalog.packs || []).filter((p) => p.status === 'playable' && !p.featured && p.shelf === shelf.id).length;
-  assert.equal(count, 3, `${shelf.id} 書架要滿格 3 張主題卡`);
+  if (shelf.id === 'habits-body') {
+    assert.equal(count, 4, `${shelf.id} 書架要有 4 張主題卡（含情緒）`);
+  } else {
+    assert.equal(count, 3, `${shelf.id} 書架要滿格 3 張主題卡`);
+  }
 }
+assert.match(js, /cols-2/);
+assert.match(css, /\.cs-shelf-grid\.cols-2/);
+assert.match(html, /common-sense-emotions\.js/);
+const emotions = packs['emotions'];
+assert.equal(emotions.roundSize, 10);
+assert.equal(emotions.coinMode, 'common-sense-emotions');
+assert.ok((emotions.sections || []).some((s) => s.type === 'comics'), '情緒包要有冷靜連環圖');
+const calm = (emotions.sections || []).find((s) => s.type === 'comics');
+assert.equal(calm.strips[0].steps.length, 3, '冷靜法要 3 步');
+assert.ok(metaById.emotions?.buttonId === 'btn-pack-emotions');
 for (const meta of (catalog.packs || []).filter((p) => p.status === 'playable')) {
   assert.doesNotMatch(meta.kicker, /^[AB]\s*[·・]/, `${meta.packId} 唔好顯示工程前綴 A/B：${meta.kicker}`);
 }
@@ -238,7 +254,7 @@ assert.match(js, /startDailyMix/);
 assert.match(js, /sampleDailyMixRound/);
 assert.match(js, /common-sense-daily-mix/);
 assert.match(js, /今日 \$\{earned\}／\$\{total\} 幣/);
-assert.match(js, /\|\| 14/);
+assert.match(js, /\|\| 15/);
 assert.match(js, /✅ 做得/);
 assert.match(js, /❌ 唔做得/);
 assert.match(js, /binAnswer/);
