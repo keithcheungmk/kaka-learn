@@ -1672,8 +1672,8 @@ def check_family_storybook_en_entry() -> None:
         fail("family-storybook-en", "Story Reading 系列揀選頁要有家庭故事第四張卡，連去 family-storybook-en.html")
     if "ocean-pride-tsuen-wan-day" not in story_demo:
         fail("family-storybook-en", "系列卡縮圖要重用日記故事場景圖")
-    if "1 book" not in story_demo:
-        fail("family-storybook-en", "系列卡 meta 要寫而家日記本數")
+    if "FAMILY_STORIES_EN_COUNT" not in story_demo or "FAMILY_STORIES_EN" not in story_demo or "manifest-en.js" not in html:
+        fail("family-storybook-en", "系列卡 meta 要動態讀取 FAMILY_STORIES_EN 本數")
     if "Karl Diary Stories" not in story_demo:
         fail("family-storybook-en", "系列卡要寫 Karl Diary Stories")
     if "rainbow-umbrella" in story_demo or "park-kite" in story_demo:
@@ -1705,8 +1705,8 @@ def check_family_storybook_en_entry() -> None:
         fail("family-storybook-en", "英文書架唔好再放虛構故事 rainbow-umbrella 同 park-kite")
     if "Karl" not in manifest:
         fail("family-storybook-en", "英文日記故事角色名要係 Karl")
-    if any(bad in manifest for bad in ("Heihei", "禧禧", "卡卡", "蛙蛙", "浠榆")):
-        fail("family-storybook-en", "英文故事要用穩定英文名，唔好用中文名或 Heihei")
+    if any(bad in manifest for bad in ("Heihei", "Xiyu", "Lele", "Wenwen", "Qianqian", "Yangyang", "Qiaoqiao", "Chengcheng", "禧禧", "卡卡", "蛙蛙", "浠榆")):
+        fail("family-storybook-en", "英文故事人名要用廣東話拼音／穩定英文名（例如 Heiyu、HeiHei、Loklok），唔好用普通話拼音或中文名")
     if "Karl Diary Stories" not in story_html or "Karl Diary Stories" not in story_js:
         fail("family-storybook-en", "英文書架標題要係 Karl Diary Stories")
     if 'id="btn-english-family-stories"' in html and "ocean-pride-tsuen-wan-day-p01.webp" not in html:

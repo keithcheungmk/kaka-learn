@@ -7,11 +7,11 @@ window.FAMILY_STORIES_EN = [
     readingPlace: 'Ocean Pride',
     date: '2026-12-05',
     series: 'Karl Diary',
-    characters: ['Karl', 'Dad', 'Mom', 'Auntie Sandy', 'Xiyu', 'Didi', 'Lele', 'Wenwen'],
+    characters: ['Karl', 'Dad', 'Mom', 'Auntie Sandy', 'Heiyu', 'Dikdik', 'Loklok', 'Manman'],
     summary: 'Karl shares toys at Ocean Pride, runs at Kwai Fong, eats hotpot, plays at Tsuen Wan Plaza, then scooters home.',
     pages: [
       {
-        sentence: 'Today Auntie Sandy came with Didi and Lele. They came to visit baby Xiyu. Karl shared his toys, and the boys played.',
+        sentence: 'Today Auntie Sandy came with Dikdik and Loklok. They came to visit baby Heiyu. Karl shared his toys, and the boys played.',
         focusWords: ['visit', 'shared'],
         distractors: ['slept', 'hid'],
         dialogue: { speaker: 'Karl', text: "Let's share the toys!" }
@@ -20,16 +20,16 @@ window.FAMILY_STORIES_EN = [
         sentence: 'Then Karl and the big boys jumped on the trampoline. They jumped high, and the room was full of laughter.',
         focusWords: ['trampoline', 'laughter'],
         distractors: ['desk', 'crying'],
-        dialogue: { speaker: 'Lele', text: "Let's jump and stay safe!" }
+        dialogue: { speaker: 'Loklok', text: "Let's jump and stay safe!" }
       },
       {
-        sentence: 'After play, the two families took a big photo with baby Xiyu. Karl stood with the boys and smiled. It was a happy memory.',
+        sentence: 'After play, the two families took a big photo with baby Heiyu. Karl stood with the boys and smiled. It was a happy memory.',
         focusWords: ['photo', 'memory'],
         distractors: ['trip', 'breakfast'],
         dialogue: { speaker: 'Mom', text: 'This photo is a happy memory!' }
       },
       {
-        sentence: 'In the afternoon Didi and Lele went to the sports ground. Karl raced Dad on the red track. Karl ran three big laps by himself.',
+        sentence: 'In the afternoon Dikdik and Loklok went to the sports ground. Karl raced Dad on the red track. Karl ran three big laps by himself.',
         focusWords: ['sports', 'track'],
         distractors: ['pool', 'sandpit'],
         dialogue: { speaker: 'Dad', text: 'You ran three laps. Well done!' }
@@ -41,10 +41,10 @@ window.FAMILY_STORIES_EN = [
         dialogue: { speaker: 'Karl', text: 'The hotpot and taro were yummy!' }
       },
       {
-        sentence: 'After dinner they went to the playground at Tsuen Wan Plaza. They met cousin Wenwen in a yellow top. They played on the rope spinner.',
+        sentence: 'After dinner they went to the playground at Tsuen Wan Plaza. They met cousin Manman in a yellow top. They played on the rope spinner.',
         focusWords: ['playground', 'met'],
         distractors: ['library', 'missed'],
-        dialogue: { speaker: 'Wenwen', text: "Let's play on the spinner!" }
+        dialogue: { speaker: 'Manman', text: "Let's play on the spinner!" }
       },
       {
         sentence: 'The spinner turned very fast. Karl stood too close. Mom came and talked about safety. Karl said he would keep a safe distance.',

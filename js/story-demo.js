@@ -105,12 +105,13 @@
     { id: 'wacky-ricky', title: 'Wacky Ricky', label: 'WACKY RICKY', range: 'WR001–WR100', image: WACKY_RICKY_BOOKS[0]?.cover || WACKY_RICKY_BOOKS[0]?.pages[0]?.image, description: 'Ricky 和朋友們的故事 · 錄音仍待聽審', books: WACKY_RICKY_BOOKS },
   ];
   // Independent English family-story shell — same visual card, not a Little Fox catalogue.
+  const FAMILY_STORIES_EN_COUNT = (window.FAMILY_STORIES_EN || []).length || 1;
   const FAMILY_STORIES_CARD = {
     id: 'family-stories-en',
     href: './family-storybook-en.html',
     title: 'Karl Diary Stories',
     image: './assets/family-stories/scenes/ocean-pride-tsuen-wan-day-p01.webp',
-    meta: '1 book',
+    meta: `${FAMILY_STORIES_EN_COUNT} ${FAMILY_STORIES_EN_COUNT === 1 ? 'book' : 'books'}`,
     description: 'Listen, read, fill missing words — Karl diary stories in English',
   };
   const BOOK_DASH_CARD = {
