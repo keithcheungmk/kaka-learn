@@ -1,5 +1,7 @@
 # 交接簿 — Cursor Chief ⇄ WorkBuddy 接棒（＋專科 Leads／Grok 顧問）
 
+**2026-12-07 Cursor Chief — Wacky Ricky 全輯黃底跟讀＋電郵干擾項：** 英文故事書 Read & Fill 以前只有 WR001 跟錄音逐字黃底線。而家 100 本／960 頁都有 `wordTimings`，播放時黃線跟字走。WR002《Getting Ready for Christmas》PDF 第 4 頁 Option C 唔再出現 `santa@northpole.org`；電郵／網址唔可以再做填空選項。音檔同頁圖冇郁。Whisper 對唔上嘅字標 `estimated`；960 頁錄音仍未人耳聽審，真機 iPad 跟讀同步未驗。live `version.json` 對 `fb09d0e`。
+
 **2026-12-05 Cursor Chief（Keith 指派常識樂園 v2 Phase 3A）— 解鎖情緒小達人：** 按 `docs/common-sense-phase3-plan.md` 解鎖 `emotions`：10 題＋`whyYue`、三步冷靜連環圖、獨立幣 `common-sense-emotions`；`habits-body` 書架 4 卡用 `cols-2` 防孤兒；`smoke-shots.py` 改為要求顯示情緒包。頂欄今日幣跟 catalog 升至 15。真機 iPad 觸控及語音未驗。
 
 **2026-12-05 Cursor Chief（Keith 指派常識樂園 v2 Phase 2）— 混合玩法＋每日小博士＋14 幣：** 按 `docs/common-sense-phase2-plan.md` 實作：①單題級 `quizType`（`choice`／`recycle-bins` 四色回收桶／`yes-no` 超大「做得／唔做得」，正反題平衡）；②皇牌互動基地升 3 欄，新增「⚡ 每日 5 題常識小博士」跨主題抽 5 題並保證含互動題；③`js/storage.js` 新增獨立每日幣 `common-sense-daily-mix`，頂欄進度 `今日 X／14 幣`。定向測試與 invariants 後經 PR／CI 合併上線。真機 iPad 觸控及語音未驗。
@@ -124,7 +126,6 @@ Cursor Chief、WorkBuddy（接棒時）、三位專科 Lead **同一套**開工�
 
 | 功能／範圍 | 認領人 | 主要檔案 | 開始日期 | 備註 |
 |---|---|---|---|---|
-| Wacky Ricky 全輯跟讀底線＋電郵干擾項 | Cursor Chief | `js/story-demo.js`, `data/wacky-ricky-manifest.js`, `scripts/wacky_ricky_blanks.py`, `scripts/test-wacky-ricky-blanks.py`, `scripts/build-wacky-ricky-word-timings.py` | 2026-12-07 | 做緊；完結條件＝live |
 | 常識樂園 v2 Phase 3A 情緒小達人 | Cursor Chief | `data/common-sense-emotions.js`, `data/common-sense-catalog.js`, `js/storage.js`, `js/common-sense.js`, `css/common-sense.css`, `scripts/smoke-shots.py` | 2026-12-05 | 做緊；完結條件＝live |
 <!-- 範本（複製一行，填完刪走空表）：
 | 短描述 | Cursor／WorkBuddy | `path/a`, `path/b` | YYYY-MM-DD | 做緊；完結條件＝live |
