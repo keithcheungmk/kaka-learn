@@ -108,10 +108,10 @@
   const FAMILY_STORIES_CARD = {
     id: 'family-stories-en',
     href: './family-storybook-en.html',
-    title: 'Karl &amp; HeiHei Family Stories',
-    image: './assets/family-stories/scenes/rainbow-umbrella-p01.webp',
-    meta: '2 books',
-    description: 'Listen, read, fill missing words — family scenes with Karl, HeiHei, Froggie',
+    title: 'Karl Diary Stories',
+    image: './assets/family-stories/scenes/ocean-pride-tsuen-wan-day-p01.webp',
+    meta: '1 book',
+    description: 'Listen, read, fill missing words — Karl diary stories in English',
   };
   const BOOK_DASH_CARD = {
     id: 'book-dash-its-my-birthday',

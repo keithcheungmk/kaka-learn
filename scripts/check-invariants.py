@@ -1670,12 +1670,14 @@ def check_family_storybook_en_entry() -> None:
         fail("family-storybook-en", "Little Fox SERIES 只可以係 Carter／Magic Marker／Wacky Ricky；家庭故事用獨立卡")
     if "family-stories-en" not in story_demo or "family-storybook-en.html" not in story_demo:
         fail("family-storybook-en", "Story Reading 系列揀選頁要有家庭故事第四張卡，連去 family-storybook-en.html")
-    if "rainbow-umbrella" not in story_demo and "park-kite" not in story_demo:
-        fail("family-storybook-en", "系列卡縮圖要重用家庭故事場景圖")
-    if "2 books" not in story_demo:
-        fail("family-storybook-en", "系列卡 meta 要寫 2 books")
-    if "Karl" not in story_demo or "HeiHei" not in story_demo or "Froggie" not in story_demo:
-        fail("family-storybook-en", "系列卡要寫 Karl、HeiHei、Froggie")
+    if "ocean-pride-tsuen-wan-day" not in story_demo:
+        fail("family-storybook-en", "系列卡縮圖要重用日記故事場景圖")
+    if "1 book" not in story_demo:
+        fail("family-storybook-en", "系列卡 meta 要寫而家日記本數")
+    if "Karl Diary Stories" not in story_demo:
+        fail("family-storybook-en", "系列卡要寫 Karl Diary Stories")
+    if "rainbow-umbrella" in story_demo or "park-kite" in story_demo:
+        fail("family-storybook-en", "系列卡唔好再用虛構英文故事縮圖")
     if "littleFoxCards + familyCard" not in story_demo:
         fail("family-storybook-en", "家庭故事卡要排喺三張 Little Fox 卡下面")
     series_screen = html.split('id="screen-story-series"', 1)[1].split('id="screen-story-demo"', 1)[0] if 'id="screen-story-series"' in html else ""
@@ -1697,12 +1699,18 @@ def check_family_storybook_en_entry() -> None:
     manifest = read("data/family-stories/manifest-en.js")
     if "story-demo.js" in story_html or "story-demo.js" in story_js or "KakaStoryDemo" in story_js:
         fail("family-storybook-en", "英文家庭故事唔可以伸延 Little Fox story-demo.js")
-    if "FAMILY_STORIES_EN" not in manifest or "rainbow-umbrella" not in manifest or "park-kite" not in manifest:
-        fail("family-storybook-en", "英文 manifest 要有 rainbow-umbrella 同 park-kite")
-    if "HeiHei" not in manifest or "Karl" not in manifest or "Froggie" not in manifest:
-        fail("family-storybook-en", "英文故事角色名要係 Karl、HeiHei、Froggie")
-    if any(bad in manifest for bad in ("Heihei", "禧禧", "卡卡", "蛙蛙")):
-        fail("family-storybook-en", "英文故事要用 HeiHei 拼法，唔好用中文名或 Heihei")
+    if "FAMILY_STORIES_EN" not in manifest or "ocean-pride-tsuen-wan-day" not in manifest:
+        fail("family-storybook-en", "英文 manifest 要有日記故事 ocean-pride-tsuen-wan-day")
+    if "rainbow-umbrella" in manifest or "park-kite" in manifest:
+        fail("family-storybook-en", "英文書架唔好再放虛構故事 rainbow-umbrella 同 park-kite")
+    if "Karl" not in manifest:
+        fail("family-storybook-en", "英文日記故事角色名要係 Karl")
+    if any(bad in manifest for bad in ("Heihei", "禧禧", "卡卡", "蛙蛙", "浠榆")):
+        fail("family-storybook-en", "英文故事要用穩定英文名，唔好用中文名或 Heihei")
+    if "Karl Diary Stories" not in story_html or "Karl Diary Stories" not in story_js:
+        fail("family-storybook-en", "英文書架標題要係 Karl Diary Stories")
+    if 'id="btn-english-family-stories"' in html and "ocean-pride-tsuen-wan-day-p01.webp" not in html:
+        fail("family-storybook-en", "英文 hub 日記捷徑要重用日記故事縮圖")
     if 'id="page-reading"' not in story_html or "pageReadingText(page)" not in story_js:
         fail("family-storybook-en", "敘述和角色對白必須整合成同一段故事文字")
     if any(marker in story_html for marker in ('id="source-note"', 'class="dialogue-bubble"', 'id="page-dialogue"')):

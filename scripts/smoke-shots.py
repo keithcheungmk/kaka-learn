@@ -684,20 +684,28 @@ def walk(pg, url, shots: Path | None, tag: str):
 
     # English family stories are a separate shell, parallel to Little Fox.
     pg.goto(url.rstrip("/") + "/family-storybook-en.html", wait_until="domcontentloaded")
-    pg.wait_for_selector("#story-grid [data-story='rainbow-umbrella']")
-    pg.wait_for_selector("#story-grid [data-story='park-kite']")
+    pg.wait_for_selector("#story-grid [data-story='ocean-pride-tsuen-wan-day']")
+    if pg.locator("#story-grid [data-story='rainbow-umbrella']").count() or pg.locator("#story-grid [data-story='park-kite']").count():
+        raise RuntimeError("EN diary shelf must not show retired fictional stories")
     if pg.is_visible("#reader"):
         raise RuntimeError("EN family story library must start on the picker, not a reader")
-    pg.click("#story-grid [data-story='rainbow-umbrella']")
+    pg.click("#story-grid [data-story='ocean-pride-tsuen-wan-day']")
     pg.wait_for_selector("#reader:not(.hidden)")
+    if pg.viewport_size["width"] > 700:
+        en_overflow = pg.evaluate("() => document.documentElement.scrollHeight - document.documentElement.clientHeight")
+        if en_overflow > 2:
+            raise RuntimeError(f"EN diary iPad reader must not page-scroll, overflowY={en_overflow}")
+        next_box = pg.locator("#next-page").bounding_box()
+        if not next_box or next_box["y"] + next_box["height"] > pg.viewport_size["height"] + 2:
+            raise RuntimeError("EN diary iPad reader Next button must stay inside the viewport")
     heading = pg.text_content("#brand-title") or ""
-    if "Going Home: The Rain Stops" not in heading:
+    if "Ocean Pride, Kwai Fong Sports Ground and Tsuen Wan Plaza: A Full Happy Day" not in heading:
         raise RuntimeError(f"EN family story title must be place: story, got {heading!r}")
     back_href = pg.get_attribute("#back-english", "href") or ""
     if "screen-english-hub" in back_href and "family-storybook-en" not in back_href:
         raise RuntimeError("Reading-page ← English must stay on the EN family library, not the English hub")
     pg.click("#back-english")
-    pg.wait_for_selector("#library:not(.hidden) #story-grid [data-story='park-kite']")
+    pg.wait_for_selector("#library:not(.hidden) #story-grid [data-story='ocean-pride-tsuen-wan-day']")
     if pg.is_visible("#reader") and "hidden" not in (pg.get_attribute("#reader", "class") or ""):
         raise RuntimeError("← English must return to the EN family story library")
 

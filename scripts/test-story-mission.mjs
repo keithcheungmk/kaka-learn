@@ -295,8 +295,10 @@ assert.match(seriesBlock, /id: 'wacky-ricky'/);
 assert.doesNotMatch(seriesBlock, /family-stories-en/, 'Family stories must not join the Little Fox SERIES catalogue');
 assert.match(source, /data-series-id="\$\{FAMILY_STORIES_CARD\.id\}"|data-series-id="family-stories-en"/, 'Series picker should list family stories under Wacky Ricky');
 assert.match(source, /family-storybook-en\.html/, 'Family stories card should open the English family storybook');
-assert.match(source, /2 books/, 'Family stories card should say 2 books');
-assert.match(source, /Karl,& HeiHei Family Stories|Karl &amp; HeiHei Family Stories/, 'Family stories card should use the Karl & HeiHei title');
+assert.match(source, /1 book/, 'Family stories card should say the current diary count');
+assert.match(source, /Karl Diary Stories/, 'Family stories card should use the Karl Diary Stories title');
+assert.match(source, /ocean-pride-tsuen-wan-day-p01\.webp/, 'Family stories card should reuse the diary scene thumbnail');
+assert.doesNotMatch(source, /rainbow-umbrella-p01\.webp/, 'Family stories card must not keep the retired fictional thumbnail');
 assert.match(source, /littleFoxCards \+ familyCard/, 'Family stories card must render after the three Little Fox cards');
 
 const requiredAssets = [
