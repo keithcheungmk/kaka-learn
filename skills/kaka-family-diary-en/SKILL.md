@@ -97,4 +97,5 @@ Write at the natural level of a **6-year-old (Primary 1) native English-speaking
 
 | Story id | English title | Real date |
 |---|---|---|
+| `bunny-wonderland-trip` | Pat Heung Bunny Wonderland: Bunny Wonderland Trip | 2026-12-01 |
 | `ocean-pride-tsuen-wan-day` | Ocean Pride: A Full Happy Day | 2026-12-05 |

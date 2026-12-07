@@ -1,6 +1,66 @@
 /* English Kaka diary stories. Parallel to the Chinese diary shelf; reuses Chinese scene art. */
 window.FAMILY_STORIES_EN = [
   {
+    id: 'bunny-wonderland-trip',
+    title: 'Bunny Wonderland Trip',
+    place: 'Pat Heung Bunny Wonderland',
+    readingPlace: 'Bunny Wonderland',
+    date: '2026-12-01',
+    series: 'Karl Diary',
+    characters: ['Karl', 'Mom', 'Dad'],
+    summary: 'Karl sings on the coach, plays wolf tag, slides down a rainbow hill, builds a sandcastle, and drives a mini car.',
+    pages: [
+      {
+        sentence: 'In the morning we met at the school hall. Everyone lined up on the stairs for a big photo before our trip!',
+        focusWords: ['hall', 'stairs'],
+        distractors: ['beach', 'bed'],
+        dialogue: { speaker: 'Karl', text: "Line up! Let's take a big photo!" }
+      },
+      {
+        sentence: 'On the coach, we sang Christmas songs loudly with our teacher. We drove all the way to Bunny Wonderland in Pat Heung.',
+        focusWords: ['coach', 'sang'],
+        distractors: ['train', 'swam'],
+        dialogue: { speaker: 'Karl', text: "Let's sing Christmas songs together!" }
+      },
+      {
+        sentence: 'On the big green lawn, our teacher played tag games with us. Karl was the big bad wolf and ran super fast!',
+        focusWords: ['lawn', 'wolf'],
+        distractors: ['pool', 'duck'],
+        dialogue: { speaker: 'Mom', text: 'Look how fast Karl can run!' }
+      },
+      {
+        sentence: 'Next we pushed the camp tables into one long table. We shared blueberries, sandwiches, crisps, and yummy chicken wings.',
+        focusWords: ['shared', 'wings'],
+        distractors: ['hid', 'books'],
+        dialogue: { speaker: 'Karl', text: "Let's share all this yummy food!" }
+      },
+      {
+        sentence: 'After lunch, Karl and Mom hopped onto a big tube. They zoomed down the rainbow grass slide in the cool breeze!',
+        focusWords: ['tube', 'rainbow'],
+        distractors: ['boat', 'snowy'],
+        dialogue: { speaker: 'Mom', text: 'Hold on tight! Here we go!' }
+      },
+      {
+        sentence: 'Then Karl went to the big sandpit. He teamed up with his friends and soon built a huge sand castle!',
+        focusWords: ['sandpit', 'castle'],
+        distractors: ['kitchen', 'rocket'],
+        dialogue: { speaker: 'Karl', text: "Let's build a giant castle together!" }
+      },
+      {
+        sentence: 'Dad got a game pass so Karl could drive on the mini track. When he bumped another car, he steered straight again!',
+        focusWords: ['track', 'bumped'],
+        distractors: ['library', 'slept'],
+        dialogue: { speaker: 'Mom', text: 'Drive carefully and watch the road!' }
+      },
+      {
+        sentence: 'Mom walked with Karl up the tall rainbow bridge. They loved the pretty view before taking the coach back to school.',
+        focusWords: ['bridge', 'view'],
+        distractors: ['tunnel', 'lunch'],
+        dialogue: { speaker: 'Karl', text: 'The view from the bridge is awesome!' }
+      }
+    ]
+  },
+  {
     id: 'ocean-pride-tsuen-wan-day',
     title: 'A Full Happy Day',
     place: 'Ocean Pride, Kwai Fong Sports Ground and Tsuen Wan Plaza',
