@@ -124,6 +124,7 @@ Cursor Chief、WorkBuddy（接棒時）、三位專科 Lead **同一套**開工�
 
 | 功能／範圍 | 認領人 | 主要檔案 | 開始日期 | 備註 |
 |---|---|---|---|---|
+| Wacky Ricky 全輯跟讀底線＋電郵干擾項 | Cursor Chief | `js/story-demo.js`, `data/wacky-ricky-manifest.js`, `scripts/wacky_ricky_blanks.py`, `scripts/test-wacky-ricky-blanks.py`, `scripts/build-wacky-ricky-word-timings.py` | 2026-12-07 | 做緊；完結條件＝live |
 | 常識樂園 v2 Phase 3A 情緒小達人 | Cursor Chief | `data/common-sense-emotions.js`, `data/common-sense-catalog.js`, `js/storage.js`, `js/common-sense.js`, `css/common-sense.css`, `scripts/smoke-shots.py` | 2026-12-05 | 做緊；完結條件＝live |
 <!-- 範本（複製一行，填完刪走空表）：
 | 短描述 | Cursor／WorkBuddy | `path/a`, `path/b` | YYYY-MM-DD | 做緊；完結條件＝live |

@@ -174,7 +174,14 @@ def is_name_blank(word: str) -> bool:
     return False
 
 
+def looks_like_address(word: str) -> bool:
+    value = str(word or "").lower()
+    return "@" in value or "http://" in value or "https://" in value or "www." in value
+
+
 def is_rejected_blank(word: str) -> bool:
+    if looks_like_address(word):
+        return True
     key = normalize_blank(word)
     if not key:
         return True
@@ -447,6 +454,8 @@ def choose_choices(target: str | list[str], page_words: list[str], vocab_by_norm
         picked: list[str] = []
         used = {answer_key}
         for phrase in list(phrase_bank or []) + PHRASE_DISTRACTORS:
+            if looks_like_address(phrase):
+                continue
             key = normalize_blank(phrase)
             if not key or key in used:
                 continue
@@ -589,7 +598,9 @@ def apply_blanks_to_manifest(payload: dict) -> dict:
             if pair:
                 score, kind = _pair_score(*pair)
                 scored = (score, 1 if words[-2:] == list(pair) else 0, kind, pair[0])
-                phrase_bank.append(format_blank_answer(list(pair)))
+                phrase = format_blank_answer(list(pair))
+                if not looks_like_address(phrase):
+                    phrase_bank.append(phrase)
             page_plans.append((singles, scored, pair, words))
         chosen_phrase_indexes = {
             index

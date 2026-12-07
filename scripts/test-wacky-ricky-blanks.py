@@ -164,6 +164,18 @@ def _page_only_has_names(sentence: list[str]) -> bool:
     return True
 
 
+def _looks_like_address(text: str) -> bool:
+    value = str(text or "").lower()
+    return "@" in value or "http://" in value or "https://" in value or "www." in value
+
+
+def test_email_tokens_are_rejected() -> None:
+    assert_true(is_rejected_blank("“santa@northpole.org.”"), "email tokens must be rejected")
+    assert_true(is_rejected_blank("finally, “santa@northpole.org.”"), "email phrases must be rejected")
+    assert_true(not is_rejected_blank("Christmas"), "ordinary content words stay allowed")
+    assert_true(not is_rejected_blank("tree!"), "ordinary content words stay allowed")
+
+
 def test_manifest_has_no_rejected_blanks() -> None:
     payload = load_wacky_manifest()
     rejected: list[str] = []
@@ -199,6 +211,17 @@ def test_manifest_has_no_rejected_blanks() -> None:
                     rejected.append(f"{book.get('id')} p{page.get('printedPage')}: name inside phrase {blanks!r}")
                 if answer not in sentence:
                     rejected.append(f"{book.get('id')} p{page.get('printedPage')}: blank {answer!r} missing from sentence")
+                if _looks_like_address(answer):
+                    rejected.append(f"{book.get('id')} p{page.get('printedPage')}: address blank {answer!r}")
+            for choice in page.get("choices") or []:
+                if _looks_like_address(choice):
+                    rejected.append(f"{book.get('id')} p{page.get('printedPage')}: address choice {choice!r}")
+            timings = page.get("wordTimings")
+            if page.get("audio"):
+                if not isinstance(timings, list) or len(timings) != len(sentence):
+                    rejected.append(
+                        f"{book.get('id')} p{page.get('printedPage')}: wordTimings must match sentence length"
+                    )
     assert_true(empty == 0, f"every page must have a fill, got {empty} skipped")
     assert_true(not rejected, "rejected Wacky Ricky blanks:\n  " + "\n  ".join(rejected[:20]))
     share = two / pages if pages else 0
@@ -210,6 +233,7 @@ def main() -> int:
     test_picker_examples()
     test_phrase_pairs()
     test_never_falls_back_to_names_when_other_words_exist()
+    test_email_tokens_are_rejected()
     test_manifest_has_no_rejected_blanks()
     assert_true("ricky" in FAMILY_NAMES and "the" in STOP_WORDS, "reject lists incomplete")
     assert_true(normalize_blank("Ricky's") == "rickys", "normalize should strip punctuation")

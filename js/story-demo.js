@@ -217,14 +217,15 @@
       if (!answer) {
         return { listenOnly: true, correctIndex: -1, answer: '', choices: new Array() };
       }
-      const existingChoices = [...new Set([answer, ...(page.choices || [])].filter(Boolean))];
+      const existingChoices = [...new Set([answer, ...(page.choices || [])].filter((word) => word && !/@|https?:\/\/|www\./i.test(String(word))))];
       const used = new Set(existingChoices.map(normalizeOption));
       const visible = new Set((page.sentence || []).map(normalizeOption));
       const findCandidates = (pool) => [...new Map(pool
         .filter((word) => {
           const key = normalizeOption(word);
           const wantsPhrase = answer.includes(' ');
-          return key && !used.has(key) && !visible.has(key) && key.length <= 24 && (!wantsPhrase || String(word).includes(' '));
+          const address = /@|https?:\/\/|www\./i.test(String(word || ''));
+          return key && !address && !used.has(key) && !visible.has(key) && key.length <= 24 && (!wantsPhrase || String(word).includes(' '));
         })
         .map((word) => [normalizeOption(word), word])).values()];
       let candidates = findCandidates(localWordPool);
@@ -402,7 +403,7 @@
   }
 
   function updatePageAudioHighlight(audio, item) {
-    if (currentSeriesId !== 'wacky-ricky' || activeBookId !== 'wr001' || !Array.isArray(item?.wordTimings)) {
+    if (currentSeriesId !== 'wacky-ricky' || !Array.isArray(item?.wordTimings)) {
       clearPageAudioHighlight();
       return;
     }
@@ -654,7 +655,7 @@
         : (phrase ? '聽英文句子，揀兩個字，再按 Submit。' : '聽英文句子，揀字，再按 Submit。');
     $('#story-round-progress').textContent = `${pageIndex + 1}/${list.length}`;
     stage.classList.add('story-page-challenge');
-    stage.classList.toggle('wacky-ricky-word-highlight', currentSeriesId === 'wacky-ricky' && activeBookId === 'wr001');
+    stage.classList.toggle('wacky-ricky-word-highlight', currentSeriesId === 'wacky-ricky' && Array.isArray(item?.wordTimings));
     stage.classList.toggle('is-listening', locked);
     stage.classList.toggle('is-solved', solved);
     stage.innerHTML = `<div class="story-challenge-story">
