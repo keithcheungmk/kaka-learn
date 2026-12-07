@@ -70,7 +70,7 @@ Write at the natural level of a **6-year-old (Primary 1) native English-speaking
   - Keep `readingPlace` short (`1–28 chars`, e.g. `Ocean Pride`, `Bunny Wonderland`, `Central IFC`) so the reading topbar stays on a single clean line.
   - Keep `place` descriptive for the shelf card (e.g. `Ocean Pride, Kwai Fong Sports Ground and Tsuen Wan Plaza`).
   - Keep `pages.length` equal to the Chinese source (`6–10` pages).
-- **Read-aloud & underline sync**: Speech uses `speakEnglishTerm` (`en-US` / `en-GB` via `js/speech.js`), and `js/family-storybook-en.js` automatically highlights words via `onBoundary` on `#page-reading` and `#task-sentence`. Keep normal English punctuation with no unusual inline symbols.
+- **Read-aloud & underline sync**: Speech uses `speakEnglishTerm` (`js/speech.js`, preferring local English voices for native `onboundary`), and `js/family-storybook-en.js` highlights words via `onBoundary` on `#page-reading` and `#task-sentence`, with automatic paced word-by-word yellow underline fallback when a browser/voice omits `onboundary`. Keep normal English punctuation with no unusual inline symbols.
 
 ## Page task rules (Word Bank & blanks)
 
@@ -90,7 +90,7 @@ Write at the natural level of a **6-year-old (Primary 1) native English-speaking
    node --check data/family-stories/manifest-en.js
    node --check js/family-storybook-en.js
    ```
-2. Run headless Chromium checks on `family-storybook-en.html` (and Series shelf `#screen-story-series`) for **iPad portrait (`768×1024`), iPad landscape (`1024×768`), and iPhone (`390×844`)**, verifying zero text clipping, zero button overlap, and working `onBoundary` word underline.
+2. Run headless Chromium checks on `family-storybook-en.html` (and Series shelf `#screen-story-series`) for **iPad portrait (`768×1024`), iPad landscape (`1024×768`), and iPhone (`390×844`)**, verifying zero text clipping, zero button overlap, and working word underline (both `onBoundary` and no-boundary fallback).
 3. Update `docs/handover.md`, commit, merge/push to `main`, verify CI green & live `version.json`, and reply with the playable URL. Automated checks do not verify real iPad voice audio/boundary timing.
 
 ## Timeline

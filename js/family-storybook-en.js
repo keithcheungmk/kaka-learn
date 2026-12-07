@@ -6,7 +6,7 @@
   const finishedKey = 'kaka-family-storybook-en-finished-v1';
   const speech = window.KakaSpeech || {};
   const libraryTitle = 'Karl Diary Stories';
-  let current = null, pageIndex = 0, pageStates = [], activeSlots = [], activeSlot = 0, speakToken = 0;
+  let current = null, pageIndex = 0, pageStates = [], activeSlots = [], activeSlot = 0, speakToken = 0, fallbackHighlightTimer = null;
   const safeRead = key => { try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch { return []; } };
   const storyHeading = story => {
     const place = String(story?.place || '').trim();
@@ -58,8 +58,15 @@
     setReadingChrome(true);
     renderPage(); window.scrollTo({ top: 0, behavior: 'smooth' });
   }
+  function clearFallbackHighlightTimer() {
+    if (fallbackHighlightTimer) {
+      clearTimeout(fallbackHighlightTimer);
+      fallbackHighlightTimer = null;
+    }
+  }
   function stopSpeech() {
     speakToken += 1;
+    clearFallbackHighlightTimer();
     clearReadingHighlight();
     speech.cancelAllSpeech?.();
     if ('speechSynthesis' in window) window.speechSynthesis.cancel();
@@ -186,6 +193,32 @@
     }
   }
 
+  function startFallbackHighlight(targetId, text, token, rate) {
+    clearFallbackHighlightTimer();
+    const container = $(targetId);
+    if (!container) return;
+    const items = [...container.children].filter(el => {
+      if (el.classList.contains('word-slot')) return el.dataset.wrong !== 'true';
+      return el.classList.contains('read-word');
+    });
+    if (!items.length) return;
+    let idx = 0;
+    const step = () => {
+      if (token !== speakToken) return;
+      clearReadingHighlight();
+      if (idx >= items.length) return;
+      const el = items[idx];
+      el.classList.add('reading-current');
+      const endPos = Number(el.dataset.end || 0);
+      const nextChar = text.slice(endPos, endPos + 2);
+      const wordLen = Math.max(2, (el.classList.contains('word-slot') ? 5 : el.textContent.length));
+      const pause = /[.!?]/.test(nextChar) ? 240 : (/[,;:]/.test(nextChar) ? 110 : 0);
+      const ms = Math.round(((wordLen * 64 + 135) / (rate || 0.92)) + pause);
+      idx += 1;
+      fallbackHighlightTimer = setTimeout(step, ms);
+    };
+    step();
+  }
   function speakStory(text, { unlockPage = false, highlightTarget = '', onEnd = null, onError = null } = {}) {
     speech.unlockSpeech?.();
     speech.warmAudio?.();
@@ -198,9 +231,25 @@
     }
     const token = speakToken;
     let finished = false;
+    let gotBoundary = false;
+    let fallbackArmTimer = null;
+    const armFallback = () => {
+      if (!highlightTarget || gotBoundary || finished || token !== speakToken || fallbackArmTimer) return;
+      fallbackArmTimer = setTimeout(() => {
+        fallbackArmTimer = null;
+        if (!gotBoundary && !finished && token === speakToken) {
+          startFallbackHighlight(highlightTarget, text, token, 0.92);
+        }
+      }, 420);
+    };
     const finish = ok => {
       if (finished || token !== speakToken) return;
       finished = true;
+      if (fallbackArmTimer) {
+        clearTimeout(fallbackArmTimer);
+        fallbackArmTimer = null;
+      }
+      clearFallbackHighlightTimer();
       clearReadingHighlight();
       if (ok) {
         $('audio-feedback').textContent = 'Finished.';
@@ -217,13 +266,23 @@
       rate: 0.92,
       pitch: 1.05,
       delayMs: 60,
+      onStart: armFallback,
       onBoundary: event => {
         if (!highlightTarget || finished || token !== speakToken) return;
-        if (event?.name && event.name !== 'word') return;
-        if (typeof event?.charIndex === 'number') highlightReadingAt(highlightTarget, event.charIndex);
+        if (event?.name && event.name === 'sentence') return;
+        if (typeof event?.charIndex === 'number') {
+          gotBoundary = true;
+          if (fallbackArmTimer) {
+            clearTimeout(fallbackArmTimer);
+            fallbackArmTimer = null;
+          }
+          clearFallbackHighlightTimer();
+          highlightReadingAt(highlightTarget, event.charIndex);
+        }
       },
       onEnd: () => finish(true)
     });
+    if (highlightTarget) armFallback();
     return true;
   }
   $('speak-sentence').addEventListener('click', () => {

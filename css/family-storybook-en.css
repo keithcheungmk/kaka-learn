@@ -12,6 +12,10 @@
 .task-sentence {
   display: block;
 }
+.page-reading .reading-current,
+.task-sentence span.reading-current {
+  color: #ffe985;
+}
 .story-card .card-words {
   text-transform: none;
 }

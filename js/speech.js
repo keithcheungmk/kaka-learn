@@ -579,11 +579,18 @@ function pickEnglishVoice() {
   const nm = (v) => String(v.name || '').toLowerCase();
   const fem = (v) => FEMALE_EN_VOICE_NAMES.some((k) => nm(v).includes(k));
   const male = (v) => MALE_EN_VOICE_NAMES.some((k) => nm(v).includes(k));
+  const local = (v) => v.localService !== false;
   const gb = (v) => /en[-_]GB/i.test(v.lang);
   const us = (v) => /en[-_]US/i.test(v.lang);
   const en = (v) => /^en/i.test(v.lang);
 
   const prefer = [
+    (v) => local(v) && gb(v) && fem(v),
+    (v) => local(v) && gb(v) && !male(v),
+    (v) => local(v) && us(v) && fem(v),
+    (v) => local(v) && us(v) && !male(v),
+    (v) => local(v) && en(v) && fem(v),
+    (v) => local(v) && en(v) && !male(v),
     (v) => gb(v) && fem(v),
     (v) => gb(v) && !male(v),
     (v) => us(v) && fem(v),
@@ -625,6 +632,7 @@ function speakEnglishTerm(text, {
   rate = 0.85,
   pitch = 1.05,
   delayMs = 80,
+  onStart = null,
   onEnd = null,
   onBoundary = null,
 } = {}) {
@@ -665,6 +673,11 @@ function speakEnglishTerm(text, {
       done = true;
       if (onEnd && gen === speakGen) onEnd();
     };
+    if (typeof onStart === 'function') {
+      utter.onstart = () => {
+        if (!done && gen === speakGen) onStart();
+      };
+    }
     if (typeof onBoundary === 'function') {
       utter.onboundary = event => {
         if (!done && gen === speakGen) onBoundary(event);
