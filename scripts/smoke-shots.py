@@ -706,6 +706,29 @@ def walk(pg, url, shots: Path | None, tag: str):
             raise RuntimeError("EN diary Hear button must sit below the fill sentence, not overlap it")
         if sentence_box["y"] + sentence_box["height"] > pg.viewport_size["height"] + 2:
             raise RuntimeError("EN diary fill sentence must stay inside the iPad viewport")
+        clip_err = pg.evaluate("""() => {
+          const bp = document.querySelector('.book-page');
+          const pr = document.getElementById('page-reading');
+          if (bp && pr) {
+            const bpr = bp.getBoundingClientRect();
+            const prr = pr.getBoundingClientRect();
+            if (prr.bottom > bpr.bottom + 2) return 'EN diary #page-reading clipped below .book-page';
+          }
+          const choices = [...document.querySelectorAll('#word-bank .word-choice')].map(el => el.getBoundingClientRect());
+          const actions = ['reset-page', 'submit-page', 'next-page']
+            .map(id => document.getElementById(id)?.getBoundingClientRect())
+            .filter(Boolean);
+          for (const c of choices) {
+            for (const a of actions) {
+              const overlapX = c.left < a.right - 2 && c.right > a.left + 2;
+              const overlapY = c.top < a.bottom - 2 && c.bottom > a.top + 2;
+              if (overlapX && overlapY) return 'EN diary word-choice overlaps action/nav button';
+            }
+          }
+          return '';
+        }""")
+        if clip_err:
+            raise RuntimeError(clip_err)
     heading = pg.text_content("#brand-title") or ""
     if heading.strip() != "Ocean Pride: A Full Happy Day":
         raise RuntimeError(f"EN family story title must be the short reading title, got {heading!r}")

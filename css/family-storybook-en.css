@@ -2,26 +2,25 @@
 .word-slot {
   min-width: 4.4em;
   text-transform: none;
+  margin: 2px 3px;
+  vertical-align: middle;
 }
 .page-reading,
 .task-sentence {
   font-size: clamp(1.28rem, 2.3vw, 1.95rem);
+}
+.task-sentence {
+  display: block;
 }
 .story-card .card-words {
   text-transform: none;
 }
 
 @media (min-width: 701px) {
-  body:has(.storybook-shell.is-reading) {
-    height: 100dvh;
-    overflow: hidden;
-  }
   .storybook-shell.is-reading {
-    height: 100dvh;
-    padding: 8px 0;
+    padding: 8px 0 14px;
     display: flex;
     flex-direction: column;
-    overflow: hidden;
   }
   .storybook-shell.is-reading .topbar.is-reading {
     margin-bottom: 8px;
@@ -45,12 +44,13 @@
   .storybook-shell.is-reading .lesson-spread {
     flex: 1 1 auto;
     min-height: 0;
+    min-height: auto;
     gap: 8px 12px;
   }
   .storybook-shell.is-reading .book-page,
   .storybook-shell.is-reading .activity {
     min-height: 0;
-    overflow: hidden;
+    overflow: visible;
   }
   .storybook-shell.is-reading .scene-frame img {
     max-height: min(34vh, 268px);
@@ -83,8 +83,7 @@
     margin-top: 8px;
   }
   .storybook-shell.is-reading .word-bank-wrap {
-    flex: 1 1 auto;
-    min-height: 0;
+    flex: 0 0 auto;
   }
   .storybook-shell.is-reading .word-bank {
     display: grid;
@@ -105,20 +104,49 @@
   }
 }
 
+@media (min-width: 851px) and (min-height: 680px), (min-width: 701px) and (max-width: 850px) and (min-height: 900px) {
+  body:has(.storybook-shell.is-reading) {
+    height: 100dvh;
+    overflow: hidden;
+  }
+  .storybook-shell.is-reading {
+    height: 100dvh;
+    padding: 8px 0;
+    overflow: hidden;
+  }
+  .storybook-shell.is-reading .book-page,
+  .storybook-shell.is-reading .activity {
+    overflow-y: auto;
+  }
+}
+
 @media (min-width: 701px) and (max-width: 850px) {
   .storybook-shell.is-reading .brand h1 {
     white-space: normal;
   }
+  .storybook-shell.is-reading .lesson-spread {
+    grid-template-rows: auto auto;
+    align-content: start;
+    gap: 10px;
+  }
+  .storybook-shell.is-reading .book-page,
+  .storybook-shell.is-reading .activity {
+    padding: 10px 14px;
+  }
   .storybook-shell.is-reading .scene-frame img {
-    max-height: min(28vh, 240px);
+    max-height: min(22vh, 210px);
   }
   .storybook-shell.is-reading .page-reading {
     font-size: 1.05rem;
+  }
+  .storybook-shell.is-reading .word-bank-wrap {
+    margin-top: 6px;
   }
   .storybook-shell.is-reading .word-bank {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .storybook-shell.is-reading .word-choice {
+    min-height: 48px;
     font-size: 1.1rem;
   }
 }

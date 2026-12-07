@@ -626,6 +626,7 @@ function speakEnglishTerm(text, {
   pitch = 1.05,
   delayMs = 80,
   onEnd = null,
+  onBoundary = null,
 } = {}) {
   if (muted || !text) {
     if (onEnd) onEnd();
@@ -637,9 +638,11 @@ function speakEnglishTerm(text, {
   }
 
   cancelAllSpeech();
+  const gen = speakGen;
 
   speakEnglishTimer = setTimeout(() => {
     speakEnglishTimer = null;
+    if (gen !== speakGen) return;
     try {
       if (speechSynthesis.paused) speechSynthesis.resume();
     } catch {
@@ -656,16 +659,19 @@ function speakEnglishTerm(text, {
     }
     utter.rate = rate;
     utter.pitch = pitch;
-    if (onEnd) {
-      let done = false;
-      const finish = () => {
-        if (done) return;
-        done = true;
-        onEnd();
+    let done = false;
+    const finish = () => {
+      if (done) return;
+      done = true;
+      if (onEnd && gen === speakGen) onEnd();
+    };
+    if (typeof onBoundary === 'function') {
+      utter.onboundary = event => {
+        if (!done && gen === speakGen) onBoundary(event);
       };
-      utter.onend = finish;
-      utter.onerror = finish;
     }
+    utter.onend = finish;
+    utter.onerror = finish;
     speechSynthesis.speak(utter);
   }, delayMs);
 }

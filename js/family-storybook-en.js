@@ -60,6 +60,7 @@
   }
   function stopSpeech() {
     speakToken += 1;
+    clearReadingHighlight();
     speech.cancelAllSpeech?.();
     if ('speechSynthesis' in window) window.speechSynthesis.cancel();
   }
@@ -72,6 +73,40 @@
     const speaker = page.dialogue?.speaker || '';
     const base = /[.!?]$/.test(sentence) ? sentence : `${sentence}.`;
     return `${base} ${speaker} says: "${dialogue}"`;
+  }
+  function clearReadingHighlight() {
+    $('page-reading')?.querySelectorAll('.reading-current').forEach(el => el.classList.remove('reading-current'));
+    $('task-sentence')?.querySelectorAll('.reading-current').forEach(el => el.classList.remove('reading-current'));
+  }
+  function appendTokenizedText(container, text, baseOffset) {
+    const tokenRe = /[A-Za-z0-9]+(?:['’][A-Za-z0-9]+)*|[^A-Za-z0-9]+/g;
+    let match;
+    while ((match = tokenRe.exec(text)) !== null) {
+      const part = match[0];
+      if (/^[A-Za-z0-9]/.test(part)) {
+        const span = document.createElement('span');
+        span.className = 'read-word';
+        span.textContent = part;
+        span.dataset.start = String(baseOffset + match.index);
+        span.dataset.end = String(baseOffset + match.index + part.length);
+        container.append(span);
+      } else {
+        container.append(document.createTextNode(part));
+      }
+    }
+  }
+  function renderReadingText(page) {
+    const target = $('page-reading');
+    target.replaceChildren();
+    appendTokenizedText(target, pageReadingText(page), 0);
+  }
+  function highlightReadingAt(targetId, index) {
+    clearReadingHighlight();
+    const container = $(targetId);
+    if (!container) return;
+    const word = [...container.children].find(el => index >= Number(el.dataset.start) && index < Number(el.dataset.end));
+    if (!word || (word.classList.contains('word-slot') && word.dataset.wrong === 'true')) return;
+    word.classList.add('reading-current');
   }
   function leaveReader() {
     stopSpeech();
@@ -99,7 +134,7 @@
     $('scene-image').src = `assets/family-stories/scenes/${current.id}-p${String(pageIndex + 1).padStart(2, '0')}.webp`;
     $('scene-image').alt = `${storyHeading(current)}, page ${pageIndex + 1}`;
     $('scene-caption').textContent = `Page ${pageIndex + 1}`;
-    $('page-reading').textContent = pageReadingText(page);
+    renderReadingText(page);
     $('audio-feedback').textContent = '';
     $('prev-page').disabled = pageIndex === 0;
     $('next-page').disabled = !state.solved;
@@ -132,6 +167,7 @@
     $('speak-sentence').disabled = true;
     renderWordTask(unlockedPage, unlockedState);
     const readStarted = speakStory(unlockedPage.sentence, {
+      highlightTarget: 'task-sentence',
       onEnd: () => {
         unlockedState.audioLocked = false;
         $('speak-sentence').disabled = false;
@@ -150,7 +186,7 @@
     }
   }
 
-  function speakStory(text, { unlockPage = false, onEnd = null, onError = null } = {}) {
+  function speakStory(text, { unlockPage = false, highlightTarget = '', onEnd = null, onError = null } = {}) {
     speech.unlockSpeech?.();
     speech.warmAudio?.();
     speech.warmEnglishVoice?.();
@@ -165,6 +201,7 @@
     const finish = ok => {
       if (finished || token !== speakToken) return;
       finished = true;
+      clearReadingHighlight();
       if (ok) {
         $('audio-feedback').textContent = 'Finished.';
         if (unlockPage && current) afterPageHeard(pageIndex);
@@ -180,13 +217,18 @@
       rate: 0.92,
       pitch: 1.05,
       delayMs: 60,
+      onBoundary: event => {
+        if (!highlightTarget || finished || token !== speakToken) return;
+        if (event?.name && event.name !== 'word') return;
+        if (typeof event?.charIndex === 'number') highlightReadingAt(highlightTarget, event.charIndex);
+      },
       onEnd: () => finish(true)
     });
     return true;
   }
   $('speak-sentence').addEventListener('click', () => {
     if (!current) return;
-    speakStory(pageReadingText(current.pages[pageIndex]), { unlockPage: true });
+    speakStory(pageReadingText(current.pages[pageIndex]), { unlockPage: true, highlightTarget: 'page-reading' });
   });
   $('guardian-unlock').addEventListener('click', () => {
     if (!current) return;
@@ -198,7 +240,7 @@
   });
   $('speak-task-sentence').addEventListener('click', () => {
     if (!current || !pageStates[pageIndex]?.unlocked) return;
-    speakStory(current.pages[pageIndex].sentence);
+    speakStory(current.pages[pageIndex].sentence, { highlightTarget: 'task-sentence' });
   });
 
   function setSolvedSpeechControls(disabled) {
@@ -213,12 +255,18 @@
       activeSlot = state.answers.findIndex(value => !value);
       if (activeSlot < 0) activeSlot = 0;
     }
-    const pieces = [];
+    const taskSentence = $('task-sentence');
+    taskSentence.replaceChildren();
     let cursor = 0;
     targets.forEach((target, index) => {
-      pieces.push(document.createTextNode(page.sentence.slice(cursor, target.start)));
+      appendTokenizedText(taskSentence, page.sentence.slice(cursor, target.start), cursor);
       const slot = document.createElement('button');
       slot.type = 'button'; slot.className = 'word-slot'; slot.dataset.slot = String(index);
+      slot.dataset.start = String(target.start);
+      slot.dataset.end = String(target.start + target.word.length);
+      if (state.answers[index] && state.answers[index] !== target.word) {
+        slot.dataset.wrong = 'true';
+      }
       slot.textContent = state.answers[index] || '____';
       slot.setAttribute('aria-label', state.answers[index] ? `Blank ${index + 1}: ${state.answers[index]}, tap to remove` : `Word blank ${index + 1}`);
       slot.disabled = !state.unlocked || state.solved || state.audioLocked;
@@ -227,11 +275,10 @@
         if (state.answers[index]) state.answers[index] = '';
         activeSlot = index; renderWordTask(page, state);
       });
-      pieces.push(slot);
+      taskSentence.append(slot);
       cursor = target.start + target.word.length;
     });
-    pieces.push(document.createTextNode(page.sentence.slice(cursor)));
-    $('task-sentence').replaceChildren(...pieces);
+    appendTokenizedText(taskSentence, page.sentence.slice(cursor), cursor);
     $('speak-task-sentence').disabled = !state.unlocked || state.audioLocked || state.speechSequenceActive;
     const distractors = (page.distractors || []).slice(0, 2);
     if (!state.wordPool) {
@@ -294,6 +341,7 @@
         $('next-page').disabled = false;
       };
       const sentenceRead = speakStory(page.sentence, {
+        highlightTarget: 'task-sentence',
         onEnd: () => {
           $('task-feedback').textContent = 'Great job! You finished this page.';
           const praiseRead = speakStory('Great job!', { onEnd: finishSolvedSpeech, onError: finishSolvedSpeech });
