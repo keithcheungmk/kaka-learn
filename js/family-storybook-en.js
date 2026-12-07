@@ -13,10 +13,15 @@
     const title = String(story?.title || '').trim();
     return place ? `${place}: ${title}` : title;
   };
+  const readingHeading = story => {
+    const place = String(story?.readingPlace || story?.place || '').trim();
+    const title = String(story?.title || '').trim();
+    return place ? `${place}: ${title}` : title;
+  };
   const setReadingChrome = on => {
     $('story-topbar').classList.toggle('is-reading', on);
     document.querySelector('.storybook-shell')?.classList.toggle('is-reading', on);
-    $('brand-title').textContent = on && current ? storyHeading(current) : libraryTitle;
+    $('brand-title').textContent = on && current ? readingHeading(current) : libraryTitle;
     const back = $('back-english');
     if (back) back.setAttribute('href', on ? '#library' : 'index.html#screen-story-series');
   };
@@ -93,11 +98,12 @@
     $('page-progress').style.width = `${((pageIndex + 1) / current.pages.length) * 100}%`;
     $('scene-image').src = `assets/family-stories/scenes/${current.id}-p${String(pageIndex + 1).padStart(2, '0')}.webp`;
     $('scene-image').alt = `${storyHeading(current)}, page ${pageIndex + 1}`;
-    $('scene-caption').textContent = `${storyHeading(current)} · page ${pageIndex + 1}`;
+    $('scene-caption').textContent = `Page ${pageIndex + 1}`;
     $('page-reading').textContent = pageReadingText(page);
     $('audio-feedback').textContent = '';
     $('prev-page').disabled = pageIndex === 0;
     $('next-page').disabled = !state.solved;
+    $('speak-sentence').disabled = Boolean(state.solved || state.audioLocked || state.speechSequenceActive);
     $('next-page').textContent = pageIndex === current.pages.length - 1 ? 'Finish story →' : 'Next →';
     $('activity').classList.remove('hidden'); $('completion').classList.add('hidden');
     $('answer-celebration').classList.add('hidden');

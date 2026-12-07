@@ -698,9 +698,17 @@ def walk(pg, url, shots: Path | None, tag: str):
         next_box = pg.locator("#next-page").bounding_box()
         if not next_box or next_box["y"] + next_box["height"] > pg.viewport_size["height"] + 2:
             raise RuntimeError("EN diary iPad reader Next button must stay inside the viewport")
+        hear_box = pg.locator("#speak-task-sentence").bounding_box()
+        sentence_box = pg.locator("#task-sentence").bounding_box()
+        if not hear_box or not sentence_box:
+            raise RuntimeError("EN diary reader must show the fill sentence and Hear button")
+        if hear_box["y"] < sentence_box["y"] + sentence_box["height"] - 2:
+            raise RuntimeError("EN diary Hear button must sit below the fill sentence, not overlap it")
+        if sentence_box["y"] + sentence_box["height"] > pg.viewport_size["height"] + 2:
+            raise RuntimeError("EN diary fill sentence must stay inside the iPad viewport")
     heading = pg.text_content("#brand-title") or ""
-    if "Ocean Pride, Kwai Fong Sports Ground and Tsuen Wan Plaza: A Full Happy Day" not in heading:
-        raise RuntimeError(f"EN family story title must be place: story, got {heading!r}")
+    if heading.strip() != "Ocean Pride: A Full Happy Day":
+        raise RuntimeError(f"EN family story title must be the short reading title, got {heading!r}")
     back_href = pg.get_attribute("#back-english", "href") or ""
     if "screen-english-hub" in back_href and "family-storybook-en" not in back_href:
         raise RuntimeError("Reading-page ← English must stay on the EN family library, not the English hub")

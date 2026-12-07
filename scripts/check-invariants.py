@@ -1722,7 +1722,9 @@ def check_family_storybook_en_entry() -> None:
     if "screen-english-hub" in story_html.split('id="back-english"', 1)[-1][:120]:
         fail("family-storybook-en", "書目頁「← English」唔好寫死英文 hub；系列卡要返系列揀選頁")
     if "back-english" not in story_js or "leaveReader()" not in story_js or "place}: ${title}" not in story_js:
-        fail("family-storybook-en", "閱讀頁「← English」要返回 EN 書目，頂欄要顯示 place: story")
+        fail("family-storybook-en", "閱讀頁「← English」要返回 EN 書目，書架要顯示 place: story")
+    if "readingHeading" not in story_js or "readingPlace" not in manifest:
+        fail("family-storybook-en", "閱讀頁頂欄要用短標題 readingPlace，唔好塞晒長地名")
     if "goBackOr" not in story_js or "nav-back.js" not in story_html:
         fail("family-storybook-en", "書目頁「← English」有 in-app history 要 history.back")
     if "is-reading" not in story_js:

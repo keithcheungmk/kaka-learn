@@ -30,6 +30,7 @@
   .storybook-shell.is-reading .brand h1 {
     font-size: clamp(0.95rem, 1.45vw, 1.28rem);
     line-height: 1.2;
+    white-space: nowrap;
   }
   .storybook-shell.is-reading #reader {
     flex: 1 1 auto;
@@ -45,6 +46,11 @@
     flex: 1 1 auto;
     min-height: 0;
     gap: 8px 12px;
+  }
+  .storybook-shell.is-reading .book-page,
+  .storybook-shell.is-reading .activity {
+    min-height: 0;
+    overflow: hidden;
   }
   .storybook-shell.is-reading .scene-frame img {
     max-height: min(34vh, 268px);
@@ -63,13 +69,72 @@
   .storybook-shell.is-reading .activity h3 {
     display: none;
   }
+  .storybook-shell.is-reading .task-sentence {
+    flex: 0 0 auto;
+    min-height: 0;
+    overflow: visible;
+    font-size: clamp(1.05rem, 1.7vw, 1.42rem);
+    line-height: 1.45;
+    padding: 10px 12px;
+  }
+  .storybook-shell.is-reading .task-sentence-speaker {
+    flex: none;
+    align-self: flex-start;
+    margin-top: 8px;
+  }
+  .storybook-shell.is-reading .word-bank-wrap {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+  .storybook-shell.is-reading .word-bank {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    min-height: 0;
+  }
+  .storybook-shell.is-reading .word-choice {
+    width: 100%;
+    padding: 8px 12px;
+    white-space: nowrap;
+    overflow: visible;
+    font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+  }
+  .storybook-shell.is-reading .task-feedback,
+  .storybook-shell.is-reading .task-actions,
+  .storybook-shell.is-reading .reader-controls {
+    flex: none;
+  }
 }
 
 @media (min-width: 701px) and (max-width: 850px) {
+  .storybook-shell.is-reading .brand h1 {
+    white-space: normal;
+  }
   .storybook-shell.is-reading .scene-frame img {
     max-height: min(28vh, 240px);
   }
   .storybook-shell.is-reading .page-reading {
     font-size: 1.05rem;
+  }
+  .storybook-shell.is-reading .word-bank {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .storybook-shell.is-reading .word-choice {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 700px) {
+  .storybook-shell.is-reading .task-sentence {
+    overflow: visible;
+  }
+  .storybook-shell.is-reading .task-sentence-speaker {
+    align-self: flex-start;
+  }
+  .storybook-shell.is-reading .word-bank {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .storybook-shell.is-reading .word-choice {
+    width: 100%;
   }
 }

@@ -16,7 +16,7 @@ Use this skill to make or update the English edition of KAKA diary stories. The 
 
 ## Language and names
 
-- Write short, natural English a 4-year-old can hear and fill in. Keep one story sentence plus one short character line on each page.
+- Write short, natural English a 4-year-old can hear and fill in. Prefer one or two short sentences plus one short character line on each page. Use everyday words such as toys, jump, photo, run, eat, play and home.
 - English character names stay stable:
   - 卡卡 → Karl
   - 禧禧 → HeiHei
@@ -37,6 +37,7 @@ Use this skill to make or update the English edition of KAKA diary stories. The 
 - Give at least two plausible distractors that are not the focus words and that still fit the picture.
 - Reuse `assets/family-stories/scenes/{id}-pNN.webp`. Do not redraw unless the Chinese page image itself is being replaced.
 - Page progress uses `pages.length`. Diary stories stay within 6–10 pages.
+- The reading top bar uses a short title such as `Ocean Pride: A Full Happy Day`. Keep the full place name on the shelf card. The Hear button must sit below the fill sentence, never on top of the words.
 
 ## Checks
 
@@ -46,4 +47,4 @@ Run `python3 scripts/check-family-stories-en.py`, `python3 scripts/check-invaria
 
 | Story id | English title | Real date |
 |---|---|---|
-| `ocean-pride-tsuen-wan-day` | Ocean Pride, Kwai Fong Sports Ground and Tsuen Wan Plaza: A Full Happy Day | 2026-12-05 |
+| `ocean-pride-tsuen-wan-day` | Ocean Pride: A Full Happy Day | 2026-12-05 |
