@@ -1,5 +1,7 @@
 # 交接簿 — Cursor Chief ⇄ WorkBuddy 接棒（＋專科 Leads／Grok 顧問）
 
+**2026-12-07 Cursor Chief — 交 Anti-Gravity 繼續英文日記：** Keith 指派 Anti-Gravity 接手。而家 live `version.json` 對 `5e659be`。英文書架得 1 本：`ocean-pride-tsuen-wan-day`。下一手按 `skills/kaka-family-diary-en/SKILL.md`，將其餘可玩中文書架故事英譯入 `data/family-stories/manifest-en.js`，由新到舊：`bunny-wonderland-trip`（2026-12-01）→ `central-christmas-family` → `oli-reunion-day` → `ma-on-shan-pizza` → `kai-tak-cruise-terminal` → `zhuhai-two-day` → `tianye-happy-day` → `sam-supermarket-zoo` → 珠海探妹妹三集 → 其餘可玩舊書。每本跟同一 `id`／日期／頁數／場景圖，短句英文，每頁兩詞填空。`FAMILY_STORIES_EN` 要跟中文書架來源次序（舊→新），唔好把舊書 append 去最新故事後面。加書後同步改 `js/story-demo.js` 系列卡 `meta`（而家鎖死 `1 book`）、`scripts/check-invariants.py` 同 skill Timeline。唔改中文日記／四格，唔好把虛構英文書 `rainbow-umbrella`／`park-kite` 舊稿搬返書架。可貼開工指令：`docs/antigravity-bootstrap.md`。下一位：Anti-Gravity。
+
 **2026-12-07 Cursor Chief — 英文日記畫面同淺白英文：** 第 23 本閱讀頁改短標題 `Ocean Pride: A Full Happy Day`，填空句完整顯示，「聽句子」放喺格下面，詞庫 2×2 唔再剪走 `trampoline`。10 頁英文改做短句＋短對白，人名、地點、圖、日期同事件冇變；中文日記冇郁。真機 iPad 英文語音未驗。live `version.json` 對 `00bef98`。
 
 **2026-12-07 Cursor Chief — 英文日記故事第 23 本：** 英文書架改做真實日記英譯，第一本係 `ocean-pride-tsuen-wan-day`（海之戀、葵芳運動場、荃灣廣場）。虛構英文書 `rainbow-umbrella`／`park-kite` 已從英文書架下架；中文日記同四格冇郁。寫法見 `skills/kaka-family-diary-en/SKILL.md`。真機 iPad 英文語音未驗。live `version.json` 對 `3dd9b2f`。
@@ -105,6 +107,7 @@ QA 報告預設只列範圍及待驗項；`--run` 在此工作目錄啟動隔離
 | **Math Lead** | `.cursor/agents/math-lead.md`；數理、加減法、數感、數學面試玩法及數理回歸 |
 | **English Lead** | `.cursor/agents/english-lead.md`；Carter Family、Story English、Game Night、Sight Words、Phonics |
 | **Chinese Lead** | `.cursor/agents/chinese-lead.md`；中文認字、紅／橙輯、書頁砌句、粵語及 PTH；字卡 OCR 常規可做（見 `docs/word-card-ocr.md`） |
+| **Anti-Gravity** | Keith 明確指派時參與指定範圍；今輪接手繼續英文日記英譯。唔取代 Cursor 常任 Chief |
 | **Grok bot** | 外部唯讀顧問；唔係現行 project 執行方；無 repo、push、merge、認領或部署權 |
 
 **Codex 已退出（Keith 2026-11-19）**：唔再係協作者；本檔較早同歷史段落嘅 `ChatGPT／Codex` 署名只作紀錄，唔好當現行 owner，新記錄唔好再用 Codex 署名。
@@ -1577,6 +1580,7 @@ Claude 做咗一次完整審查，結果喺 **`docs/site-review-2026-09.md`** �
 
 | 項目 | 建議擁有人 |
 |---|---|
+| 英文日記：其餘可玩中文書架故事英譯上架（由 `bunny-wonderland-trip` 起） | Anti-Gravity |
 | `version.json` 自動 reload（iPad 長開 tab 唔 hard-reload） | Cursor |
 | 行星圖黑底去背（技術已驗證） | Cursor |
 | 字詞 union：紅輯／橙輯系列總數未計齊 | WorkBuddy（核）＋Cursor（落地） |
