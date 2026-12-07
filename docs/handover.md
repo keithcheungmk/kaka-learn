@@ -1,5 +1,7 @@
 # 交接簿 — Cursor Chief ⇄ WorkBuddy 接棒（＋專科 Leads／Grok 顧問）
 
+**2026-12-07 Cursor Chief — 英文日記畫面同淺白英文：** 第 23 本閱讀頁改短標題 `Ocean Pride: A Full Happy Day`，填空句完整顯示，「聽句子」放喺格下面，詞庫 2×2 唔再剪走 `trampoline`。10 頁英文改做短句＋短對白，人名、地點、圖、日期同事件冇變；中文日記冇郁。真機 iPad 英文語音未驗。live `version.json` 對 `00bef98`。
+
 **2026-12-07 Cursor Chief — 英文日記故事第 23 本：** 英文書架改做真實日記英譯，第一本係 `ocean-pride-tsuen-wan-day`（海之戀、葵芳運動場、荃灣廣場）。虛構英文書 `rainbow-umbrella`／`park-kite` 已從英文書架下架；中文日記同四格冇郁。寫法見 `skills/kaka-family-diary-en/SKILL.md`。真機 iPad 英文語音未驗。live `version.json` 對 `3dd9b2f`。
 
 **2026-12-07 Cursor Chief — Wacky Ricky 全輯黃底跟讀＋電郵干擾項：** 英文故事書 Read & Fill 以前只有 WR001 跟錄音逐字黃底線。而家 100 本／960 頁都有 `wordTimings`，播放時黃線跟字走。WR002《Getting Ready for Christmas》PDF 第 4 頁 Option C 唔再出現 `santa@northpole.org`；電郵／網址唔可以再做填空選項。音檔同頁圖冇郁。Whisper 對唔上嘅字標 `estimated`；960 頁錄音仍未人耳聽審，真機 iPad 跟讀同步未驗。live `version.json` 對 `fb09d0e`。
@@ -128,7 +130,6 @@ Cursor Chief、WorkBuddy（接棒時）、三位專科 Lead **同一套**開工�
 
 | 功能／範圍 | 認領人 | 主要檔案 | 開始日期 | 備註 |
 |---|---|---|---|---|
-| 英文日記畫面同淺白英文 | Cursor Chief | `data/family-stories/manifest-en.js`, `css/family-storybook-en.css`, `js/family-storybook-en.js`, `family-storybook-en.html` | 2026-12-07 | 做緊；完結條件＝live |
 | 常識樂園 v2 Phase 3A 情緒小達人 | Cursor Chief | `data/common-sense-emotions.js`, `data/common-sense-catalog.js`, `js/storage.js`, `js/common-sense.js`, `css/common-sense.css`, `scripts/smoke-shots.py` | 2026-12-05 | 做緊；完結條件＝live |
 <!-- 範本（複製一行，填完刪走空表）：
 | 短描述 | Cursor／WorkBuddy | `path/a`, `path/b` | YYYY-MM-DD | 做緊；完結條件＝live |
