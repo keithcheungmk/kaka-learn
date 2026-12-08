@@ -1933,6 +1933,11 @@ def check_common_sense() -> None:
     catalog = read("data/common-sense-catalog.js")
     if "construction-trucks.html" not in catalog or "common-sense-construction-trucks" not in read("js/storage.js"):
         fail("common-sense", "工程車小隊要有常識入口同獨立獎勵玩法")
+    if "water-cycle.html" not in catalog or "common-sense-water-cycle" not in read("js/storage.js") or not Path("water-cycle.html").is_file():
+        fail("common-sense", "水循環科學實驗要有常識入口、獨立頁同獎勵玩法")
+    wc_html = read("water-cycle.html")
+    if "js/speech.js" not in wc_html or "js/storage.js" not in wc_html or "nav-back.js" not in wc_html:
+        fail("common-sense", "water-cycle.html 要接入共用語音、存檔與返回導航")
     comics_css = read("css/interview-comics.css")
     if "object-fit: cover" in comics_css:
         fail("common-sense", "面試四格圖卡要用 object-fit:contain 顯示全幅，唔好 cover 裁圖")

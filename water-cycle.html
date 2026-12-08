@@ -1,0 +1,1737 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>雲朵點解會落雨？｜卡卡與禧禧科學實驗室</title>
+  <style>
+    :root {
+      --font-zh: 'PingFang HK', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-en: 'SF Pro Rounded', ui-rounded, -apple-system, BlinkMacSystemFont, sans-serif;
+      --ink: #0F172A;
+      --ink-soft: #475569;
+      --surface: #FFFFFF;
+      --surface-muted: #F1F5F9;
+      --border: #E2E8F0;
+      --sky-accent: #0284C7;
+      --sky-soft: #E0F2FE;
+      --radius-md: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      font-family: var(--font-zh);
+      color: var(--ink);
+      background-color: #7DD3FC;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .app {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100dvh;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    /* Top Bar */
+    .topbar {
+      height: 58px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      background: rgba(255, 255, 255, 0.94);
+      border-bottom: 1px solid var(--border);
+      z-index: 10;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 40px;
+      padding: 0 14px;
+      border-radius: var(--radius-md);
+      background: var(--surface-muted);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 700;
+      transition: transform 0.12s ease, background-color 0.15s ease;
+    }
+
+    .back-btn:active {
+      transform: scale(0.95);
+      background: #E2E8F0;
+    }
+
+    .title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+      text-align: center;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .rainbow-counter {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 40px;
+      padding: 0 12px;
+      border-radius: var(--radius-md);
+      background: #FEF9C3;
+      border: 1px solid #FDE047;
+      font-family: var(--font-en);
+      font-size: 16px;
+      font-weight: 800;
+      color: #854D0E;
+      transition: transform 0.2s ease;
+    }
+
+    .rainbow-counter.pop {
+      transform: scale(1.18);
+    }
+
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      font-size: 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.15s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.93);
+      background: var(--surface-muted);
+    }
+
+    .icon-btn[aria-pressed="false"] {
+      opacity: 0.52;
+    }
+
+    /* Main SVG Stage */
+    .stage-wrap {
+      position: relative;
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: background-color 0.4s ease;
+    }
+
+    #scene {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Live Cantonese Caption Bar */
+    .caption-bar {
+      position: absolute;
+      left: 50%;
+      bottom: 12px;
+      transform: translateX(-50%);
+      max-width: min(92%, 700px);
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.93);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.10);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      pointer-events: auto;
+      cursor: pointer;
+    }
+
+    @media (max-width: 640px) {
+      .caption-bar {
+        font-size: 14px;
+        padding: 7px 14px;
+        white-space: normal;
+        border-radius: 16px;
+      }
+      .title {
+        font-size: 16px;
+      }
+      .rainbow-counter {
+        padding: 0 9px;
+        font-size: 14px;
+      }
+    }
+
+    /* Bottom Controls Dock */
+    .dock {
+      flex-shrink: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 12px 18px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      z-index: 10;
+    }
+
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      max-width: 820px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .slider-label {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      white-space: nowrap;
+      min-width: 78px;
+      text-align: center;
+    }
+
+    .slider-track-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      height: 48px;
+    }
+
+    input[type="range"]#sunSlider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 18px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #BAE6FD 0%, #FDE047 55%, #F97316 100%);
+      outline: none;
+      cursor: pointer;
+      touch-action: pan-x;
+    }
+
+    input[type="range"]#sunSlider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: #F59E0B;
+      border: 4px solid #FFFFFF;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.45), 0 0 0 2px rgba(245, 158, 11, 0.25);
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+
+    input[type="range"]#sunSlider::-webkit-slider-thumb:active {
+      transform: scale(1.12);
+    }
+
+    input[type="range"]#sunSlider::-moz-range-thumb {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: #F59E0B;
+      border: 4px solid #FFFFFF;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.45);
+      cursor: pointer;
+    }
+
+    /* Vocabulary Row */
+    .vocab-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      max-width: 820px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .vocab-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 54px;
+      padding: 8px 10px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border);
+      background: var(--surface-muted);
+      color: var(--ink);
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .vocab-btn:active {
+      transform: scale(0.95);
+    }
+
+    .vocab-btn.active {
+      background: var(--sky-soft);
+      border-color: var(--sky-accent);
+      transform: translateY(-2px);
+    }
+
+    .vocab-emoji {
+      font-size: 24px;
+      line-height: 1;
+    }
+
+    .vocab-text {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      line-height: 1.2;
+    }
+
+    .vocab-zh {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .vocab-en {
+      font-family: var(--font-en);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-soft);
+    }
+
+    @media (max-width: 640px) {
+      .dock {
+        padding: 10px 12px 12px;
+        gap: 10px;
+      }
+      .vocab-btn {
+        flex-direction: column;
+        gap: 2px;
+        padding: 6px 4px;
+        min-height: 60px;
+      }
+      .vocab-text {
+        align-items: center;
+      }
+      .vocab-zh {
+        font-size: 14px;
+      }
+      .vocab-en {
+        font-size: 13px;
+      }
+      .slider-label {
+        font-size: 13px;
+        min-width: 64px;
+      }
+    }
+
+    /* Interactive SVG Elements */
+    #cloudGroup, #sunGroup, #kakaGroup, #heiheiGroup, #sailboatGroup {
+      cursor: pointer;
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.88); opacity: 0.85; }
+      70% { transform: scale(1.22); opacity: 0; }
+      100% { transform: scale(1.22); opacity: 0; }
+    }
+
+    .tap-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pulseRing 1.4s ease-out infinite;
+    }
+
+    @keyframes riverDash {
+      from { stroke-dashoffset: 48; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    .river-flowing {
+      animation: riverDash 0.7s linear infinite;
+    }
+
+    @keyframes cycleFlow {
+      from { stroke-dashoffset: 36; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    .cycle-arrow-anim {
+      animation: cycleFlow 1.2s linear infinite;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { transform: scale(0.75); opacity: 0.5; }
+      50% { transform: scale(1.2); opacity: 1; }
+    }
+
+    .star-twinkle {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: twinkle 1.5s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <a id="btn-back-water-cycle" class="back-btn" href="common-sense.html" aria-label="返回常識樂園">← 常識樂園</a>
+      <h1 class="title">☁️ 雲朵點解會落雨？</h1>
+      <div class="top-actions">
+        <div id="rainbowBadge" class="rainbow-counter" aria-label="已收集彩虹數目" title="彩虹收集數">
+          <span>🌈</span>
+          <span id="rainbowCount">0</span>
+        </div>
+        <button id="soundToggle" class="icon-btn" type="button" aria-label="切換語音與音效" aria-pressed="true" title="開關聲音">🔊</button>
+        <button id="resetBtn" class="icon-btn" type="button" aria-label="重新開始" title="重新開始">🔄</button>
+      </div>
+    </header>
+
+    <main class="stage-wrap" id="stageWrap">
+      <svg id="scene" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMax meet" role="img" aria-label="卡卡與禧禧水循環互動實驗畫面">
+        <defs>
+          <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop id="skyTop" offset="0%" stop-color="#7DD3FC" />
+            <stop id="skyBottom" offset="100%" stop-color="#E0F2FE" />
+          </linearGradient>
+
+          <linearGradient id="beamGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FEF08A" stop-opacity="0.55" />
+            <stop offset="100%" stop-color="#FEF08A" stop-opacity="0" />
+          </linearGradient>
+
+          <radialGradient id="sunGlowGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FEF08A" stop-opacity="0.95" />
+            <stop offset="55%" stop-color="#FDE047" stop-opacity="0.35" />
+            <stop offset="100%" stop-color="#FDE047" stop-opacity="0" />
+          </radialGradient>
+
+          <linearGradient id="hillFarGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#99F6E4" />
+            <stop offset="100%" stop-color="#5EEAD4" />
+          </linearGradient>
+
+          <linearGradient id="hillMidGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#6EE7B7" />
+            <stop offset="100%" stop-color="#10B981" />
+          </linearGradient>
+
+          <linearGradient id="hillFrontGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#4ADE80" />
+            <stop offset="100%" stop-color="#16A34A" />
+          </linearGradient>
+
+          <linearGradient id="seaBackGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#38BDF8" />
+            <stop offset="100%" stop-color="#0284C7" />
+          </linearGradient>
+
+          <linearGradient id="seaFrontGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0EA5E9" />
+            <stop offset="100%" stop-color="#0369A1" />
+          </linearGradient>
+
+          <marker id="whiteArrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 1 1 L 9 5 L 1 9 z" fill="#FFFFFF" opacity="0.82" />
+          </marker>
+
+          <clipPath id="stageClip">
+            <rect x="0" y="0" width="1000" height="560" />
+          </clipPath>
+        </defs>
+
+        <g clip-path="url(#stageClip)">
+          <!-- 1. Sky Background -->
+          <rect x="0" y="0" width="1000" height="560" fill="url(#skyGrad)" />
+
+          <!-- 2. Golden Sunbeams (Opacity scales with sunPower) -->
+          <g id="sunBeams" opacity="0">
+            <polygon points="155,118 40,465 140,465" fill="url(#beamGrad)" />
+            <polygon points="155,118 190,465 315,465" fill="url(#beamGrad)" />
+            <polygon points="155,118 355,465 480,465" fill="url(#beamGrad)" />
+          </g>
+
+          <!-- 3. Rainbow Reward Layer -->
+          <g id="rainbowGroup" opacity="0">
+            <path class="rb-arc" d="M 150 460 A 355 315 0 0 1 860 460" fill="none" stroke="#EF4444" stroke-width="18" stroke-linecap="round" />
+            <path class="rb-arc" d="M 168 460 A 337 297 0 0 1 842 460" fill="none" stroke="#F97316" stroke-width="18" stroke-linecap="round" />
+            <path class="rb-arc" d="M 186 460 A 319 279 0 0 1 824 460" fill="none" stroke="#FACC15" stroke-width="18" stroke-linecap="round" />
+            <path class="rb-arc" d="M 204 460 A 301 261 0 0 1 806 460" fill="none" stroke="#22C55E" stroke-width="18" stroke-linecap="round" />
+            <path class="rb-arc" d="M 222 460 A 283 243 0 0 1 788 460" fill="none" stroke="#3B82F6" stroke-width="18" stroke-linecap="round" />
+            <path class="rb-arc" d="M 240 460 A 265 225 0 0 1 770 460" fill="none" stroke="#8B5CF6" stroke-width="18" stroke-linecap="round" />
+            <g id="rainbowStars">
+              <polygon class="star-twinkle" points="320,170 326,185 342,185 329,195 334,210 320,201 306,210 311,195 298,185 314,185" fill="#FEF08A" />
+              <polygon class="star-twinkle" style="animation-delay:0.4s" points="505,115 510,127 523,127 512,135 516,147 505,140 494,147 498,135 487,127 500,127" fill="#FFFFFF" />
+              <polygon class="star-twinkle" style="animation-delay:0.8s" points="735,185 740,197 753,197 742,205 746,217 735,210 724,217 728,205 717,197 730,197" fill="#FEF08A" />
+            </g>
+          </g>
+
+          <!-- 4. Seagulls (Glide on clear days, flee rain) -->
+          <g id="gull1" transform="translate(360, 120)">
+            <path id="gull1Wing" d="M -16 4 Q -8 -8 0 2 Q 8 -8 16 4" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+          </g>
+          <g id="gull2" transform="translate(425, 92) scale(0.75)">
+            <path id="gull2Wing" d="M -16 4 Q -8 -8 0 2 Q 8 -8 16 4" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+          </g>
+
+          <!-- 5. Cute Sun (Top-Left) -->
+          <g id="sunGroup" transform="translate(155, 118)">
+            <circle id="sunGlow" cx="0" cy="0" r="105" fill="url(#sunGlowGrad)" />
+            <g id="sunRays">
+              <line x1="0" y1="-64" x2="0" y2="-86" stroke="#FBBF24" stroke-width="8" stroke-linecap="round" />
+              <line x1="0" y1="64" x2="0" y2="86" stroke="#FBBF24" stroke-width="8" stroke-linecap="round" />
+              <line x1="-64" y1="0" x2="-86" y2="0" stroke="#FBBF24" stroke-width="8" stroke-linecap="round" />
+              <line x1="64" y1="0" x2="86" y2="0" stroke="#FBBF24" stroke-width="8" stroke-linecap="round" />
+              <line x1="-45" y1="-45" x2="-61" y2="-61" stroke="#FBBF24" stroke-width="8" stroke-linecap="round" />
+              <line x1="45" y1="-45" x2="61" y2="-61" stroke="#FBBF24" stroke-width="8" stroke-linecap="round" />
+              <line x1="-45" y1="45" x2="-61" y2="61" stroke="#FBBF24" stroke-width="8" stroke-linecap="round" />
+              <line x1="45" y1="45" x2="61" y2="61" stroke="#FBBF24" stroke-width="8" stroke-linecap="round" />
+            </g>
+            <circle cx="0" cy="0" r="50" fill="#FACC15" stroke="#F59E0B" stroke-width="4" />
+            <circle cx="-15" cy="-6" r="5" fill="#78350F" />
+            <circle cx="15" cy="-6" r="5" fill="#78350F" />
+            <ellipse cx="-24" cy="4" rx="6" ry="3.5" fill="#FB923C" opacity="0.55" />
+            <ellipse cx="24" cy="4" rx="6" ry="3.5" fill="#FB923C" opacity="0.55" />
+            <path d="M -12 9 Q 0 21 12 9" fill="none" stroke="#78350F" stroke-width="4" stroke-linecap="round" />
+          </g>
+
+          <!-- 6. Three-Layer Depth Mountains & Hills (Right Side) -->
+          <!-- Far misty mountain -->
+          <path d="M 410 465 Q 560 250 725 320 Q 860 205 1030 295 L 1030 560 L 410 560 Z" fill="url(#hillFarGrad)" opacity="0.65" />
+          <!-- Mid green hill -->
+          <path d="M 475 470 Q 630 285 805 340 Q 915 260 1030 335 L 1030 560 L 475 560 Z" fill="url(#hillMidGrad)" />
+          <!-- Foreground meadow hill -->
+          <path d="M 465 560 L 465 478 Q 605 388 760 402 Q 895 360 1020 410 L 1020 560 Z" fill="url(#hillFrontGrad)" />
+
+          <!-- Hillside Trees -->
+          <g transform="translate(915, 320)">
+            <rect x="-5" y="12" width="10" height="24" rx="4" fill="#92400E" />
+            <circle cx="0" cy="2" r="22" fill="#047857" />
+            <circle cx="-12" cy="10" r="14" fill="#059669" />
+            <circle cx="12" cy="10" r="14" fill="#059669" />
+          </g>
+          <g transform="translate(865, 345) scale(0.82)">
+            <rect x="-5" y="12" width="10" height="24" rx="4" fill="#92400E" />
+            <circle cx="0" cy="2" r="22" fill="#047857" />
+            <circle cx="-12" cy="10" r="14" fill="#059669" />
+            <circle cx="12" cy="10" r="14" fill="#059669" />
+          </g>
+          <g transform="translate(965, 365) scale(0.75)">
+            <rect x="-5" y="12" width="10" height="24" rx="4" fill="#92400E" />
+            <circle cx="0" cy="2" r="22" fill="#047857" />
+          </g>
+
+          <!-- 7. Hillside River (Curving cleanly past the boys into the ocean) -->
+          <path id="riverBed" d="M 815 352 C 740 375, 670 398, 610 422 C 560 442, 520 456, 478 468"
+                fill="none" stroke="#93C5FD" stroke-width="14" stroke-linecap="round" opacity="0.58" />
+          <path id="riverFlow" d="M 815 352 C 740 375, 670 398, 610 422 C 560 442, 520 456, 478 468"
+                fill="none" stroke="#38BDF8" stroke-width="16" stroke-linecap="round" stroke-dasharray="18 14" opacity="0" />
+          <!-- Gentle return cycle arrow alongside river -->
+          <path id="returnArrow" d="M 760 356 C 695 376, 635 398, 565 424"
+                fill="none" stroke="#FFFFFF" stroke-width="4" stroke-dasharray="10 8" stroke-linecap="round"
+                marker-end="url(#whiteArrow)" opacity="0" class="cycle-arrow-anim" />
+
+          <!-- Hillside Flowers (Bloom during rain) -->
+          <g id="flowersGroup">
+            <g class="flower" data-x="625" data-y="455" transform="translate(625, 455) scale(0.35)">
+              <line x1="0" y1="0" x2="0" y2="20" stroke="#065F46" stroke-width="4" stroke-linecap="round" />
+              <circle cx="0" cy="-10" r="8" fill="#F472B6" />
+              <circle cx="10" cy="-2" r="8" fill="#F472B6" />
+              <circle cx="6" cy="9" r="8" fill="#F472B6" />
+              <circle cx="-6" cy="9" r="8" fill="#F472B6" />
+              <circle cx="-10" cy="-2" r="8" fill="#F472B6" />
+              <circle cx="0" cy="0" r="6" fill="#FDE047" />
+            </g>
+            <g class="flower" data-x="672" data-y="475" transform="translate(672, 475) scale(0.35)">
+              <line x1="0" y1="0" x2="0" y2="20" stroke="#065F46" stroke-width="4" stroke-linecap="round" />
+              <circle cx="0" cy="-10" r="8" fill="#FBBF24" />
+              <circle cx="10" cy="-2" r="8" fill="#FBBF24" />
+              <circle cx="6" cy="9" r="8" fill="#FBBF24" />
+              <circle cx="-6" cy="9" r="8" fill="#FBBF24" />
+              <circle cx="-10" cy="-2" r="8" fill="#FBBF24" />
+              <circle cx="0" cy="0" r="6" fill="#FFFFFF" />
+            </g>
+            <g class="flower" data-x="915" data-y="468" transform="translate(915, 468) scale(0.35)">
+              <line x1="0" y1="0" x2="0" y2="20" stroke="#065F46" stroke-width="4" stroke-linecap="round" />
+              <circle cx="0" cy="-10" r="8" fill="#FB7185" />
+              <circle cx="10" cy="-2" r="8" fill="#FB7185" />
+              <circle cx="6" cy="9" r="8" fill="#FB7185" />
+              <circle cx="-6" cy="9" r="8" fill="#FB7185" />
+              <circle cx="-10" cy="-2" r="8" fill="#FB7185" />
+              <circle cx="0" cy="0" r="6" fill="#FEF08A" />
+            </g>
+            <g class="flower" data-x="958" data-y="486" transform="translate(958, 486) scale(0.35)">
+              <line x1="0" y1="0" x2="0" y2="20" stroke="#065F46" stroke-width="4" stroke-linecap="round" />
+              <circle cx="0" cy="-10" r="8" fill="#A78BFA" />
+              <circle cx="10" cy="-2" r="8" fill="#A78BFA" />
+              <circle cx="6" cy="9" r="8" fill="#A78BFA" />
+              <circle cx="-6" cy="9" r="8" fill="#A78BFA" />
+              <circle cx="-10" cy="-2" r="8" fill="#A78BFA" />
+              <circle cx="0" cy="0" r="6" fill="#FDE047" />
+            </g>
+          </g>
+
+          <!-- 8. KAKA (4yo) & HEIHEI (3yo) Interactive Companions on Meadow -->
+          <g id="boysMeadow">
+            <!-- Ground Shadows -->
+            <ellipse cx="745" cy="482" rx="28" ry="8" fill="#15803D" opacity="0.35" />
+            <ellipse cx="835" cy="486" rx="24" ry="7" fill="#15803D" opacity="0.35" />
+
+            <!-- Rain Puddle under Heihei's boots (Appears when raining) -->
+            <g id="heiheiPuddle" opacity="0" transform="translate(835, 486)">
+              <ellipse cx="0" cy="0" rx="36" ry="11" fill="#38BDF8" opacity="0.85" />
+              <ellipse cx="0" cy="0" rx="26" ry="7" fill="#7DD3FC" opacity="0.8" />
+              <g id="puddleSplash">
+                <circle cx="-26" cy="-10" r="3.5" fill="#E0F2FE" />
+                <circle cx="28" cy="-12" r="4" fill="#E0F2FE" />
+                <circle cx="-14" cy="-18" r="3" fill="#BAE6FD" />
+                <circle cx="15" cy="-17" r="3" fill="#BAE6FD" />
+              </g>
+            </g>
+
+            <!-- KAKA (4yo Older Brother, Explorer Cap + Space Blue Tee) -->
+            <g id="kakaGroup" transform="translate(745, 480)">
+              <!-- Celebration Stars above Kaka -->
+              <g id="kakaCheerStars" opacity="0">
+                <polygon class="star-twinkle" points="-28,-112 -25,-105 -18,-105 -24,-101 -21,-94 -28,-98 -35,-94 -32,-101 -38,-105 -31,-105" fill="#FACC15" />
+                <polygon class="star-twinkle" style="animation-delay:0.3s" points="28,-116 31,-109 38,-109 32,-105 35,-98 28,-102 21,-98 24,-105 18,-109 25,-109" fill="#38BDF8" />
+              </g>
+
+              <!-- Legs & Sneakers -->
+              <rect x="-13" y="-26" width="9" height="20" rx="4.5" fill="#FDBA74" />
+              <rect x="4" y="-26" width="9" height="20" rx="4.5" fill="#FDBA74" />
+              <ellipse cx="-10" cy="-4" rx="9" ry="5" fill="#1D4ED8" />
+              <ellipse cx="9" cy="-4" rx="9" ry="5" fill="#1D4ED8" />
+              <rect x="-16" y="-34" width="32" height="16" rx="6" fill="#1E3A8A" />
+
+              <!-- Torso: Space Blue-White Tee -->
+              <rect x="-19" y="-66" width="38" height="36" rx="12" fill="#2563EB" />
+              <circle cx="0" cy="-48" r="7" fill="#FEF08A" opacity="0.92" />
+              <ellipse cx="0" cy="-48" rx="12" ry="3.2" fill="none" stroke="#FFFFFF" stroke-width="2" transform="rotate(-20 0 -48)" />
+
+              <!-- Arms: Default Idle -->
+              <g id="kakaArmsIdle">
+                <path d="M -18 -58 Q -28 -44 -22 -32" fill="none" stroke="#FDBA74" stroke-width="8" stroke-linecap="round" />
+                <path d="M 18 -58 Q 28 -44 22 -32" fill="none" stroke="#FDBA74" stroke-width="8" stroke-linecap="round" />
+              </g>
+              <!-- Arms: Pointing Up at Vapor/Cloud -->
+              <g id="kakaArmsPoint" opacity="0">
+                <path d="M -18 -58 Q -34 -74 -28 -90" fill="none" stroke="#FDBA74" stroke-width="8" stroke-linecap="round" />
+                <path d="M 18 -58 Q 26 -46 22 -34" fill="none" stroke="#FDBA74" stroke-width="8" stroke-linecap="round" />
+              </g>
+              <!-- Arms: Cheering High -->
+              <g id="kakaArmsCheer" opacity="0">
+                <path d="M -17 -58 Q -30 -78 -24 -94" fill="none" stroke="#FDBA74" stroke-width="8" stroke-linecap="round" />
+                <path d="M 17 -58 Q 30 -78 24 -94" fill="none" stroke="#FDBA74" stroke-width="8" stroke-linecap="round" />
+              </g>
+
+              <!-- Head -->
+              <circle cx="0" cy="-84" r="22" fill="#FED7AA" />
+              <!-- Hair -->
+              <path d="M -21 -88 C -22 -108, 22 -108, 21 -88 C 12 -96, -12 -96, -21 -88 Z" fill="#1E293B" />
+              <!-- Explorer Cap (Red/Navy Visor) -->
+              <path d="M -22 -91 C -20 -112, 20 -112, 22 -91 Z" fill="#EF4444" />
+              <path d="M -26 -90 Q -4 -97 22 -90 L 18 -86 Q -4 -91 -26 -86 Z" fill="#1E3A8A" />
+              <circle cx="0" cy="-106" r="3.5" fill="#FACC15" />
+
+              <!-- Eyes & Smile -->
+              <circle cx="-8" cy="-82" r="3.2" fill="#0F172A" />
+              <circle cx="7" cy="-82" r="3.2" fill="#0F172A" />
+              <ellipse cx="-14" cy="-76" rx="4" ry="2.2" fill="#FB7185" opacity="0.45" />
+              <ellipse cx="13" cy="-76" rx="4" ry="2.2" fill="#FB7185" opacity="0.45" />
+              <path id="kakaMouthSmile" d="M -6 -73 Q 0 -67 6 -73" fill="none" stroke="#7C2D12" stroke-width="2.8" stroke-linecap="round" />
+              <circle id="kakaMouthWow" cx="0" cy="-71" r="4" fill="#9A3412" opacity="0" />
+
+              <!-- Cool Sunglasses (Appear when sunPower >= 70) -->
+              <g id="kakaSunglasses" opacity="0">
+                <rect x="-17" y="-87" width="14" height="9" rx="3" fill="#0F172A" />
+                <rect x="2" y="-87" width="14" height="9" rx="3" fill="#0F172A" />
+                <line x1="-3" y1="-83" x2="2" y2="-83" stroke="#0F172A" stroke-width="2.5" />
+                <line x1="-14" y1="-85" x2="-10" y2="-81" stroke="#FFFFFF" stroke-width="1.5" opacity="0.65" />
+                <line x1="5" y1="-85" x2="9" y2="-81" stroke="#FFFFFF" stroke-width="1.5" opacity="0.65" />
+              </g>
+              <!-- Tiny Sweat Drop -->
+              <path id="kakaSweat" d="M 20 -86 C 23 -81, 24 -78, 20 -75 C 16 -78, 17 -81, 20 -86 Z" fill="#38BDF8" opacity="0" />
+
+              <!-- Kaka Open Colorful Umbrella (Appears when raining) -->
+              <g id="kakaUmbrella" opacity="0">
+                <line x1="20" y1="-44" x2="20" y2="-122" stroke="#475569" stroke-width="4" stroke-linecap="round" />
+                <path d="M -30 -116 C -26 -156, 66 -156, 70 -116 Q 53 -124 37 -116 Q 20 -124 3 -116 Q -13 -124 -30 -116 Z" fill="#EF4444" />
+                <path d="M 3 -116 C 6 -152, 34 -152, 37 -116 Q 20 -124 3 -116 Z" fill="#FACC15" />
+              </g>
+
+              <!-- Name tag pill subtly under feet -->
+              <text x="0" y="16" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="800" font-family="PingFang HK, Noto Sans TC, sans-serif" opacity="0.9">卡卡</text>
+
+              <!-- Large Tap Hit Area -->
+              <circle cx="0" cy="-58" r="52" fill="transparent" />
+            </g>
+
+            <!-- HEIHEI (3yo Younger Brother, Overalls + Yellow Rain Boots + Umbrella) -->
+            <g id="heiheiGroup" transform="translate(835, 484)">
+              <!-- Celebration Stars above Heihei -->
+              <g id="heiheiCheerStars" opacity="0">
+                <polygon class="star-twinkle" style="animation-delay:0.2s" points="0,-106 3,-99 10,-99 4,-95 7,-88 0,-92 -7,-88 -4,-95 -10,-99 -3,-99" fill="#F472B6" />
+              </g>
+
+              <!-- Legs & Cute Yellow Rain Boots -->
+              <rect x="-11" y="-22" width="8" height="14" rx="4" fill="#FDBA74" />
+              <rect x="3" y="-22" width="8" height="14" rx="4" fill="#FDBA74" />
+              <!-- Yellow Rain Boots -->
+              <rect x="-13" y="-15" width="11" height="12" rx="3" fill="#FACC15" stroke="#CA8A04" stroke-width="1.5" />
+              <ellipse cx="-9" cy="-3" rx="8" ry="4.5" fill="#FACC15" stroke="#CA8A04" stroke-width="1.5" />
+              <rect x="2" y="-15" width="11" height="12" rx="3" fill="#FACC15" stroke="#CA8A04" stroke-width="1.5" />
+              <ellipse cx="8" cy="-3" rx="8" ry="4.5" fill="#FACC15" stroke="#CA8A04" stroke-width="1.5" />
+
+              <!-- Torso: Mint-Green Overalls over White Shirt -->
+              <rect x="-16" y="-56" width="32" height="36" rx="11" fill="#FFFFFF" />
+              <rect x="-16" y="-44" width="32" height="24" rx="8" fill="#14B8A6" />
+              <rect x="-11" y="-56" width="5" height="16" rx="2" fill="#14B8A6" />
+              <rect x="6" y="-56" width="5" height="16" rx="2" fill="#14B8A6" />
+              <circle cx="-8.5" cy="-42" r="2.2" fill="#FEF08A" />
+              <circle cx="8.5" cy="-42" r="2.2" fill="#FEF08A" />
+
+              <!-- Arms: Default Idle (holding folded yellow umbrella) -->
+              <g id="heiheiArmsIdle">
+                <path d="M -15 -49 Q -24 -38 -19 -28" fill="none" stroke="#FDBA74" stroke-width="7" stroke-linecap="round" />
+                <path d="M 15 -49 Q 24 -38 21 -28" fill="none" stroke="#FDBA74" stroke-width="7" stroke-linecap="round" />
+                <!-- Folded Yellow Umbrella -->
+                <line x1="22" y1="-34" x2="26" y2="-4" stroke="#EAB308" stroke-width="5" stroke-linecap="round" />
+                <path d="M 22 -34 Q 21 -40 25 -39" fill="none" stroke="#475569" stroke-width="2.5" stroke-linecap="round" />
+              </g>
+              <!-- Arms: Excited / Cheering -->
+              <g id="heiheiArmsCheer" opacity="0">
+                <path d="M -15 -49 Q -27 -66 -22 -80" fill="none" stroke="#FDBA74" stroke-width="7" stroke-linecap="round" />
+                <path d="M 15 -49 Q 27 -66 22 -80" fill="none" stroke="#FDBA74" stroke-width="7" stroke-linecap="round" />
+              </g>
+
+              <!-- Head (Slightly rounder & cuter for 3yo) -->
+              <circle cx="0" cy="-73" r="20" fill="#FED7AA" />
+              <!-- Short Boy's Black Hair -->
+              <path d="M -19 -75 C -19 -97, 19 -97, 19 -75 C 12 -83, 6 -81, 0 -84 C -6 -81, -13 -83, -19 -75 Z" fill="#1E293B" />
+
+              <!-- Eyes & Big Cute Smile -->
+              <circle cx="-7" cy="-71" r="3.2" fill="#0F172A" />
+              <circle cx="7" cy="-71" r="3.2" fill="#0F172A" />
+              <ellipse id="heiheiBlushL" cx="-13" cy="-65" rx="4.5" ry="2.6" fill="#FB7185" opacity="0.5" />
+              <ellipse id="heiheiBlushR" cx="13" cy="-65" rx="4.5" ry="2.6" fill="#FB7185" opacity="0.5" />
+              <path id="heiheiMouthSmile" d="M -5 -63 Q 0 -57 5 -63" fill="none" stroke="#7C2D12" stroke-width="2.8" stroke-linecap="round" />
+              <circle id="heiheiMouthWow" cx="0" cy="-61" r="3.8" fill="#9A3412" opacity="0" />
+
+              <!-- Heihei Open Yellow Umbrella (Appears when raining) -->
+              <g id="heiheiUmbrella" opacity="0">
+                <line x1="16" y1="-38" x2="16" y2="-108" stroke="#475569" stroke-width="3.5" stroke-linecap="round" />
+                <path d="M -26 -102 C -22 -136, 54 -136, 58 -102 Q 44 -109 30 -102 Q 16 -109 2 -102 Q -12 -109 -26 -102 Z" fill="#FACC15" />
+                <path d="M 2 -102 C 5 -133, 27 -133, 30 -102 Q 16 -109 2 -102 Z" fill="#FEF08A" />
+              </g>
+
+              <!-- Name tag subtly under feet -->
+              <text x="0" y="16" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="800" font-family="PingFang HK, Noto Sans TC, sans-serif" opacity="0.9">禧禧</text>
+
+              <!-- Large Tap Hit Area -->
+              <circle cx="0" cy="-50" r="48" fill="transparent" />
+            </g>
+          </g>
+
+          <!-- 9. Ocean Back Wave -->
+          <g id="seaBack">
+            <path d="M -80 448 Q -20 432 40 448 T 160 448 T 280 448 T 400 448 T 520 448 T 640 448 L 640 580 L -80 580 Z" fill="url(#seaBackGrad)" />
+          </g>
+
+          <!-- Rocking Red-White Sailboat on Ocean -->
+          <g id="sailboatGroup" transform="translate(175, 456)">
+            <line x1="0" y1="0" x2="0" y2="-48" stroke="#78350F" stroke-width="3.5" stroke-linecap="round" />
+            <path d="M 2 -46 L 30 -12 L 2 -12 Z" fill="#FFFFFF" />
+            <path d="M -2 -40 L -22 -14 L -2 -14 Z" fill="#EF4444" />
+            <path d="M -28 -8 L 32 -8 L 22 7 L -18 7 Z" fill="#DC2626" />
+            <rect x="-24" y="-8" width="52" height="4" rx="2" fill="#FFFFFF" opacity="0.85" />
+            <circle cx="0" cy="-18" r="36" fill="transparent" />
+          </g>
+
+          <!-- Ocean Front Wave -->
+          <g id="seaFront">
+            <path d="M -120 468 Q -55 450 10 468 T 140 468 T 270 468 T 400 468 T 530 468 T 660 468 L 660 580 L -120 580 Z" fill="url(#seaFrontGrad)" />
+            <!-- Soft shimmering water glints -->
+            <path id="seaGlint1" d="M 65 495 Q 95 490 125 495" fill="none" stroke="#FEF08A" stroke-width="4" stroke-linecap="round" opacity="0.5" />
+            <path id="seaGlint2" d="M 240 515 Q 280 510 320 515" fill="none" stroke="#BAE6FD" stroke-width="4" stroke-linecap="round" opacity="0.5" />
+            <path id="seaGlint3" d="M 410 492 Q 445 487 480 492" fill="none" stroke="#FEF08A" stroke-width="4" stroke-linecap="round" opacity="0.5" />
+          </g>
+
+          <!-- 10. Gentle Evaporation Cycle Arrow (Sea -> Cloud) -->
+          <path id="evapArrow" d="M 280 420 C 310 295, 420 205, 535 168"
+                fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-dasharray="12 10" stroke-linecap="round"
+                marker-end="url(#whiteArrow)" opacity="0" class="cycle-arrow-anim" />
+
+          <!-- 11. Dynamic Vapor Particles Layer -->
+          <g id="vaporLayer"></g>
+
+          <!-- 12. Dynamic Raindrops & Splashes Layer -->
+          <g id="rainLayer"></g>
+
+          <!-- 13. Hero Cloud (Interactive Tap Target) -->
+          <g id="cloudGroup" transform="translate(650, 148) scale(0.6)">
+            <g id="tapPrompt" opacity="0">
+              <circle class="tap-ring" cx="0" cy="6" r="96" fill="none" stroke="#FDE047" stroke-width="6" />
+              <g transform="translate(0, -92)">
+                <rect x="-82" y="-22" width="164" height="38" rx="19" fill="#0F172A" opacity="0.88" />
+                <text x="0" y="3" text-anchor="middle" fill="#FFFFFF" font-size="18" font-weight="800" font-family="PingFang HK, Noto Sans TC, sans-serif">👆 篤我落雨啦！</text>
+              </g>
+            </g>
+
+            <g id="cloudBody">
+              <circle class="cloud-fill" cx="-58" cy="18" r="42" fill="#FFFFFF" />
+              <circle class="cloud-fill" cx="-18" cy="-12" r="54" fill="#FFFFFF" />
+              <circle class="cloud-fill" cx="34" cy="-6" r="48" fill="#FFFFFF" />
+              <circle class="cloud-fill" cx="68" cy="20" r="38" fill="#FFFFFF" />
+              <rect class="cloud-fill" x="-60" y="10" width="128" height="50" rx="25" fill="#FFFFFF" />
+              <path d="M -42 -26 Q -18 -48 16 -36" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" opacity="0.45" />
+            </g>
+
+            <g id="cloudFaceHappy">
+              <circle cx="-22" cy="14" r="5.5" fill="#334155" />
+              <circle cx="22" cy="14" r="5.5" fill="#334155" />
+              <path d="M -10 26 Q 0 35 10 26" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round" />
+            </g>
+
+            <g id="cloudFaceFilling" opacity="0">
+              <circle cx="-22" cy="12" r="6.5" fill="#1E293B" />
+              <circle cx="22" cy="12" r="6.5" fill="#1E293B" />
+              <circle cx="0" cy="29" r="7" fill="none" stroke="#1E293B" stroke-width="4" />
+            </g>
+
+            <g id="cloudFaceHeavy" opacity="0">
+              <path d="M -30 12 L -16 17 L -30 22" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M 30 12 L 16 17 L 30 22" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+              <ellipse cx="-32" cy="28" rx="9" ry="5.5" fill="#93C5FD" opacity="0.7" />
+              <ellipse cx="32" cy="28" rx="9" ry="5.5" fill="#93C5FD" opacity="0.7" />
+              <path d="M -10 32 Q 0 25 10 32" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" />
+            </g>
+
+            <g transform="translate(-45, 45)">
+              <rect x="0" y="0" width="90" height="8" rx="4" fill="rgba(15,23,42,0.16)" />
+              <rect id="cloudMeter" x="0" y="0" width="0" height="8" rx="4" fill="#38BDF8" />
+            </g>
+
+            <!-- Extra-large invisible hit area -->
+            <circle cx="0" cy="8" r="128" fill="transparent" />
+          </g>
+        </g>
+      </svg>
+
+      <!-- Live Cantonese Subtitle / Replay Tap -->
+      <div id="captionBar" class="caption-bar" role="status" aria-live="polite" title="點擊再聽一次">
+        卡卡同禧禧去咗海邊！拉高個太陽試吓啦！
+      </div>
+    </main>
+
+    <footer class="dock">
+      <div class="slider-row">
+        <span class="slider-label">🌤️ 細太陽</span>
+        <div class="slider-track-wrap">
+          <input id="sunSlider" type="range" min="0" max="100" value="15" aria-label="太陽熱力" />
+        </div>
+        <span class="slider-label">☀️ 大太陽</span>
+      </div>
+
+      <div class="vocab-row">
+        <button class="vocab-btn active" type="button" data-vocab="sun">
+          <span class="vocab-emoji">☀️</span>
+          <span class="vocab-text">
+            <span class="vocab-zh">太陽</span>
+            <span class="vocab-en">Sun</span>
+          </span>
+        </button>
+        <button class="vocab-btn" type="button" data-vocab="vapor">
+          <span class="vocab-emoji">💨</span>
+          <span class="vocab-text">
+            <span class="vocab-zh">水蒸氣</span>
+            <span class="vocab-en">Vapor</span>
+          </span>
+        </button>
+        <button class="vocab-btn" type="button" data-vocab="cloud">
+          <span class="vocab-emoji">☁️</span>
+          <span class="vocab-text">
+            <span class="vocab-zh">烏雲</span>
+            <span class="vocab-en">Cloud</span>
+          </span>
+        </button>
+        <button class="vocab-btn" type="button" data-vocab="rain">
+          <span class="vocab-emoji">🌧️</span>
+          <span class="vocab-text">
+            <span class="vocab-zh">落雨</span>
+            <span class="vocab-en">Rain</span>
+          </span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <script src="js/storage.js?v=20261209"></script>
+  <script src="js/speech.js?v=20261209"></script>
+  <script src="js/nav-back.js?v=20261011-one-level"></script>
+  <script>
+    (() => {
+      'use strict';
+
+      const svgNS = 'http://www.w3.org/2000/svg';
+      const stageWrap = document.getElementById('stageWrap');
+      const skyTop = document.getElementById('skyTop');
+      const skyBottom = document.getElementById('skyBottom');
+      const sunBeams = document.getElementById('sunBeams');
+      const sunGroup = document.getElementById('sunGroup');
+      const sunRays = document.getElementById('sunRays');
+      const sunGlow = document.getElementById('sunGlow');
+      const sunSlider = document.getElementById('sunSlider');
+      const seaBack = document.getElementById('seaBack');
+      const seaFront = document.getElementById('seaFront');
+      const sailboatGroup = document.getElementById('sailboatGroup');
+      const gull1 = document.getElementById('gull1');
+      const gull2 = document.getElementById('gull2');
+      const gull1Wing = document.getElementById('gull1Wing');
+      const gull2Wing = document.getElementById('gull2Wing');
+      const evapArrow = document.getElementById('evapArrow');
+      const returnArrow = document.getElementById('returnArrow');
+      const vaporLayer = document.getElementById('vaporLayer');
+      const rainLayer = document.getElementById('rainLayer');
+      const cloudGroup = document.getElementById('cloudGroup');
+      const cloudFills = document.querySelectorAll('.cloud-fill');
+      const cloudFaceHappy = document.getElementById('cloudFaceHappy');
+      const cloudFaceFilling = document.getElementById('cloudFaceFilling');
+      const cloudFaceHeavy = document.getElementById('cloudFaceHeavy');
+      const cloudMeter = document.getElementById('cloudMeter');
+      const tapPrompt = document.getElementById('tapPrompt');
+      const riverFlow = document.getElementById('riverFlow');
+      const flowers = document.querySelectorAll('.flower');
+      const rainbowGroup = document.getElementById('rainbowGroup');
+      const rainbowArcs = document.querySelectorAll('.rb-arc');
+      const rainbowBadge = document.getElementById('rainbowBadge');
+      const rainbowCountEl = document.getElementById('rainbowCount');
+      const captionBar = document.getElementById('captionBar');
+      const soundToggle = document.getElementById('soundToggle');
+      const resetBtn = document.getElementById('resetBtn');
+      const vocabBtns = document.querySelectorAll('.vocab-btn');
+
+      // Kaka & Heihei DOM Refs
+      const kakaGroup = document.getElementById('kakaGroup');
+      const kakaArmsIdle = document.getElementById('kakaArmsIdle');
+      const kakaArmsPoint = document.getElementById('kakaArmsPoint');
+      const kakaArmsCheer = document.getElementById('kakaArmsCheer');
+      const kakaSunglasses = document.getElementById('kakaSunglasses');
+      const kakaSweat = document.getElementById('kakaSweat');
+      const kakaUmbrella = document.getElementById('kakaUmbrella');
+      const kakaMouthSmile = document.getElementById('kakaMouthSmile');
+      const kakaMouthWow = document.getElementById('kakaMouthWow');
+      const kakaCheerStars = document.getElementById('kakaCheerStars');
+
+      const heiheiGroup = document.getElementById('heiheiGroup');
+      const heiheiArmsIdle = document.getElementById('heiheiArmsIdle');
+      const heiheiArmsCheer = document.getElementById('heiheiArmsCheer');
+      const heiheiUmbrella = document.getElementById('heiheiUmbrella');
+      const heiheiPuddle = document.getElementById('heiheiPuddle');
+      const puddleSplash = document.getElementById('puddleSplash');
+      const heiheiBlushL = document.getElementById('heiheiBlushL');
+      const heiheiBlushR = document.getElementById('heiheiBlushR');
+      const heiheiMouthSmile = document.getElementById('heiheiMouthSmile');
+      const heiheiMouthWow = document.getElementById('heiheiMouthWow');
+      const heiheiCheerStars = document.getElementById('heiheiCheerStars');
+
+      // --- Audio & Speech System (integrated with KakaSpeech & KakaStorage) ---
+      const kakaStorage = window.KakaStorage || null;
+      const kakaSpeech = window.KakaSpeech || null;
+      let audioCtx = null;
+      let soundEnabled = !Boolean(kakaStorage?.loadState?.()?.muted);
+      let lastSpokenText = '卡卡同禧禧去咗海邊！拉高個太陽試吓啦！';
+
+      function syncSoundButton() {
+        soundToggle.textContent = soundEnabled ? '🔊' : '🔇';
+        soundToggle.setAttribute('aria-pressed', String(soundEnabled));
+      }
+      syncSoundButton();
+
+      function unlockAudio() {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        kakaSpeech?.unlockSpeech?.();
+        kakaSpeech?.warmVoices?.();
+        kakaSpeech?.warmEnglishVoice?.();
+      }
+
+      function speak(text, lang = 'zh-HK', rate = 0.92) {
+        if (lang === 'zh-HK') {
+          lastSpokenText = text;
+          captionBar.textContent = text;
+        }
+        if (!soundEnabled) return;
+        if (lang === 'zh-HK' && kakaSpeech?.speakTerm) {
+          kakaSpeech.speakTerm(text, { muted: !soundEnabled, lang: 'zh-HK', rate });
+          return;
+        }
+        if (lang.startsWith('en') && kakaSpeech?.speakEnglishTerm) {
+          kakaSpeech.speakEnglishTerm(text, { muted: !soundEnabled, rate });
+          return;
+        }
+        if (!('speechSynthesis' in window)) return;
+        try {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = lang;
+          u.rate = rate;
+          u.pitch = 1.05;
+          window.speechSynthesis.speak(u);
+        } catch (e) {}
+      }
+
+      function speakBilingual(zhText, enText) {
+        captionBar.textContent = `${zhText} · ${enText}`;
+        if (!soundEnabled) return;
+        if (kakaSpeech?.speakTerm && kakaSpeech?.speakEnglishTerm) {
+          kakaSpeech.speakTerm(zhText, {
+            muted: !soundEnabled,
+            lang: 'zh-HK',
+            rate: 0.94,
+            onEnd: () => {
+              if (soundEnabled) kakaSpeech.speakEnglishTerm(enText, { muted: !soundEnabled, rate: 0.9 });
+            },
+          });
+          return;
+        }
+        speak(zhText, 'zh-HK');
+      }
+
+      // Web Audio SFX
+      function playBubbleSfx() {
+        if (!soundEnabled || !audioCtx) return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        const base = 420 + Math.random() * 220;
+        osc.frequency.setValueAtTime(base, now);
+        osc.frequency.exponentialRampToValueAtTime(base * 1.65, now + 0.11);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.04, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.13);
+      }
+
+      function playBoingSfx(pitch = 320) {
+        if (!soundEnabled || !audioCtx) return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(pitch, now);
+        osc.frequency.exponentialRampToValueAtTime(pitch * 1.8, now + 0.14);
+        gain.gain.setValueAtTime(0.11, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.17);
+      }
+
+      function playCloudPopSfx() {
+        if (!soundEnabled || !audioCtx) return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(240, now);
+        osc.frequency.exponentialRampToValueAtTime(75, now + 0.22);
+        gain.gain.setValueAtTime(0.18, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.25);
+      }
+
+      function playRainDropSfx() {
+        if (!soundEnabled || !audioCtx) return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        const freq = 680 + Math.random() * 480;
+        osc.frequency.setValueAtTime(freq, now);
+        osc.frequency.exponentialRampToValueAtTime(freq * 0.55, now + 0.06);
+        gain.gain.setValueAtTime(0.028, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.065);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.07);
+      }
+
+      function playRainbowChime() {
+        if (!soundEnabled || !audioCtx) return;
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((freq, idx) => {
+          const now = audioCtx.currentTime + idx * 0.13;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.11, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.46);
+        });
+      }
+
+      // --- Helpers ---
+      function lerp(a, b, t) { return a + (b - a) * t; }
+      function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+      function lerpColor(hexA, hexB, t) {
+        const a = parseInt(hexA.slice(1), 16);
+        const b = parseInt(hexB.slice(1), 16);
+        const r = Math.round(lerp((a >> 16) & 255, (b >> 16) & 255, t));
+        const g = Math.round(lerp((a >> 8) & 255, (b >> 8) & 255, t));
+        const bl = Math.round(lerp(a & 255, b & 255, t));
+        return `#${((1 << 24) + (r << 16) + (g << 8) + bl).toString(16).slice(1)}`;
+      }
+
+      function setActiveVocab(key) {
+        vocabBtns.forEach(btn => btn.classList.toggle('active', btn.dataset.vocab === key));
+      }
+
+      // Prepare Rainbow Dash Lengths
+      const arcLengths = [];
+      rainbowArcs.forEach(arc => {
+        const len = arc.getTotalLength();
+        arcLengths.push(len);
+        arc.style.strokeDasharray = `${len}`;
+        arc.style.strokeDashoffset = `${len}`;
+      });
+
+      // --- State Machine ---
+      let sunPower = 15;
+      let cloudWater = 0;
+      let state = 'idle';
+      const activePlayerId = kakaStorage?.loadState?.()?.activePlayer || 'kaka';
+      const rainbowStorageKey = `kaka-water-cycle-rainbows-v1:${activePlayerId}`;
+      let rainbowCount = 0;
+      try {
+        rainbowCount = Math.max(0, Number(localStorage.getItem(rainbowStorageKey) || 0) || 0);
+      } catch {}
+      rainbowCountEl.textContent = String(rainbowCount);
+      let hasSpokenEvap = false;
+      let hasSpokenReady = false;
+      let rainStartWater = 0;
+      let rainDuration = 0;
+      let rainElapsed = 0;
+      let rainbowTimer = 0;
+      let flowerBloom = 0;
+      let cloudShakeTime = 0;
+      let kakaJumpTimer = 0;
+      let heiheiJumpTimer = 0;
+      let boatRockBoost = 0;
+      let sunAngle = 0;
+      let gullX = 360;
+      let lastBubbleTime = 0;
+      let lastDropSfxTime = 0;
+      let vaporSpawnAcc = 0;
+      let rainSpawnAcc = 0;
+
+      const vapors = [];
+      const raindrops = [];
+      const splashes = [];
+
+      function spawnVapor() {
+        const startX = 75 + Math.random() * 420;
+        const startY = 448 + Math.random() * 16;
+        const g = document.createElementNS(svgNS, 'g');
+        const bubble = document.createElementNS(svgNS, 'circle');
+        const r = 4 + Math.random() * 5.5;
+        bubble.setAttribute('r', r.toFixed(1));
+        bubble.setAttribute('fill', '#FFFFFF');
+        bubble.setAttribute('fill-opacity', '0.8');
+
+        const wisp = document.createElementNS(svgNS, 'path');
+        wisp.setAttribute('d', 'M 0 6 Q -4 14 0 22 Q 4 30 0 38');
+        wisp.setAttribute('fill', 'none');
+        wisp.setAttribute('stroke', '#FFFFFF');
+        wisp.setAttribute('stroke-width', '2.5');
+        wisp.setAttribute('stroke-linecap', 'round');
+        wisp.setAttribute('stroke-opacity', '0.55');
+
+        g.appendChild(wisp);
+        g.appendChild(bubble);
+        vaporLayer.appendChild(g);
+
+        vapors.push({
+          el: g,
+          startX,
+          startY,
+          progress: 0,
+          speed: 0.24 + (sunPower / 100) * 0.28 + Math.random() * 0.08,
+          wobblePhase: Math.random() * Math.PI * 2
+        });
+      }
+
+      function spawnRaindrop() {
+        const cloudScale = lerp(0.58, 1.22, cloudWater / 100);
+        const spread = 135 * cloudScale;
+        const x = 665 + (Math.random() - 0.5) * spread * 1.65;
+        const y = 185 + Math.random() * 20;
+        const path = document.createElementNS(svgNS, 'path');
+        path.setAttribute('d', 'M 0 -9 C 4 -2, 6 2, 0 8 C -6 2, -4 -2, 0 -9 Z');
+        path.setAttribute('fill', '#38BDF8');
+        path.setAttribute('opacity', '0.92');
+        rainLayer.appendChild(path);
+
+        // Bounce off umbrellas if rain hits above Kaka or Heihei
+        let groundY;
+        if (x > 715 && x < 815) {
+          groundY = 342; // Kaka umbrella top
+        } else if (x >= 815 && x < 892) {
+          groundY = 365; // Heihei umbrella top
+        } else if (x > 540) {
+          groundY = 395 + Math.random() * 80;
+        } else {
+          groundY = 455 + Math.random() * 20;
+        }
+
+        raindrops.push({
+          el: path,
+          x,
+          y,
+          vy: 370 + Math.random() * 140,
+          vx: -32 + Math.random() * 14,
+          groundY
+        });
+      }
+
+      function spawnSplash(x, y) {
+        const el = document.createElementNS(svgNS, 'ellipse');
+        el.setAttribute('cx', x.toFixed(1));
+        el.setAttribute('cy', y.toFixed(1));
+        el.setAttribute('rx', '3');
+        el.setAttribute('ry', '1.5');
+        el.setAttribute('fill', 'none');
+        el.setAttribute('stroke', '#E0F2FE');
+        el.setAttribute('stroke-width', '2.5');
+        rainLayer.appendChild(el);
+        splashes.push({ el, progress: 0 });
+      }
+
+      function clearParticles() {
+        vapors.forEach(v => v.el.remove());
+        vapors.length = 0;
+        raindrops.forEach(r => r.el.remove());
+        raindrops.length = 0;
+        splashes.forEach(s => s.el.remove());
+        splashes.length = 0;
+      }
+
+      function resetExperiment(announce = true) {
+        clearParticles();
+        sunPower = 15;
+        sunSlider.value = '15';
+        cloudWater = 0;
+        state = 'idle';
+        hasSpokenEvap = false;
+        hasSpokenReady = false;
+        rainDuration = 0;
+        rainElapsed = 0;
+        rainbowTimer = 0;
+        flowerBloom = 0;
+        cloudShakeTime = 0;
+        rainbowGroup.setAttribute('opacity', '0');
+        rainbowArcs.forEach((arc, i) => {
+          arc.style.strokeDashoffset = `${arcLengths[i]}`;
+        });
+        riverFlow.setAttribute('opacity', '0');
+        riverFlow.classList.remove('river-flowing');
+        returnArrow.setAttribute('opacity', '0');
+        evapArrow.setAttribute('opacity', '0');
+        setActiveVocab('sun');
+        if (announce) {
+          speak('再玩一次！拉高個太陽，同卡卡禧禧一齊曬太陽啦！');
+        }
+      }
+
+      // --- Interactions ---
+      function triggerCloudTap() {
+        unlockAudio();
+        if (state === 'raining') return;
+
+        if (cloudWater >= 40) {
+          state = 'raining';
+          rainStartWater = cloudWater;
+          rainDuration = lerp(4.0, 6.0, (cloudWater - 40) / 60);
+          rainElapsed = 0;
+          cloudShakeTime = 0.35;
+          playCloudPopSfx();
+          setActiveVocab('rain');
+          speak('落雨啦！卡卡同禧禧打開雨遮踩水氹，雨水流返落大海喇！');
+          riverFlow.classList.add('river-flowing');
+        } else {
+          cloudShakeTime = 0.4;
+          playBubbleSfx();
+          setActiveVocab('sun');
+          speak('嚿雲仲好輕呀，拉大個太陽曬多陣先啦！');
+        }
+      }
+
+      cloudGroup.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        triggerCloudTap();
+      });
+
+      sunGroup.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        unlockAudio();
+        playBubbleSfx();
+        if (sunPower < 75 && state !== 'raining') {
+          sunPower = Math.min(100, sunPower + 35);
+          sunSlider.value = String(Math.round(sunPower));
+        }
+        setActiveVocab('sun');
+      });
+
+      // Kaka & Heihei & Sailboat Tap Easter Eggs
+      kakaGroup.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        unlockAudio();
+        kakaJumpTimer = 0.55;
+        playBoingSfx(330);
+        if (state === 'raining') {
+          speak('我係卡卡！我打開咗大雨遮遮住落雨呀！');
+        } else if (sunPower >= 70) {
+          speak('好曬呀！我戴咗黑超睇海水蒸發呀！');
+        } else {
+          speak('我係卡卡！一齊睇下啲水點樣變雲啦！');
+        }
+      });
+
+      heiheiGroup.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        unlockAudio();
+        heiheiJumpTimer = 0.55;
+        playBoingSfx(420);
+        if (state === 'raining') {
+          speak('我係禧禧！著住水靴踩水氹好好玩呀！');
+        } else if (state === 'rainbow') {
+          speak('哇！哥哥睇下，天上面有彩虹呀！');
+        } else {
+          speak('我係禧禧呀！落雨嗰陣可以踩水氹呀！');
+        }
+      });
+
+      sailboatGroup.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        unlockAudio();
+        boatRockBoost = 1.0;
+        playBubbleSfx();
+        speak('海上面隻小帆船隨住海浪搖下搖下呀！');
+      });
+
+      sunSlider.addEventListener('pointerdown', unlockAudio);
+      sunSlider.addEventListener('input', (e) => {
+        unlockAudio();
+        sunPower = Number(e.target.value);
+        if (state === 'rainbow') {
+          state = 'idle';
+          rainbowTimer = 0;
+        }
+      });
+
+      captionBar.addEventListener('pointerdown', () => {
+        unlockAudio();
+        speak(lastSpokenText);
+      });
+
+      document.getElementById('btn-back-water-cycle')?.addEventListener('click', (e) => {
+        e.preventDefault();
+        kakaSpeech?.cancelAllSpeech?.();
+        if (window.KakaNav?.goBackOr) {
+          window.KakaNav.goBackOr('common-sense.html');
+        } else {
+          window.location.assign('common-sense.html');
+        }
+      });
+
+      soundToggle.addEventListener('pointerdown', () => {
+        unlockAudio();
+        soundEnabled = !soundEnabled;
+        syncSoundButton();
+        if (!soundEnabled) {
+          kakaSpeech?.cancelAllSpeech?.();
+          if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        }
+      });
+
+      resetBtn.addEventListener('pointerdown', () => {
+        unlockAudio();
+        resetExperiment(true);
+      });
+
+      const vocabMap = {
+        sun: { zh: '太陽', en: 'Sun' },
+        vapor: { zh: '水蒸氣', en: 'Vapor' },
+        cloud: { zh: '烏雲', en: 'Cloud' },
+        rain: { zh: '落雨', en: 'Rain' }
+      };
+
+      vocabBtns.forEach(btn => {
+        btn.addEventListener('pointerdown', () => {
+          unlockAudio();
+          const key = btn.dataset.vocab;
+          setActiveVocab(key);
+          playBubbleSfx();
+          const item = vocabMap[key];
+          if (item) speakBilingual(item.zh, item.en);
+        });
+      });
+
+      // --- Main Animation Loop ---
+      let lastTime = performance.now();
+
+      function tick(now) {
+        const dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+        const sec = now / 1000;
+
+        // 1. State Machine Updates
+        if (state === 'raining') {
+          rainElapsed += dt;
+          const progress = clamp(rainElapsed / rainDuration, 0, 1);
+          cloudWater = lerp(rainStartWater, 0, progress);
+          sunPower = lerp(sunPower, 20, dt * 2.2);
+          sunSlider.value = String(Math.round(sunPower));
+
+          flowerBloom = clamp(flowerBloom + dt * 0.55, 0, 1);
+          const riverOp = clamp(0.35 + Math.sin(progress * Math.PI) * 0.65, 0, 1);
+          riverFlow.setAttribute('opacity', riverOp.toFixed(2));
+          returnArrow.setAttribute('opacity', (riverOp * 0.85).toFixed(2));
+          evapArrow.setAttribute('opacity', '0');
+
+          const rainRate = lerp(18, 40, rainStartWater / 100);
+          rainSpawnAcc += dt * rainRate;
+          while (rainSpawnAcc >= 1) {
+            spawnRaindrop();
+            rainSpawnAcc -= 1;
+          }
+
+          if (now - lastDropSfxTime > 150) {
+            playRainDropSfx();
+            lastDropSfxTime = now;
+          }
+
+          if (progress >= 1) {
+            cloudWater = 0;
+            hasSpokenEvap = false;
+            hasSpokenReady = false;
+            riverFlow.setAttribute('opacity', '0');
+            riverFlow.classList.remove('river-flowing');
+            returnArrow.setAttribute('opacity', '0');
+
+            if (rainStartWater >= 75) {
+              state = 'rainbow';
+              rainbowTimer = 0;
+              rainbowCount += 1;
+              rainbowCountEl.textContent = String(rainbowCount);
+              try { localStorage.setItem(rainbowStorageKey, String(rainbowCount)); } catch {}
+              const reward = kakaStorage?.earnCoinForMode?.('common-sense-water-cycle');
+              rainbowBadge.classList.add('pop');
+              setTimeout(() => rainbowBadge.classList.remove('pop'), 350);
+              playRainbowChime();
+              if (reward?.earned) {
+                speak('好叻呀！雨停咗仲有彩虹添，卡卡同禧禧贏咗今日科學實驗幣！');
+              } else {
+                speak('好叻呀！雨停咗仲有彩虹添，卡卡同禧禧好開心呀！');
+              }
+            } else {
+              state = 'idle';
+              setActiveVocab('sun');
+              speak('落完毛毛雨喇！試下拉大個太陽，儲多啲水再試一次！');
+            }
+          }
+        } else if (state === 'rainbow') {
+          rainbowTimer += dt;
+          const drawP = clamp(rainbowTimer / 1.3, 0, 1);
+          const fadeOut = rainbowTimer > 4.4 ? clamp(1 - (rainbowTimer - 4.4) / 1.0, 0, 1) : 1;
+          rainbowGroup.setAttribute('opacity', String(fadeOut));
+          rainbowArcs.forEach((arc, i) => {
+            arc.style.strokeDashoffset = `${arcLengths[i] * (1 - drawP)}`;
+          });
+
+          if (rainbowTimer >= 5.4) {
+            state = 'idle';
+            rainbowGroup.setAttribute('opacity', '0');
+            setActiveVocab('sun');
+            speak('再試下拉高個太陽，儲多一條彩虹啦！');
+          }
+        } else {
+          flowerBloom = Math.max(0, flowerBloom - dt * 0.08);
+          if (sunPower > 25 && cloudWater < 100) {
+            if (state === 'idle') {
+              state = 'evaporating';
+              setActiveVocab('vapor');
+            }
+            const fillRate = lerp(6, 17, (sunPower - 25) / 75);
+            cloudWater = clamp(cloudWater + fillRate * dt, 0, 100);
+
+            const spawnRate = lerp(3, 12, (sunPower - 25) / 75);
+            vaporSpawnAcc += dt * spawnRate;
+            while (vaporSpawnAcc >= 1) {
+              spawnVapor();
+              vaporSpawnAcc -= 1;
+            }
+
+            if (now - lastBubbleTime > lerp(720, 320, (sunPower - 25) / 75)) {
+              playBubbleSfx();
+              lastBubbleTime = now;
+            }
+
+            if (!hasSpokenEvap && cloudWater >= 20) {
+              hasSpokenEvap = true;
+              setActiveVocab('vapor');
+              speak('太陽好熱呀！卡卡同禧禧望住水蒸氣飛上天喇！');
+            }
+
+            if (cloudWater >= 85 && state !== 'ready') {
+              state = 'ready';
+              setActiveVocab('cloud');
+              if (!hasSpokenReady) {
+                hasSpokenReady = true;
+                speak('嚿雲裝滿晒水好重呀！快啲篤吓嚿雲啦！');
+              }
+            }
+          } else if (cloudWater >= 85) {
+            state = 'ready';
+          }
+          const evapOp = (sunPower > 25 && cloudWater < 95) ? clamp((sunPower - 25) / 60, 0.2, 0.72) : 0;
+          evapArrow.setAttribute('opacity', evapOp.toFixed(2));
+        }
+
+        // 2. Sky Colors & Golden Sunbeams
+        const stormT = clamp(cloudWater / 100, 0, 1);
+        const topHex = lerpColor('#7DD3FC', '#64748B', stormT * 0.72);
+        const botHex = lerpColor('#E0F2FE', '#CBD5E1', stormT * 0.68);
+        skyTop.setAttribute('stop-color', topHex);
+        skyBottom.setAttribute('stop-color', botHex);
+        stageWrap.style.backgroundColor = topHex;
+
+        const beamOpacity = state === 'raining' ? 0 : clamp((sunPower - 20) / 80, 0, 1) * (1 - stormT * 0.65);
+        sunBeams.setAttribute('opacity', (beamOpacity * 0.85).toFixed(2));
+
+        // 3. Sun Rotation & Scale
+        const sunScale = lerp(0.76, 1.24, sunPower / 100);
+        sunAngle = (sunAngle + dt * lerp(12, 78, sunPower / 100)) % 360;
+        sunGroup.setAttribute('transform', `translate(155, 118) scale(${sunScale.toFixed(3)})`);
+        sunRays.setAttribute('transform', `rotate(${sunAngle.toFixed(1)})`);
+        sunGlow.setAttribute('opacity', lerp(0.35, 1, sunPower / 100).toFixed(2));
+
+        // 4. Ocean Waves & Sailboat Rocking
+        const wave1 = Math.sin(sec * 1.4) * 18;
+        const wave2 = Math.cos(sec * 1.8) * 22;
+        seaBack.setAttribute('transform', `translate(${wave1.toFixed(1)}, 0)`);
+        seaFront.setAttribute('transform', `translate(${wave2.toFixed(1)}, 0)`);
+
+        boatRockBoost = Math.max(0, boatRockBoost - dt * 1.4);
+        const stormRock = state === 'raining' ? 1.8 : 1.0;
+        const boatY = 456 + Math.sin(sec * 2.1) * 5 * stormRock;
+        const boatX = 175 + Math.sin(sec * 0.6) * 16;
+        const boatRot = Math.sin(sec * 2.4) * (5 * stormRock + boatRockBoost * 12);
+        sailboatGroup.setAttribute('transform', `translate(${boatX.toFixed(1)}, ${boatY.toFixed(1)}) rotate(${boatRot.toFixed(1)})`);
+
+        // 5. Seagulls Gliding / Fleeing Rain
+        const gullSpeed = (state === 'raining' || state === 'ready') ? 140 : 24;
+        gullX += dt * gullSpeed;
+        if (state !== 'raining' && gullX > 1060) gullX = -80;
+        const gullOpacity = state === 'raining' && gullX > 1030 ? 0 : 0.9;
+        const flap = Math.sin(sec * (state === 'raining' ? 12 : 5)) * 6;
+        gull1Wing.setAttribute('d', `M -16 ${(4 + flap).toFixed(1)} Q -8 ${(-8 - flap * 0.5).toFixed(1)} 0 2 Q 8 ${(-8 - flap * 0.5).toFixed(1)} 16 ${(4 + flap).toFixed(1)}`);
+        gull2Wing.setAttribute('d', `M -16 ${(4 - flap).toFixed(1)} Q -8 ${(-8 + flap * 0.5).toFixed(1)} 0 2 Q 8 ${(-8 + flap * 0.5).toFixed(1)} 16 ${(4 - flap).toFixed(1)}`);
+        gull1.setAttribute('transform', `translate(${gullX.toFixed(1)}, ${(122 + Math.sin(sec * 2) * 8).toFixed(1)})`);
+        gull2.setAttribute('transform', `translate(${(gullX + 58).toFixed(1)}, ${(94 + Math.cos(sec * 2.2) * 7).toFixed(1)}) scale(0.75)`);
+        gull1.setAttribute('opacity', String(gullOpacity));
+        gull2.setAttribute('opacity', String(gullOpacity));
+
+        // 6. KAKA & HEIHEI Dynamic Poses & Expressions
+        const isHot = sunPower >= 70 && state !== 'raining';
+        const isEvapOrReady = state === 'evaporating' || state === 'ready';
+        const isRaining = state === 'raining';
+        const isRainbow = state === 'rainbow';
+
+        // Kaka Jump & Pose
+        let kakaJumpY = 0;
+        if (kakaJumpTimer > 0) {
+          kakaJumpTimer = Math.max(0, kakaJumpTimer - dt);
+          kakaJumpY = -Math.sin((kakaJumpTimer / 0.55) * Math.PI) * 26;
+        } else if (isRainbow) {
+          kakaJumpY = -Math.abs(Math.sin(sec * 6.5)) * 16;
+        } else if (state === 'ready') {
+          kakaJumpY = -Math.abs(Math.sin(sec * 4.5)) * 6;
+        }
+        kakaGroup.setAttribute('transform', `translate(745, ${(480 + kakaJumpY).toFixed(1)})`);
+
+        kakaSunglasses.setAttribute('opacity', isHot ? '1' : '0');
+        kakaSweat.setAttribute('opacity', isHot ? '1' : '0');
+        kakaUmbrella.setAttribute('opacity', isRaining ? '1' : '0');
+        kakaCheerStars.setAttribute('opacity', isRainbow ? '1' : '0');
+
+        kakaArmsCheer.setAttribute('opacity', isRainbow ? '1' : '0');
+        kakaArmsPoint.setAttribute('opacity', (!isRainbow && isEvapOrReady) ? '1' : '0');
+        kakaArmsIdle.setAttribute('opacity', (!isRainbow && !isEvapOrReady) ? '1' : '0');
+        kakaMouthWow.setAttribute('opacity', isEvapOrReady ? '1' : '0');
+        kakaMouthSmile.setAttribute('opacity', isEvapOrReady ? '0' : '1');
+
+        // Heihei Jump & Puddle Splashing
+        let heiheiJumpY = 0;
+        if (heiheiJumpTimer > 0) {
+          heiheiJumpTimer = Math.max(0, heiheiJumpTimer - dt);
+          heiheiJumpY = -Math.sin((heiheiJumpTimer / 0.55) * Math.PI) * 24;
+        } else if (isRaining) {
+          // Joyful puddle jumping!
+          heiheiJumpY = -Math.abs(Math.sin(sec * 7.5)) * 16;
+        } else if (isRainbow) {
+          heiheiJumpY = -Math.abs(Math.sin(sec * 6.5 + 0.8)) * 15;
+        } else if (state === 'ready') {
+          heiheiJumpY = -Math.abs(Math.sin(sec * 4.5 + 0.5)) * 6;
+        }
+        heiheiGroup.setAttribute('transform', `translate(835, ${(484 + heiheiJumpY).toFixed(1)})`);
+
+        heiheiUmbrella.setAttribute('opacity', isRaining ? '1' : '0');
+        heiheiPuddle.setAttribute('opacity', isRaining ? '1' : '0');
+        if (isRaining) {
+          const splashScale = 0.7 + Math.abs(Math.cos(sec * 7.5)) * 0.55;
+          puddleSplash.setAttribute('transform', `scale(${splashScale.toFixed(2)})`);
+        }
+        heiheiCheerStars.setAttribute('opacity', isRainbow ? '1' : '0');
+        heiheiArmsCheer.setAttribute('opacity', (isRainbow || state === 'ready') ? '1' : '0');
+        heiheiArmsIdle.setAttribute('opacity', (isRainbow || state === 'ready') ? '0' : '1');
+        heiheiBlushL.setAttribute('opacity', isHot ? '0.88' : '0.45');
+        heiheiBlushR.setAttribute('opacity', isHot ? '0.88' : '0.45');
+        heiheiMouthWow.setAttribute('opacity', isEvapOrReady ? '1' : '0');
+        heiheiMouthSmile.setAttribute('opacity', isEvapOrReady ? '0' : '1');
+
+        // 7. Hero Cloud Update
+        const cloudScale = lerp(0.58, 1.22, cloudWater / 100);
+        let bobY = Math.sin(sec * 2.2) * 5;
+        let shakeX = 0;
+        if (state === 'ready') bobY = Math.sin(sec * 9) * 6;
+        if (cloudShakeTime > 0) {
+          cloudShakeTime = Math.max(0, cloudShakeTime - dt);
+          shakeX = Math.sin(cloudShakeTime * 55) * 10;
+        }
+        cloudGroup.setAttribute(
+          'transform',
+          `translate(${(650 + shakeX).toFixed(1)}, ${(148 + bobY).toFixed(1)}) scale(${cloudScale.toFixed(3)})`
+        );
+
+        const cloudColor = lerpColor('#FFFFFF', '#64748B', stormT);
+        cloudFills.forEach(el => el.setAttribute('fill', cloudColor));
+        cloudMeter.setAttribute('width', (cloudWater * 0.9).toFixed(1));
+
+        cloudFaceHappy.setAttribute('opacity', cloudWater < 45 ? '1' : '0');
+        cloudFaceFilling.setAttribute('opacity', cloudWater >= 45 && cloudWater < 82 ? '1' : '0');
+        cloudFaceHeavy.setAttribute('opacity', cloudWater >= 82 ? '1' : '0');
+        tapPrompt.setAttribute('opacity', state === 'ready' ? '1' : '0');
+
+        // 8. Flowers Bloom
+        const fScale = lerp(0.35, 1.08, flowerBloom);
+        flowers.forEach(fl => {
+          fl.setAttribute('transform', `translate(${fl.dataset.x}, ${fl.dataset.y}) scale(${fScale.toFixed(2)})`);
+        });
+
+        // 9. Update Vapor Particles
+        for (let i = vapors.length - 1; i >= 0; i--) {
+          const v = vapors[i];
+          v.progress += v.speed * dt;
+          if (v.progress >= 1) {
+            v.el.remove();
+            vapors.splice(i, 1);
+            continue;
+          }
+          const t = v.progress;
+          const cx = lerp(v.startX, 650, t) + Math.sin(t * 7 + v.wobblePhase) * 14;
+          const cy = lerp(v.startY, 165, t);
+          const opacity = t < 0.2 ? t / 0.2 : t > 0.8 ? (1 - t) / 0.2 : 1;
+          v.el.setAttribute('transform', `translate(${cx.toFixed(1)}, ${cy.toFixed(1)})`);
+          v.el.setAttribute('opacity', (opacity * 0.85).toFixed(2));
+        }
+
+        // 10. Update Raindrops
+        for (let i = raindrops.length - 1; i >= 0; i--) {
+          const r = raindrops[i];
+          r.x += r.vx * dt;
+          r.y += r.vy * dt;
+          if (r.y >= r.groundY) {
+            spawnSplash(r.x, r.groundY);
+            r.el.remove();
+            raindrops.splice(i, 1);
+            continue;
+          }
+          r.el.setAttribute('transform', `translate(${r.x.toFixed(1)}, ${r.y.toFixed(1)}) rotate(5)`);
+        }
+
+        // 11. Update Splashes
+        for (let i = splashes.length - 1; i >= 0; i--) {
+          const s = splashes[i];
+          s.progress += dt * 3.4;
+          if (s.progress >= 1) {
+            s.el.remove();
+            splashes.splice(i, 1);
+            continue;
+          }
+          s.el.setAttribute('rx', (3 + s.progress * 15).toFixed(1));
+          s.el.setAttribute('ry', (1.5 + s.progress * 5).toFixed(1));
+          s.el.setAttribute('opacity', (1 - s.progress).toFixed(2));
+        }
+
+        requestAnimationFrame(tick);
+      }
+
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>

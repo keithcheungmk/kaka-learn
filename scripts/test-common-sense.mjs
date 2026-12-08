@@ -282,13 +282,13 @@ assert.match(js, /startDailyMix/);
 assert.match(js, /sampleDailyMixRound/);
 assert.match(js, /common-sense-daily-mix/);
 assert.match(js, /今日 \$\{earned\}／\$\{total\} 幣/);
-assert.match(js, /\|\| 15/);
+assert.match(js, /\|\| 16/);
 assert.match(js, /✅ 做得/);
 assert.match(js, /❌ 唔做得/);
 assert.match(js, /binAnswer/);
 assert.match(js, /yesNoAnswer/);
 assert.match(css, /\.cs-featured-grid/);
-assert.match(css, /grid-template-columns:\s*repeat\(3/);
+assert.match(css, /grid-template-columns:\s*repeat\(2/);
 assert.match(css, /\.cs-featured-card\.is-daily/);
 assert.match(css, /\.cs-shelf-grid/);
 assert.match(css, /\.choice-icon/);
@@ -317,7 +317,7 @@ for (const id of ['paper', 'plastic', 'metal', 'glass']) {
   assert.equal(entry.binAnswer, id, `${id} binAnswer 要對`);
 }
 const featuredPlayable = (catalog.packs || []).filter((p) => p.status === 'playable' && p.featured);
-assert.equal(featuredPlayable.length, 3, '皇牌互動基地要有 3 欄');
+assert.equal(featuredPlayable.length, 4, '皇牌互動基地要有 4 欄（2×2）');
 assert.ok(featuredPlayable.some((p) => p.packId === 'daily-mix' && p.coinMode === 'common-sense-daily-mix'));
 const interactivePool = [];
 for (const id of ['community-heroes', 'safe-outing', 'manners-hygiene', 'transport-hk', 'recycle-green', 'food-health', 'body-senses']) {

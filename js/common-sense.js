@@ -506,7 +506,7 @@
     const packs = (Array.isArray(catalog.packs) ? catalog.packs : []).filter((p) => p.status === 'playable');
     const allModes = [...new Set(packs.flatMap((p) => packCoinModes(p)))];
     const earned = allModes.filter((m) => Boolean(today[m])).length;
-    return { earned, total: allModes.length || 15, today };
+    return { earned, total: allModes.length || 16, today };
   }
 
   function showView(next) {

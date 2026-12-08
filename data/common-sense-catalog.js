@@ -123,6 +123,19 @@ window.COMMON_SENSE_CATALOG = {
       "href": "construction-trucks.html"
     },
     {
+      "packId": "water-cycle",
+      "line": "A",
+      "featured": true,
+      "badge": "互動科學實驗",
+      "coinModes": ["common-sense-water-cycle"],
+      "status": "playable",
+      "kicker": "☁️ 雲朵點解會落雨？",
+      "blurb": "卡卡與禧禧水循環實驗・拉太陽、篤烏雲、出彩虹",
+      "cover": "assets/common-sense/scenes/rain-umbrella.webp",
+      "buttonId": "btn-pack-water-cycle",
+      "href": "water-cycle.html"
+    },
+    {
       "packId": "interview-comics",
       "line": "B",
       "featured": true,
