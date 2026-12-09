@@ -144,6 +144,7 @@ Cursor Chief、WorkBuddy（接棒時）、三位專科 Lead **同一套**開工�
 | 功能／範圍 | 認領人 | 主要檔案 | 開始日期 | 備註 |
 |---|---|---|---|---|
 | 常識樂園 v2 Phase 3A 情緒小達人 | Cursor Chief | `data/common-sense-emotions.js`, `data/common-sense-catalog.js`, `js/storage.js`, `js/common-sense.js`, `css/common-sense.css`, `scripts/smoke-shots.py` | 2026-12-05 | 做緊；完結條件＝live |
+| 小白兔農莊之旅 p03 文字（卡卡要求加「其他小朋友都追不到卡卡」） | WorkBuddy（Keith 指派） | `data/family-stories/manifest.js`, `docs/handover.md` | 2026-12-09 | 做緊；只改文字（sentence／tiles／learn／focusWords／dialogue），唔改圖、唔改其他頁；完結條件＝live |
 <!-- 範本（複製一行，填完刪走空表）：
 | 短描述 | Cursor／WorkBuddy | `path/a`, `path/b` | YYYY-MM-DD | 做緊；完結條件＝live |
 -->
