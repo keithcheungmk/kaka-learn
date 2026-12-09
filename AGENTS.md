@@ -11,6 +11,16 @@
 > 交接簿記錄現行分工、進行中認領、撞車高危檔案同未完事項。
 > 收工／merge 完記得返去更新。
 
+## 改文字類任務（Keith 2026-12-09；所有 agent 共用）
+
+Keith 要求改／加／換現有文字，並講「淨係改文字／唔好搞第啲嘢／慳 token／快啲」時：
+
+- **3 分鐘內完成，約 6 次工具呼叫**；回覆最多 5 行（改咗咩字 + 網址）。
+- 只准：一次 grep 定位 → 只改嗰行（連動欄位如 `tiles`／`learn` 同 edit 更新）→ 最多一個針對性 checker（故事檔＝`python3 scripts/check-family-stories.py`）→ 一個 commit + 一次 push（handover 註記摺入同一 commit）→ 一次 live 核對。
+- **禁止**：截圖、viewport 量度、Playwright、CSS 考古、全站 `check-invariants.py`、跨模組測試、第二輪 CI／部署、handover 認領行、長篇最近改動、匯報措辭判斷叫 Keith 審。
+- Repo 規則逼使換寫法（例如書面語掃描器唔准口語字）就靜靜跟規則改，用少於 10 個字講一句。
+- 詳細版見 `.cursor/rules/quick-text-edit.mdc`（Cursor 自動載入）；Anti-Gravity 讀本檔即生效。
+
 ## 專案係乜
 
 幼兒繁體中文認字網頁（KAKA，約 4 歲）。粵語家庭、iPad 優先、亦要適合 Mac mini + TV 大掣操作。
