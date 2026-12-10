@@ -551,8 +551,8 @@
         if (fallbackTimer) clearTimeout(fallbackTimer);
         setTimeout(next, 0);
       };
-      fallbackTimer = setTimeout(moveOn, (speech.estimateSpeakMs?.(item.sentence[wordIndex], { rate: 0.98, delayMs: 60 }) || 1200) + 280);
-      speech.speakEnglishTerm?.(item.sentence[wordIndex], { rate: 0.98, pitch: 1.05, onEnd: moveOn });
+      fallbackTimer = setTimeout(moveOn, (speech.estimateSpeakMs?.(item.sentence[wordIndex], { rate: 1.28, delayMs: 20 }) || 900) + 160);
+      speech.speakEnglishTerm?.(item.sentence[wordIndex], { rate: 1.28, delayMs: 20, pitch: 1.05, onEnd: moveOn });
     };
     next();
   }
@@ -574,8 +574,8 @@
       setReadingUi(false);
       onEnd?.();
     };
-    fallbackTimer = setTimeout(finish, (speech.estimateSpeakMs?.(line, { rate: 0.82, delayMs: 80 }) || 1800) + 600);
-    speech.speakEnglishTerm?.(line, { rate: 0.82, pitch: 1.05, onEnd: finish });
+    fallbackTimer = setTimeout(finish, (speech.estimateSpeakMs?.(line, { rate: 1.06, delayMs: 40 }) || 1400) + 350);
+    speech.speakEnglishTerm?.(line, { rate: 1.06, delayMs: 40, pitch: 1.05, onEnd: finish });
   }
 
   function awardStoryPageStar(item) {
