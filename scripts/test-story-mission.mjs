@@ -10,6 +10,7 @@ const magicManifestSource = await readFile(new URL('../data/magic-marker-manifes
 const magicExpansionSource = await readFile(new URL('../data/magic-marker-expansion.js', import.meta.url), 'utf8');
 const magicRestSource = await readFile(new URL('../data/magic-marker-rest.js', import.meta.url), 'utf8');
 const wackyManifestSource = await readFile(new URL('../data/wacky-ricky-manifest.js', import.meta.url), 'utf8');
+const cinderellaManifestSource = await readFile(new URL('../data/cinderella-manifest.js', import.meta.url), 'utf8');
 const starFx = await readFile(new URL('../js/star-fx.js', import.meta.url), 'utf8');
 const css = await readFile(new URL('../css/story-demo.css', import.meta.url), 'utf8');
 const index = await readFile(new URL('../index.html', import.meta.url), 'utf8');
@@ -25,6 +26,10 @@ const wackyManifestSandbox = { window: {} };
 vm.runInNewContext(wackyManifestSource, wackyManifestSandbox);
 const wackyManifest = wackyManifestSandbox.window.KakaWackyRickyManifest;
 const wackyBooks = wackyManifest.books;
+const cinderellaManifestSandbox = { window: {} };
+vm.runInNewContext(cinderellaManifestSource, cinderellaManifestSandbox);
+const cinderellaManifest = cinderellaManifestSandbox.window.KakaCinderellaManifest;
+const cinderellaBooks = cinderellaManifest.books;
 
 assert.match(source, /const BASE_BOOKS = \[/, 'Read & Fill should keep the three-book template catalogue');
 assert.match(source, /BASE_BOOKS\.concat\(window\.KakaCarterManifest/, 'Additional Carter books should come from the manifest');
@@ -74,7 +79,7 @@ for (const book of manifestBooks) {
 }
 
 const storySandbox = {
-  window: { KakaCarterManifest: { books: manifestBooks }, KakaMagicMarkerManifest: { books: magicBooks }, KakaWackyRickyManifest: wackyManifest, KakaSpeech: {} },
+  window: { KakaCarterManifest: { books: manifestBooks }, KakaMagicMarkerManifest: { books: magicBooks }, KakaWackyRickyManifest: wackyManifest, KakaCinderellaManifest: cinderellaManifest, KakaSpeech: {} },
   document: { querySelector: () => null, querySelectorAll: () => [] },
   console,
 };
@@ -82,7 +87,16 @@ vm.runInNewContext(source, storySandbox);
 const storyDemo = storySandbox.window.KakaStoryDemo;
 assert.equal(storyDemo.books.length, 85, 'The balanced answer system should include all 85 Carter books');
 assert.equal(storyDemo.pageCount, 1033, 'The balanced answer system should cover all 1,033 story pages');
-assert.deepEqual(Array.from(storyDemo.series, (series) => [series.id, series.bookCount, series.pageCount]), [['carter', 85, 1033], ['magic-marker', 73, 655], ['wacky-ricky', 100, 960]], 'All story collections should remain independent');
+assert.deepEqual(Array.from(storyDemo.series, (series) => [series.id, series.bookCount, series.pageCount]), [['carter', 85, 1033], ['magic-marker', 73, 655], ['wacky-ricky', 100, 960], ['cinderella', 12, 132]], 'All story collections should remain independent');
+for (const book of cinderellaBooks) {
+  assert.equal(book.pages.length, 11, `${book.id} should have 11 story pages`);
+  for (const item of book.pages) {
+    assert.ok(item.blanks.length === 1 || item.blanks.length === 2, `${book.id} page ${item.printedPage} must have 1-2 blanks`);
+    assert.ok(Array.isArray(item.wordTimings) && item.wordTimings.length === item.sentence.length, `${book.id} page ${item.printedPage} must have wordTimings matching sentence`);
+    await access(new URL(`../${item.image.slice(2)}`, import.meta.url), fsConstants.R_OK);
+    await access(new URL(`../${item.audio.slice(2)}`, import.meta.url), fsConstants.R_OK);
+  }
+}
 assert.deepEqual(Array.from(magicBooks, (book) => book.id), Array.from({ length: 73 }, (_, index) => `mm${String(index + 1).padStart(3, '0')}`), 'The Magic Marker catalogue should run continuously through MM073');
 const normalize = (word) => String(word).toLowerCase().replace(/[^a-z]/g, '');
 const rejectedMagicNames = new Set(['alex', 'sue', 'maxie', 'taco']);
@@ -292,6 +306,7 @@ const seriesBlock = source.match(/const SERIES = \[([\s\S]*?)\];/)?.[1] || '';
 assert.match(seriesBlock, /id: 'carter'/);
 assert.match(seriesBlock, /id: 'magic-marker'/);
 assert.match(seriesBlock, /id: 'wacky-ricky'/);
+assert.match(seriesBlock, /id: 'cinderella'/);
 assert.doesNotMatch(seriesBlock, /family-stories-en/, 'Family stories must not join the Little Fox SERIES catalogue');
 assert.match(source, /data-series-id="\$\{FAMILY_STORIES_CARD\.id\}"|data-series-id="family-stories-en"/, 'Series picker should list family stories under Wacky Ricky');
 assert.match(source, /family-storybook-en\.html/, 'Family stories card should open the English family storybook');

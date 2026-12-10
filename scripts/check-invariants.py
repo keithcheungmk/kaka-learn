@@ -1666,8 +1666,8 @@ def check_family_storybook_en_entry() -> None:
         fail("family-storybook-en", "英文 hub 可保留家庭故事入口")
     series_block = re.search(r"const SERIES = \[(.*?)\];", story_demo, re.S)
     series_ids = re.findall(r"id:\s*'([^']+)'", series_block.group(1)) if series_block else []
-    if series_ids != ["carter", "magic-marker", "wacky-ricky"]:
-        fail("family-storybook-en", "Little Fox SERIES 只可以係 Carter／Magic Marker／Wacky Ricky；家庭故事用獨立卡")
+    if series_ids != ["carter", "magic-marker", "wacky-ricky", "cinderella"]:
+        fail("family-storybook-en", "Little Fox SERIES 只可以係 Carter／Magic Marker／Wacky Ricky／Cinderella；家庭故事用獨立卡")
     if "family-stories-en" not in story_demo or "family-storybook-en.html" not in story_demo:
         fail("family-storybook-en", "Story Reading 系列揀選頁要有家庭故事第四張卡，連去 family-storybook-en.html")
     if "ocean-pride-tsuen-wan-day" not in story_demo:

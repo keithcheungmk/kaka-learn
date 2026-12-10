@@ -99,10 +99,12 @@
   const CARTER_BOOKS = BASE_BOOKS.concat(window.KakaCarterManifest?.books || []);
   const MAGIC_MARKER_BOOKS = window.KakaMagicMarkerManifest?.books || [];
   const WACKY_RICKY_BOOKS = window.KakaWackyRickyManifest?.books || [];
+  const CINDERELLA_BOOKS = window.KakaCinderellaManifest?.books || [];
   const SERIES = [
     { id: 'carter', title: 'Carter Family', label: 'CARTER FAMILY', range: 'CF001–CF085', image: CARTER_BOOKS[0]?.cover || CARTER_BOOKS[0]?.pages[0]?.image, description: '生活故事 · 聆聽、閱讀與句子填字', books: CARTER_BOOKS },
     { id: 'magic-marker', title: 'Magic Marker', label: 'MAGIC MARKER', range: 'MM001–MM073', image: MAGIC_MARKER_BOOKS[0]?.cover || MAGIC_MARKER_BOOKS[0]?.pages[0]?.image, description: 'Maxie、Taco、Alex 和 Sue 的故事', books: MAGIC_MARKER_BOOKS },
     { id: 'wacky-ricky', title: 'Wacky Ricky', label: 'WACKY RICKY', range: 'WR001–WR100', image: WACKY_RICKY_BOOKS[0]?.cover || WACKY_RICKY_BOOKS[0]?.pages[0]?.image, description: 'Ricky 和朋友們的故事 · 錄音仍待聽審', books: WACKY_RICKY_BOOKS },
+    { id: 'cinderella', title: 'Cinderella', label: 'CINDERELLA', range: 'CL001–CL012', image: CINDERELLA_BOOKS[0]?.cover || CINDERELLA_BOOKS[0]?.pages[0]?.image, description: 'Level 3 經典童話 · 聽原聲、跟讀黃線、句子填字', books: CINDERELLA_BOOKS },
   ];
   // Independent English family-story shell — same visual card, not a Little Fox catalogue.
   const FAMILY_STORIES_EN_COUNT = (window.FAMILY_STORIES_EN || []).length || 1;
@@ -404,7 +406,7 @@
   }
 
   function updatePageAudioHighlight(audio, item) {
-    if (currentSeriesId !== 'wacky-ricky' || !Array.isArray(item?.wordTimings)) {
+    if ((currentSeriesId !== 'wacky-ricky' && currentSeriesId !== 'cinderella') || !Array.isArray(item?.wordTimings)) {
       clearPageAudioHighlight();
       return;
     }
@@ -656,7 +658,7 @@
         : (phrase ? '聽英文句子，揀兩個字，再按 Submit。' : '聽英文句子，揀字，再按 Submit。');
     $('#story-round-progress').textContent = `${pageIndex + 1}/${list.length}`;
     stage.classList.add('story-page-challenge');
-    stage.classList.toggle('wacky-ricky-word-highlight', currentSeriesId === 'wacky-ricky' && Array.isArray(item?.wordTimings));
+    stage.classList.toggle('wacky-ricky-word-highlight', (currentSeriesId === 'wacky-ricky' || currentSeriesId === 'cinderella') && Array.isArray(item?.wordTimings));
     stage.classList.toggle('is-listening', locked);
     stage.classList.toggle('is-solved', solved);
     stage.innerHTML = `<div class="story-challenge-story">
