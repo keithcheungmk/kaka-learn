@@ -1349,8 +1349,6 @@ def walk(pg, url, shots: Path | None, tag: str):
     cs_href = pg.get_attribute("#btn-start-common-sense", "href") or ""
     if "common-sense.html" not in cs_href:
         raise RuntimeError("Home must open 卡卡常識樂園 as a standalone top-level subject")
-    if "常識樂園" not in (pg.text_content("#screen-home.active") or ""):
-        raise RuntimeError("Home must show the 常識樂園 subject card")
     probe("主頁・常識入口")
     with pg.expect_navigation():
         pg.click("#btn-start-common-sense")

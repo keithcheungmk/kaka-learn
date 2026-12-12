@@ -2582,20 +2582,16 @@ function selectProfile(id) {
   KakaSpeech.setPreferredVoiceURI?.(state.voiceURI || null);
   refreshProfileChrome();
   refreshStarUI();
-  if (!state.muted && typeof KakaSpeech?.speak === 'function') {
-    const greet = id === 'heihei' ? '哈囉禧禧！一齊開心玩呀！' : '哈囉卡卡！今日一齊玩呀！';
-    try {
-      KakaSpeech.speak(greet);
-    } catch {
-      /* 靜音或瀏覽器未解鎖音訊時略過 */
-    }
-  }
   if (pendingReturnScreen) {
     const next = pendingReturnScreen;
     pendingReturnScreen = null;
     if (applyScreenId(next)) return;
   }
   showScreen('home');
+  // 撳頭像係用戶手勢，可以解鎖語音；入咗主頁先講，避免切頁時被截斷。
+  KakaSpeech.unlockSpeech?.();
+  const greet = id === 'heihei' ? '哈囉禧禧！一齊開心玩呀！' : '哈囉卡卡！今日一齊玩呀！';
+  KakaSpeech.speakTerm?.(greet, { muted: Boolean(state.muted), lang: 'zh-HK', rate: 0.94 });
 }
 
 function openProgress() {

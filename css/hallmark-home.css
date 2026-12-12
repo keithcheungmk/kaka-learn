@@ -54,8 +54,9 @@ body:has(#screen-home.active)::before {
   padding-block: 0;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  overflow: hidden;
+  justify-content: safe center;
+  overflow-x: hidden;
+  overflow-y: auto;
   background:
     radial-gradient(circle at 18% 12%, rgba(255, 226, 152, 0.55) 0%, transparent 42%),
     radial-gradient(circle at 86% 18%, rgba(186, 232, 255, 0.45) 0%, transparent 40%),
@@ -355,6 +356,46 @@ body:has(#screen-home.active)::before {
 
   #screen-profiles .profile-card-frame {
     width: min(100%, 176px);
+  }
+}
+
+/* 手機打橫（矮畫面）：收細標題同頭像，兩張卡一屏睇晒 */
+@media (max-height: 500px) and (orientation: landscape) {
+  #screen-profiles .profile-pick {
+    gap: 8px;
+    padding: 10px 20px 12px;
+  }
+
+  #screen-profiles .profile-brand-pill,
+  #screen-profiles .profile-brand-sub {
+    display: none;
+  }
+
+  #screen-profiles .profile-brand-title {
+    font-size: 1.6rem;
+  }
+
+  #screen-profiles #profile-pick-lead {
+    padding: 3px 14px;
+    font-size: 1rem;
+  }
+
+  #screen-profiles .profile-card {
+    padding: 8px 10px 10px;
+    gap: 5px;
+  }
+
+  #screen-profiles .profile-card-badge {
+    display: none;
+  }
+
+  #screen-profiles .profile-card-frame {
+    width: min(100%, 120px);
+    padding: 4px;
+  }
+
+  #screen-profiles .profile-card-name {
+    font-size: 1.3rem;
   }
 }
 

@@ -788,14 +788,20 @@ function resetStars() {
   });
 }
 
+/** 唯讀：開門頁顯示各小朋友星／幣，唔觸發 migration 或寫入。 */
 function getProfileSummary(id) {
-  const root = loadRoot();
-  const profile = root && root.profiles && root.profiles[id];
+  let profile = null;
+  try {
+    const parsed = JSON.parse(readRaw() || 'null');
+    profile = parsed && parsed.profiles ? parsed.profiles[id] : null;
+  } catch {
+    profile = null;
+  }
   if (!profile) return { totalStars: 0, coins: 0 };
-  const totalStars = Math.max(0, Number(profile.totalStars) || 0);
-  const coinsTotal = Math.max(0, Number(profile.coinsTotal) || 0);
-  const coinsSpent = Math.max(0, Number(profile.coinsSpent) || 0);
-  return { totalStars, coins: Math.max(0, coinsTotal - coinsSpent) };
+  return {
+    totalStars: Math.max(0, Number(profile.totalStars) || 0),
+    coins: Math.max(0, Number(profile.coinsTotal) || 0),
+  };
 }
 
 window.KakaStorage = {
