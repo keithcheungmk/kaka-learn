@@ -25,5 +25,6 @@ Check the affected story's data, images, playback/fallback, word selection and p
 | `central-christmas-family` | 中環的聖誕小聚 | **2026-11-29（星期日）** | 睇聖誕燈飾：海之戀、中環 IFC、皇后像廣場 |
 | `bunny-wonderland-trip` | 小白兔農莊之旅 | **2026-12-01（星期二）** | 崇真學校親子旅行：元朗八鄉小白兔農莊 |
 | `ocean-pride-tsuen-wan-day` | 海之戀、葵芳運動場、荃灣廣場：充實快樂的一天 | **2026-12-05（星期六）** | 海之戀探親、葵芳運動場跑步、荃灣火鍋及荃灣廣場遊樂場 |
+| `20261211-west-kowloon-christmas-market` | 聖誕市集與維港燈飾 | **2026-12-11（星期五）** | 西九文化區聖誕市集野餐、維港燈飾、聖誕樹、小船與聖誕鐘 |
 
-首兩個日期由 Keith 於 2026-12-01 確認（「聖誕睇燈飾就係啱啱過去嘅星期日、小白兔農莊就係今日發生嘅事情」）。`ocean-pride-tsuen-wan-day` 嘅真實日期由 Keith 於 2026-12-05 提供當日日記素材包時確認；唔好改寫成創作、上傳或部署日期。
+首兩個日期由 Keith 於 2026-12-01 確認（「聖誕睇燈飾就係啱啱過去嘅星期日、小白兔農莊就係今日發生嘅事情」）。`ocean-pride-tsuen-wan-day` 嘅真實日期由 Keith 於 2026-12-05 提供當日日記素材包時確認；`20261211-west-kowloon-christmas-market` 嘅真實日期由 2026-12-11 交接包確認；唔好改寫成創作、上傳或部署日期。

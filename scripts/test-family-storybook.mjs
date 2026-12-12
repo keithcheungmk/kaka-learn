@@ -66,8 +66,8 @@ for (const id of hiddenIds) {
 }
 const playable = context.window.FAMILY_STORIES.filter((item) => !item.hidden && !item.retired);
 const bunny = context.window.FAMILY_STORIES.find(story => story.id === 'bunny-wonderland-trip');
-assert.equal(playable.length, 23);
-assert.equal(context.window.FAMILY_STORIES.length, 31);
+assert.equal(playable.length, 24);
+assert.equal(context.window.FAMILY_STORIES.length, 32);
 const pizza = context.window.FAMILY_STORIES.find((item) => item.id === 'ma-on-shan-pizza');
 assert.ok(pizza, '要有馬鞍山搓薄餅的一天');
 assert.equal(pizza.pages.length, 8);
@@ -108,7 +108,7 @@ for (const pair of farm.warmupPairs) {
   assert.match(pair.image, new RegExp(`scenes/${farm.id}-p0[0-9]\\.webp$`));
 }
 const warmupIds = context.window.FAMILY_STORIES.filter((item) => item.warmupPairs).map((item) => item.id);
-assert.deepStrictEqual(Array.from(warmupIds), ['zhongshan-happy-farm', 'ocean-pride-tsuen-wan-day']);
+assert.deepStrictEqual(Array.from(warmupIds), ['zhongshan-happy-farm', 'ocean-pride-tsuen-wan-day', '20261211-west-kowloon-christmas-market']);
 assert.match(html, /id="warmup"/);
 assert.match(html, /圖字配對熱身/);
 assert.doesNotMatch(html, /图字|配对|热身/);
@@ -208,9 +208,10 @@ assert.equal(kaiTak.pages.length, 6);
 assert.equal(JSON.stringify(kaiTak.characters), JSON.stringify(['卡卡', '禧禧', '謙謙']));
 assert.ok(playable.some((item) => item.id === 'kai-tak-cruise-terminal'), '新日記要出現喺書架');
 // 資料按真實日期由舊到新排；書架渲染時倒轉，最新一本顯示喺最上面。
-assert.equal(playable.at(-1).id, 'ocean-pride-tsuen-wan-day');
-assert.equal(context.window.FAMILY_STORIES.at(-2).id, 'bunny-wonderland-trip');
-assert.equal(context.window.FAMILY_STORIES.at(-3).id, 'central-christmas-family');
+assert.equal(playable.at(-1).id, '20261211-west-kowloon-christmas-market');
+assert.equal(context.window.FAMILY_STORIES.at(-2).id, 'ocean-pride-tsuen-wan-day');
+assert.equal(context.window.FAMILY_STORIES.at(-3).id, 'bunny-wonderland-trip');
+assert.equal(context.window.FAMILY_STORIES.at(-4).id, 'central-christmas-family');
 assert.equal(bunny.date, '2026-12-01');
 assert.equal(christmas.date, '2026-11-29');
 const oli = context.window.FAMILY_STORIES.find((item) => item.id === 'oli-reunion-day');
@@ -324,7 +325,25 @@ assert.match(js, /const shelfStories = stories\.map\([\s\S]*?\.reverse\(\)/);
 assert.match(js, /String\(number\)\.padStart\(2, ?'0'\)/);
 assert.match(js, /current\.pages\.length/);
 assert.match(read('scripts/draft-family-story.mjs'), /pages must contain 6–10 pages/);
-assert.equal(playable.at(-1), ocean);
+assert.equal(playable.at(-2), ocean);
 assert.equal(playable.indexOf(ocean) + 1, 23);
+
+const westKowloon = context.window.FAMILY_STORIES.find((item) => item.id === '20261211-west-kowloon-christmas-market');
+assert.ok(westKowloon, '要有 2026-12-11 西九文化區聖誕市集日記');
+assert.equal(westKowloon.date, '2026-12-11');
+assert.equal(westKowloon.series, '卡卡日記');
+assert.equal(westKowloon.title, '聖誕市集與維港燈飾');
+assert.equal(westKowloon.place, '西九文化區');
+assert.equal(westKowloon.pages.length, 8);
+assert.ok(westKowloon.pages.every((page) => page.focusWords.length === 2));
+assert.ok(westKowloon.pages.every((page) => page.image && fs.existsSync(path.join(root, page.image))));
+assert.equal(westKowloon.warmupPairs.length, 3);
+assert.deepStrictEqual(Array.from(westKowloon.warmupPairs.map((pair) => pair.word)), ['野餐', '聖誕樹', '聖誕鐘']);
+assert.ok(westKowloon.warmupPairs.every((pair) => pair.image.startsWith(`assets/family-stories/scenes/${westKowloon.id}-`) && fs.existsSync(path.join(root, pair.image))));
+assert.equal(JSON.stringify(westKowloon.pages[3].focusWords), JSON.stringify(['海風', '攝影師']));
+assert.match(westKowloon.pages[5].sentence, /小船/);
+assert.doesNotMatch(westKowloon.pages[5].sentence, /小船長/);
+assert.equal(playable.at(-1), westKowloon);
+assert.equal(playable.indexOf(westKowloon) + 1, 24);
 
 console.log('test-family-storybook: ok');
