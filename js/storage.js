@@ -788,6 +788,16 @@ function resetStars() {
   });
 }
 
+function getProfileSummary(id) {
+  const root = loadRoot();
+  const profile = root && root.profiles && root.profiles[id];
+  if (!profile) return { totalStars: 0, coins: 0 };
+  const totalStars = Math.max(0, Number(profile.totalStars) || 0);
+  const coinsTotal = Math.max(0, Number(profile.coinsTotal) || 0);
+  const coinsSpent = Math.max(0, Number(profile.coinsSpent) || 0);
+  return { totalStars, coins: Math.max(0, coinsTotal - coinsSpent) };
+}
+
 window.KakaStorage = {
   STORAGE_KEY,
   SCHEMA_VERSION,
@@ -829,6 +839,7 @@ window.KakaStorage = {
   hasActiveProfile,
   getActiveProfileId,
   getActiveProfile,
+  getProfileSummary,
   setActiveProfile,
   markTopicPassed,
   isKeyPassed,

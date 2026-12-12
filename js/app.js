@@ -2527,7 +2527,22 @@ function openStarsModal() {
 
 /* ---------- 小朋友 Profile ---------- */
 
+function renderProfileCards() {
+  const getSummary = window.KakaStorage?.getProfileSummary;
+  PROFILE_IDS.forEach((id) => {
+    const statsEl = $(`#profile-stats-${id}`);
+    if (!statsEl) return;
+    const summary = typeof getSummary === 'function' ? getSummary(id) : { totalStars: 0, coins: 0 };
+    if (summary.totalStars > 0 || summary.coins > 0) {
+      statsEl.textContent = `⭐ ${summary.totalStars} 粒星 · 🪙 ${summary.coins} 枚幣`;
+    } else {
+      statsEl.textContent = '🌟 準備好出發！';
+    }
+  });
+}
+
 function bindProfiles() {
+  renderProfileCards();
   PROFILE_IDS.forEach((id) => {
     $(`#btn-profile-${id}`)?.addEventListener('click', () => selectProfile(id));
   });
@@ -2547,6 +2562,7 @@ function openProfilePick() {
   closeAllModals();
   playMode = null;
   resetPlayRoundProgress();
+  renderProfileCards();
   showScreen('profiles');
 }
 
@@ -2566,6 +2582,14 @@ function selectProfile(id) {
   KakaSpeech.setPreferredVoiceURI?.(state.voiceURI || null);
   refreshProfileChrome();
   refreshStarUI();
+  if (!state.muted && typeof KakaSpeech?.speak === 'function') {
+    const greet = id === 'heihei' ? '哈囉禧禧！一齊開心玩呀！' : '哈囉卡卡！今日一齊玩呀！';
+    try {
+      KakaSpeech.speak(greet);
+    } catch {
+      /* 靜音或瀏覽器未解鎖音訊時略過 */
+    }
+  }
   if (pendingReturnScreen) {
     const next = pendingReturnScreen;
     pendingReturnScreen = null;

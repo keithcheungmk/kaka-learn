@@ -41,25 +41,36 @@
   <div id="app">
     <!-- 先揀小朋友 -->
     <section id="screen-profiles" class="screen active" aria-label="揀小朋友">
-      <header class="topbar">
-        <div class="brand-mark">
-          <div class="brand-orbit" aria-hidden="true"></div>
-          <div class="brand-text">
-            <div class="brand-name">卡卡學習</div>
-            <div class="brand-tag">太空戰士學院</div>
-          </div>
-        </div>
-      </header>
+      <div class="profile-backdrop" aria-hidden="true">
+        <span class="profile-sun"></span>
+        <span class="profile-cloud profile-cloud--left"></span>
+        <span class="profile-cloud profile-cloud--right"></span>
+      </div>
       <div class="hero-home profile-pick">
-        <p class="hero-sub" id="profile-pick-lead">你係邊個？</p>
+        <header class="profile-hero-header">
+          <div class="profile-brand-pill">✨ 兒童繪本學習小天地</div>
+          <h1 class="profile-brand-title">卡卡學習樂園</h1>
+          <p class="profile-brand-sub">揀一個頭像，開始今日嘅開心冒險！</p>
+        </header>
+        <p class="hero-sub profile-pick-prompt" id="profile-pick-lead">你係邊個？</p>
         <div class="profile-pick-grid">
-          <button type="button" class="profile-card" id="btn-profile-kaka" aria-label="卡卡">
-            <img class="profile-card-img" src="./assets/profile-kaka.jpg" alt="" width="384" height="384" decoding="async" />
+          <button type="button" class="profile-card profile-card--kaka" id="btn-profile-kaka" aria-label="卡卡">
+            <span class="profile-card-badge" aria-hidden="true">🚀 哥哥</span>
+            <div class="profile-card-frame">
+              <img class="profile-card-img" src="./assets/profile-kaka.jpg" alt="" width="384" height="384" decoding="async" />
+            </div>
             <span class="profile-card-name">卡卡</span>
+            <span class="profile-card-stats" id="profile-stats-kaka">⭐ 0 粒星 · 🪙 0 枚幣</span>
+            <span class="profile-card-cta" aria-hidden="true">出發玩！ →</span>
           </button>
-          <button type="button" class="profile-card" id="btn-profile-heihei" aria-label="禧禧">
-            <img class="profile-card-img" src="./assets/profile-heihei.jpg" alt="" width="384" height="384" decoding="async" />
+          <button type="button" class="profile-card profile-card--heihei" id="btn-profile-heihei" aria-label="禧禧">
+            <span class="profile-card-badge" aria-hidden="true">🌈 弟弟</span>
+            <div class="profile-card-frame">
+              <img class="profile-card-img" src="./assets/profile-heihei.jpg" alt="" width="384" height="384" decoding="async" />
+            </div>
             <span class="profile-card-name">禧禧</span>
+            <span class="profile-card-stats" id="profile-stats-heihei">⭐ 0 粒星 · 🪙 0 枚幣</span>
+            <span class="profile-card-cta" aria-hidden="true">一齊玩！ →</span>
           </button>
         </div>
       </div>
