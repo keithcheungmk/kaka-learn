@@ -2114,7 +2114,33 @@ def check_interview_prep() -> None:
         notes.append("冇 node，跳過練習室定向測試")
 
 
+def check_tests_use_stable_selectors() -> None:
+    """主頁入口卡名只由 check_three_entries 一處把關；其他測試要用 id／href。
+
+    2026-12 改版時「用中文顯示字斷言主頁」喺 invariants、兩個 .mjs 測試同 smoke-shots
+    連續導致 CI 紅燈（3 次以上），按 poteto 規則寫成硬性約束。
+    """
+    cjk = r"[\u4e00-\u9fff]"
+    py_bad = re.compile(rf"[\"'][^\"'\n]*{cjk}[^\"'\n]*[\"']\s+(?:not\s+)?in\s+\(?\s*pg\.(?:text_content|inner_text)\(\s*[\"']#screen-home")
+    js_bad = [
+        re.compile(rf"\bhome\.includes\(\s*['\"`][^'\"`\n]*{cjk}"),
+        re.compile(rf"assert\.(?:match|doesNotMatch)\(\s*home\s*,\s*/[^/\n]*{cjk}"),
+    ]
+    targets = [Path("scripts/smoke-shots.py"), *sorted(Path("scripts").glob("test-*.mjs")), *sorted(Path("scripts").glob("test-*.cjs"))]
+    for path in targets:
+        if not path.is_file():
+            continue
+        for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            hit = py_bad.search(line) if path.suffix == ".py" else any(p.search(line) for p in js_bad)
+            if hit:
+                fail(
+                    "stable-selectors",
+                    f"{path}:{n} 用中文顯示字斷言主頁；改用 id／href（卡名只喺 check_three_entries 檢查）",
+                )
+
+
 CHECKS = [
+    check_tests_use_stable_selectors,
     check_pth_contract,
     check_chinese_mandarin,
     check_listen_find,
@@ -2184,7 +2210,7 @@ SCOPES = {
     "core": [
         check_js_syntax, check_no_build_step, check_cache_bust_tags, check_safe_auto_update,
         check_storage_isolation, check_module_isolation, check_profiles, check_one_level_back,
-        check_agent_collab_docs, check_handover_claim_hygiene,
+        check_agent_collab_docs, check_handover_claim_hygiene, check_tests_use_stable_selectors,
     ],
     "chinese": [
         check_js_syntax, check_core_animals, check_deer_rules, check_word_ids_unique,

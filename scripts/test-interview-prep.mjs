@@ -50,11 +50,10 @@ assert.match(js, /cancelAllSpeech/, '切去陪考模式要靜音');
 const homeStart = index.indexOf('id="screen-home"');
 const home = homeStart >= 0 ? index.slice(homeStart, index.indexOf('</section>', homeStart)) : '';
 assert.match(home, /id="btn-start-interview-prep"/, '主頁要有練習室捷徑卡');
-assert.match(home, /面試特訓|小一面試班練習室/, '主頁卡名要寫面試特訓或小一面試班練習室');
 assert.match(home, /interview-prep\.html/, '主頁卡要連去獨立頁');
-assert.match(home, /國旗.*相反詞/, '主頁卡要有副標題');
-for (const label of ['中文樂園', '英文樂園', '普通話', '數學樂園', '常識與科學']) {
-  assert.ok(home.includes(label), `主頁五大科入口唔可以冇咗：${label}`);
+// 用穩定 id 檢查入口；唔好斷言卡名／副標中文字（改版時成日誤報，見 check_tests_use_stable_selectors）。
+for (const id of ['btn-start-topics', 'btn-start-english', 'btn-start-math', 'btn-start-common-sense']) {
+  assert.ok(home.includes(`id="${id}"`), `主頁科目入口唔可以冇咗：${id}`);
 }
 const topics = index.includes('id="screen-topics"') ? index.slice(index.indexOf('id="screen-topics"')) : '';
 assert.doesNotMatch(topics, /interview-prep/, '練習室唔可以掛喺中文主題頁下面');

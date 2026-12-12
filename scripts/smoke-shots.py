@@ -1709,6 +1709,16 @@ def main() -> int:
         action="store_true",
         help="連 12.9\"／10.9\"／細機一齊跑（預設只跑家庭裝置：iPad Pro 11 + iPhone 16 Pro Max）",
     )
+    ap.add_argument(
+        "--device",
+        default="",
+        help="只跑名稱包含呢段字嘅 viewport（例如 iPadPro11-直）；CI 紅燈時用嚟只重跑出錯嗰部機",
+    )
+    ap.add_argument(
+        "--channel",
+        default="",
+        help="本機用已安裝瀏覽器（例如 chrome），唔使下載 Playwright headless shell",
+    )
     args = ap.parse_args()
 
     try:
@@ -1738,8 +1748,16 @@ def main() -> int:
     not_found: list[str] = []
 
     with sync_playwright() as pw:
-        browser = pw.chromium.launch(args=["--mute-audio"])
+        launch_kwargs = {"args": ["--mute-audio"]}
+        if args.channel:
+            launch_kwargs["channel"] = args.channel
+        browser = pw.chromium.launch(**launch_kwargs)
         targets = [(n, wh, False) for n, wh in ipads.items()] + [(n, wh, True) for n, wh in phones.items()]
+        if args.device:
+            targets = [t for t in targets if args.device in t[0]]
+            if not targets:
+                print(f"smoke-shots 停止：冇 viewport 名包含「{args.device}」")
+                return 2
         mode = "全尺寸" if args.all else "家庭裝置（iPad Pro 11 + iPhone 16 Pro Max）"
         print(f"smoke-shots：{mode}（{len(targets)} 個 viewport）")
         for name, (w, h), phone in targets:

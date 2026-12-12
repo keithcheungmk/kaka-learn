@@ -31,6 +31,8 @@
   - **L2 單科功能／版面改動**：跑 `python3 scripts/check-invariants.py --scope <科目>`（數秒完事）＋該科定向測試；有 UI 改動先靜音查受影響頁（iPad 直／橫＋iPhone）→ commit＋push。
   - **L3 共用基建／主頁大改**：由乾淨 worktree 跑全套 `python3 scripts/check-invariants.py` ＋受影響跨裝置檢查 → push `main`。
 - **禁止多輪輪詢燒 Token**：push 後**禁止**喺對話入面每 15–180 秒開 timer 重複喚醒自己 check `gh run list` 或 `version.json`（每次喚醒都會重付全段 context token）。改為 push 完成即交付 commit SHA ＋網址（需要核對 `version.json` 時只做單次確認）。
+- **CI 紅燈只修嗰一段**：`gh run view <id> --log-failed | grep -E "✗|Error"` 睇失敗行 → 本機只重跑出錯嗰個檢查（smoke 用 `--device <出錯機名> --channel chrome`）→ 綠先再 push。**唔好未重現就 push 估估吓修正**，亦唔好因而重跑全套。
+- **測試用穩定選擇器**：主頁入口只准用 `id`／`href` 斷言；核准卡名只喺 `check_three_entries` 一處檢查（`check_tests_use_stable_selectors` 會攔截）。
 
 ## 4. 幾時先問 Keith（決策表）
 
