@@ -1,5 +1,7 @@
 # 交接簿 — Cursor Chief ⇄ WorkBuddy 接棒（＋專科 Leads／Grok 顧問）
 
+**2026-12-12 Cursor Chief — 中文日記《西九文化區：聖誕市集與維港燈飾》PR（Keith 未批准上架）：** 新增 `20261211-west-kowloon-christmas-market`（2026-12-11，8 頁、熱身詞野餐／聖誕樹／聖誕鐘）。正文按交接包，只把每頁兩個句號改成一頁一句、第 6 頁「小船長」改「船長」以免「小船」重複空格，第 2 頁用正體「來」。8 張場景圖已轉 WebP。**唔 merge、唔部署 Pages**，等 Keith 批准。
+
 **2026-12-10 Anti-Gravity（Keith 指派）— Story Reading 右欄「Read this sentence」朗讀提速約 30%：** Keith 實測反映右手邊填空句逐字朗讀太慢。已將 `js/story-demo.js` `readSentenceWithHighlight` 由 `rate: 0.98`（每字預設 80ms 延遲）提升約 30% 至 `rate: 1.28, delayMs: 20`（`speakPraise` 亦由 `0.82` 升至 `1.06`），全套 Carter Family / Magic Marker / Wacky Ricky / Cinderella 共用受惠。已過 `test-story-mission.mjs` 及 `check-invariants.py`（61 項）。
 
 **2026-12-10 Anti-Gravity（Keith 批准）— Little Fox Level 3《Cinderella》（`CL001–CL012`）上線 Story Reading：** 從 T7《Cinderella》12 份 PDF 同 12 個整集 MP3 抽出 132 頁 WebP（4.46 MB）及用 Whisper.cpp 靜音對齊切分成 132 段逐頁 MP3（12.16 MB）與 `wordTimings`；以 `scripts/build-cinderella-site-data.py` 套用內容詞填空規則（排除 `Ella / Cinderella / Prince / King / Queen / Father` 等人名稱謂）產出 `data/cinderella-manifest.js`。已接入 `js/story-demo.js`（第 4 張 Little Fox 卡，啟用黃底線逐字跟讀＋★ 完成星）、`index.html`、`scripts/check-invariants.py` 及 `scripts/test-story-mission.mjs`。已過全套靜態檢查與 Playwright iPad 直／橫＋iPhone 實測；132 段逐頁切音與真機 iPad 播放仍待人耳覆聽抽查。

@@ -56,13 +56,14 @@ if oral_hits('我們的雨停了。'):
 if oral_hits('這是系統關係。'):
     errors.append('oral-scanner: must not flag 係 inside 關係／系統')
 HIDDEN_IDS={'park-kite','red-balloon','zhuhai-aquarium','chimelong-safari','paper-bridge','bus-visit','power-outage','hongkong-disney'}
-if len(stories)!=31: errors.append(f'Expected 31 stories in catalog, found {len(stories)}')
+if len(stories)!=32: errors.append(f'Expected 32 stories in catalog, found {len(stories)}')
 playable=[story for story in stories if not story.get('hidden') and not story.get('retired')]
-if len(playable)!=23: errors.append(f'Expected 23 playable stories, found {len(playable)}')
-if stories[-1].get('id')!='ocean-pride-tsuen-wan-day': errors.append('Latest catalog story must be ocean-pride-tsuen-wan-day')
-if stories[-1].get('date')!='2026-12-05': errors.append('2026-12-05 diary must record its real event date')
-if stories[-2].get('id')!='bunny-wonderland-trip' or stories[-2].get('date')!='2026-12-01': errors.append('Bunny farm diary order and real date must be preserved')
-if stories[-3].get('id')!='central-christmas-family' or stories[-3].get('date')!='2026-11-29': errors.append('Christmas diary order and real date must be preserved')
+if len(playable)!=24: errors.append(f'Expected 24 playable stories, found {len(playable)}')
+if stories[-1].get('id')!='20261211-west-kowloon-christmas-market': errors.append('Latest catalog story must be 20261211-west-kowloon-christmas-market')
+if stories[-1].get('date')!='2026-12-11': errors.append('2026-12-11 diary must record its real event date')
+if stories[-2].get('id')!='ocean-pride-tsuen-wan-day' or stories[-2].get('date')!='2026-12-05': errors.append('2026-12-05 diary order and real date must be preserved')
+if stories[-3].get('id')!='bunny-wonderland-trip' or stories[-3].get('date')!='2026-12-01': errors.append('Bunny farm diary order and real date must be preserved')
+if stories[-4].get('id')!='central-christmas-family' or stories[-4].get('date')!='2026-11-29': errors.append('Christmas diary order and real date must be preserved')
 for hid in sorted(HIDDEN_IDS):
     story=next((item for item in stories if item.get('id')==hid), None)
     if not story: errors.append(f'missing retired story {hid}')
@@ -149,6 +150,8 @@ for story in stories:
         if not warmup or len(warmup)!=3: errors.append(f'{label}: farm pilot must have exactly 3 warmupPairs')
     if label=='ocean-pride-tsuen-wan-day':
         if not warmup or len(warmup)!=3: errors.append(f'{label}: 2026-12-05 diary must have exactly 3 warmupPairs')
+    if label=='20261211-west-kowloon-christmas-market':
+        if not warmup or len(warmup)!=3: errors.append(f'{label}: 2026-12-11 diary must have exactly 3 warmupPairs')
     if warmup:
         seen=set()
         for pair in warmup:
