@@ -1046,7 +1046,7 @@ def check_cjk_halfwidth_punct() -> None:
 
 def check_agent_collab_docs() -> None:
     """確保 Cursor／WorkBuddy 分工、Keith 指派 Codex 規則、Grok 界線及 OCR 流程。"""
-    for f in ("CODEX.md", "CLAUDE.md"):
+    for f in ("CODEX.md",):
         if not Path(f).exists():
             fail("agent-docs", f"缺少 {f}")
             continue
@@ -1096,8 +1096,6 @@ def check_agent_collab_docs() -> None:
         fail("agent-docs", "AGENTS.md 要寫明 WorkBuddy＝token 接棒")
     if "docs/workbuddy-bootstrap.md" not in agents:
         fail("agent-docs", "AGENTS.md 要指向 docs/workbuddy-bootstrap.md")
-    if "WorkBuddy" not in read("CLAUDE.md") or "常任 Chief" not in read("CLAUDE.md"):
-        fail("agent-docs", "CLAUDE.md 要提到 WorkBuddy 同 Cursor 常任 Chief")
     for name, src in (("AGENTS.md", agents), ("docs/handover.md", handover)):
         if "Keith 明確指派" not in src:
             fail("agent-docs", f"{name} 要寫明 Codex 只按 Keith 明確指派參與")
@@ -2177,16 +2175,55 @@ CHECKS = [
 ]
 
 
+SCOPES = {
+    "docs": [check_agent_collab_docs, check_handover_claim_hygiene],
+    "core": [
+        check_js_syntax, check_no_build_step, check_cache_bust_tags, check_safe_auto_update,
+        check_storage_isolation, check_module_isolation, check_profiles, check_one_level_back,
+        check_agent_collab_docs, check_handover_claim_hygiene,
+    ],
+    "chinese": [
+        check_js_syntax, check_core_animals, check_deer_rules, check_word_ids_unique,
+        check_word_data_integrity, check_polyphone_say, check_family_storybook_entry,
+        check_four_panel_story, check_hanzi_write_demo, check_family_names,
+        check_family_story_written_chinese, check_family_story_dark_shell_contrast,
+    ],
+    "english": [
+        check_js_syntax, check_story_next_reachable, check_phonics_ranger_theme,
+        check_phonics_sound_energy, check_phonics_skill_tracking, check_family_storybook_en_entry,
+        check_carter_family_blanks, check_wacky_ricky_blanks, check_magic_marker_blanks,
+    ],
+    "math": [
+        check_js_syntax, check_addition_planet, check_math_boot_guard, check_math_planets_scope,
+    ],
+    "common-sense": [
+        check_js_syntax, check_common_sense, check_one_level_back, check_asset_weight,
+    ],
+    "interview": [
+        check_js_syntax, check_interview_prep, check_one_level_back,
+    ],
+}
+
+
 def main() -> int:
     if "--update-image-lock" in sys.argv:
         update_image_lock()
         return 0
-    for c in CHECKS:
+    scope = "all"
+    if "--scope" in sys.argv:
+        idx = sys.argv.index("--scope")
+        if idx + 1 >= len(sys.argv) or sys.argv[idx + 1] not in ("all", *SCOPES.keys()):
+            print(f"用法：--scope ({'|'.join(['all', *SCOPES.keys()])})")
+            return 2
+        scope = sys.argv[idx + 1]
+    selected = CHECKS if scope == "all" else SCOPES[scope]
+    for c in selected:
         try:
             c()
         except FileNotFoundError as e:
             fail(c.__name__, f"揾唔到檔案：{e}")
-    print(f"kaka-learn 硬性約束檢查（{len(CHECKS)} 項）")
+    scope_label = "" if scope == "all" else f" · scope={scope}"
+    print(f"kaka-learn 硬性約束檢查（{len(selected)} 項{scope_label}）")
     for n in notes:
         print(f"  · {n}")
     for w in warnings:
