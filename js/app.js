@@ -462,6 +462,31 @@ function bindHome() {
   $('#btn-home-progress')?.addEventListener('click', () => openProgress());
   $('#btn-switch-profile')?.addEventListener('click', () => openProfilePick());
   $('#home-profile-chip')?.addEventListener('click', () => openProgress());
+  const cheerHome = () => {
+    const poster = $('#home-hero-poster');
+    poster?.classList.add('is-cheering');
+    setTimeout(() => poster?.classList.remove('is-cheering'), 420);
+    window.KakaSpeech?.unlockSpeech?.();
+    const lines = [
+      '哈囉！歡迎嚟到卡卡學習樂園，今日你想玩邊一科呀？',
+      '卡卡加油！玩完遊戲仲可以儲星星同金幣㗎！',
+      '今日一齊開心學中文、英文、數學同常識啦！',
+    ];
+    const line = lines[Math.floor(Math.random() * lines.length)];
+    window.KakaSpeech?.speakTerm?.(line, { muted: Boolean(window.KakaStorage?.loadState?.()?.muted), lang: 'zh-HK', rate: 0.94 });
+  };
+  $('#btn-home-cheer')?.addEventListener('click', cheerHome);
+  $('#home-hero-poster')?.addEventListener('click', cheerHome);
+  $('#btn-home-quick-play')?.addEventListener('click', () => {
+    const today = window.KakaStorage?.loadState?.()?.coinsToday || {};
+    if (!today.listen && !today.match && !today.build) {
+      $('#btn-start-topics')?.click();
+    } else if (!today['common-sense-daily-mix']) {
+      window.location.assign('./common-sense.html?v=cs-packs');
+    } else {
+      $('#btn-start-english')?.click();
+    }
+  });
 }
 
 function openWordGames() {

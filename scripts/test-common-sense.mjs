@@ -21,7 +21,7 @@ const storage = read('js/storage.js');
 const catalogSrc = read('data/common-sense-catalog.js');
 
 assert.match(home, /id="btn-start-common-sense"/, '主頁要有常識頂層入口');
-assert.match(home, /卡卡常識樂園/, '主頁卡名要係卡卡常識樂園');
+assert.match(home, /常識與科學|卡卡常識樂園/, '主頁卡名要係常識與科學或卡卡常識樂園');
 assert.match(home, /common-sense\.html/, '主頁入口要連去獨立常識頁');
 assert.match(home, /assets\/home-subjects\/common-sense\.webp/, '主頁常識卡要有插圖');
 assert.doesNotMatch(topics, /卡卡常識樂園/, '常識唔可以掛喺中文主題頁');

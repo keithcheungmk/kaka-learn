@@ -22,6 +22,7 @@
 
 ## 最近改動（精簡摘要）
 
+- **2026-12-13 Anti-Gravity（Keith 批准 Phase 2）— 「卡卡學習樂園」Landing Page 重設計：** 按 `.agents/skills/kaka-ui-design/SKILL.md` 完成主頁簡化與互動升級：①品牌名定為「卡卡學習樂園」，6 張科目世界卡拎走重覆「卡卡」前綴與冗長 kicker（中文樂園／英文樂園／普通話／數學樂園／常識與科學／面試特訓），並為「面試特訓」補齊同畫風透明 3D 繪本插圖 `assets/home-subjects/interview-prep.webp` 構成統一 3×2 滿格；②Hero 新增「🚀 今日一鍵出發」與「👋 聽卡卡打氣」（點海報或掣播粵語打氣＋輕跳動畫）；③底欄保留「禧禧遊戲樂園」並將「書本掃描」移入「我的進度與家長設定（`#screen-progress`）」。已過全套 invariants 及 Playwright iPad 直／橫＋iPhone 畫面實測。
 - **2026-12-13 Anti-Gravity（Keith 批准 Phase 1）— Ruleset 瘦身與 Token 優化：** 移除 `CLAUDE.md`（保留 `CODEX.md`）；`AGENTS.md` 由 52 KB 瘦身至 ~3.8 KB（舊細則封存至 `docs/subject-specs-reference.md`）；`docs/handover.md` 由 204 KB 歸檔至 `docs/handover-archive/2026-Q4-handover.md`；確立 L1/L2/L3 分層驗證與禁止多輪輪詢 CI/Pages；`scripts/check-invariants.py` 新增 `--scope` 支援分科快跑；建立 `.agents/skills/kaka-ui-design/SKILL.md`（同步 `skills/`）。
 - **2026-12-12 Cursor Chief — 中文日記《聖誕市集與維港燈飾》（PR #261）：** 新增 `20261211-west-kowloon-christmas-market`（8 頁＋WebP），待 Keith 批准上架。
 - **2026-12-10 Anti-Gravity — Story Reading 右欄朗讀提速 30%（`82d45f0`）：** `js/story-demo.js` `readSentenceWithHighlight` 升至 `rate: 1.28, delayMs: 20`，`speakPraise` 升至 `1.06`，四個系列共用。

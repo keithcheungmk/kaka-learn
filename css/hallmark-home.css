@@ -231,6 +231,12 @@ body:has(#screen-home.active)::before {
   border-radius: clamp(24px, 3vw, 32px);
   background: var(--color-paper-3);
   box-shadow: var(--shadow-card);
+  cursor: pointer;
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+#screen-home .home-hero-poster.is-cheering {
+  transform: scale(1.02) rotate(-0.6deg);
 }
 
 #screen-home .home-hero-poster::after {
@@ -285,6 +291,46 @@ body:has(#screen-home.active)::before {
   font-size: clamp(1rem, 1.6vw, 1.2rem);
   font-weight: 500;
   line-height: 1.45;
+}
+
+#screen-home .home-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-top: var(--space-2xs);
+}
+
+#screen-home .home-cta-play {
+  --edge: 4px;
+  min-height: 48px;
+  padding: 0 var(--space-md);
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  font-weight: 700;
+  box-shadow: 0 var(--edge) 0 0 var(--color-accent-deep);
+  transition: translate var(--dur-micro) var(--ease-snap), box-shadow var(--dur-micro) var(--ease-snap);
+}
+
+#screen-home .home-cta-play:hover {
+  --edge: 6px;
+  translate: 0 -2px;
+}
+
+#screen-home .home-cta-play:active {
+  --edge: 1px;
+  translate: 0 3px;
+}
+
+#screen-home .home-cta-cheer {
+  min-height: 48px;
+  padding: 0 var(--space-md);
+  border-radius: 999px;
+  background: var(--color-card);
+  color: var(--color-ink);
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px var(--color-rule), 0 3px 0 0 var(--color-edge);
 }
 
 #screen-home .home-subject-grid {
@@ -383,27 +429,6 @@ body:has(#screen-home.active)::before {
 #screen-home .home-entry-chinese {
   background: var(--color-subject-zh);
   --subject-deep: var(--color-subject-zh-deep);
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-  align-items: end;
-  padding-block: var(--space-sm) var(--space-md);
-}
-
-#screen-home .home-entry-chinese .home-entry-kicker,
-#screen-home .home-entry-chinese .home-entry-detail {
-  display: none;
-}
-
-#screen-home .home-entry-chinese strong {
-  font-size: clamp(1.2rem, 2vw, 1.55rem);
-  align-self: center;
-}
-
-#screen-home .home-entry-chinese .home-entry-illustration {
-  max-height: 148px;
-  width: min(100%, 168px);
-  object-fit: contain;
-  object-position: center bottom;
-  justify-self: end;
 }
 #screen-home .home-entry-english {
   background: var(--color-subject-en);
@@ -421,18 +446,20 @@ body:has(#screen-home.active)::before {
   background: var(--color-subject-cs);
   --subject-deep: var(--color-subject-cs-deep);
 }
-/* 小一面試班練習室（Keith 2026-12-05 指派）：獨立大捷徑卡，同五大科同級 */
+/* 面試特訓：與其他五大科統一插圖卡片結構 */
 #screen-home .home-entry-interview-prep {
   background: oklch(56% 0.15 350);
   --subject-deep: oklch(46% 0.14 348);
-  grid-template-columns: minmax(0, 1fr);
+}
+
+#screen-home .home-footer-bar {
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-}
-#screen-home .home-entry-interview-prep .home-entry-copy {
-  gap: var(--space-2xs);
-}
-#screen-home .home-entry-interview-prep strong {
-  font-size: clamp(1.15rem, 1.9vw, 1.55rem);
+  justify-content: space-between;
+  gap: var(--space-sm);
+  width: 100%;
+  margin-top: var(--space-2xs);
 }
 
 #screen-home .home-friend-link {
@@ -487,10 +514,15 @@ body:has(#screen-home.active)::before {
   text-underline-offset: 0.16em;
 }
 
-@media (max-width: 1050px) {
+@media (max-width: 820px) {
   #screen-home .home-mast {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-md);
+  }
+
+  #screen-home .home-hero-poster {
+    aspect-ratio: 16 / 9;
+    max-height: 300px;
   }
 
   #screen-home .home-hero-copy h1 {
@@ -503,7 +535,7 @@ body:has(#screen-home.active)::before {
   }
 
   #screen-home .home-entry {
-    min-height: 160px;
+    min-height: 148px;
   }
 }
 

@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#f7f4e8" />
   <meta name="description" content="同卡卡一齊玩，開心學中文、英文、普通話、數學同常識！" />
-  <title>卡卡開心學習樂園｜中英數和普通話</title>
+  <title>卡卡學習樂園｜中英數常互動學習</title>
   <meta http-equiv="Cache-Control" content="no-cache" />
 
   <!-- KAKA RANGER 徽章：favicon / app icon -->
@@ -83,75 +83,75 @@
 
       <div class="hero-home">
         <div class="home-mast">
-          <div class="home-hero-poster">
+          <div class="home-hero-poster" id="home-hero-poster" role="button" tabindex="0" aria-label="點一下聽卡卡打氣">
             <img src="./assets/home-learning-picnic.jpg" alt="卡卡和禧禧在公園野餐墊上與紫色小機械人一起看圖書和玩積木，後面有虹姑姑、蛙蛙、傑叔叔和耀叔叔笑著看他們玩" width="1400" height="788" decoding="async" fetchpriority="high" />
           </div>
           <div class="home-hero-copy">
-            <h1 id="home-hero-title">卡卡開心學習樂園</h1>
-            <p>同卡卡一齊玩，開心學中文、英文、普通話、數學同常識！</p>
+            <h1 id="home-hero-title">卡卡學習樂園</h1>
+            <p>同卡卡一齊玩，開心學中文、英文、普通話、數學、常識同科學！</p>
+            <div class="home-hero-actions">
+              <button type="button" class="btn home-cta-play" id="btn-home-quick-play">🚀 今日一鍵出發</button>
+              <button type="button" class="btn home-cta-cheer" id="btn-home-cheer" aria-label="聽卡卡打氣">👋 聽卡卡打氣</button>
+            </div>
           </div>
         </div>
         <nav class="home-subject-grid" aria-label="選擇學習科目">
-          <button type="button" class="home-entry home-entry-chinese" id="btn-start-topics" aria-label="卡卡中文樂園：識字、故事、砌句">
+          <button type="button" class="home-entry home-entry-chinese" id="btn-start-topics" aria-label="中文樂園：識字、日記故事、寫字救火">
             <span class="home-entry-copy">
-              <strong>卡卡中文樂園</strong>
+              <strong>中文樂園</strong>
+              <span class="home-entry-detail">識字・故事・寫字救火</span>
             </span>
             <img class="home-entry-illustration" src="./assets/home-subjects/chinese.webp" alt="" width="640" height="585" loading="lazy" decoding="async" />
           </button>
-          <button type="button" class="home-entry home-entry-english" id="btn-start-english" aria-label="卡卡英文樂園：Phonics、串字、故事">
+          <button type="button" class="home-entry home-entry-english" id="btn-start-english" aria-label="英文樂園：Phonics、故事閱讀、拼字">
             <span class="home-entry-copy">
-              <span class="home-entry-kicker">英文，phonics</span>
-              <strong>卡卡英文樂園</strong>
-              <span class="home-entry-detail">Phonics、串字、故事</span>
+              <strong>英文樂園</strong>
+              <span class="home-entry-detail">Phonics・故事・拼字</span>
             </span>
             <img class="home-entry-illustration" src="./assets/home-subjects/english.webp" alt="" width="640" height="606" loading="lazy" decoding="async" />
           </button>
-          <a class="home-entry home-entry-putonghua" href="./pth-demo.html?v=20261004" aria-label="卡卡普通話拼音：聲母、韻母、拼音">
+          <a class="home-entry home-entry-putonghua" href="./pth-demo.html?v=20261004" aria-label="普通話：聲母、韻母、拼音">
             <span class="home-entry-copy">
-              <span class="home-entry-kicker">普通話，拼音</span>
-              <strong>卡卡普通話拼音</strong>
-              <span class="home-entry-detail">聲母、韻母、拼音</span>
+              <strong>普通話</strong>
+              <span class="home-entry-detail">聲母・韻母・拼音</span>
             </span>
             <img class="home-entry-illustration" src="./assets/home-subjects/putonghua.webp" alt="" width="640" height="568" loading="lazy" decoding="async" />
           </a>
-          <button type="button" class="home-entry home-entry-math" id="btn-start-math" aria-label="卡卡數學樂園：數數、計算、思考">
+          <button type="button" class="home-entry home-entry-math" id="btn-start-math" aria-label="數學樂園：數數、加減、生活思考">
             <span class="home-entry-copy">
-              <span class="home-entry-kicker">數數，思考</span>
-              <strong>卡卡數學樂園</strong>
-              <span class="home-entry-detail">數數、計算、思考</span>
+              <strong>數學樂園</strong>
+              <span class="home-entry-detail">數數・加減・思考</span>
             </span>
             <img class="home-entry-illustration" src="./assets/home-subjects/math.webp" alt="" width="640" height="640" loading="lazy" decoding="async" />
           </button>
-          <a class="home-entry home-entry-common-sense" href="./common-sense.html?v=cs-packs" id="btn-start-common-sense" aria-label="卡卡常識樂園：生活常識答題同面試四格">
+          <a class="home-entry home-entry-common-sense" href="./common-sense.html?v=cs-packs" id="btn-start-common-sense" aria-label="常識與科學：生活常識、水循環實驗、面試四格">
             <span class="home-entry-copy">
-              <span class="home-entry-kicker">生活，面試</span>
-              <strong>卡卡常識樂園</strong>
-              <span class="home-entry-detail">身邊常識、面試四格</span>
+              <strong>常識與科學</strong>
+              <span class="home-entry-detail">常識・科學實驗・四格</span>
             </span>
             <img class="home-entry-illustration" src="./assets/home-subjects/common-sense.webp" alt="" width="640" height="640" loading="lazy" decoding="async" />
           </a>
-          <a class="home-entry home-entry-interview-prep" href="./interview-prep.html?v=ip-20261205" id="btn-start-interview-prep" aria-label="小一面試班練習室：國旗常識、相反詞、英文睇字認圖">
+          <a class="home-entry home-entry-interview-prep" href="./interview-prep.html?v=ip-20261205" id="btn-start-interview-prep" aria-label="面試特訓：國旗常識、相反詞、英文睇字認圖">
             <span class="home-entry-copy">
-              <span class="home-entry-kicker">集中溫習，陪考</span>
-              <strong>🎯 小一面試班練習室</strong>
-              <span class="home-entry-detail">國旗常識・相反詞・英文睇字認圖</span>
+              <strong>面試特訓</strong>
+              <span class="home-entry-detail">國旗・相反詞・英文認字</span>
             </span>
+            <img class="home-entry-illustration" src="./assets/home-subjects/interview-prep.webp" alt="" width="640" height="640" loading="lazy" decoding="async" />
           </a>
         </nav>
-        <a
-          class="btn btn-friend home-friend-link"
-          href="https://yiu0527.github.io/HeiHeiClass/index.html"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="禧禧遊戲樂園（新分頁開啟）"
-        >禧禧遊戲樂園</a>
-        <div class="home-side-row">
-          <button type="button" class="btn btn-ghost" id="btn-home-progress">我的進度</button>
-          <button type="button" class="btn btn-ghost" id="btn-switch-profile">換小朋友</button>
+        <div class="home-footer-bar">
+          <a
+            class="btn btn-friend home-friend-link"
+            href="https://yiu0527.github.io/HeiHeiClass/index.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="禧禧遊戲樂園（新分頁開啟）"
+          >禧禧遊戲樂園</a>
+          <div class="home-side-row">
+            <button type="button" class="btn btn-ghost" id="btn-home-progress">我的進度與家長設定</button>
+            <button type="button" class="btn btn-ghost" id="btn-switch-profile">換小朋友</button>
+          </div>
         </div>
-        <p class="home-scans-link">
-          <a href="./book-scans/" target="_blank" rel="noopener noreferrer">書本掃描</a>
-        </p>
       </div>
     </section>
 
@@ -214,6 +214,13 @@
         <p class="section-lead" id="progress-math-summary"></p>
         <ul class="progress-need" id="progress-math-skills"></ul>
         <div class="progress-math-list" id="progress-math-list"></div>
+      </section>
+      <section class="progress-block progress-parent-tools" id="progress-parent-tools">
+        <h2>家長工具</h2>
+        <p class="section-lead">屋企自用教材與書本掃描</p>
+        <p class="home-scans-link">
+          <a class="btn btn-ghost" href="./book-scans/" target="_blank" rel="noopener noreferrer">📖 書本掃描</a>
+        </p>
       </section>
     </section>
 

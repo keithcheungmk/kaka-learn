@@ -524,7 +524,7 @@ def check_three_entries() -> None:
     """首頁品牌、四科名稱與朋友入口穩定；英文仍由單一入口分流。"""
     html = read("index.html")
     home = html.split('id="screen-home"', 1)[1].split("</section>", 1)[0] if 'id="screen-home"' in html else ""
-    for label in ["卡卡開心學習樂園", "卡卡中文樂園", "卡卡英文樂園", "卡卡普通話拼音", "卡卡數學樂園", "卡卡常識樂園"]:
+    for label in ["卡卡學習樂園", "中文樂園", "英文樂園", "普通話", "數學樂園", "常識與科學", "面試特訓"]:
         if label not in home:
             fail("home-labels", f"主頁缺少核准入口／標題：{label}")
     if 'src="./assets/home-learning-picnic.jpg"' not in home or not Path("assets/home-learning-picnic.jpg").is_file():
@@ -1185,10 +1185,14 @@ def check_book_scans_shelf() -> None:
         fail("book-scans", "主頁要有書本掃描入口（./book-scans/）")
     if "書本掃描" not in html:
         fail("book-scans", "入口文案要寫「書本掃描」")
-    if "id=\"screen-home\"" in html:
+    if 'id="screen-progress"' in html:
+        progress = html.split('id="screen-progress"', 1)[1].split('id="screen-topics"', 1)[0]
+        if "書本掃描" not in progress:
+            fail("book-scans", "書本掃描入口要放喺家長／我的進度設定頁（#screen-progress）")
+    if 'id="screen-home"' in html:
         home = html.split('id="screen-home"', 1)[1].split("</section>", 1)[0]
-        if "書本掃描" not in home:
-            fail("book-scans", "書本掃描入口要放喺主頁，唔好塞入小朋友揀 Profile 大卡")
+        if "書本掃描" in home:
+            fail("book-scans", "書本掃描已移去家長設定頁，唔好再放喺主頁")
 
 
 def check_family_story_written_chinese() -> None:
@@ -2081,8 +2085,8 @@ def check_interview_prep() -> None:
     home = index.split('id="screen-home"', 1)[1].split("</section>", 1)[0] if 'id="screen-home"' in index else ""
     if 'id="btn-start-interview-prep"' not in home or "interview-prep.html" not in home:
         fail("interview-prep", "主頁要有「小一面試班練習室」捷徑卡連去獨立頁")
-    if "小一面試班練習室" not in home:
-        fail("interview-prep", "主頁捷徑卡要寫「小一面試班練習室」")
+    if "面試特訓" not in home and "小一面試班練習室" not in home:
+        fail("interview-prep", "主頁捷徑卡要寫「面試特訓」或「小一面試班練習室」")
     topics = index.split('id="screen-topics"', 1)[1] if 'id="screen-topics"' in index else ""
     if "interview-prep" in topics:
         fail("interview-prep", "練習室唔可以掛喺中文主題頁下面")

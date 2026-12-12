@@ -50,10 +50,10 @@ assert.match(js, /cancelAllSpeech/, '切去陪考模式要靜音');
 const homeStart = index.indexOf('id="screen-home"');
 const home = homeStart >= 0 ? index.slice(homeStart, index.indexOf('</section>', homeStart)) : '';
 assert.match(home, /id="btn-start-interview-prep"/, '主頁要有練習室捷徑卡');
-assert.match(home, /小一面試班練習室/, '主頁卡名要寫小一面試班練習室');
+assert.match(home, /面試特訓|小一面試班練習室/, '主頁卡名要寫面試特訓或小一面試班練習室');
 assert.match(home, /interview-prep\.html/, '主頁卡要連去獨立頁');
-assert.match(home, /國旗常識・相反詞・英文睇字認圖/, '主頁卡要有副標題');
-for (const label of ['卡卡中文樂園', '卡卡英文樂園', '卡卡普通話拼音', '卡卡數學樂園', '卡卡常識樂園']) {
+assert.match(home, /國旗.*相反詞/, '主頁卡要有副標題');
+for (const label of ['中文樂園', '英文樂園', '普通話', '數學樂園', '常識與科學']) {
   assert.ok(home.includes(label), `主頁五大科入口唔可以冇咗：${label}`);
 }
 const topics = index.includes('id="screen-topics"') ? index.slice(index.indexOf('id="screen-topics"')) : '';
