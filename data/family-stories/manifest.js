@@ -1720,7 +1720,7 @@ window.FAMILY_STORIES = [
     "打氣",
     "激戰",
     "歡呼",
-    "沖涼",
+    "洗澡",
     "泡泡",
     "大餐",
     "美食",
@@ -2020,7 +2020,7 @@ window.FAMILY_STORIES = [
       "image": "assets/family-stories/scenes/20261212-tuen-mun-kiki-christmas-party-p05.webp"
     },
     {
-      "sentence": "玩得滿頭大汗後，卡卡和禧禧先在琪琪契媽家一起沖涼，開心地玩水和泡泡。洗得香噴噴換上舒服的衣服，兩人精神飽滿地準備吃大餐！",
+      "sentence": "玩得滿頭大汗後，卡卡和禧禧先在琪琪契媽家一起洗澡，開心地玩水和泡泡。洗得香噴噴換上舒服的衣服，兩人精神飽滿地準備吃大餐！",
       "tiles": [
         "玩得",
         "滿頭大汗",
@@ -2034,7 +2034,7 @@ window.FAMILY_STORIES = [
         "琪琪契媽",
         "家",
         "一起",
-        "沖涼",
+        "洗澡",
         "，",
         "開心",
         "地",
@@ -2059,11 +2059,11 @@ window.FAMILY_STORIES = [
         "！"
       ],
       "learn": [
-        "沖涼",
+        "洗澡",
         "泡泡"
       ],
       "focusWords": [
-        "沖涼",
+        "洗澡",
         "泡泡"
       ],
       "distractors": [

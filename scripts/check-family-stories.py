@@ -21,10 +21,6 @@ ORAL_PHRASES = (
 )
 # 已係書面或專有名詞，即使含口語字亦不報。
 ORAL_ALLOW_EXACT = set()
-# 2026-12-12 交接包第 6 頁原文保留「沖涼」，唔改寫成「洗澡」。
-ORAL_ALLOW_BY_STORY = {
-    '20261212-tuen-mun-kiki-christmas-party': {'沖涼'},
-}
 
 def oral_hits(text):
     if not text:
@@ -42,22 +38,12 @@ def oral_hits(text):
             hits.append(ch)
     return hits
 
-def allowed_oral_for(label):
-    allowed = set(ORAL_ALLOW_EXACT)
-    for story_id, words in ORAL_ALLOW_BY_STORY.items():
-        if label == story_id or str(label).startswith(story_id + ' '):
-            allowed |= set(words)
-    return allowed
-
 def scan_oral(label, field, value):
     if isinstance(value, (list, tuple)):
         for item in value:
             scan_oral(label, field, item)
         return
-    remaining = str(value)
-    for allowed in allowed_oral_for(label):
-        remaining = remaining.replace(allowed, '\u25a1' * len(allowed))
-    hits = oral_hits(remaining)
+    hits = oral_hits(value)
     if hits:
         shown = '、'.join(hits)
         errors.append(f'{label}: {field} 要用香港正式書面中文，唔好用粵語口語「{shown}」')

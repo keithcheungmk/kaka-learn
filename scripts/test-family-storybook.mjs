@@ -308,10 +308,7 @@ for (const item of context.window.FAMILY_STORIES) {
       ...(page.distractors || []),
     ]),
   ].join('\n');
-  const scanned = item.id === '20261212-tuen-mun-kiki-christmas-party'
-    ? blob.replaceAll('沖涼', '')
-    : blob;
-  assert.doesNotMatch(scanned, oralRe, `${item.id} 故事學習欄位要用書面中文`);
+  assert.doesNotMatch(blob, oralRe, `${item.id} 故事學習欄位要用書面中文`);
 }
 
 // 2026-12-05 日記：10 頁、三組圖字配對、倒轉書架但保留原有編號。
@@ -363,9 +360,10 @@ assert.ok(kikiParty.pages.every((page) => page.image && fs.existsSync(path.join(
 assert.equal(kikiParty.warmupPairs.length, 3);
 assert.deepStrictEqual(Array.from(kikiParty.warmupPairs.map((pair) => pair.word)), ['扭蛋', '大餐', '聖誕襪']);
 assert.ok(kikiParty.warmupPairs.every((pair) => pair.image.startsWith(`assets/family-stories/scenes/${kikiParty.id}-`) && fs.existsSync(path.join(root, pair.image))));
-assert.equal(JSON.stringify(kikiParty.pages[5].focusWords), JSON.stringify(['沖涼', '泡泡']));
-assert.match(kikiParty.pages[5].sentence, /沖涼/);
-assert.equal(kikiParty.pages[5].sentence, '玩得滿頭大汗後，卡卡和禧禧先在琪琪契媽家一起沖涼，開心地玩水和泡泡。洗得香噴噴換上舒服的衣服，兩人精神飽滿地準備吃大餐！');
+assert.equal(JSON.stringify(kikiParty.pages[5].focusWords), JSON.stringify(['洗澡', '泡泡']));
+assert.match(kikiParty.pages[5].sentence, /洗澡/);
+assert.doesNotMatch(kikiParty.pages[5].sentence, /沖涼/);
+assert.equal(kikiParty.pages[5].sentence, '玩得滿頭大汗後，卡卡和禧禧先在琪琪契媽家一起洗澡，開心地玩水和泡泡。洗得香噴噴換上舒服的衣服，兩人精神飽滿地準備吃大餐！');
 assert.equal(playable.at(-1), kikiParty);
 assert.equal(playable.indexOf(kikiParty) + 1, 25);
 assert.match(js, /第 \$\{pageIndex\+1\} \/ \$\{current\.pages\.length\} 頁/);
