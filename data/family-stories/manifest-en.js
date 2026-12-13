@@ -8,7 +8,7 @@ window.FAMILY_STORIES_EN = [
     date: '2026-10-09',
     series: 'Karl Diary',
     characters: ['Karl', 'Gunggung', 'Popo', 'Auntie Hung', 'Auntie Yima', 'Heiyu'],
-    summary: 'Karl visited baby Heiyu, watched her float in a clear tub, had tea downstairs, then went to Macao.',
+    summary: 'Karl visited baby Heiyu and watched her float in a clear tub, then Auntie Yima, Gunggung and Popo went to Macao.',
     pages: [
       {
         sentence: 'Karl, Gunggung and Popo came to the baby centre to visit baby Heiyu.',
