@@ -47,9 +47,10 @@ All Chinese personal names and nicknames **must** use **Hong Kong Cantonese roma
 | 樂樂 / 樂樂哥哥 | `Loklok` | Never `Lele` |
 | 雯雯 / 雯雯表妹 | `Manman` | Never `Wenwen` |
 | 謙謙 | `Himhim` | Never `Qianqian` |
-| 洋洋 / 洋洋媽媽 | `Yeungyeung` / `Yeungyeung's Mom` | Never `Yangyang` |
+| 洋洋 / 揚揚 / 洋洋媽媽 | `Yeungyeung` / `Yeungyeung's Mom` | Never `Yangyang` |
 | 喬喬 | `Kiukiu` | Never `Qiaoqiao` |
-| 澄澄 | `Chingching` | Never `Chengcheng` |
+| 澄澄 / 晴晴 | `Chingching` | Same person; never `Chengcheng` |
+| Hermes | `Hermes` | Keep English name |
 | Oli / Oli媽媽 | `Oli` / `Oli's Mom` | Established English name |
 | 老師 / 圖書館員 / 護士姐姐 / 醫生 / 工作人員 | `Teacher` / `Librarian` / `Nurse` / `Doctor` / `Staff` (or `Zookeeper`) | Match story role |
 
@@ -57,7 +58,7 @@ All Chinese personal names and nicknames **must** use **Hong Kong Cantonese roma
 
 Keep Hong Kong and GBA place names natural and readable:
 - `海之戀` → `Ocean Pride` | `葵芳運動場` → `Kwai Fong Sports Ground` | `荃灣廣場` → `Tsuen Wan Plaza` | `荃灣西` → `Tsuen Wan West`
-- `西九文化區` → `West Kowloon Cultural District` | `維港` → `Victoria Harbour` | `屯門兆康` → `Siu Hong, Tuen Mun`
+- `西九文化區` → `West Kowloon Cultural District` | `維港` → `Victoria Harbour` | `屯門兆康` → `Siu Hong, Tuen Mun` | `屯門公路` → `Tuen Mun Road`
 - `啟德郵輪碼頭` → `Kai Tak Cruise Terminal` | `馬鞍山` → `Ma On Shan` | `中環 IFC` → `Central IFC` | `皇后像廣場` → `Statue Square`
 - `元朗八鄉小白兔農莊` → `Pat Heung Bunny Wonderland` | `香港動植物公園` → `Hong Kong Zoological and Botanical Gardens`
 - `港珠澳大橋` → `Hong Kong-Zhuhai-Macao Bridge` | `珠海` → `Zhuhai` | `拱北口岸` → `Gongbei Port` | `澳門` → `Macao`

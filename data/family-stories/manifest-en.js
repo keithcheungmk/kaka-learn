@@ -131,5 +131,137 @@ window.FAMILY_STORIES_EN = [
         dialogue: { speaker: 'Dad', text: "Today was full and happy. Let's go home!" }
       }
     ]
+  },
+  {
+    id: '20261211-west-kowloon-christmas-market',
+    title: 'Christmas Market Lights',
+    place: 'West Kowloon Cultural District',
+    readingPlace: 'West Kowloon',
+    date: '2026-12-11',
+    series: 'Karl Diary',
+    characters: ['Karl', 'Dad', 'Mom', 'Auntie Lily'],
+    summary: 'On Friday night Karl had a picnic in West Kowloon, saw harbour lights, rode piggyback by the tree, steered a boat, and rang a Christmas bell.',
+    pages: [
+      {
+        sentence: 'On Friday night, Dad picked us up to see the Christmas lights. Karl forgot his pups, so Dad patiently found all four!',
+        focusWords: ['lights', 'patiently'],
+        distractors: ['rain', 'quickly'],
+        dialogue: { speaker: 'Karl', text: "We found all four pups. Let's go!" }
+      },
+      {
+        sentence: 'Auntie Lily came too. We had a picnic with pizza, pasta, meatballs, chicken and sweets. Everyone felt so full!',
+        focusWords: ['picnic', 'full'],
+        distractors: ['nap', 'empty'],
+        dialogue: { speaker: 'Karl', text: 'This picnic is so yummy!' }
+      },
+      {
+        sentence: 'After we ate, we looked at the harbour night view. Karl lined up his pups on the wall, and we took a happy photo.',
+        focusWords: ['harbour', 'photo'],
+        distractors: ['tunnel', 'letter'],
+        dialogue: { speaker: 'Mom', text: 'The harbour looks so pretty!' }
+      },
+      {
+        sentence: 'A sea breeze blew. Karl was a little photographer and took lots of pretty photos of Mom and Auntie Lily.',
+        focusWords: ['breeze', 'photographer'],
+        distractors: ['train', 'cook'],
+        dialogue: { speaker: 'Mom', text: 'Karl takes photos so carefully!' }
+      },
+      {
+        sentence: 'Under the giant Christmas tree, Dad, Mom and Auntie Lily took turns. Karl rode piggyback and looked sparkly and tall!',
+        focusWords: ['tree', 'sparkly'],
+        distractors: ['cloud', 'sad'],
+        dialogue: { speaker: 'Dad', text: 'Piggyback up high by the tree!' }
+      },
+      {
+        sentence: 'Next to the tree, Karl climbed onto a special boat. He turned the wheel like a brave captain!',
+        focusWords: ['boat', 'brave'],
+        distractors: ['train', 'scared'],
+        dialogue: { speaker: 'Karl', text: 'I am a brave captain!' }
+      },
+      {
+        sentence: 'We came to a big gold Christmas bell. Dad lifted Karl up to pull the rope, and it rang so clearly!',
+        focusWords: ['bell', 'clearly'],
+        distractors: ['drum', 'quietly'],
+        dialogue: { speaker: 'Karl', text: 'The Christmas bell sounds so nice!' }
+      },
+      {
+        sentence: 'After the games, we walked by the sea in the cool wind. This Friday night at the Christmas market was unforgettable!',
+        focusWords: ['walked', 'unforgettable'],
+        distractors: ['ran', 'boring'],
+        dialogue: { speaker: 'Auntie Lily', text: 'This night was unforgettable!' }
+      }
+    ]
+  },
+  {
+    id: '20261212-tuen-mun-kiki-christmas-party',
+    title: "Kiki's Christmas Party",
+    place: 'Siu Hong, Tuen Mun',
+    readingPlace: 'Siu Hong',
+    date: '2026-12-12',
+    series: 'Karl Diary',
+    characters: ['Karl', 'Dad', 'Mom', 'Godmother Kiki', 'Yeungyeung', 'HeiHei', 'Chingching', 'Hermes'],
+    summary: 'Karl went to Godmother Kiki\'s Christmas party for games, a bath with bubbles, a big feast, stockings, drawing, and a safety reminder.',
+    pages: [
+      {
+        sentence: 'On Saturday afternoon, Dad drove Karl and Mom along Tuen Mun Road. We saw the pretty harbour view and went to Godmother Kiki\'s Christmas party!',
+        focusWords: ['view', 'party'],
+        distractors: ['rain', 'lesson'],
+        dialogue: { speaker: 'Karl', text: "Let's go to the Christmas party!" }
+      },
+      {
+        sentence: 'Godmother Kiki\'s home looked like a toy wonderland. There were shiny Christmas decorations, toys, a claw machine, and a capsule machine!',
+        focusWords: ['decorations', 'toys'],
+        distractors: ['homework', 'socks'],
+        dialogue: { speaker: 'Godmother Kiki', text: 'This home is full of toys!' }
+      },
+      {
+        sentence: 'Karl tossed the rainbow and won a big prize. Then he turned the capsule machine and got a toy car!',
+        focusWords: ['prize', 'capsule'],
+        distractors: ['loss', 'blocks'],
+        dialogue: { speaker: 'Karl', text: 'I won a prize and a toy car!' }
+      },
+      {
+        sentence: 'Soon Yeungyeung, HeiHei, Chingching and little Hermes arrived. They queued up and took turns on the claw machine, cheering for each other!',
+        focusWords: ['turns', 'cheering'],
+        distractors: ['pushing', 'teasing'],
+        dialogue: { speaker: 'HeiHei', text: "Let's take turns. You can do it!" }
+      },
+      {
+        sentence: 'Then the children went to battle with spinning tops. They crashed for ten rounds while Yeungyeung and the grown-ups cheered!',
+        focusWords: ['battle', 'cheered'],
+        distractors: ['rest', 'whispered'],
+        dialogue: { speaker: 'Yeungyeung', text: 'The tops crashed so fast!' }
+      },
+      {
+        sentence: 'After they got sweaty, Karl and HeiHei had a bath and played with bubbles. They put on comfy clothes, ready for the big feast!',
+        focusWords: ['bath', 'bubbles'],
+        distractors: ['nap', 'sand'],
+        dialogue: { speaker: 'HeiHei', text: 'Look at the bubbles!' }
+      },
+      {
+        sentence: 'The Christmas feast had sushi, crab, salmon and chicken. Karl ate tasty cheesy potato and pasta!',
+        focusWords: ['feast', 'tasty'],
+        distractors: ['snack', 'sour'],
+        dialogue: { speaker: 'Karl', text: 'This feast is so tasty!' }
+      },
+      {
+        sentence: 'After dinner, Godmother Kiki gave every child a fat Christmas stocking. It was full of Christmas gifts, and everyone jumped for joy!',
+        focusWords: ['stocking', 'gifts'],
+        distractors: ['umbrella', 'chores'],
+        dialogue: { speaker: 'Godmother Kiki', text: 'Here is a Christmas stocking!' }
+      },
+      {
+        sentence: 'After the gifts, Karl, HeiHei and Chingching sat with paper and crayons. They quietly drew the Christmas tree and the party!',
+        focusWords: ['paper', 'drew'],
+        distractors: ['board', 'ran'],
+        dialogue: { speaker: 'Chingching', text: "Let's draw the Christmas tree!" }
+      },
+      {
+        sentence: 'The children climbed on the big massage chair. Grown-ups told them to stay safe, and Karl nodded yes!',
+        focusWords: ['massage', 'safe'],
+        distractors: ['slide', 'danger'],
+        dialogue: { speaker: 'Mom', text: 'Please stay safe on the chair.' }
+      }
+    ]
   }
 ];
