@@ -1,6 +1,126 @@
 /* English Kaka diary stories. Parallel to the Chinese diary shelf; reuses Chinese scene art. */
 window.FAMILY_STORIES_EN = [
   {
+    id: 'zhongshan-zoo-day',
+    title: 'A Day at Zhongshan Zoo',
+    place: 'Zhongshan Zoo',
+    readingPlace: 'Zhongshan Zoo',
+    date: '2026-10-03',
+    series: 'Karl Diary',
+    characters: ['Karl', 'Dad', 'Zookeeper'],
+    summary: 'Karl rode a golf cart at Zhongshan Zoo, fed a giraffe, rode a pony, then gave Dad his coins back.',
+    pages: [
+      {
+        sentence: 'Karl and Dad rode an electric golf cart into the zoo.',
+        focusWords: ['cart', 'zoo'],
+        distractors: ['boat', 'mall'],
+        dialogue: { speaker: 'Karl', text: 'Riding the cart to see animals is so fun!' }
+      },
+      {
+        sentence: 'Karl walked to the feeding area. He got ready to feed the animals.',
+        focusWords: ['area', 'ready'],
+        distractors: ['playground', 'rest'],
+        dialogue: { speaker: 'Dad', text: "Let's go to the feeding area. We will go slowly." }
+      },
+      {
+        sentence: 'Karl held fresh leaves and fed the giraffe.',
+        focusWords: ['leaves', 'fed'],
+        distractors: ['stones', 'grabbed'],
+        dialogue: { speaker: 'Dad', text: 'Hold the leaves still. Let the giraffe come and eat.' }
+      },
+      {
+        sentence: 'Karl carefully put a carrot on the feeding tray.',
+        focusWords: ['carefully', 'tray'],
+        distractors: ['quickly', 'table'],
+        dialogue: { speaker: 'Dad', text: 'Be careful. Put the food on the feeding tray first.' }
+      },
+      {
+        sentence: 'Karl put on a helmet and a riding vest. He rode the brown pony two times around.',
+        focusWords: ['helmet', 'pony'],
+        distractors: ['float', 'slide'],
+        dialogue: { speaker: 'Zookeeper', text: 'I will hold the pony. You sit still.' }
+      },
+      {
+        sentence: 'At the pond, Karl fed goldfish and little ducks.',
+        focusWords: ['pond', 'fed'],
+        distractors: ['sandbox', 'hid'],
+        dialogue: { speaker: 'Karl', text: 'The goldfish and little ducks came to eat!' }
+      },
+      {
+        sentence: 'Dad bought Karl ice cream. Karl wanted to swap five coins for candy strawberries.',
+        focusWords: ['cream', 'strawberries'],
+        distractors: ['pumpkin', 'cookie'],
+        dialogue: { speaker: 'Karl', text: 'I want to use five coins for the candy strawberries.' }
+      },
+      {
+        sentence: 'Back at home, Karl gave the five coins back to Dad, because he keeps his promise.',
+        focusWords: ['coins', 'promise'],
+        distractors: ['sweets', 'secret'],
+        dialogue: { speaker: 'Dad', text: 'You said you would give them back, and you did!' }
+      }
+    ]
+  },
+  {
+    id: 'zhuhai-grandparents-ep1',
+    title: 'To Zhuhai with Gunggung and Popo',
+    place: 'Hong Kong-Zhuhai-Macao Bridge, Zhuhai baby centre, restaurant and hotel',
+    readingPlace: 'Zhuhai',
+    date: '2026-10-08',
+    series: 'Karl Diary',
+    characters: ['Karl', 'Dad', 'Mom', 'Gunggung', 'Popo', 'Auntie Hung', 'Heiyu'],
+    summary: 'Dad drove Karl, Gunggung and Popo over the bridge to see baby Heiyu, then they took a taxi to dinner and slept at the hotel.',
+    pages: [
+      {
+        sentence: 'On 8 October, Dad drove Karl, Gunggung and Popo in an electric car. They set off.',
+        focusWords: ['electric', 'off'],
+        distractors: ['yellow', 'home'],
+        dialogue: { speaker: 'Karl', text: 'We are going to Zhuhai to see baby sister!' }
+      },
+      {
+        sentence: 'The electric car went onto the Hong Kong-Zhuhai-Macao Bridge. The night lights looked so pretty.',
+        focusWords: ['Bridge', 'lights'],
+        distractors: ['Tunnel', 'morning'],
+        dialogue: { speaker: 'Karl', text: 'Look! The lights on the bridge are sparkly!' }
+      },
+      {
+        sentence: 'They got to Zhuhai and went to the baby centre to see Mom and baby Heiyu.',
+        focusWords: ['Zhuhai', 'centre'],
+        distractors: ['Zhongshan', 'zoo'],
+        dialogue: { speaker: 'Popo', text: 'Baby Heiyu, Gunggung and Popo came to see you!' }
+      },
+      {
+        sentence: 'Karl sat on the sofa. Popo helped him hold baby Heiyu.',
+        focusWords: ['sofa', 'hold'],
+        distractors: ['slide', 'run'],
+        dialogue: { speaker: 'Popo', text: "Hold baby's head. Be gentle and slow." }
+      },
+      {
+        sentence: 'Karl held a book and told a story. Baby Heiyu looked so happy.',
+        focusWords: ['story', 'happy'],
+        distractors: ['song', 'scared'],
+        dialogue: { speaker: 'Auntie Hung', text: 'Baby loves it when big brother tells a story!' }
+      },
+      {
+        sentence: 'Mom and baby needed a rest. The others took a taxi to a restaurant for dinner.',
+        focusWords: ['taxi', 'restaurant'],
+        distractors: ['plane', 'park'],
+        dialogue: { speaker: 'Gunggung', text: "Let's take a taxi and go for dinner." }
+      },
+      {
+        sentence: 'Karl ate shrimp rice rolls and a fragrant durian puff.',
+        focusWords: ['rolls', 'puff'],
+        distractors: ['tarts', 'cream'],
+        dialogue: { speaker: 'Karl', text: 'The rice rolls have shrimp, and the puff smells so good!' }
+      },
+      {
+        sentence: 'After dinner they went back to the hotel and slept.',
+        focusWords: ['hotel', 'slept'],
+        distractors: ['school', 'bath'],
+        dialogue: { speaker: 'Karl', text: 'Tomorrow I will come see baby sister again!' }
+      }
+    ]
+  },
+  {
     id: 'zhuhai-yima-bathtub',
     title: "Heiyu's Baby Spa Day",
     place: 'Zhuhai baby centre, hotel restaurant and Macao',
@@ -856,6 +976,66 @@ window.FAMILY_STORIES_EN = [
         focusWords: ['massage', 'safe'],
         distractors: ['slide', 'danger'],
         dialogue: { speaker: 'Mom', text: 'Please stay safe on the chair.' }
+      }
+    ]
+  },
+  {
+    id: '20261213-tseung-kwan-o-cycling',
+    title: 'Cycling in Tseung Kwan O',
+    place: 'Hong Kong Velodrome Park and Tseung Kwan O typhoon shelter',
+    readingPlace: 'Tseung Kwan O',
+    date: '2026-12-13',
+    series: 'Karl Diary',
+    characters: ['Karl', 'Dad', 'Mom', 'Heiyu'],
+    summary: 'Karl biked in Tseung Kwan O, rode to the typhoon shelter at sunset, then used his strength to help Mom go home to baby Heiyu.',
+    pages: [
+      {
+        sentence: 'On Sunday Dad put the bikes in the boot at Ocean Pride. Karl fell asleep in the tunnel on the way to Tseung Kwan O.',
+        focusWords: ['bikes', 'tunnel'],
+        distractors: ['buses', 'bridge'],
+        dialogue: { speaker: 'Karl', text: 'I fell asleep in the tunnel!' }
+      },
+      {
+        sentence: 'At the park Karl watched a big boy with a remote boat, then raced his bike. Mom had to run and chase him.',
+        focusWords: ['boat', 'chase'],
+        distractors: ['slide', 'walk'],
+        dialogue: { speaker: 'Karl', text: 'Catch me, Mom!' }
+      },
+      {
+        sentence: 'Dad bought cakes, pizza and grapes for afternoon tea. Then they rented bikes and set off.',
+        focusWords: ['grapes', 'tea'],
+        distractors: ['apples', 'dinner'],
+        dialogue: { speaker: 'Dad', text: "This afternoon tea is yummy. Let's go!" }
+      },
+      {
+        sentence: 'Karl asked if the trees were a forest with monkeys. Then he spotted a digger and stopped.',
+        focusWords: ['forest', 'digger'],
+        distractors: ['ocean', 'truck'],
+        dialogue: { speaker: 'Karl', text: "Look, Dad! That's a digger!" }
+      },
+      {
+        sentence: 'Karl followed Dad through the tunnel and felt confident. Then the sea wind blew at the typhoon shelter.',
+        focusWords: ['confident', 'wind'],
+        distractors: ['scared', 'rain'],
+        dialogue: { speaker: 'Karl', text: 'I can do it, Dad! I feel brave!' }
+      },
+      {
+        sentence: 'Many fishing boats shone in the gold sunset. The family lined up the bikes and took a photo.',
+        focusWords: ['boats', 'sunset'],
+        distractors: ['trucks', 'moon'],
+        dialogue: { speaker: 'Mom', text: 'The boats look so pretty in the sunset!' }
+      },
+      {
+        sentence: 'Karl sat by the water with a drawing board. He sketched the little fishing boats.',
+        focusWords: ['board', 'sketched'],
+        distractors: ['bag', 'raced'],
+        dialogue: { speaker: 'Karl', text: 'I am a little painter today!' }
+      },
+      {
+        sentence: "Before sunset they went home to see baby Heiyu. Karl used his strength to carry Mom's bags.",
+        focusWords: ['sunset', 'strength'],
+        distractors: ['sunrise', 'fear'],
+        dialogue: { speaker: 'Karl', text: 'Boys have strength! Let me carry it, Mom!' }
       }
     ]
   }
