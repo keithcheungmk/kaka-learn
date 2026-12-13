@@ -66,8 +66,8 @@ for (const id of hiddenIds) {
 }
 const playable = context.window.FAMILY_STORIES.filter((item) => !item.hidden && !item.retired);
 const bunny = context.window.FAMILY_STORIES.find(story => story.id === 'bunny-wonderland-trip');
-assert.equal(playable.length, 25);
-assert.equal(context.window.FAMILY_STORIES.length, 33);
+assert.equal(playable.length, 26);
+assert.equal(context.window.FAMILY_STORIES.length, 34);
 const pizza = context.window.FAMILY_STORIES.find((item) => item.id === 'ma-on-shan-pizza');
 assert.ok(pizza, '要有馬鞍山搓薄餅的一天');
 assert.equal(pizza.pages.length, 8);
@@ -108,7 +108,7 @@ for (const pair of farm.warmupPairs) {
   assert.match(pair.image, new RegExp(`scenes/${farm.id}-p0[0-9]\\.webp$`));
 }
 const warmupIds = context.window.FAMILY_STORIES.filter((item) => item.warmupPairs).map((item) => item.id);
-assert.deepStrictEqual(Array.from(warmupIds), ['zhongshan-happy-farm', 'ocean-pride-tsuen-wan-day', '20261211-west-kowloon-christmas-market', '20261212-tuen-mun-kiki-christmas-party']);
+assert.deepStrictEqual(Array.from(warmupIds), ['zhongshan-happy-farm', 'ocean-pride-tsuen-wan-day', '20261211-west-kowloon-christmas-market', '20261212-tuen-mun-kiki-christmas-party', '20261213-tseung-kwan-o-cycling']);
 assert.match(html, /id="warmup"/);
 assert.match(html, /圖字配對熱身/);
 assert.doesNotMatch(html, /图字|配对|热身/);
@@ -208,11 +208,12 @@ assert.equal(kaiTak.pages.length, 6);
 assert.equal(JSON.stringify(kaiTak.characters), JSON.stringify(['卡卡', '禧禧', '謙謙']));
 assert.ok(playable.some((item) => item.id === 'kai-tak-cruise-terminal'), '新日記要出現喺書架');
 // 資料按真實日期由舊到新排；書架渲染時倒轉，最新一本顯示喺最上面。
-assert.equal(playable.at(-1).id, '20261212-tuen-mun-kiki-christmas-party');
-assert.equal(context.window.FAMILY_STORIES.at(-2).id, '20261211-west-kowloon-christmas-market');
-assert.equal(context.window.FAMILY_STORIES.at(-3).id, 'ocean-pride-tsuen-wan-day');
-assert.equal(context.window.FAMILY_STORIES.at(-4).id, 'bunny-wonderland-trip');
-assert.equal(context.window.FAMILY_STORIES.at(-5).id, 'central-christmas-family');
+assert.equal(playable.at(-1).id, '20261213-tseung-kwan-o-cycling');
+assert.equal(context.window.FAMILY_STORIES.at(-2).id, '20261212-tuen-mun-kiki-christmas-party');
+assert.equal(context.window.FAMILY_STORIES.at(-3).id, '20261211-west-kowloon-christmas-market');
+assert.equal(context.window.FAMILY_STORIES.at(-4).id, 'ocean-pride-tsuen-wan-day');
+assert.equal(context.window.FAMILY_STORIES.at(-5).id, 'bunny-wonderland-trip');
+assert.equal(context.window.FAMILY_STORIES.at(-6).id, 'central-christmas-family');
 assert.equal(bunny.date, '2026-12-01');
 assert.equal(christmas.date, '2026-11-29');
 const oli = context.window.FAMILY_STORIES.find((item) => item.id === 'oli-reunion-day');
@@ -326,7 +327,7 @@ assert.match(js, /const shelfStories = stories\.map\([\s\S]*?\.reverse\(\)/);
 assert.match(js, /String\(number\)\.padStart\(2, ?'0'\)/);
 assert.match(js, /current\.pages\.length/);
 assert.match(read('scripts/draft-family-story.mjs'), /pages must contain 6–10 pages/);
-assert.equal(playable.at(-3), ocean);
+assert.equal(playable.at(-4), ocean);
 assert.equal(playable.indexOf(ocean) + 1, 23);
 
 const westKowloon = context.window.FAMILY_STORIES.find((item) => item.id === '20261211-west-kowloon-christmas-market');
@@ -344,7 +345,7 @@ assert.ok(westKowloon.warmupPairs.every((pair) => pair.image.startsWith(`assets/
 assert.equal(JSON.stringify(westKowloon.pages[3].focusWords), JSON.stringify(['海風', '攝影師']));
 assert.match(westKowloon.pages[5].sentence, /小船/);
 assert.doesNotMatch(westKowloon.pages[5].sentence, /小船長/);
-assert.equal(playable.at(-2), westKowloon);
+assert.equal(playable.at(-3), westKowloon);
 assert.equal(playable.indexOf(westKowloon) + 1, 24);
 
 const kikiParty = context.window.FAMILY_STORIES.find((item) => item.id === '20261212-tuen-mun-kiki-christmas-party');
@@ -364,8 +365,24 @@ assert.equal(JSON.stringify(kikiParty.pages[5].focusWords), JSON.stringify(['洗
 assert.match(kikiParty.pages[5].sentence, /洗澡/);
 assert.doesNotMatch(kikiParty.pages[5].sentence, /沖涼/);
 assert.equal(kikiParty.pages[5].sentence, '玩得滿頭大汗後，卡卡和禧禧先在琪琪契媽家一起洗澡，開心地玩水和泡泡。洗得香噴噴換上舒服的衣服，兩人精神飽滿地準備吃大餐！');
-assert.equal(playable.at(-1), kikiParty);
+assert.equal(playable.at(-2), kikiParty);
 assert.equal(playable.indexOf(kikiParty) + 1, 25);
+
+const tkoCycling = context.window.FAMILY_STORIES.find((item) => item.id === '20261213-tseung-kwan-o-cycling');
+assert.ok(tkoCycling, '要有 2026-12-13 將軍澳單車之旅日記');
+assert.equal(tkoCycling.date, '2026-12-13');
+assert.equal(tkoCycling.series, '卡卡日記');
+assert.equal(tkoCycling.title, '將軍澳單車公園與避風塘：小小男子漢的單車之旅');
+assert.equal(tkoCycling.pages.length, 8);
+assert.ok(tkoCycling.pages.every((page) => page.focusWords.length === 2));
+assert.ok(tkoCycling.pages.every((page) => !page.dialogue));
+assert.ok(tkoCycling.pages.every((page) => page.image && fs.existsSync(path.join(root, page.image))));
+assert.equal(tkoCycling.warmupPairs.length, 3);
+assert.deepStrictEqual(Array.from(tkoCycling.warmupPairs.map((pair) => pair.word)), ['單車', '挖土機', '漁船']);
+assert.ok(tkoCycling.warmupPairs.every((pair) => pair.image.startsWith(`assets/family-stories/scenes/${tkoCycling.id}-`) && fs.existsSync(path.join(root, pair.image))));
+assert.equal(playable.at(-1), tkoCycling);
+assert.equal(playable.indexOf(tkoCycling) + 1, 26);
+
 assert.match(js, /第 \$\{pageIndex\+1\} \/ \$\{current\.pages\.length\} 頁/);
 assert.match(js, /你完成了《\$\{current\.title\}》的 \$\{current\.pages\.length\} 頁/);
 assert.doesNotMatch(js, /第 \$\{pageIndex\+1\} \/ 8/);
