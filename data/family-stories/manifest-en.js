@@ -1,6 +1,186 @@
 /* English Kaka diary stories. Parallel to the Chinese diary shelf; reuses Chinese scene art. */
 window.FAMILY_STORIES_EN = [
   {
+    id: 'zhuhai-yima-bathtub',
+    title: "Heiyu's Baby Spa Day",
+    place: 'Zhuhai baby centre, hotel restaurant and Macao',
+    readingPlace: 'Zhuhai',
+    date: '2026-10-09',
+    series: 'Karl Diary',
+    characters: ['Karl', 'Gunggung', 'Popo', 'Auntie Hung', 'Auntie Yima', 'Heiyu'],
+    summary: 'Karl visited baby Heiyu, watched her float in a clear tub, had tea downstairs, then went to Macao.',
+    pages: [
+      {
+        sentence: 'Karl, Gunggung and Popo came to the baby centre to visit baby Heiyu.',
+        focusWords: ['centre', 'visit'],
+        distractors: ['park', 'hide'],
+        dialogue: { speaker: 'Karl', text: 'Baby sister, we came to see you!' }
+      },
+      {
+        sentence: 'Today a carer helped baby Heiyu float in a clear tub with a swim ring.',
+        focusWords: ['carer', 'tub'],
+        distractors: ['teacher', 'pool'],
+        dialogue: { speaker: 'Auntie Hung', text: 'Today a carer is helping baby float in the clear tub!' }
+      },
+      {
+        sentence: 'Heiyu wore a ring and floated in the clear tub. She kicked the water.',
+        focusWords: ['floated', 'kicked'],
+        distractors: ['slept', 'clapped'],
+        dialogue: { speaker: 'Karl', text: 'Baby is floating and kicking. She looks so happy!' }
+      },
+      {
+        sentence: 'After the water play, everyone held baby Heiyu and played for a while.',
+        focusWords: ['held', 'played'],
+        distractors: ['waved', 'napped'],
+        dialogue: { speaker: 'Popo', text: 'Come, hold baby gently and play a little.' }
+      },
+      {
+        sentence: 'After seeing baby Heiyu, they went downstairs to the hotel restaurant for tea.',
+        focusWords: ['restaurant', 'tea'],
+        distractors: ['garden', 'nap'],
+        dialogue: { speaker: 'Gunggung', text: "Let's go downstairs for tea and dim sum." }
+      },
+      {
+        sentence: 'The table had shrimp dumplings, soy milk and fried dough. Karl said the dim sum was yummy.',
+        focusWords: ['dumplings', 'yummy'],
+        distractors: ['biscuits', 'sour'],
+        dialogue: { speaker: 'Karl', text: 'This food is yummy. I ate so much!' }
+      },
+      {
+        sentence: 'Then Auntie Yima, Gunggung and Popo went to Macao. They looked at the post office.',
+        focusWords: ['Macao', 'office'],
+        distractors: ['Zhuhai', 'market'],
+        dialogue: { speaker: 'Auntie Yima', text: "Let's see the post office first, then look at the tall buildings." }
+      },
+      {
+        sentence: 'They saw many sights in Macao, and the day felt busy.',
+        focusWords: ['sights', 'busy'],
+        distractors: ['lessons', 'empty'],
+        dialogue: { speaker: 'Popo', text: 'Today felt so full. We are all so happy!' }
+      }
+    ]
+  },
+  {
+    id: 'xiyu-fullmoon-party',
+    title: "Heiyu's Full Moon Party",
+    place: 'Zhuhai, Gongbei Port and the hotel',
+    readingPlace: 'Zhuhai',
+    date: '2026-10-17',
+    series: 'Karl Diary',
+    characters: ['Karl', 'Dad', 'Uncle Kit', 'Grandpa', 'Popo', 'Auntie Yima', 'Auntie Hung', 'Heiyu'],
+    summary: 'Grandpa flew in and Popo came by bus for Heiyu\'s full moon party, hotpot and lucky money.',
+    pages: [
+      {
+        sentence: 'Grandpa took a plane from Fuzhou to Zhuhai to see baby Heiyu.',
+        focusWords: ['plane', 'Fuzhou'],
+        distractors: ['boat', 'Shenzhen'],
+        dialogue: { speaker: 'Karl', text: 'Grandpa came on a plane to see Heiyu!' }
+      },
+      {
+        sentence: 'Popo and Auntie Yima took a bus from Hong Kong to Zhuhai.',
+        focusWords: ['bus', 'Zhuhai'],
+        distractors: ['taxi', 'Shenzhen'],
+        dialogue: { speaker: 'Auntie Yima', text: 'We took the bus across the border. We got here soon!' }
+      },
+      {
+        sentence: 'Dad drove to the mall, but the car park was hard to find.',
+        focusWords: ['mall', 'park'],
+        distractors: ['garden', 'station'],
+        dialogue: { speaker: 'Dad', text: "The spots are full. Let's keep looking slowly." }
+      },
+      {
+        sentence: 'At night everyone ate tomato hotpot, and Karl loved the beef.',
+        focusWords: ['hotpot', 'beef'],
+        distractors: ['pizza', 'peas'],
+        dialogue: { speaker: 'Karl', text: 'Put the beef in the hotpot. It smells so good!' }
+      },
+      {
+        sentence: 'The hotel room had stairs. Karl happily ran up and down.',
+        focusWords: ['stairs', 'down'],
+        distractors: ['lift', 'around'],
+        dialogue: { speaker: 'Karl', text: 'There are stairs here. Running up and down is so fun!' }
+      },
+      {
+        sentence: 'On 18 October they had a full moon party. Grandpa and Popo brought lucky money.',
+        focusWords: ['moon', 'money'],
+        distractors: ['birthday', 'sweets'],
+        dialogue: { speaker: 'Grandpa', text: 'Happy full moon, Heiyu! This lucky money is for you!' }
+      },
+      {
+        sentence: 'At noon they ate near Gongbei Port. From the window they could see Macao.',
+        focusWords: ['Port', 'Macao'],
+        distractors: ['Airport', 'Shenzhen'],
+        dialogue: { speaker: 'Karl', text: "I can see Macao from the window. It looks so pretty!" }
+      },
+      {
+        sentence: 'In the evening, Grandpa, Popo and Auntie Yima rode back to Hong Kong in a hired car.',
+        focusWords: ['hired', 'car'],
+        distractors: ['yellow', 'boat'],
+        dialogue: { speaker: 'Popo', text: 'We will ride the hired car home. We will come see you again!' }
+      }
+    ]
+  },
+  {
+    id: 'zhongshan-happy-farm',
+    title: 'Happy Farm in Zhongshan',
+    place: 'Zhongshan',
+    readingPlace: 'Zhongshan',
+    date: '2026-10-20',
+    series: 'Karl Diary',
+    characters: ['Karl', 'HeiHei', 'Auntie WaWa', 'Uncle Kit', 'Uncle Yiu', 'Mom', 'Dad', 'Uncle'],
+    summary: 'Karl had tea in Zhongshan, then drove a tractor, slid down a hill, fed pigeons and picked grapes at Happy Farm.',
+    pages: [
+      {
+        sentence: "Mom and Dad took Karl to Zhongshan by car. They had tea with HeiHei, Auntie WaWa and Uncle Yiu's family.",
+        focusWords: ['Zhongshan', 'tea'],
+        distractors: ['Zhuhai', 'sleep'],
+        dialogue: { speaker: 'Auntie WaWa', text: 'We are in Zhongshan for tea!' }
+      },
+      {
+        sentence: 'Karl and HeiHei ate sponge cake and shrimp dumplings. They also tried yellow umbrella jelly.',
+        focusWords: ['cake', 'dumplings'],
+        distractors: ['buns', 'noodles'],
+        dialogue: { speaker: 'HeiHei', text: 'The yellow umbrella jelly is yummy!' }
+      },
+      {
+        sentence: 'Uncle Yiu went to change a tyre. Uncle Kit took Auntie WaWa, HeiHei and Karl to Happy Farm.',
+        focusWords: ['tyre', 'Farm'],
+        distractors: ['window', 'hotel'],
+        dialogue: { speaker: 'Uncle Yiu', text: 'I will change the tyre. You go play at the farm!' }
+      },
+      {
+        sentence: 'Karl and HeiHei each drove an electric tractor back and forth on the grass.',
+        focusWords: ['tractor', 'grass'],
+        distractors: ['bicycle', 'sand'],
+        dialogue: { speaker: 'Karl', text: 'My tractor is going!' }
+      },
+      {
+        sentence: 'Karl and HeiHei sat on grass sleds and slid down the hill.',
+        focusWords: ['sleds', 'hill'],
+        distractors: ['bikes', 'sand'],
+        dialogue: { speaker: 'HeiHei', text: 'Sliding down the hill is so fun!' }
+      },
+      {
+        sentence: 'Karl and HeiHei fed the pigeons corn, carrots and beans. Then they washed their hands.',
+        focusWords: ['pigeons', 'hands'],
+        distractors: ['boats', 'shoes'],
+        dialogue: { speaker: 'Auntie WaWa', text: 'Wash your hands after you feed the pigeons!' }
+      },
+      {
+        sentence: 'HeiHei and Karl each picked a bunch of grapes. Auntie WaWa put them in a basket.',
+        focusWords: ['grapes', 'basket'],
+        distractors: ['bricks', 'fridge'],
+        dialogue: { speaker: 'Auntie WaWa', text: 'Use scissors and cut the stems with care!' }
+      },
+      {
+        sentence: 'They saw goats, peacocks and an ostrich. Karl gave star fruit to Uncle to feed.',
+        focusWords: ['ostrich', 'fruit'],
+        distractors: ['elephant', 'melon'],
+        dialogue: { speaker: 'Karl', text: "Let's go back to Zhuhai for dinner, then home to Hong Kong!" }
+      }
+    ]
+  },
+  {
     id: 'tianye-happy-day',
     title: 'A Happy Day at Tinye Farm',
     place: 'Zhuhai baby centre and Tinye Farm',

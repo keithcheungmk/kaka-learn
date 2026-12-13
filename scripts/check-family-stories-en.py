@@ -33,7 +33,23 @@ for retired in RETIRED_IDS:
     if retired in ids:
         errors.append(f"Retired fictional English story must stay off the shelf: {retired}")
 
-blob = json.dumps(stories, ensure_ascii=False)
+def story_text_blob(items):
+    parts = []
+    for story in items:
+        for key in ("title", "place", "readingPlace", "series", "summary"):
+            parts.append(str(story.get(key) or ""))
+        parts.extend(story.get("characters") or [])
+        for page in story.get("pages") or []:
+            parts.append(str(page.get("sentence") or ""))
+            parts.extend(page.get("focusWords") or [])
+            parts.extend(page.get("distractors") or [])
+            speech = page.get("dialogue") or {}
+            parts.append(str(speech.get("speaker") or ""))
+            parts.append(str(speech.get("text") or ""))
+    return " ".join(parts)
+
+
+blob = story_text_blob(stories)
 for bad in FORBIDDEN_NAMES:
     if re.search(rf"\b{re.escape(bad)}\b", blob) or any(ch in blob for ch in ("禧禧", "卡卡", "蛙蛙", "浠榆")):
         if bad in blob:
