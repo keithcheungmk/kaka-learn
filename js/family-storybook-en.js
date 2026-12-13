@@ -30,6 +30,11 @@
     const total = $('story-total');
     if (total) total.textContent = stories.length;
   };
+  const sceneSrc = (story, index) => {
+    const override = story?.pages?.[index]?.imageOverride;
+    if (override) return override;
+    return `assets/family-stories/scenes/${story.id}-p${String(index + 1).padStart(2, '0')}.webp`;
+  };
   const shuffle = values => [...values].map(value => [Math.random(), value]).sort((a, b) => a[0] - b[0]).map(pair => pair[1]);
   const escapeRe = value => String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   function lastWordIndex(sentence, word) {
@@ -42,7 +47,7 @@
     const shelfStories = stories.map((story, index) => ({ story, number: index + 1 })).reverse();
     $('story-grid').innerHTML = shelfStories.map(({ story, number }) => {
       const done = safeRead(finishedKey).includes(story.id);
-      const image = `assets/family-stories/scenes/${story.id}-p01.webp`;
+      const image = sceneSrc(story, 0);
       const displayedWords = story.pages.flatMap(page => page.focusWords).slice(0, 4);
       const dateTag = story.date ? `<span class="story-cover-date">${story.date}</span>` : '';
       return `<button class="story-card" type="button" data-story="${story.id}" aria-label="Start story: ${storyHeading(story)}"><span class="story-cover-wrap"><img class="story-cover" src="${image}" alt="${story.title} illustration">${dateTag}</span><span><strong class="story-title">${String(number).padStart(2, '0')}・${storyHeading(story)} ${done ? '<span class="done-tag">★</span>' : ''}</strong><p>${story.place} · ${story.pages.length} pages</p><p>${story.summary}</p><p class="card-words">Focus words: ${displayedWords.join(', ')}</p></span></button>`;
@@ -139,7 +144,7 @@
     stopSpeech();
     $('page-count').textContent = `Page ${pageIndex + 1} / ${current.pages.length}`;
     $('page-progress').style.width = `${((pageIndex + 1) / current.pages.length) * 100}%`;
-    $('scene-image').src = `assets/family-stories/scenes/${current.id}-p${String(pageIndex + 1).padStart(2, '0')}.webp`;
+    $('scene-image').src = sceneSrc(current, pageIndex);
     $('scene-image').alt = `${storyHeading(current)}, page ${pageIndex + 1}`;
     $('scene-caption').textContent = `Page ${pageIndex + 1}`;
     renderReadingText(page);

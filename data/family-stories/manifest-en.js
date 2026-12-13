@@ -1,6 +1,193 @@
 /* English Kaka diary stories. Parallel to the Chinese diary shelf; reuses Chinese scene art. */
 window.FAMILY_STORIES_EN = [
   {
+    id: 'ma-on-shan-pizza',
+    title: 'Pizza Day at Ma On Shan',
+    place: "HeiHei's home, Ma On Shan",
+    readingPlace: 'Ma On Shan',
+    date: '2026-11-21',
+    series: 'Karl Diary',
+    characters: ['Karl', 'HeiHei', 'Yeungyeung', 'Auntie WaWa', 'Auntie Hung', "Yeungyeung's Mom"],
+    summary: 'Karl, HeiHei and Yeungyeung made pineapple pizza, then played trains and diggers and learned to take turns.',
+    pages: [
+      {
+        sentence: "Today Karl, HeiHei and Yeungyeung kneaded dough at HeiHei's home in Ma On Shan.",
+        focusWords: ['kneaded', 'dough'],
+        distractors: ['slept', 'soup'],
+        dialogue: { speaker: 'Karl', text: "Let's knead dough and make pizza!" }
+      },
+      {
+        sentence: 'They each made a pizza with pineapple, ketchup and beef on top.',
+        focusWords: ['pineapple', 'ketchup'],
+        distractors: ['broccoli', 'tofu'],
+        dialogue: { speaker: 'Yeungyeung', text: 'I want lots of pineapple!' }
+      },
+      {
+        sentence: 'Auntie WaWa and Auntie Hung helped them put the pizzas into the oven.',
+        focusWords: ['helped', 'oven'],
+        distractors: ['fridge', 'sink'],
+        dialogue: { speaker: 'HeiHei', text: 'Thanks, Mom and Auntie Hung!' }
+      },
+      {
+        sentence: 'The pizzas were ready, and everyone ate the pizza they made themselves.',
+        focusWords: ['ready', 'themselves'],
+        distractors: ['burnt', 'alone'],
+        dialogue: { speaker: 'Karl', text: 'Our own pizza tastes the best!' }
+      },
+      {
+        sentence: 'After pizza, they played with a toy train and built long tracks.',
+        focusWords: ['train', 'tracks'],
+        distractors: ['kite', 'ball'],
+        dialogue: { speaker: 'HeiHei', text: "Let's make a long train track!" }
+      },
+      {
+        sentence: 'Then they played with a digger and number blocks, and built a big road.',
+        focusWords: ['digger', 'blocks'],
+        distractors: ['bucket', 'spade'],
+        dialogue: { speaker: 'Yeungyeung', text: 'My digger will carry the rocks!' }
+      },
+      {
+        sentence: "They both wanted the same digger. Yeungyeung's Mom told them to take turns.",
+        focusWords: ['wanted', 'turns'],
+        distractors: ['shared', 'hid'],
+        dialogue: { speaker: "Yeungyeung's Mom", text: 'Take turns, so we can all play.' }
+      },
+      {
+        sentence: 'At last they followed the rules and played happily. The grown-ups sat and ate.',
+        focusWords: ['rules', 'happily'],
+        distractors: ['fight', 'sadly'],
+        dialogue: { speaker: 'Karl', text: 'We can play together. We will not fight.' }
+      }
+    ]
+  },
+  {
+    id: 'oli-reunion-day',
+    title: 'Long Time No See, Oli!',
+    place: "Karl's home and a Tsuen Wan West mall",
+    readingPlace: 'Tsuen Wan West',
+    date: '2026-11-22',
+    series: 'Karl Diary',
+    characters: ['Karl', 'Oli', 'Uncle Fai', "Oli's Mom", 'Heiyu'],
+    summary: 'Oli visited Karl to play letter cards, blocks and a digger, then they ate cake, pizza and raced outside.',
+    pages: [
+      {
+        sentence: "Uncle Fai and Oli's Mom brought Oli to Karl's home.",
+        focusWords: ['brought', 'home'],
+        distractors: ['sent', 'park'],
+        dialogue: { speaker: 'Karl', text: 'Oli! I missed you so much!' }
+      },
+      {
+        sentence: 'Karl and Oli said a gentle hello to baby Heiyu.',
+        focusWords: ['gentle', 'hello'],
+        distractors: ['loud', 'goodbye'],
+        dialogue: { speaker: 'Oli', text: 'Hello, baby Heiyu.' }
+      },
+      {
+        sentence: 'They raced to pick letter cards and spell lots of words.',
+        focusWords: ['cards', 'spell'],
+        distractors: ['balls', 'paint'],
+        dialogue: { speaker: 'Oli', text: 'We spelled so many words!' }
+      },
+      {
+        sentence: 'They stacked the blocks into a tall tower.',
+        focusWords: ['stacked', 'tower'],
+        distractors: ['drew', 'cave'],
+        dialogue: { speaker: 'Karl', text: 'Stack it up. The tower did not fall!' }
+      },
+      {
+        sentence: 'Oli drove a digger and carried the blocks to the site.',
+        focusWords: ['digger', 'site'],
+        distractors: ['boat', 'hill'],
+        dialogue: { speaker: 'Karl', text: 'The digger is coming. Please make way!' }
+      },
+      {
+        sentence: 'They ate cake and sweet treats together.',
+        focusWords: ['cake', 'treats'],
+        distractors: ['peas', 'soup'],
+        dialogue: { speaker: 'Oli', text: 'This cake is so sweet and yummy!' }
+      },
+      {
+        sentence: 'In the evening they ate pizza, pasta and fries at the mall.',
+        focusWords: ['pizza', 'fries'],
+        distractors: ['breakfast', 'corn'],
+        dialogue: { speaker: 'Karl', text: 'The pizza and pasta are so yummy!' }
+      },
+      {
+        sentence: 'They raced happily down the long path by the mall door.',
+        focusWords: ['raced', 'path'],
+        distractors: ['flew', 'pool'],
+        dialogue: { speaker: 'Oli', text: "Bye, Karl! Let's play again next time!" }
+      }
+    ]
+  },
+  {
+    id: 'central-christmas-family',
+    title: 'Christmas in Central',
+    place: 'Ocean Pride, Central IFC and Statue Square',
+    readingPlace: 'Central IFC',
+    date: '2026-11-29',
+    series: 'Karl Diary',
+    characters: ['Karl', 'HeiHei', 'Kiukiu', 'Chingching', 'Auntie Hung', 'Auntie WaWa', 'Uncle Yiu'],
+    summary: 'Uncle Yiu drove everyone to Central for eel rice, Christmas lights, and family photos at Statue Square.',
+    pages: [
+      {
+        sentence: 'Uncle Yiu and Auntie WaWa came to Ocean Pride. They picked up Auntie Hung and Karl.',
+        focusWords: ['came', 'picked'],
+        distractors: ['stayed', 'dropped'],
+        dialogue: { speaker: 'Karl', text: "Let's go to Central!" }
+      },
+      {
+        sentence: "Everyone sat in Uncle Yiu's car and went to Central.",
+        focusWords: ['car', 'Central'],
+        distractors: ['train', 'Zhuhai'],
+        dialogue: { speaker: 'HeiHei', text: "Let's go to Central!" },
+        imageOverride: 'assets/family-stories/scenes/central-christmas-family-p02-corrected.webp'
+      },
+      {
+        sentence: 'Karl and HeiHei ran in the mall. Auntie WaWa and Uncle Yiu told them to walk slowly.',
+        focusWords: ['mall', 'slowly'],
+        distractors: ['park', 'fast'],
+        dialogue: { speaker: 'Auntie WaWa', text: 'Watch out. Please walk slowly.' },
+        imageOverride: 'assets/family-stories/scenes/central-christmas-family-p03-corrected.webp'
+      },
+      {
+        sentence: 'Karl, HeiHei, Kiukiu and Chingching ate together in a restaurant.',
+        focusWords: ['together', 'restaurant'],
+        distractors: ['apart', 'bookshop'],
+        dialogue: { speaker: 'Chingching', text: "Let's eat together!" },
+        imageOverride: 'assets/family-stories/scenes/central-christmas-family-p04-corrected.webp'
+      },
+      {
+        sentence: 'Karl ate eel rice and felt so happy.',
+        focusWords: ['eel', 'happy'],
+        distractors: ['bread', 'sad'],
+        dialogue: { speaker: 'Karl', text: 'This eel rice is so yummy!' },
+        imageOverride: 'assets/family-stories/scenes/central-christmas-family-p05-corrected.webp'
+      },
+      {
+        sentence: 'The four children saw a Christmas tree and sparkly lights.',
+        focusWords: ['tree', 'lights'],
+        distractors: ['cloud', 'ice'],
+        dialogue: { speaker: 'Karl', text: 'The Christmas tree looks so pretty!' },
+        imageOverride: 'assets/family-stories/scenes/central-christmas-family-p06-corrected.webp'
+      },
+      {
+        sentence: 'They went to Statue Square and took a family photo.',
+        focusWords: ['family', 'photo'],
+        distractors: ['lonely', 'letter'],
+        dialogue: { speaker: 'HeiHei', text: 'Everyone, smile!' },
+        imageOverride: 'assets/family-stories/scenes/central-christmas-family-p07-corrected.webp'
+      },
+      {
+        sentence: 'The four children took photos by the fountain.',
+        focusWords: ['photos', 'fountain'],
+        distractors: ['naps', 'pool'],
+        dialogue: { speaker: 'Chingching', text: "Let's take a photo together!" },
+        imageOverride: 'assets/family-stories/scenes/central-christmas-family-p08-corrected.webp'
+      }
+    ]
+  },
+  {
     id: 'bunny-wonderland-trip',
     title: 'Bunny Wonderland Trip',
     place: 'Pat Heung Bunny Wonderland',
