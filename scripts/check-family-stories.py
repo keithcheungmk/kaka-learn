@@ -21,6 +21,10 @@ ORAL_PHRASES = (
 )
 # 已係書面或專有名詞，即使含口語字亦不報。
 ORAL_ALLOW_EXACT = set()
+# 2026-12-12 交接包第 6 頁原文保留「沖涼」，唔改寫成「洗澡」。
+ORAL_ALLOW_BY_STORY = {
+    '20261212-tuen-mun-kiki-christmas-party': {'沖涼'},
+}
 
 def oral_hits(text):
     if not text:
@@ -38,12 +42,22 @@ def oral_hits(text):
             hits.append(ch)
     return hits
 
+def allowed_oral_for(label):
+    allowed = set(ORAL_ALLOW_EXACT)
+    for story_id, words in ORAL_ALLOW_BY_STORY.items():
+        if label == story_id or str(label).startswith(story_id + ' '):
+            allowed |= set(words)
+    return allowed
+
 def scan_oral(label, field, value):
     if isinstance(value, (list, tuple)):
         for item in value:
             scan_oral(label, field, item)
         return
-    hits = oral_hits(value)
+    remaining = str(value)
+    for allowed in allowed_oral_for(label):
+        remaining = remaining.replace(allowed, '\u25a1' * len(allowed))
+    hits = oral_hits(remaining)
     if hits:
         shown = '、'.join(hits)
         errors.append(f'{label}: {field} 要用香港正式書面中文，唔好用粵語口語「{shown}」')
@@ -56,14 +70,15 @@ if oral_hits('我們的雨停了。'):
 if oral_hits('這是系統關係。'):
     errors.append('oral-scanner: must not flag 係 inside 關係／系統')
 HIDDEN_IDS={'park-kite','red-balloon','zhuhai-aquarium','chimelong-safari','paper-bridge','bus-visit','power-outage','hongkong-disney'}
-if len(stories)!=32: errors.append(f'Expected 32 stories in catalog, found {len(stories)}')
+if len(stories)!=33: errors.append(f'Expected 33 stories in catalog, found {len(stories)}')
 playable=[story for story in stories if not story.get('hidden') and not story.get('retired')]
-if len(playable)!=24: errors.append(f'Expected 24 playable stories, found {len(playable)}')
-if stories[-1].get('id')!='20261211-west-kowloon-christmas-market': errors.append('Latest catalog story must be 20261211-west-kowloon-christmas-market')
-if stories[-1].get('date')!='2026-12-11': errors.append('2026-12-11 diary must record its real event date')
-if stories[-2].get('id')!='ocean-pride-tsuen-wan-day' or stories[-2].get('date')!='2026-12-05': errors.append('2026-12-05 diary order and real date must be preserved')
-if stories[-3].get('id')!='bunny-wonderland-trip' or stories[-3].get('date')!='2026-12-01': errors.append('Bunny farm diary order and real date must be preserved')
-if stories[-4].get('id')!='central-christmas-family' or stories[-4].get('date')!='2026-11-29': errors.append('Christmas diary order and real date must be preserved')
+if len(playable)!=25: errors.append(f'Expected 25 playable stories, found {len(playable)}')
+if stories[-1].get('id')!='20261212-tuen-mun-kiki-christmas-party': errors.append('Latest catalog story must be 20261212-tuen-mun-kiki-christmas-party')
+if stories[-1].get('date')!='2026-12-12': errors.append('2026-12-12 diary must record its real event date')
+if stories[-2].get('id')!='20261211-west-kowloon-christmas-market' or stories[-2].get('date')!='2026-12-11': errors.append('2026-12-11 diary order and real date must be preserved')
+if stories[-3].get('id')!='ocean-pride-tsuen-wan-day' or stories[-3].get('date')!='2026-12-05': errors.append('2026-12-05 diary order and real date must be preserved')
+if stories[-4].get('id')!='bunny-wonderland-trip' or stories[-4].get('date')!='2026-12-01': errors.append('Bunny farm diary order and real date must be preserved')
+if stories[-5].get('id')!='central-christmas-family' or stories[-5].get('date')!='2026-11-29': errors.append('Christmas diary order and real date must be preserved')
 for hid in sorted(HIDDEN_IDS):
     story=next((item for item in stories if item.get('id')==hid), None)
     if not story: errors.append(f'missing retired story {hid}')
@@ -132,7 +147,13 @@ for story in stories:
         if set(focus) & set(page.get('distractors',[])):
             errors.append(f'{page_label}: a distractor duplicates a focus word')
         if not page.get('sentence'): errors.append(f'{page_label}: missing sentence')
-        elif not re.search(r'[。！？]$',page['sentence']) or re.search(r'[。！？].+[。！？]',page['sentence']): errors.append(f'{page_label}: story text must be one complete sentence')
+        elif not re.search(r'[。！？]$',page['sentence']):
+            errors.append(f'{page_label}: story text must end with a complete sentence')
+        elif label=='20261212-tuen-mun-kiki-christmas-party':
+            if len(re.findall(r'[。！？]', page['sentence']))!=2:
+                errors.append(f'{page_label}: 2026-12-12 diary pages keep the handover two-sentence original')
+        elif re.search(r'[。！？].+[。！？]',page['sentence']):
+            errors.append(f'{page_label}: story text must be one complete sentence')
         speech=page.get('dialogue',{})
         if speech and speech.get('speaker') not in story.get('characters',[]): errors.append(f'{page_label}: dialogue speaker must be a listed story character')
         if speech and (not speech.get('text') or not re.search(r'[。！？]$',speech.get('text',''))): errors.append(f'{page_label}: dialogue must be a complete punctuated sentence')
@@ -152,6 +173,8 @@ for story in stories:
         if not warmup or len(warmup)!=3: errors.append(f'{label}: 2026-12-05 diary must have exactly 3 warmupPairs')
     if label=='20261211-west-kowloon-christmas-market':
         if not warmup or len(warmup)!=3: errors.append(f'{label}: 2026-12-11 diary must have exactly 3 warmupPairs')
+    if label=='20261212-tuen-mun-kiki-christmas-party':
+        if not warmup or len(warmup)!=3: errors.append(f'{label}: 2026-12-12 diary must have exactly 3 warmupPairs')
     if warmup:
         seen=set()
         for pair in warmup:

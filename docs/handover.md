@@ -12,6 +12,7 @@
 ## 待 Keith 話事
 
 - **中文日記《西九文化區：聖誕市集與維港燈飾》（PR #261）**：待 Keith 確認是否正式上架。
+- **中文日記《屯門兆康琪琪契媽家：熱鬧溫馨的聖誕派對》**：待 Keith 確認是否正式上架；第 6 頁交接包原文保留「沖涼」。
 - **Phase 2 Landing Page 與各遊戲版面重設計**：已確認沿用「卡卡學習樂園」品牌名與現有繪本畫風、保留「禧禧遊戲樂園」、將「書本掃描」移入家長／進度頁；待實作。
 
 ## Agent backlog
@@ -24,6 +25,7 @@
 
 - **2026-12-13 Anti-Gravity（Keith 批准 Phase 2）— 「卡卡學習樂園」Landing Page 重設計：** 按 `.agents/skills/kaka-ui-design/SKILL.md` 完成主頁簡化與互動升級：①品牌名定為「卡卡學習樂園」，6 張科目世界卡拎走重覆「卡卡」前綴與冗長 kicker（中文樂園／英文樂園／普通話／數學樂園／常識與科學／面試特訓），並為「面試特訓」補齊同畫風透明 3D 繪本插圖 `assets/home-subjects/interview-prep.webp` 構成統一 3×2 滿格；②Hero 新增「🚀 今日一鍵出發」與「👋 聽卡卡打氣」（點海報或掣播粵語打氣＋輕跳動畫）；③底欄保留「禧禧遊戲樂園」並將「書本掃描」移入「我的進度與家長設定（`#screen-progress`）」。已過全套 invariants 及 Playwright iPad 直／橫＋iPhone 畫面實測。
 - **2026-12-13 Anti-Gravity（Keith 批准 Phase 1）— Ruleset 瘦身與 Token 優化：** 移除 `CLAUDE.md`（保留 `CODEX.md`）；`AGENTS.md` 由 52 KB 瘦身至 ~3.8 KB（舊細則封存至 `docs/subject-specs-reference.md`）；`docs/handover.md` 由 204 KB 歸檔至 `docs/handover-archive/2026-Q4-handover.md`；確立 L1/L2/L3 分層驗證與禁止多輪輪詢 CI/Pages；`scripts/check-invariants.py` 新增 `--scope` 支援分科快跑；建立 `.agents/skills/kaka-ui-design/SKILL.md`（同步 `skills/`）。
+- **2026-12-13 Cursor Chief — 中文日記《屯門兆康琪琪契媽家：熱鬧溫馨的聖誕派對》PR：** 新增 `20261212-tuen-mun-kiki-christmas-party`（2026-12-12，10 頁、熱身詞扭蛋／大餐／聖誕襪）。正文按交接包原文（每頁兩句、第 6 頁「沖涼」），唔加對白。10 張場景圖已轉 WebP。**唔 merge、唔部署 Pages**，等 Keith 批准。
 - **2026-12-12 Cursor Chief — 中文日記《聖誕市集與維港燈飾》（PR #261）：** 新增 `20261211-west-kowloon-christmas-market`（8 頁＋WebP），待 Keith 批准上架。
 - **2026-12-10 Anti-Gravity — Story Reading 右欄朗讀提速 30%（`82d45f0`）：** `js/story-demo.js` `readSentenceWithHighlight` 升至 `rate: 1.28, delayMs: 20`，`speakPraise` 升至 `1.06`，四個系列共用。
 - **2026-12-10 Anti-Gravity — Little Fox《Cinderella》CL001–CL012 上線（`eecf781`）：** 12 集 132 頁 WebP（4.46 MB）＋ Whisper 對齊切分 MP3（8.80 MB）＋ `wordTimings` 黃線跟讀＋內容詞填空，接入 Story Reading 第 4 張 Little Fox 卡。
