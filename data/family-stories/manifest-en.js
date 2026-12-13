@@ -1,6 +1,234 @@
 /* English Kaka diary stories. Parallel to the Chinese diary shelf; reuses Chinese scene art. */
 window.FAMILY_STORIES_EN = [
   {
+    id: 'tianye-happy-day',
+    title: 'A Happy Day at Tinye Farm',
+    place: 'Zhuhai baby centre and Tinye Farm',
+    readingPlace: 'Tinye Farm',
+    date: '2026-10-25',
+    series: 'Karl Diary',
+    characters: ['Karl', 'Dad', 'Mom', 'Heiyu', 'Nurse'],
+    summary: 'Karl learned to care for baby Heiyu, then drove a tractor, fed farm animals, and was captain of a duck boat.',
+    pages: [
+      {
+        sentence: 'Dad and Mom went to the baby centre this morning to learn how to care for baby Heiyu.',
+        focusWords: ['centre', 'care'],
+        distractors: ['zoo', 'shout'],
+        dialogue: { speaker: 'Karl', text: 'Baby sister is so little. I will look gently and slowly.' }
+      },
+      {
+        sentence: 'The nurse taught everyone how to bathe baby Heiyu, dry her, dress her and put on cream.',
+        focusWords: ['nurse', 'cream'],
+        distractors: ['driver', 'hat'],
+        dialogue: { speaker: 'Nurse', text: 'Baby is so little. Please be gentle and slow.' }
+      },
+      {
+        sentence: 'After that, the family drove to Tinye Farm to feed the animals.',
+        focusWords: ['drove', 'feed'],
+        distractors: ['walked', 'hide'],
+        dialogue: { speaker: 'Karl', text: 'We are going to the farm to feed the animals!' }
+      },
+      {
+        sentence: 'Karl bought cabbage and carrots for feed. He gently fed swans, ducks, fish, goats and chicks.',
+        focusWords: ['feed', 'gently'],
+        distractors: ['toys', 'roughly'],
+        dialogue: { speaker: 'Karl', text: 'The animals ate happily, and I smiled too!' }
+      },
+      {
+        sentence: 'Karl and Dad drove a farm tractor. Karl held the wheel, and Dad pressed the pedal.',
+        focusWords: ['tractor', 'wheel'],
+        distractors: ['bike', 'brake'],
+        dialogue: { speaker: 'Dad', text: "You hold the wheel. I will press the pedal. Let's drive safely!" }
+      },
+      {
+        sentence: 'Everyone sat in a yellow duck boat on the lake. Karl was the captain and said where to go.',
+        focusWords: ['boat', 'captain'],
+        distractors: ['train', 'driver'],
+        dialogue: { speaker: 'Karl', text: "I am the captain. Let's go that way!" }
+      },
+      {
+        sentence: 'Karl used a little net to catch goldfish. When they felt hungry, they ate grapes and biscuits.',
+        focusWords: ['goldfish', 'grapes'],
+        distractors: ['balloon', 'apple'],
+        dialogue: { speaker: 'Karl', text: 'The goldfish swim and swim. The grapes and biscuits are yummy!' }
+      },
+      {
+        sentence: 'Today Karl learned to care for baby Heiyu, feed animals gently, and drive safely with Dad.',
+        focusWords: ['learned', 'safely'],
+        distractors: ['forgot', 'wildly'],
+        dialogue: { speaker: 'Karl', text: 'Care for baby. Feed animals gently. Drive safely with Dad!' }
+      }
+    ]
+  },
+  {
+    id: 'sam-supermarket-zoo',
+    title: "Sam's Club and the Indoor Zoo",
+    place: "Zhuhai baby centre, Sam's Club and the indoor zoo",
+    readingPlace: "Sam's Club",
+    date: '2026-10-24',
+    series: 'Karl Diary',
+    characters: ['Karl', 'Dad', 'Uncle Kit', 'Mom', 'Auntie Hung', 'Heiyu', 'HeiHei'],
+    summary: 'Karl visited baby Heiyu, shopped at Sam\'s Club, then gently fed a pony, parrots and a chick at the indoor zoo.',
+    pages: [
+      {
+        sentence: 'After one week apart, Karl and Dad came back to the baby centre in Zhuhai to see Mom and baby Heiyu.',
+        focusWords: ['week', 'centre'],
+        distractors: ['year', 'school'],
+        dialogue: { speaker: 'Karl', text: 'I missed you so much!' }
+      },
+      {
+        sentence: "In the morning they went to a huge Sam's Club. They picked bread, fruit and a puppy toy.",
+        focusWords: ['huge', 'puppy'],
+        distractors: ['tiny', 'balloon'],
+        dialogue: { speaker: 'Dad', text: 'The food is big, and it looks so good!' }
+      },
+      {
+        sentence: 'Karl said he would save his coins to get a gift he loves.',
+        focusWords: ['coins', 'gift'],
+        distractors: ['spend', 'chore'],
+        dialogue: { speaker: 'Karl', text: 'I will save my coins for a gift.' }
+      },
+      {
+        sentence: 'Then they went to the indoor zoo in the mall. They saw a pony, a cow, an alpaca, chicks and a pig.',
+        focusWords: ['indoor', 'alpaca'],
+        distractors: ['outdoor', 'elephant'],
+        dialogue: { speaker: 'HeiHei', text: 'There are so many little animals here!' }
+      },
+      {
+        sentence: 'Karl pushed a pink cart full of green feed.',
+        focusWords: ['cart', 'feed'],
+        distractors: ['bag', 'sweets'],
+        dialogue: { speaker: 'Karl', text: "The feed is ready. Let's feed the animals!" }
+      },
+      {
+        sentence: 'Many little birds came over. Karl and HeiHei gently fed the parrots.',
+        focusWords: ['birds', 'parrots'],
+        distractors: ['dogs', 'pigeons'],
+        dialogue: { speaker: 'Karl', text: 'Little birds, please eat slowly.' }
+      },
+      {
+        sentence: 'Karl fed a pony green leaves. Then he put on gloves and held a chick with Mom.',
+        focusWords: ['pony', 'chick'],
+        distractors: ['whale', 'kitten'],
+        dialogue: { speaker: 'Mom', text: 'Hold the chick gently.' }
+      },
+      {
+        sentence: 'Today Karl learned to pick slowly in the shop, feed animals gently, and save coins.',
+        focusWords: ['slowly', 'coins'],
+        distractors: ['quickly', 'spend'],
+        dialogue: { speaker: 'Karl', text: 'Pick slowly. Feed gently. Save coins!' }
+      }
+    ]
+  },
+  {
+    id: 'zhuhai-two-day',
+    title: 'Two Days in Zhuhai',
+    place: 'Zhuhai',
+    readingPlace: 'Zhuhai',
+    date: '2026-11-06',
+    series: 'Karl Diary',
+    characters: ['Karl', 'HeiHei', 'Dad', 'Uncle Yiu'],
+    summary: 'Karl and HeiHei had a spa bath in Zhuhai, drove indoor karts, shopped at Sam\'s Club, then went home.',
+    pages: [
+      {
+        sentence: 'On 6 November, Karl and HeiHei went to Zhuhai. They felt so excited about the trip.',
+        focusWords: ['Zhuhai', 'trip'],
+        distractors: ['Beijing', 'test'],
+        dialogue: { speaker: 'Karl', text: "I can't wait for this Zhuhai trip!" }
+      },
+      {
+        sentence: 'Karl went to a spa for the first time and had a bath with HeiHei, Dad and Uncle Yiu.',
+        focusWords: ['spa', 'bath'],
+        distractors: ['farm', 'race'],
+        dialogue: { speaker: 'Karl', text: 'This spa bath feels so new!' }
+      },
+      {
+        sentence: 'The spa had lots of fruit and ice cream. Everyone ate happily.',
+        focusWords: ['fruit', 'happily'],
+        distractors: ['bags', 'sadly'],
+        dialogue: { speaker: 'HeiHei', text: 'The fruit and ice cream are so yummy!' }
+      },
+      {
+        sentence: 'Karl and HeiHei played video games and a racing game too.',
+        focusWords: ['video', 'racing'],
+        distractors: ['football', 'piano'],
+        dialogue: { speaker: 'Karl', text: 'This racing game is so fun!' }
+      },
+      {
+        sentence: 'On 7 November, they ate breakfast, then went to drive indoor karts.',
+        focusWords: ['breakfast', 'karts'],
+        distractors: ['dinner', 'bikes'],
+        dialogue: { speaker: 'Dad', text: "After breakfast, let's drive the karts!" }
+      },
+      {
+        sentence: 'Karl and HeiHei put on helmets and safety pads.',
+        focusWords: ['helmets', 'pads'],
+        distractors: ['hats', 'coats'],
+        dialogue: { speaker: 'Uncle Yiu', text: 'Put on your helmets and pads!' }
+      },
+      {
+        sentence: 'They each drove four or five laps. Karl and HeiHei did so well.',
+        focusWords: ['drove', 'laps'],
+        distractors: ['swam', 'miles'],
+        dialogue: { speaker: 'Karl', text: 'We drove five laps. We did so well!' }
+      },
+      {
+        sentence: "They shopped at Sam's Club, then went home to Hong Kong.",
+        focusWords: ['shopped', 'home'],
+        distractors: ['zoo', 'Macao'],
+        dialogue: { speaker: 'Dad', text: "Let's shop, then go home to Hong Kong!" }
+      }
+    ]
+  },
+  {
+    id: 'kai-tak-cruise-terminal',
+    title: 'A Day at Kai Tak Cruise Terminal',
+    place: 'Kai Tak Cruise Terminal',
+    readingPlace: 'Kai Tak',
+    date: '2026-11-15',
+    series: 'Karl Diary',
+    characters: ['Karl', 'HeiHei', 'Himhim'],
+    summary: 'Karl, HeiHei and Himhim rode scooters at Kai Tak, shared toys, had a picnic, then Karl fell asleep going home.',
+    pages: [
+      {
+        sentence: 'Karl came to Kai Tak Cruise Terminal for the first time. He saw a huge ship and the sea on both sides.',
+        focusWords: ['ship', 'sea'],
+        distractors: ['plane', 'hill'],
+        dialogue: { speaker: 'Karl', text: 'The ship is so big!' }
+      },
+      {
+        sentence: 'Karl, HeiHei and Himhim rode scooters in the sky garden on the terminal. They chased each other and had so much fun.',
+        focusWords: ['scooters', 'garden'],
+        distractors: ['bikes', 'pool'],
+        dialogue: { speaker: 'HeiHei', text: "Let's ride scooters together!" }
+      },
+      {
+        sentence: 'They played with bubble guns. Himhim had no toy, so they shared their toys and played together.',
+        focusWords: ['bubble', 'shared'],
+        distractors: ['grabbed', 'hid'],
+        dialogue: { speaker: 'Karl', text: "Let's share the toys!" }
+      },
+      {
+        sentence: 'They spread a picnic blanket in the sky garden and shared fruit and biscuits. There were pineapple, apples, oranges and chestnuts.',
+        focusWords: ['picnic', 'fruit'],
+        distractors: ['homework', 'onions'],
+        dialogue: { speaker: 'Himhim', text: 'This fruit is so yummy!' }
+      },
+      {
+        sentence: 'At last they went into a family restaurant in the terminal. There was an indoor playground too.',
+        focusWords: ['restaurant', 'playground'],
+        distractors: ['library', 'pitch'],
+        dialogue: { speaker: 'HeiHei', text: 'We can play in the playground here too!' }
+      },
+      {
+        sentence: 'On the way home after dinner, Karl fell asleep in the car.',
+        focusWords: ['home', 'asleep'],
+        distractors: ['school', 'awake'],
+        dialogue: { speaker: 'HeiHei', text: 'Karl fell asleep. He looks so sweet.' }
+      }
+    ]
+  },
+  {
     id: 'ma-on-shan-pizza',
     title: 'Pizza Day at Ma On Shan',
     place: "HeiHei's home, Ma On Shan",
