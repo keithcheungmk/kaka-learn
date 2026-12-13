@@ -44,7 +44,8 @@
       const done = safeRead(finishedKey).includes(story.id);
       const image = `assets/family-stories/scenes/${story.id}-p01.webp`;
       const displayedWords = story.pages.flatMap(page => page.focusWords).slice(0, 4);
-      return `<button class="story-card" type="button" data-story="${story.id}" aria-label="Start story: ${storyHeading(story)}"><img class="story-cover" src="${image}" alt="${story.title} illustration"><span><strong class="story-title">${String(number).padStart(2, '0')}・${storyHeading(story)} ${done ? '<span class="done-tag">★</span>' : ''}</strong><p>${story.place} · ${story.pages.length} pages</p><p>${story.summary}</p><p class="card-words">Focus words: ${displayedWords.join(', ')}</p></span></button>`;
+      const dateTag = story.date ? `<span class="story-cover-date">${story.date}</span>` : '';
+      return `<button class="story-card" type="button" data-story="${story.id}" aria-label="Start story: ${storyHeading(story)}"><span class="story-cover-wrap"><img class="story-cover" src="${image}" alt="${story.title} illustration">${dateTag}</span><span><strong class="story-title">${String(number).padStart(2, '0')}・${storyHeading(story)} ${done ? '<span class="done-tag">★</span>' : ''}</strong><p>${story.place} · ${story.pages.length} pages</p><p>${story.summary}</p><p class="card-words">Focus words: ${displayedWords.join(', ')}</p></span></button>`;
     }).join('');
     $('story-grid').querySelectorAll('[data-story]').forEach(button => button.addEventListener('click', () => openStory(button.dataset.story)));
     refreshStars();

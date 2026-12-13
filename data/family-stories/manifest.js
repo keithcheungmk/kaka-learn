@@ -1,7 +1,7 @@
 /* Original KAKA family stories. Book words are linked to verified red-series word cards. */
 window.FAMILY_STORIES = [
 {
-    id:'park-kite', hidden:true, title:'公園裏的風箏', place:'香港公園', characters:['卡卡','禧禧','公園工作員（客串）'], sourceBooks:['rb_fengwan','rb_qiqiu'],
+    id:'park-kite', hidden:true, date: '2026-09-29',  title:'公園裏的風箏', place:'香港公園', characters:['卡卡','禧禧','公園工作員（客串）'], sourceBooks:['rb_fengwan','rb_qiqiu'],
     bookWords:['風','風車','氣球','我的'], extensionWords:["風箏","草地","線","公園","吹起","跑","收好","工作員","取下","來到","拿着","長長的","幫忙","扶住","線軸"],
     summary:'一陣風吹起風箏，卡卡和禧禧學會一起拿穩風箏線。',
     pages:[
@@ -14,7 +14,7 @@ window.FAMILY_STORIES = [
     ]
   },
 {
-    id:'fruit-sharing', title:'超市分水果', place:'超市和家中', characters:['卡卡','禧禧','傑叔叔'], sourceBooks:['rb_fenguo','rb_anan'],
+    id:'fruit-sharing', date: '2026-09-29', title:'超市分水果', place:'超市和家中', characters:['卡卡','禧禧','傑叔叔'], sourceBooks:['rb_fenguo','rb_anan'],
     bookWords:['分','一個','橙','蘋果','水果','爸爸','香蕉','糖果'], extensionWords:["超市","購物袋","收銀台","一份","走進","選了","袋裏","每個人"],
     summary:'大家買了水果，回家後公平地分給家人。',
     pages:[
@@ -27,7 +27,7 @@ window.FAMILY_STORIES = [
     ]
   },
 {
-    id:'red-balloon', hidden:true, title:'紅氣球飛到樹上', place:'社區公園', characters:['卡卡','傑叔叔'], sourceBooks:['rb_qiqiu','rb_xiaoming'],
+    id:'red-balloon', hidden:true, date: '2026-09-29',  title:'紅氣球飛到樹上', place:'社區公園', characters:['卡卡','傑叔叔'], sourceBooks:['rb_qiqiu','rb_xiaoming'],
     bookWords:['紅','氣球','飛走','飛到','我的'], extensionWords:["樹枝","風大","打結","天空","方向","取回","指着","交給"],
     summary:'氣球被風吹走，父子沿着方向尋找，最後安全取回。',
     pages:[
@@ -40,7 +40,7 @@ window.FAMILY_STORIES = [
     ]
   },
 {
-    id:'rainbow-umbrella', title:'雨停了，收起雨傘', place:'回家路上', characters:['禧禧','蛙蛙'], sourceBooks:['rb_yusan','rb_huangye'],
+    id:'rainbow-umbrella', date: '2026-09-29', title:'雨停了，收起雨傘', place:'回家路上', characters:['禧禧','蛙蛙'], sourceBooks:['rb_yusan','rb_huangye'],
     bookWords:['雨傘','橙雨傘','藍雨傘','綠雨傘','太陽出來了','收起小雨傘','黃葉','秋天'], extensionWords:["雨點","水窪","放晴","下雨","一起","太陽","出來了","橙色","走","一個","回家"],
     summary:'禧禧和蛙蛙雨中同行；雨停後收傘，發現陽光出來了。',
     pages:[
@@ -53,7 +53,7 @@ window.FAMILY_STORIES = [
     ]
   },
 {
-    id:'garden-flowers', title:'公園裏的一束花', place:'香港動植物公園', characters:['卡卡','禧禧','虹姑姑'], sourceBooks:['rb_yishuhua','rb_huangye'],
+    id:'garden-flowers', date: '2026-09-29', title:'公園裏的一束花', place:'香港動植物公園', characters:['卡卡','禧禧','虹姑姑'], sourceBooks:['rb_yishuhua','rb_huangye'],
     bookWords:['我','做','花兒','送給','一朵','媽媽','一束','花','黃葉','一片'], extensionWords:["花園","花瓣","照料","小花","一束花","收到","虹姑姑","走進","笑了"],
     summary:'卡卡和禧禧在花園觀察花草，做一束花送給虹姑姑。',
     pages:[
@@ -66,7 +66,7 @@ window.FAMILY_STORIES = [
     ]
   },
 {
-    id:'zhuhai-aquarium', hidden:true, title:'珠海水族館探險', place:'珠海水族館', characters:['卡卡','禧禧','耀叔叔'], sourceBooks:['rb_shuijiao','rb_dongdong','rb_xin'],
+    id:'zhuhai-aquarium', hidden:true, date: '2026-09-29',  title:'珠海水族館探險', place:'珠海水族館', characters:['卡卡','禧禧','耀叔叔'], sourceBooks:['rb_shuijiao','rb_dongdong','rb_xin'],
     bookWords:['魚','小狗','媽媽','爸爸'], extensionWords:["水族館","海豚","海龜","水母","水","海","小魚","看見","一起","帶","玻璃","一隻","一條","游來游去","拍照","留念"],
     summary:'耀叔叔帶兩個孩子在水族館觀察海洋動物，最後合照留念。',
     pages:[
@@ -79,7 +79,7 @@ window.FAMILY_STORIES = [
     ]
   },
 {
-    id:'zhuhai-hotel', title:'珠海酒店的一天', place:'珠海度假酒店', characters:['卡卡','禧禧','虹姑姑'], sourceBooks:['rb_xiaoming','rb_shuijiao'],
+    id:'zhuhai-hotel', date: '2026-09-29', title:'珠海酒店的一天', place:'珠海度假酒店', characters:['卡卡','禧禧','虹姑姑'], sourceBooks:['rb_xiaoming','rb_shuijiao'],
     bookWords:['起牀','天亮了','快','去','爸爸'], extensionWords:["酒店","房間","早餐","電梯","吃","睡覺","媽媽","早上","孩子","下樓","晚上","洗漱後"],
     summary:'一家人住在酒店，從早上出發到晚上休息，安排得井井有條。',
     pages:[
@@ -92,7 +92,7 @@ window.FAMILY_STORIES = [
     ]
   },
 {
-    id:'chimelong-safari', hidden:true, title:'長隆野生動物世界', place:'廣州長隆', characters:['卡卡','禧禧','耀叔叔'], sourceBooks:['rb_kuaipao','rb_shuijiao','rb_dongdong'],
+    id:'chimelong-safari', hidden:true, date: '2026-09-29',  title:'長隆野生動物世界', place:'廣州長隆', characters:['卡卡','禧禧','耀叔叔'], sourceBooks:['rb_kuaipao','rb_shuijiao','rb_dongdong'],
     bookWords:['小鹿','老虎','兔子','獅子','叫','誰','在'], extensionWords:["長頸鹿","大象","望遠鏡","動物園","斑馬","猴子","快跑","看見","走來","安全區","動物","參觀","遠處","慢慢","聽見","叫聲","觀看","記下","安靜地"],
     summary:'在安全區用望遠鏡安靜觀看，聽叫聲、記下今天看見的動物。',
     pages:[
@@ -105,7 +105,7 @@ window.FAMILY_STORIES = [
     ]
   },
 {
-    id:'shenzhen-waterpark', title:'深圳水上樂園', place:'深圳水上樂園酒店', characters:['卡卡','禧禧','傑叔叔'], sourceBooks:['rb_dongdong','rb_qiqiu','rb_fengwan','rb_xiaoming'],
+    id:'shenzhen-waterpark', date: '2026-09-29', title:'深圳水上樂園', place:'深圳水上樂園酒店', characters:['卡卡','禧禧','傑叔叔'], sourceBooks:['rb_dongdong','rb_qiqiu','rb_fengwan','rb_xiaoming'],
     bookWords:['玩','和','了','快','我','氣球','風'], extensionWords:["泳圈","滑水道","救生員","毛巾","水","水上樂園","玩水","帶","兩個","提醒","淺水區","開心","擦乾","陪着","輪流","回去"],
     summary:'孩子們先穿好救生裝備，在淺水區玩水，之後回酒店休息。',
     pages:[
@@ -120,7 +120,7 @@ window.FAMILY_STORIES = [
     ]
   },
 {
-    id:'library-search', title:'圖書館裏找一本書', place:'校園圖書館', characters:['卡卡','禧禧','老師','圖書館員'], sourceBooks:[], bookWords:[],
+    id:'library-search', date: '2026-10-03', title:'圖書館裏找一本書', place:'校園圖書館', characters:['卡卡','禧禧','老師','圖書館員'], sourceBooks:[], bookWords:[],
     extensionWords:['老師','帶','卡卡和禧禧','走進','圖書館','動物故事書','標籤','分類圖','書架','找不到','請教','第二格','找到','借書','閱讀','箭頭','安靜地','坐下'],
     summary:'卡卡和禧禧在圖書館學看分類圖，禮貌請教館員，最後找到動物故事書。',
     pages:[
@@ -133,7 +133,7 @@ window.FAMILY_STORIES = [
     ]
   },
 {
-    id:'paper-bridge', hidden:true, title:'紙橋挑戰', place:'幼稚園課室', characters:['卡卡','禧禧','老師'], sourceBooks:[], bookWords:[],
+    id:'paper-bridge', hidden:true, date: '2026-10-03',  title:'紙橋挑戰', place:'幼稚園課室', characters:['卡卡','禧禧','老師'], sourceBooks:[], bookWords:[],
     extensionWords:['老師','請','大家','用','紙','積木','做','一座橋','放在','兩張桌子','中間','紙橋','倒下','一起','商量','摺好','站穩','承托','三塊積木','完成','分享'],
     summary:'卡卡和禧禧用紙和積木做橋，從倒下的第一次嘗試中學會商量和改進。',
     pages:[
@@ -146,7 +146,7 @@ window.FAMILY_STORIES = [
     ]
   },
 {
-    id:'bus-visit', hidden:true, title:'坐巴士去探望婆婆', place:'巴士站和婆婆家', characters:['卡卡','禧禧','傑叔叔','站務員','婆婆'], sourceBooks:[], bookWords:[],
+    id:'bus-visit', hidden:true, date: '2026-10-03',  title:'坐巴士去探望婆婆', place:'巴士站和婆婆家', characters:['卡卡','禧禧','傑叔叔','站務員','婆婆'], sourceBooks:[], bookWords:[],
     extensionWords:['巴士','探望','站牌','方向','兩個','停下來','看清楚','車頭號碼','不對','提醒','等一等','站務員','幫忙','正確','路線','到站','排隊','下車','門口','迎接','回家'],
     summary:'卡卡和禧禧跟傑叔叔坐巴士探望婆婆，學會看站牌和跟着大人確認路線。',
     pages:[
@@ -159,7 +159,7 @@ window.FAMILY_STORIES = [
     ]
   },
 {
-    id:'power-outage', hidden:true, title:'停電的晚上', place:'家中客廳', characters:['卡卡','禧禧','傑叔叔','媽媽'], sourceBooks:[], bookWords:[],
+    id:'power-outage', hidden:true, date: '2026-10-03',  title:'停電的晚上', place:'家中客廳', characters:['卡卡','禧禧','傑叔叔','媽媽'], sourceBooks:[], bookWords:[],
     extensionWords:['晚飯後','客廳','燈','突然','熄了','房間','變黑了','害怕','陪着','一起','找','大人','手電筒','照亮','安心','坐在','等待','電力','恢復','電燈','亮了','放回','原位'],
     summary:'停電的晚上，卡卡和禧禧找大人，跟家人安全地等待電力恢復。',
     pages:[
@@ -172,7 +172,7 @@ window.FAMILY_STORIES = [
     ]
   },
 {
-    id:'hongkong-disney', hidden:true, title:'香港迪士尼的一天', place:'香港迪士尼樂園', characters:['卡卡','禧禧','虹姑姑','蛙蛙','傑叔叔','耀叔叔'], sourceBooks:[], bookWords:[],
+    id:'hongkong-disney', hidden:true, date: '2026-09-29',  title:'香港迪士尼的一天', place:'香港迪士尼樂園', characters:['卡卡','禧禧','虹姑姑','蛙蛙','傑叔叔','耀叔叔'], sourceBooks:[], bookWords:[],
     extensionWords:["城堡","地圖","排隊","紀念品","巡遊","合照","樂園","來到","前行","找到","路旁","一張","照片","選了","送給"],
     summary:'兩家人看地圖排隊找城堡，欣賞巡遊，拍合照，再選紀念品留下照片。',
     pages:[
@@ -185,7 +185,7 @@ window.FAMILY_STORIES = [
     ]
   },
 {
-    id:'future-careers', title:'長大以後，我想做甚麼？', place:'幼稚園職業分享日', characters:['卡卡','禧禧','卡卡和禧禧','分享日老師'], sourceBooks:[], bookWords:[],
+    id:'future-careers', date: '2026-10-01', title:'長大以後，我想做甚麼？', place:'幼稚園職業分享日', characters:['卡卡','禧禧','卡卡和禧禧','分享日老師'], sourceBooks:[], bookWords:[],
     extensionWords:["幼稚園","職業分享日","拿起","消防員","圖卡","工程師","積木","設計","安全","橋","房子","極地探險家","冰雪地圖","探索","動物","洗街車","洗街車司機","清潔","街道","乾乾淨淨","醫生","聽診器","玩具診所","照顧","布偶","生病","獸醫","小狗","小貓","小動物","老師","太空人","星空圖","月亮","星星","職業圖卡","排在","一起","每一份","幫助","喜歡","危險","地方"],
     summary:'卡卡和禧禧在職業分享日輪流說出志願，發現不同工作都能幫助大家。',
     pages:[
@@ -200,7 +200,7 @@ window.FAMILY_STORIES = [
     ]
   },
 {
-    id:'xiyu-newborn', title:'浠榆妹妹來了', place:'珠海月子中心', characters:['卡卡','傑叔叔','虹姑姑','浠榆','護士姐姐','阿姨','醫生','耀叔叔','蛙蛙','禧禧'], sourceBooks:[], bookWords:[],
+    id:'xiyu-newborn', date: '2026-10-02', title:'浠榆妹妹來了', place:'珠海月子中心', characters:['卡卡','傑叔叔','虹姑姑','浠榆','護士姐姐','阿姨','醫生','耀叔叔','蛙蛙','禧禧'], sourceBooks:[], bookWords:[],
     extensionWords:["浠榆","妹妹","出生了","迎接","高興","傑叔叔","卡卡","陪","送","媽媽","珠海","月子中心","休息","住進","行李","護士姐姐","阿姨","照顧","醫生","看看","放心","笑了","洗澡","毛巾","抱着","喝奶","喝飽","閉上","眼睛","睡覺","輕聲","唱歌","耀叔叔","蛙蛙","禧禧","探望","虹姑姑"],
     summary:'浠榆妹妹出生了；卡卡高興迎接，護士和阿姨照顧媽媽與妹妹，親友也來探望。',
     pages:[
@@ -215,7 +215,7 @@ window.FAMILY_STORIES = [
     ]
   },
 {
-    id:'xiyu-national-day', title:'國慶假期，去珠海看妹妹', place:'珠海月子中心、室內遊樂場', characters:['卡卡','傑叔叔','虹姑姑','浠榆','工作人員'], sourceBooks:[], bookWords:[],
+    id:'xiyu-national-day', date: '2026-10-02', title:'國慶假期，去珠海看妹妹', place:'珠海月子中心、室內遊樂場', characters:['卡卡','傑叔叔','虹姑姑','浠榆','工作人員'], sourceBooks:[], bookWords:[],
     extensionWords:["國慶節假期","上星期","道別","珠海","探望","媽媽","浠榆妹妹","到了","帶","來","看","第二天早上","起床","搖鈴","輕輕","陪","聽見","開心","開心地","房間裏","相機","拿起","工作人員","做好","手模","腳模","紀念盒","紀念品","放進","室內遊樂場","排隊","等候","玩具車","海綿","洗車","洗車遊戲","擦乾淨","攀爬架","爬過","滑梯","波波池","沿着","滑進","輪到","月子中心","回到","拿給","長大","一起","妹妹","爸爸","卡卡","笑","都很"],
     summary:'國慶假期，卡卡和爸爸到珠海探望媽媽與浠榆；卡卡玩室內遊樂場後，帶着手腳模紀念品回來分享。',
     pages:[
@@ -230,7 +230,7 @@ window.FAMILY_STORIES = [
     ]
   },
 {
-    id:'zhongshan-zoo-day', title:'中山動物園的一天', place:'中山動物園', characters:['卡卡','傑叔叔','動物園工作員（客串）'], sourceBooks:[], bookWords:[],
+    id:'zhongshan-zoo-day', date: '2026-10-03', title:'中山動物園的一天', place:'中山動物園', characters:['卡卡','傑叔叔','動物園工作員（客串）'], sourceBooks:[], bookWords:[],
     extensionWords:['卡卡','爸爸','傑叔叔','中山','動物園','坐','電動高爾夫球車','進入','看見','獅子','老虎','斑馬','拿着','有','鮮嫩','樹葉','樹枝','餵','長頸鹿','小心地','把','蘿蔔','南瓜','甘蔗','放到','大象','面前','戴上','頭盔','騎馬馬甲','騎着','啡色','小馬','走了','兩圈','在','水塘','金魚','小鴨','還','天鵝','爸爸','請','吃','雪糕','臨走時','想用','五個幣','換','冰糖士多啤梨','回到家','交回','因為','他','很','守信用','和','進入','的','、','。','，','餵食區','準備','餵食盤','動物'],
     summary:'卡卡和爸爸在中山動物園坐電動車、餵食、騎小馬，最後用五個幣換冰糖士多啤梨，回家後守信用交回給爸爸。',
     pages:[
@@ -293,7 +293,7 @@ window.FAMILY_STORIES = [
     ]
   },
 {
-    id:'zhongshan-happy-farm', title:'中山開心農莊', place:'中山',
+    id:'zhongshan-happy-farm', date: '2026-10-20', title:'中山開心農莊', place:'中山',
     characters:['卡卡','禧禧','蛙蛙','傑叔叔','耀叔叔','媽媽','爸爸','叔叔（客串）'], sourceBooks:[], bookWords:[],
     extensionWords:['爸爸媽媽','帶','卡卡','坐車','去','中山','和','禧禧','蛙蛙','耀叔叔','一家','飲茶','吃','馬拉糕','蝦餃','還有','黃色','雨傘','果凍','修車','換','輪胎','傑叔叔','大家','開心農莊','農莊','買了','門票','一人','一架','電動','拖拉機','在','草地','來回','開','坐着','滑草板','從','草坡','滑下來','用','乾粟米','胡蘿蔔','豆子','餵','白鴿','然後','洗手','各摘','一串','葡萄','放進','籃子','看見','山羊','孔雀','鴕鳥','把','楊桃','交給','叔叔','回珠海','吃晚飯','再','回香港'],
     warmupPairs:[

@@ -73,6 +73,8 @@ if any(story.get('id') in HIDDEN_IDS for story in playable):
     errors.append('hidden/retired stories must not appear in the playable shelf list')
 for story in stories:
     label=story.get('id','?')
+    if not re.fullmatch(r'20\d\d-\d\d-\d\d', str(story.get('date') or '')):
+        errors.append(f'{label}: missing valid YYYY-MM-DD date field')
     if len(story.get('pages',[])) not in range(6,11): errors.append(f'{label}: page count must be 6-10')
     zh_blob=' '.join([
         str(story.get('title','')),
