@@ -31,7 +31,7 @@ window.FAMILY_STORIES_EN = [
       {
         sentence: 'The pizzas were ready, and everyone ate the pizza they made themselves.',
         focusWords: ['ready', 'themselves'],
-        distractors: ['burnt', 'alone'],
+        distractors: ['burnt', 'bread'],
         dialogue: { speaker: 'Karl', text: 'Our own pizza tastes the best!' }
       },
       {
@@ -47,7 +47,7 @@ window.FAMILY_STORIES_EN = [
         dialogue: { speaker: 'Yeungyeung', text: 'My digger will carry the rocks!' }
       },
       {
-        sentence: "They both wanted the same digger. Yeungyeung's Mom told them to take turns.",
+        sentence: "The children wanted the same digger. Yeungyeung's Mom told them to take turns.",
         focusWords: ['wanted', 'turns'],
         distractors: ['shared', 'hid'],
         dialogue: { speaker: "Yeungyeung's Mom", text: 'Take turns, so we can all play.' }
@@ -68,7 +68,7 @@ window.FAMILY_STORIES_EN = [
     date: '2026-11-22',
     series: 'Karl Diary',
     characters: ['Karl', 'Oli', 'Uncle Fai', "Oli's Mom", 'Heiyu'],
-    summary: 'Oli visited Karl to play letter cards, blocks and a digger, then they ate cake, pizza and raced outside.',
+    summary: 'Oli visited Karl to play letter cards, blocks and a digger, then they ate cake and pizza and raced outside.',
     pages: [
       {
         sentence: "Uncle Fai and Oli's Mom brought Oli to Karl's home.",
