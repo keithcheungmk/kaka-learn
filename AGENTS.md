@@ -21,15 +21,17 @@
 | **Grok** | 外部顧問，預設唯讀，不改檔不 push |
 
 - 按當次授權（包括明示授權或由任務合理涵蓋）完成提交、推送或部署，署名反映實際執行者。GitHub CLI 疑難見 `docs/github-access-troubleshooting.md`。
-- 開工前先 `git fetch origin main` 並快速掃一眼 `docs/handover.md` 最新認領與狀態；收工時精簡更新 `docs/handover.md`。
+- 開工前先 `git fetch origin main`（若本機 `main` 乾淨就直接 `git pull --ff-only`）。**單次做完上線嘅任務唔使改 `docs/handover.md`**（有 `git log` 已夠）；只有跨工具交棒或留有未完事項先寫 handover。
 
 ## 3. Outcome 完結定義與「3 級分層驗證」（省 Token 鐵律）
 
 - **驗收＝上線玩（最高優先）**：唔好丟 code／diff／JSON 叫 Keith 審批。核實 → 對應級別測試 → commit → push `main` → 交可撳網址。
+- **Anti-Slop 3 行變更契約（動手前必鎖）**：① 只改邊幾個檔（清單外唔准順手改）；② 改乜＋唔改乜（先查現有 API／CSS token，禁止憑記憶作 function 名、寫死色碼或新造包裝檔）；③ 只跑 `python3 scripts/verify-changed.py` 輸出嘅精準驗收。
 - **分級驗證（禁止小改跑全套重型檢查！）**：
-  - **L1 微調（改字、調語速／參數、小文案）**：只跑 `node --check` 或 1 個相關 checker（例如 `check-family-stories.py`）→ 直接 commit＋push → 交網址。**禁止**全站 `check-invariants.py`、Playwright、截圖或開 worktree 儀式。
-  - **L2 單科功能／版面改動**：跑 `python3 scripts/check-invariants.py --scope <科目>`（數秒完事）＋該科定向測試；有 UI 改動先靜音查受影響頁（iPad 直／橫＋iPhone）→ commit＋push。
-  - **L3 共用基建／主頁大改**：由乾淨 worktree 跑全套 `python3 scripts/check-invariants.py` ＋受影響跨裝置檢查 → push `main`。
+  - 預設一律用 **`python3 scripts/verify-changed.py`** 自動按 `git diff` 精準只跑受影響檢查（`--dry-run` 可先預覽）。
+  - **L1 微調**：`node --check` 或 1 個相關 checker（< 2 秒）→ commit＋push。
+  - **L2 單科／主頁改動**：`verify-changed.py`（`--scope <科>`＋10 秒定向版面探針 `test-home-layout.py` 等）→ commit＋push。
+  - **L3 共用基建（`storage.js`／`speech.js`／路由）**：全套 `check-invariants.py`＋受影響裝置檢查 → push `main`。
 - **禁止多輪輪詢燒 Token**：push 後**禁止**喺對話入面每 15–180 秒開 timer 重複喚醒自己 check `gh run list` 或 `version.json`（每次喚醒都會重付全段 context token）。改為 push 完成即交付 commit SHA ＋網址（需要核對 `version.json` 時只做單次確認）。
 - **CI 紅燈只修嗰一段**：`gh run view <id> --log-failed | grep -E "✗|Error"` 睇失敗行 → 本機只重跑出錯嗰個檢查（smoke 用 `--device <出錯機名> --channel chrome`）→ 綠先再 push。**唔好未重現就 push 估估吓修正**，亦唔好因而重跑全套。
 - **測試用穩定選擇器**：主頁入口只准用 `id`／`href` 斷言；核准卡名只喺 `check_three_entries` 一處檢查（`check_tests_use_stable_selectors` 會攔截）。
