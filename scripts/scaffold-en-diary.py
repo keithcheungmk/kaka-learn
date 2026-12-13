@@ -25,6 +25,8 @@ CANTONESE_CHAR_MAP = {
     "婆婆": "Popo",
     "爺爺": "Grandpa",
     "姨媽": "Auntie Yima",
+    "莉莉姨媽": "Auntie Lily",
+    "琪琪契媽": "Godmother Kiki",
     "迪迪": "Dikdik",
     "樂樂哥哥": "Loklok",
     "樂樂": "Loklok",

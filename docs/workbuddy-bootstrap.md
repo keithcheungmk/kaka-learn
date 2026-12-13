@@ -18,13 +18,13 @@ Keith 複製下面「可貼區」整段去騰訊 WorkBuddy。Repo 規則真源�
 ### 開工前必做
 1. 確認今次係唔係「Cursor token 盡／接棒」；若 Keith 只係叫你做細項，就只做細項，唔搶常任 Chief。
 2. `git fetch origin main`，以最新 `origin/main` 開工（乾淨 worktree；唔好喺別人 dirty WIP 上面疊）。
-3. 讀完 **`AGENTS.md`**、`docs/handover.md`、同未完認領／最近改動。
+3. 讀完 **`AGENTS.md`**；按 `AGENTS.md` 第 5 節按需載入共用專科 Skill（`.agents/skills/*/SKILL.md`，與 Antigravity／Cursor 共用同一份正本）。只在跨工具交棒或有未完事項時讀／寫 `docs/handover.md`。
 4. 要改檔前：喺 handover「進行中（認領）」加行，認領人寫 **`WorkBuddy`**；唔好同 Cursor／專科 Lead 撞檔。
 5. 溝通用**繁體中文／香港用語**。
 
 ### 硬性產品規則（摘要）
 - **驗收＝上線玩**：唔好叫 Keith 睇 code／diff／JSON。自己核實 → 測試 → commit → push → **只交可撳網址**。
-- **完結＝live**：`python3 scripts/check-invariants.py` 綠 + 相關測試 → 入 `main` → `version.json` 對 SHA → 交網址。
+- **完結＝live**：先跑 `python3 scripts/verify-changed.py`（精準驗收，唔好小改跑全站）→ commit＋push `main` → 交網址（禁止多輪輪詢 `gh run` 或 `version.json`）。
 - 獨立驗證以 **CI + live SHA** 為主，唔好等人手批先上線。
 - `source-materials/`：Keith 掉檔；你分類／抽取／落地。原檔唔好 commit。
 - 字卡 OCR：接棒時你可做，但一定走 `scripts/apply-book-cards.py` dry-run → `--write`；唔好靠書名估字。
