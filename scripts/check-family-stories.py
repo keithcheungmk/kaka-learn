@@ -20,7 +20,7 @@ ORAL_PHRASES = (
     '好好吃', '好好玩', '今日',
 )
 # 已係書面或專有名詞，即使含口語字亦不報。
-ORAL_ALLOW_EXACT = {'好多好玩'}
+ORAL_ALLOW_EXACT = set()
 
 def oral_hits(text):
     if not text:
