@@ -2998,7 +2998,7 @@ window.FAMILY_STORIES = [
       "image": "assets/family-stories/scenes/20261214-panda-place-birthday-beyblade-p04.webp"
     },
     {
-      "sentence": "吃飽飯後，我們走到商場最底層，那裡擺放了好多好玩的陀螺盤。媽媽拿出三個陀螺，爸爸、馬叔叔和卡卡立刻組成男子組，化身威風的陀螺戰士！",
+      "sentence": "吃飽飯後，我們走到商場最底層，那裡擺放了很多好玩的陀螺盤。媽媽拿出三個陀螺，爸爸、馬叔叔和卡卡立刻組成男子組，化身威風的陀螺戰士！",
       "tiles": [
         "吃飽飯",
         "後",
@@ -3011,7 +3011,7 @@ window.FAMILY_STORIES = [
         "，",
         "那裡",
         "擺放了",
-        "好多好玩",
+        "很多好玩",
         "的",
         "陀螺",
         "盤",
