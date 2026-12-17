@@ -1,0 +1,123 @@
+{
+  "bookId": "umbrella",
+  "level": 1,
+  "title": "雨傘",
+  "author": "卡卡學習樂園",
+  "defaultLang": "cmn",
+  "focusWords": [
+    { "word": "雨傘", "pinyin": "yǔ sǎn" },
+    { "word": "下雨", "pinyin": "xià yǔ" },
+    { "word": "風", "pinyin": "fēng" },
+    { "word": "媽媽", "pinyin": "mā ma" }
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "type": "cover",
+      "text": "雨傘",
+      "chars": [
+        { "c": "雨", "p": "yǔ" },
+        { "c": "傘", "p": "sǎn" }
+      ],
+      "image": "assets/graded-readers/umbrella/images/p01_cover.webp",
+      "audio_cmn": "assets/graded-readers/umbrella/audio/cmn/p01.mp3",
+      "credit": "作者：卡卡學習樂園"
+    },
+    {
+      "page": 2,
+      "type": "story",
+      "text": "下雨了，",
+      "chars": [
+        { "c": "下", "p": "xià" },
+        { "c": "雨", "p": "yǔ" },
+        { "c": "了", "p": "le" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/umbrella/images/p02.webp",
+      "audio_cmn": "assets/graded-readers/umbrella/audio/cmn/p02.mp3"
+    },
+    {
+      "page": 3,
+      "type": "story",
+      "text": "撐開雨傘，",
+      "chars": [
+        { "c": "撐", "p": "chēng" },
+        { "c": "開", "p": "kāi" },
+        { "c": "雨", "p": "yǔ" },
+        { "c": "傘", "p": "sǎn" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/umbrella/images/p03.webp",
+      "audio_cmn": "assets/graded-readers/umbrella/audio/cmn/p03.mp3"
+    },
+    {
+      "page": 4,
+      "type": "story",
+      "text": "風吹過來！",
+      "chars": [
+        { "c": "風", "p": "fēng" },
+        { "c": "吹", "p": "chuī" },
+        { "c": "過", "p": "guò" },
+        { "c": "來", "p": "lái" },
+        { "c": "！", "p": "" }
+      ],
+      "image": "assets/graded-readers/umbrella/images/p04.webp",
+      "audio_cmn": "assets/graded-readers/umbrella/audio/cmn/p04.mp3"
+    },
+    {
+      "page": 5,
+      "type": "story",
+      "text": "雨傘翻了，",
+      "chars": [
+        { "c": "雨", "p": "yǔ" },
+        { "c": "傘", "p": "sǎn" },
+        { "c": "翻", "p": "fān" },
+        { "c": "了", "p": "le" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/umbrella/images/p05.webp",
+      "audio_cmn": "assets/graded-readers/umbrella/audio/cmn/p05.mp3"
+    },
+    {
+      "page": 6,
+      "type": "story",
+      "text": "又翻了。",
+      "chars": [
+        { "c": "又", "p": "yòu" },
+        { "c": "翻", "p": "fān" },
+        { "c": "了", "p": "le" },
+        { "c": "。", "p": "" }
+      ],
+      "image": "assets/graded-readers/umbrella/images/p06.webp",
+      "audio_cmn": "assets/graded-readers/umbrella/audio/cmn/p06.mp3"
+    },
+    {
+      "page": 7,
+      "type": "story",
+      "text": "媽媽扶穩，",
+      "chars": [
+        { "c": "媽", "p": "mā" },
+        { "c": "媽", "p": "ma" },
+        { "c": "扶", "p": "fú" },
+        { "c": "穩", "p": "wěn" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/umbrella/images/p07.webp",
+      "audio_cmn": "assets/graded-readers/umbrella/audio/cmn/p07.mp3"
+    },
+    {
+      "page": 8,
+      "type": "story",
+      "text": "雨傘真好！",
+      "chars": [
+        { "c": "雨", "p": "yǔ" },
+        { "c": "傘", "p": "sǎn" },
+        { "c": "真", "p": "zhēn" },
+        { "c": "好", "p": "hǎo" },
+        { "c": "！", "p": "" }
+      ],
+      "image": "assets/graded-readers/umbrella/images/p08.webp",
+      "audio_cmn": "assets/graded-readers/umbrella/audio/cmn/p08.mp3"
+    }
+  ]
+}
