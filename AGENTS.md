@@ -50,5 +50,6 @@
 - **英文日記翻譯（小一程度＋廣東話人名 `Heiyu`）**：`.agents/skills/kaka-family-diary-en/SKILL.md`
 - **中文故事朗讀跟讀黃線**：`.agents/skills/kaka-chinese-story-readalong/SKILL.md`
 - **中文故事與認字創作**：`.agents/skills/kaka-story-based-chinese-learning/SKILL.md`
+- **幼稚園普通話分級讀本（K1–K3）**：`.agents/skills/kindergarten-graded-reader/SKILL.md`
 - **科學小實驗模板**：`docs/science-lab-prompt-template.md`
 - **完整各科舊規格／字表參考**：`docs/subject-specs-reference.md`
