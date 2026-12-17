@@ -1607,7 +1607,14 @@ def walk(pg, url, shots: Path | None, tag: str):
     with pg.expect_navigation():
         pg.click("#btn-pack-comics")
     pg.wait_for_selector("#wall:not(.hidden) [data-start='rain-no-umbrella']")
-    for start_id in ("rain-no-umbrella", "mtr-need-seat", "park-ball-lost"):
+    for start_id in (
+        "rain-no-umbrella",
+        "mtr-need-seat",
+        "park-ball-lost",
+        "almost-lost",
+        "spill-water",
+        "share-toys",
+    ):
         if not pg.query_selector(f"[data-start='{start_id}']"):
             raise RuntimeError(f"Interview comics wall missing {start_id}")
     wall_bg = pg.evaluate(
@@ -1644,6 +1651,15 @@ def walk(pg, url, shots: Path | None, tag: str):
     )
     if not interview_fits or any(fit != "contain" for fit in interview_fits):
         raise RuntimeError(f"Interview comic panels must use object-fit:contain, got {interview_fits}")
+
+    # 聽範讀／逐格期間 🔊 提示 藏喺 full-prompt-row（display:none → 0x0）。
+    # 要量可撳尺寸，先跟完聽→逐格，入到串埋講。
+    if pg.get_attribute("#play", "data-phase") != "full":
+        pg.click("#btn-start-step")
+        pg.wait_for_selector("#play[data-phase='step'] #btn-step-done")
+        for _ in range(4):
+            pg.click("#btn-step-done")
+        pg.wait_for_selector("#play[data-phase='full'] #full-prompt-row:not(.hidden) #btn-prompt")
 
     def prompt_clipped():
         box = pg.evaluate(
