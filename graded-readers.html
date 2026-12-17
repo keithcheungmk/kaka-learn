@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>普通話分級讀本｜卡卡學習樂園</title>
+  <meta name="description" content="K1 普通話有聲分級讀本書單：雨傘、無人機、單車、跑步。" />
+  <link rel="stylesheet" href="css/graded-reader.css?v=20261217-batch1" />
+  <style>
+    .gr-hub { width: min(520px, 100%); margin: 0 auto; }
+    .gr-hub h1 { margin: 0.2rem 0 0.35rem; font-size: 1.35rem; text-align: center; }
+    .gr-hub .lead { margin: 0 0 1rem; text-align: center; color: #7a7268; font-size: 0.92rem; }
+    .gr-book-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.7rem; }
+    .gr-book-list a {
+      display: grid;
+      grid-template-columns: 4.2rem 1fr auto;
+      gap: 0.75rem;
+      align-items: center;
+      text-decoration: none;
+      color: inherit;
+      background: rgba(255,255,255,0.9);
+      border-radius: 16px;
+      padding: 0.65rem 0.8rem;
+      box-shadow: 0 4px 14px rgba(70,50,40,0.14);
+      min-height: 4.6rem;
+    }
+    .gr-book-list img {
+      width: 4.2rem; height: 5.4rem; object-fit: cover; border-radius: 10px; background: #faf9f6;
+    }
+    .gr-book-list strong { display: block; font-size: 1.15rem; font-family: "BiauKai","KaiTi","STKaiti",serif; letter-spacing: 0.08em; }
+    .gr-book-list span { color: #7a7268; font-size: 0.86rem; }
+    .gr-book-list em { font-style: normal; font-weight: 800; color: #e24b4b; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <header class="gr-topbar">
+    <a class="gr-back" id="gr-hub-back" href="./pth-demo.html">← 普通話</a>
+    <div class="gr-title-block">
+      <p class="eyebrow">K1 · 普通話點讀</p>
+      <h1>分級讀本</h1>
+    </div>
+    <div></div>
+  </header>
+  <main class="gr-hub">
+    <p class="lead">揀一本書，聽普通話、逐字點讀。</p>
+    <ul class="gr-book-list" data-gr-catalog>
+      <li>載入中…</li>
+    </ul>
+  </main>
+  <script src="js/nav-back.js?v=20261011-one-level"></script>
+  <script>
+    document.getElementById("gr-hub-back")?.addEventListener("click", (event) => {
+      event.preventDefault();
+      (window.KakaNav || { goBackOr: (href) => location.assign(href) }).goBackOr("pth-demo.html");
+    });
+    const covers = {
+      umbrella: "assets/graded-readers/umbrella/images/p01_cover.webp",
+      drone: "assets/graded-readers/drone/images/p01_cover.webp",
+      bike: "assets/graded-readers/bike/images/p01_cover.webp",
+      run: "assets/graded-readers/run/images/p01_cover.webp",
+    };
+    fetch("data/graded-readers/catalog.json")
+      .then((r) => r.json())
+      .then((data) => {
+        const ul = document.querySelector("[data-gr-catalog]");
+        ul.replaceChildren();
+        (data.books || []).forEach((book) => {
+          const li = document.createElement("li");
+          const a = document.createElement("a");
+          a.href = book.href;
+          const img = document.createElement("img");
+          img.src = covers[book.bookId] || "";
+          img.alt = "";
+          img.width = 84;
+          img.height = 108;
+          const mid = document.createElement("div");
+          const strong = document.createElement("strong");
+          strong.textContent = book.title;
+          const span = document.createElement("span");
+          span.textContent = `${book.level} · ${book.blurb || ""}`;
+          mid.append(strong, span);
+          const go = document.createElement("em");
+          go.textContent = "讀 →";
+          a.append(img, mid, go);
+          li.append(a);
+          ul.append(li);
+        });
+      })
+      .catch(() => {
+        const ul = document.querySelector("[data-gr-catalog]");
+        ul.innerHTML = "<li>書單載入失敗，請稍後再試。</li>";
+      });
+  </script>
+</body>
+</html>

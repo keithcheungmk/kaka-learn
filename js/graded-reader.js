@@ -218,7 +218,8 @@
     els.prev.disabled = state.index <= 0;
     const last = state.index >= book.pages.length - 1;
     els.next.textContent = last ? "讀完啦 →" : "下一頁 →";
-    els.status.textContent = `第 ${page.page} / ${book.pages.length} 頁 · Level ${book.level}`;
+    const levelLabel = book.level == null ? "K1" : (/^\d+$/.test(String(book.level)) ? `Level ${book.level}` : book.level);
+    els.status.textContent = `第 ${page.page} / ${book.pages.length} 頁 · ${levelLabel}`;
 
     if (state.autoRead) {
       playPageAudio(page);

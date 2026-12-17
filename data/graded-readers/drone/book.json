@@ -1,0 +1,253 @@
+{
+  "bookId": "drone",
+  "level": "K1",
+  "title": "無人機",
+  "author": "卡卡學習樂園",
+  "defaultLang": "cmn",
+  "characterBible": "Characters (keep identical on every page): a cheerful preschool East Asian boy about 4 years old with short neat black hair, light blue T-shirt, khaki shorts, white sneakers; and his kind East Asian father with short black hair, soft green polo shirt, dark casual pants, gentle smile. Keep the same character design, outfit, and colors on every page; only change pose, expression, and action. ",
+  "focusWords": [
+    {
+      "word": "無人機",
+      "pinyin": "wú rén jī"
+    },
+    {
+      "word": "飛",
+      "pinyin": "fēi"
+    },
+    {
+      "word": "爸爸",
+      "pinyin": "bà ba"
+    },
+    {
+      "word": "高",
+      "pinyin": "gāo"
+    }
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "type": "cover",
+      "text": "無人機",
+      "chars": [
+        {
+          "c": "無",
+          "p": "wú"
+        },
+        {
+          "c": "人",
+          "p": "rén"
+        },
+        {
+          "c": "機",
+          "p": "jī"
+        }
+      ],
+      "image": "assets/graded-readers/drone/images/p01_cover.webp",
+      "audio_cmn": "assets/graded-readers/drone/audio/cmn/p01.mp3",
+      "credit": "作者：卡卡學習樂園"
+    },
+    {
+      "page": 2,
+      "type": "story",
+      "text": "去公園，",
+      "chars": [
+        {
+          "c": "去",
+          "p": "qù"
+        },
+        {
+          "c": "公",
+          "p": "gōng"
+        },
+        {
+          "c": "園",
+          "p": "yuán"
+        },
+        {
+          "c": "，",
+          "p": ""
+        }
+      ],
+      "image": "assets/graded-readers/drone/images/p02.webp",
+      "audio_cmn": "assets/graded-readers/drone/audio/cmn/p02.mp3"
+    },
+    {
+      "page": 3,
+      "type": "story",
+      "text": "爸爸拿出無人機，",
+      "chars": [
+        {
+          "c": "爸",
+          "p": "bà"
+        },
+        {
+          "c": "爸",
+          "p": "bà"
+        },
+        {
+          "c": "拿",
+          "p": "ná"
+        },
+        {
+          "c": "出",
+          "p": "chū"
+        },
+        {
+          "c": "無",
+          "p": "wú"
+        },
+        {
+          "c": "人",
+          "p": "rén"
+        },
+        {
+          "c": "機",
+          "p": "jī"
+        },
+        {
+          "c": "，",
+          "p": ""
+        }
+      ],
+      "image": "assets/graded-readers/drone/images/p03.webp",
+      "audio_cmn": "assets/graded-readers/drone/audio/cmn/p03.mp3"
+    },
+    {
+      "page": 4,
+      "type": "story",
+      "text": "起飛了！",
+      "chars": [
+        {
+          "c": "起",
+          "p": "qǐ"
+        },
+        {
+          "c": "飛",
+          "p": "fēi"
+        },
+        {
+          "c": "了",
+          "p": "le"
+        },
+        {
+          "c": "！",
+          "p": ""
+        }
+      ],
+      "image": "assets/graded-readers/drone/images/p04.webp",
+      "audio_cmn": "assets/graded-readers/drone/audio/cmn/p04.mp3"
+    },
+    {
+      "page": 5,
+      "type": "story",
+      "text": "飛得好高，",
+      "chars": [
+        {
+          "c": "飛",
+          "p": "fēi"
+        },
+        {
+          "c": "得",
+          "p": "dé"
+        },
+        {
+          "c": "好",
+          "p": "hǎo"
+        },
+        {
+          "c": "高",
+          "p": "gāo"
+        },
+        {
+          "c": "，",
+          "p": ""
+        }
+      ],
+      "image": "assets/graded-readers/drone/images/p05.webp",
+      "audio_cmn": "assets/graded-readers/drone/audio/cmn/p05.mp3"
+    },
+    {
+      "page": 6,
+      "type": "story",
+      "text": "快撞樹了！",
+      "chars": [
+        {
+          "c": "快",
+          "p": "kuài"
+        },
+        {
+          "c": "撞",
+          "p": "zhuàng"
+        },
+        {
+          "c": "樹",
+          "p": "shù"
+        },
+        {
+          "c": "了",
+          "p": "le"
+        },
+        {
+          "c": "！",
+          "p": ""
+        }
+      ],
+      "image": "assets/graded-readers/drone/images/p06.webp",
+      "audio_cmn": "assets/graded-readers/drone/audio/cmn/p06.mp3"
+    },
+    {
+      "page": 7,
+      "type": "story",
+      "text": "爸爸收下，",
+      "chars": [
+        {
+          "c": "爸",
+          "p": "bà"
+        },
+        {
+          "c": "爸",
+          "p": "bà"
+        },
+        {
+          "c": "收",
+          "p": "shōu"
+        },
+        {
+          "c": "下",
+          "p": "xià"
+        },
+        {
+          "c": "，",
+          "p": ""
+        }
+      ],
+      "image": "assets/graded-readers/drone/images/p07.webp",
+      "audio_cmn": "assets/graded-readers/drone/audio/cmn/p07.mp3"
+    },
+    {
+      "page": 8,
+      "type": "story",
+      "text": "真好玩！",
+      "chars": [
+        {
+          "c": "真",
+          "p": "zhēn"
+        },
+        {
+          "c": "好",
+          "p": "hǎo"
+        },
+        {
+          "c": "玩",
+          "p": "wán"
+        },
+        {
+          "c": "！",
+          "p": ""
+        }
+      ],
+      "image": "assets/graded-readers/drone/images/p08.webp",
+      "audio_cmn": "assets/graded-readers/drone/audio/cmn/p08.mp3"
+    }
+  ]
+}

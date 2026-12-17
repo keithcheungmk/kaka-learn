@@ -1,0 +1,32 @@
+{
+  "books": [
+    {
+      "bookId": "umbrella",
+      "title": "雨傘",
+      "level": "K1",
+      "href": "graded-reader.html?book=data/graded-readers/umbrella/book.json",
+      "blurb": "下雨撐傘"
+    },
+    {
+      "bookId": "drone",
+      "title": "無人機",
+      "level": "K1",
+      "href": "graded-reader.html?book=data/graded-readers/drone/book.json",
+      "blurb": "公園同爸爸飛"
+    },
+    {
+      "bookId": "bike",
+      "title": "單車",
+      "level": "K1",
+      "href": "graded-reader.html?book=data/graded-readers/bike/book.json",
+      "blurb": "爸爸扶住踩"
+    },
+    {
+      "bookId": "run",
+      "title": "跑步",
+      "level": "K1",
+      "href": "graded-reader.html?book=data/graded-readers/run/book.json",
+      "blurb": "運動場一起跑"
+    }
+  ]
+}

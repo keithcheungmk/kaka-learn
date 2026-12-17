@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>雨傘｜幼稚園分級讀本</title>
-  <meta name="description" content="卡卡學習樂園 Level 1 普通話有聲分級讀本 Demo：《雨傘》。" />
-  <link rel="stylesheet" href="css/graded-reader.css?v=20261217-umbrella2" />
+  <title>幼稚園分級讀本</title>
+  <meta name="description" content="卡卡學習樂園 K1 普通話有聲分級讀本。" />
+  <link rel="stylesheet" href="css/graded-reader.css?v=20261217-batch1" />
 </head>
 <body>
   <header class="gr-topbar">
-    <a class="gr-back" id="gr-back" href="./pth-demo.html">← 普通話</a>
+    <a class="gr-back" id="gr-back" href="./graded-readers.html">← 書單</a>
     <div class="gr-title-block">
-      <p class="eyebrow">Level 1 · 普通話點讀</p>
-      <h1 data-gr-title>雨傘</h1>
+      <p class="eyebrow">K1 · 普通話點讀</p>
+      <h1 data-gr-title>讀本</h1>
     </div>
     <div class="gr-toggles" role="group" aria-label="閱讀設定">
       <button type="button" class="gr-toggle" data-gr-pinyin aria-pressed="false">拼音</button>
@@ -59,11 +59,11 @@
   <audio data-gr-audio preload="none"></audio>
 
   <script src="js/nav-back.js?v=20261011-one-level"></script>
-  <script src="js/graded-reader.js?v=20261217-umbrella2"></script>
+  <script src="js/graded-reader.js?v=20261217-batch1"></script>
   <script>
     document.getElementById("gr-back")?.addEventListener("click", (event) => {
       event.preventDefault();
-      (window.KakaNav || { goBackOr: (href) => { location.assign(href); } }).goBackOr("pth-demo.html");
+      (window.KakaNav || { goBackOr: (href) => { location.assign(href); } }).goBackOr("graded-readers.html");
     });
   </script>
 </body>

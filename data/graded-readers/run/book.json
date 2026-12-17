@@ -1,0 +1,253 @@
+{
+  "bookId": "run",
+  "level": "K1",
+  "title": "跑步",
+  "author": "卡卡學習樂園",
+  "defaultLang": "cmn",
+  "characterBible": "Characters (keep identical on every page): a cheerful preschool East Asian boy about 4 years old with short neat black hair, light blue T-shirt, khaki shorts, white sneakers; and his kind East Asian father with short black hair, soft green polo shirt, dark casual pants, gentle smile. Keep the same character design, outfit, and colors on every page; only change pose, expression, and action. ",
+  "focusWords": [
+    {
+      "word": "跑步",
+      "pinyin": "pǎo bù"
+    },
+    {
+      "word": "跑",
+      "pinyin": "pǎo"
+    },
+    {
+      "word": "爸爸",
+      "pinyin": "bà ba"
+    },
+    {
+      "word": "終點",
+      "pinyin": "zhōng diǎn"
+    }
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "type": "cover",
+      "text": "跑步",
+      "chars": [
+        {
+          "c": "跑",
+          "p": "pǎo"
+        },
+        {
+          "c": "步",
+          "p": "bù"
+        }
+      ],
+      "image": "assets/graded-readers/run/images/p01_cover.webp",
+      "audio_cmn": "assets/graded-readers/run/audio/cmn/p01.mp3",
+      "credit": "作者：卡卡學習樂園"
+    },
+    {
+      "page": 2,
+      "type": "story",
+      "text": "去運動場，",
+      "chars": [
+        {
+          "c": "去",
+          "p": "qù"
+        },
+        {
+          "c": "運",
+          "p": "yùn"
+        },
+        {
+          "c": "動",
+          "p": "dòng"
+        },
+        {
+          "c": "場",
+          "p": "chǎng"
+        },
+        {
+          "c": "，",
+          "p": ""
+        }
+      ],
+      "image": "assets/graded-readers/run/images/p02.webp",
+      "audio_cmn": "assets/graded-readers/run/audio/cmn/p02.mp3"
+    },
+    {
+      "page": 3,
+      "type": "story",
+      "text": "預備，跑！",
+      "chars": [
+        {
+          "c": "預",
+          "p": "yù"
+        },
+        {
+          "c": "備",
+          "p": "bèi"
+        },
+        {
+          "c": "，",
+          "p": ""
+        },
+        {
+          "c": "跑",
+          "p": "pǎo"
+        },
+        {
+          "c": "！",
+          "p": ""
+        }
+      ],
+      "image": "assets/graded-readers/run/images/p03.webp",
+      "audio_cmn": "assets/graded-readers/run/audio/cmn/p03.mp3"
+    },
+    {
+      "page": 4,
+      "type": "story",
+      "text": "跑得很快，",
+      "chars": [
+        {
+          "c": "跑",
+          "p": "pǎo"
+        },
+        {
+          "c": "得",
+          "p": "dé"
+        },
+        {
+          "c": "很",
+          "p": "hěn"
+        },
+        {
+          "c": "快",
+          "p": "kuài"
+        },
+        {
+          "c": "，",
+          "p": ""
+        }
+      ],
+      "image": "assets/graded-readers/run/images/p04.webp",
+      "audio_cmn": "assets/graded-readers/run/audio/cmn/p04.mp3"
+    },
+    {
+      "page": 5,
+      "type": "story",
+      "text": "有點喘了，",
+      "chars": [
+        {
+          "c": "有",
+          "p": "yǒu"
+        },
+        {
+          "c": "點",
+          "p": "diǎn"
+        },
+        {
+          "c": "喘",
+          "p": "chuǎn"
+        },
+        {
+          "c": "了",
+          "p": "le"
+        },
+        {
+          "c": "，",
+          "p": ""
+        }
+      ],
+      "image": "assets/graded-readers/run/images/p05.webp",
+      "audio_cmn": "assets/graded-readers/run/audio/cmn/p05.mp3"
+    },
+    {
+      "page": 6,
+      "type": "story",
+      "text": "放慢一點。",
+      "chars": [
+        {
+          "c": "放",
+          "p": "fàng"
+        },
+        {
+          "c": "慢",
+          "p": "màn"
+        },
+        {
+          "c": "一",
+          "p": "yī"
+        },
+        {
+          "c": "點",
+          "p": "diǎn"
+        },
+        {
+          "c": "。",
+          "p": ""
+        }
+      ],
+      "image": "assets/graded-readers/run/images/p06.webp",
+      "audio_cmn": "assets/graded-readers/run/audio/cmn/p06.mp3"
+    },
+    {
+      "page": 7,
+      "type": "story",
+      "text": "爸爸一起跑，",
+      "chars": [
+        {
+          "c": "爸",
+          "p": "bà"
+        },
+        {
+          "c": "爸",
+          "p": "bà"
+        },
+        {
+          "c": "一",
+          "p": "yī"
+        },
+        {
+          "c": "起",
+          "p": "qǐ"
+        },
+        {
+          "c": "跑",
+          "p": "pǎo"
+        },
+        {
+          "c": "，",
+          "p": ""
+        }
+      ],
+      "image": "assets/graded-readers/run/images/p07.webp",
+      "audio_cmn": "assets/graded-readers/run/audio/cmn/p07.mp3"
+    },
+    {
+      "page": 8,
+      "type": "story",
+      "text": "到終點了！",
+      "chars": [
+        {
+          "c": "到",
+          "p": "dào"
+        },
+        {
+          "c": "終",
+          "p": "zhōng"
+        },
+        {
+          "c": "點",
+          "p": "diǎn"
+        },
+        {
+          "c": "了",
+          "p": "le"
+        },
+        {
+          "c": "！",
+          "p": ""
+        }
+      ],
+      "image": "assets/graded-readers/run/images/p08.webp",
+      "audio_cmn": "assets/graded-readers/run/audio/cmn/p08.mp3"
+    }
+  ]
+}
