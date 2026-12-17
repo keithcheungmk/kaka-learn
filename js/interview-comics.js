@@ -23,6 +23,8 @@
   let playbackUrl = '';
   let localDone = new Set();
   let practiceMode = 'guided';
+  let playPhase = 'listen';
+  let stepIndex = 0;
   let guidedPracticeCount = 0;
   let hasRecording = false;
   let livePracticePending = false;
@@ -161,6 +163,15 @@
     if (speech.speakTerm) speech.speakTerm(text, { rate: 0.92, pitch: 1.05 });
   }
 
+  function currentPanel() {
+    return current?.panels?.[stepIndex] || null;
+  }
+
+  function panelModelLine(panel) {
+    if (!panel) return '';
+    return panel.modelLine || `${panel.beat}，${panel.caption || ''}`.trim();
+  }
+
   function resetKidLoop() {
     kidPanelButtons().forEach((btn) => setKidOn(btn, false));
     kidSelfButtons().forEach((btn) => setKidOn(btn, false));
@@ -171,7 +182,7 @@
       box.checked = false;
     });
     $('kid-self').classList.add('hidden');
-    $('model-box').classList.toggle('hidden', practiceMode === 'independent');
+    $('model-box').classList.toggle('hidden', practiceMode === 'independent' || playPhase === 'step');
     $('parent-checks').classList.add('hidden');
     $('play-actions').classList.add('hidden');
     $('guided-actions').classList.add('hidden');
@@ -192,10 +203,12 @@
     const panelsReady = allKidPanelsOn();
     const selfReady = panelsReady && allKidSelfOn();
     $('kid-self').classList.toggle('hidden', isGuided || !panelsReady);
-    $('model-box').classList.toggle('hidden', !isGuided);
+    if (playPhase === 'full' || playPhase === 'listen') {
+      $('model-box').classList.toggle('hidden', !isGuided);
+    }
     $('parent-checks').classList.toggle('hidden', isGuided || !selfReady);
     $('play-actions').classList.toggle('hidden', isGuided || !selfReady);
-    $('guided-actions').classList.toggle('hidden', !isGuided || (!hasRecording && !livePracticePending));
+    $('guided-actions').classList.toggle('hidden', !isGuided || playPhase !== 'full' || (!hasRecording && !livePracticePending));
     $('btn-live-practice').classList.toggle('hidden', !livePracticePending);
     $('btn-independent').classList.toggle('hidden', guidedPracticeCount < 2);
     refreshCompleteButton();
@@ -206,14 +219,14 @@
     renderKidPanels();
     resetKidLoop();
     $('kid-panels').classList.toggle('hidden', practiceMode === 'guided');
-    $('btn-record').classList.toggle('hidden', practiceMode === 'guided');
+    $('btn-record').classList.toggle('hidden', practiceMode === 'guided' || playPhase === 'listen' || playPhase === 'step');
     revealClosedLoop();
     $('kid-panels').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }
 
   function hideReview() {
     play.classList.remove('is-reviewing');
-    $('btn-record').classList.remove('hidden');
+    $('btn-record').classList.toggle('hidden', playPhase !== 'full' && playPhase !== 'solo');
     $('playback').classList.add('hidden');
     $('kid-panels').classList.add('hidden');
     $('completion').classList.add('hidden');
@@ -248,14 +261,17 @@
   function renderWall() {
     const playable = levels.map((level, levelIndex) => {
       const done = isLevelDone(level.id);
-      const thumbs = level.panels.map((panel, index) => (
-        `<figure class="level-thumb">${mediaImg(panel.image, panel.alt, levelIndex === 0 || index < 2)}<b>${index + 1}</b></figure>`
+      const cover = level.panels[0];
+      const dots = level.panels.map((panel, index) => (
+        `<span class="level-dot" aria-hidden="true">${index + 1}</span>`
       )).join('');
       return `<article class="level-card" data-level="${level.id}">
-        <div class="level-thumbs">${thumbs}</div>
+        <div class="level-cover">${mediaImg(cover.image, cover.alt, levelIndex === 0)}
+          <div class="level-dots">${dots}</div>
+        </div>
         <div class="level-meta">
           <strong>${level.place}：${level.title}${done ? ' <span class="done-tag">★</span>' : ''}</strong>
-          <p>四格・第一／然後／後來／最後</p>
+          <p>聽標準答案 → 逐格講 → 自己講</p>
         </div>
         <button type="button" class="start-btn" data-start="${level.id}">${level.startLabel}</button>
       </article>`;
@@ -280,21 +296,43 @@
     refreshStars();
   }
 
-  function renderComic() {
+  function renderBeatCues() {
     $('beat-cues').innerHTML = current.panels.map((panel, index) => (
-      `<span class="beat-cue" data-beat="${panel.beat}"><b>${index + 1}</b>${panel.beat}</span>`
+      `<span class="beat-cue${index === stepIndex && playPhase === 'step' ? ' is-active' : ''}${index < stepIndex && playPhase === 'step' ? ' is-done' : ''}" data-beat="${panel.beat}"><b>${index + 1}</b>${panel.beat}</span>`
     )).join('');
-    $('comic-board').innerHTML = current.panels.map((panel) => (
-      `<figure class="comic-panel" data-beat="${panel.beat}">
-        <button type="button" class="comic-hit" data-beat="${panel.beat}" aria-label="撳亮${panel.beat}">
-          ${mediaImg(panel.image, panel.alt, true)}
-        </button>
-        <figcaption>${panel.beat}</figcaption>
-      </figure>`
-    )).join('');
-    $('comic-board').querySelectorAll('.comic-hit').forEach((button) => {
-      button.addEventListener('click', () => onComicHit(button.dataset.beat));
-    });
+  }
+
+  function renderComic() {
+    renderBeatCues();
+    if (playPhase === 'step') {
+      const panel = currentPanel();
+      $('comic-board').innerHTML = panel ? (
+        `<figure class="comic-panel is-focus" data-beat="${panel.beat}">
+          <div class="comic-hit" data-beat="${panel.beat}" aria-label="${panel.beat}">
+            ${mediaImg(panel.image, panel.alt, true)}
+          </div>
+          <figcaption><b>${stepIndex + 1}</b>${panel.beat}</figcaption>
+        </figure>`
+      ) : '';
+      $('step-progress').hidden = false;
+      $('step-progress').innerHTML = current.panels.map((_, index) => (
+        `<span class="step-dot${index === stepIndex ? ' is-active' : ''}${index < stepIndex ? ' is-done' : ''}"></span>`
+      )).join('');
+    } else {
+      $('comic-board').innerHTML = current.panels.map((panel) => (
+        `<figure class="comic-panel" data-beat="${panel.beat}">
+          <button type="button" class="comic-hit" data-beat="${panel.beat}" aria-label="撳亮${panel.beat}">
+            ${mediaImg(panel.image, panel.alt, true)}
+          </button>
+          <figcaption>${panel.beat}</figcaption>
+        </figure>`
+      )).join('');
+      $('comic-board').querySelectorAll('.comic-hit').forEach((button) => {
+        button.addEventListener('click', () => onComicHit(button.dataset.beat));
+      });
+      $('step-progress').hidden = true;
+      $('step-progress').innerHTML = '';
+    }
     bindMedia($('comic-board'));
   }
 
@@ -308,8 +346,101 @@
     });
   }
 
+  function applyPhaseChrome() {
+    play.dataset.phase = playPhase;
+    $('listen-actions').classList.toggle('hidden', playPhase !== 'listen');
+    $('step-actions').classList.toggle('hidden', playPhase !== 'step');
+    $('full-prompt-row').classList.toggle('hidden', playPhase !== 'full' && playPhase !== 'solo');
+    $('btn-record').classList.toggle('hidden', playPhase !== 'full' && playPhase !== 'solo');
+    $('guided-count').classList.toggle('hidden', playPhase === 'listen' || playPhase === 'step');
+    $('privacy-note').classList.toggle('hidden', playPhase === 'listen' || playPhase === 'step');
+
+    if (playPhase === 'listen') {
+      $('stage-title').textContent = '先聽標準答案';
+      $('stage-hint').textContent = '聽完成個故事，再逐格望圖講。';
+      $('model-heading').textContent = '故事範讀';
+      $('model-text').textContent = current.modelStory;
+      $('model-box').classList.remove('hidden');
+      $('btn-model').textContent = '🔊 再聽故事';
+      $('btn-record').classList.add('hidden');
+    } else if (playPhase === 'step') {
+      const panel = currentPanel();
+      $('stage-title').textContent = `逐格跟講・${panel?.beat || ''}`;
+      $('stage-hint').textContent = '聽呢格標準句，望住大圖講一次，再撳「我講完呢格」。';
+      $('model-heading').textContent = `${panel?.beat || ''}・標準句`;
+      $('model-text').textContent = panelModelLine(panel);
+      $('model-box').classList.remove('hidden');
+      $('btn-model').textContent = '🔊 聽呢格';
+      $('btn-step-back').disabled = stepIndex <= 0;
+      $('btn-step-done').textContent = stepIndex >= 3 ? '四格講完・串埋講 →' : '我講完呢格 →';
+    } else if (playPhase === 'full') {
+      practiceMode = 'guided';
+      $('stage-title').textContent = '串埋講一次';
+      $('stage-hint').textContent = '望住四幅圖，用第一／然後／後來／最後講晒。';
+      $('prompt-text').textContent = current.prompt;
+      $('model-heading').textContent = '故事範讀';
+      $('model-text').textContent = current.modelStory;
+      $('model-box').classList.remove('hidden');
+      $('btn-model').textContent = '🔊 再聽故事';
+      $('btn-record').textContent = '🎤 跟提示講故事';
+      $('guided-count').textContent = `跟提示練習：${guidedPracticeCount} 次${guidedPracticeCount < 2 ? '；練習 2 次後可試自主複述' : '；已可以試自主複述'}`;
+    } else if (playPhase === 'solo') {
+      practiceMode = 'independent';
+      $('stage-title').textContent = '試吓自己講';
+      $('stage-hint').textContent = '望住四幅圖自己講一次；提示詞仍然喺度幫你。';
+      $('prompt-text').textContent = '試吓用自己嘅說話，講返呢四幅圖。';
+      $('model-box').classList.add('hidden');
+      $('btn-record').textContent = '🎤 開始自主複述';
+    }
+    renderComic();
+  }
+
+  function setPlayPhase(phase, { speak } = {}) {
+    playPhase = phase;
+    if (phase === 'step') stepIndex = Math.min(Math.max(stepIndex, 0), 3);
+    hideReview();
+    hasRecording = false;
+    livePracticePending = false;
+    applyPhaseChrome();
+    if (speak === false) return;
+    if (phase === 'listen') speakLine(current.modelStory);
+    else if (phase === 'step') speakLine(panelModelLine(currentPanel()));
+  }
+
+  function beginStepPhase() {
+    stepIndex = 0;
+    setPlayPhase('step');
+    setStatus('望住大圖，聽完標準句就講呢格。', 'ok');
+  }
+
+  function speakCurrentStep() {
+    speakLine(panelModelLine(currentPanel()));
+  }
+
+  function finishCurrentStep() {
+    if (playPhase !== 'step') return;
+    if (stepIndex < 3) {
+      stepIndex += 1;
+      applyPhaseChrome();
+      speakLine(panelModelLine(currentPanel()));
+      setStatus(`而家係「${currentPanel().beat}」。`, 'ok');
+      return;
+    }
+    guidedPracticeCount = 0;
+    setPlayPhase('full', { speak: false });
+    setStatus('四格都跟過喇！而家串埋講一次。', 'ok');
+    speakLine(current.prompt);
+  }
+
+  function stepBack() {
+    if (playPhase !== 'step' || stepIndex <= 0) return;
+    stepIndex -= 1;
+    applyPhaseChrome();
+    speakLine(panelModelLine(currentPanel()));
+  }
+
   function onComicHit(beat) {
-    if (!beat) return;
+    if (!beat || playPhase === 'step') return;
     if (play.classList.contains('is-reviewing')) {
       toggleKidPanel(beat);
       return;
@@ -319,7 +450,7 @@
     panel.classList.toggle('is-preview');
     const cap = current?.panels?.find((item) => item.beat === beat);
     speakLine(cap?.caption || beat);
-    setStatus(`呢格係「${beat}」。想講故仔就撳錄音，或者由家長聽住現場講。`, 'ok');
+    setStatus(`呢格係「${beat}」。`, 'ok');
   }
 
   function toggleKidPanel(beat) {
@@ -348,12 +479,13 @@
     current = levels.find((level) => level.id === id);
     if (!current) return;
     practiceMode = 'guided';
+    playPhase = 'listen';
+    stepIndex = 0;
     guidedPracticeCount = 0;
     hasRecording = false;
     livePracticePending = false;
     stopRecording({ silent: true });
     revokePlayback();
-    hideReview();
     wall.classList.add('hidden');
     play.classList.remove('hidden');
     document.querySelector('.four-shell')?.classList.add('is-playing');
@@ -361,20 +493,9 @@
     $('brand-kicker').textContent = '面試四格';
     $('back-link').setAttribute('href', '#wall');
     $('back-link').textContent = '← 關卡';
-    $('prompt-text').textContent = '聽完故事後，跟住四個提示詞講一次。';
-    $('stage-title').textContent = '先聽卡卡講故事';
-    $('stage-hint').textContent = '聽完之後，跟住四個提示詞講一次。';
     $('guided-count').textContent = '跟提示練習：0 次；練習 2 次後可試自主複述';
-    $('model-text').textContent = current.modelStory;
-    $('model-box').classList.remove('hidden');
-    $('btn-record').textContent = '🎤 跟提示講故事';
-    $('guided-actions').classList.add('hidden');
-    $('btn-independent').classList.add('hidden');
-    renderComic();
-    refreshStars();
-    refreshCompleteButton();
+    setPlayPhase('listen');
     setStatus('');
-    speakLine(current.modelStory);
   }
 
   function leavePlay() {
@@ -382,6 +503,8 @@
     speech.cancelAllSpeech?.();
     revokePlayback();
     current = null;
+    playPhase = 'listen';
+    stepIndex = 0;
     play.classList.add('hidden');
     play.classList.remove('is-reviewing');
     wall.classList.remove('hidden');
@@ -408,6 +531,7 @@
     $('btn-live-practice').classList.add('hidden');
     revokePlayback();
     hideReview();
+    applyPhaseChrome();
     const mimeType = pickMimeType();
     let usedMime = mimeType;
     try {
@@ -505,6 +629,7 @@
     stopRecording({ silent: true });
     revokePlayback();
     hideReview();
+    applyPhaseChrome();
     setStatus(RETRY_LINE);
   }
 
@@ -529,35 +654,36 @@
     $('guided-count').textContent = `跟提示練習：${guidedPracticeCount} 次${guidedPracticeCount < 2 ? '；練習 2 次後可試自主複述' : '；已可以試自主複述'}`;
     $('btn-live-practice').classList.add('hidden');
     $('btn-independent').classList.toggle('hidden', guidedPracticeCount < 2);
-    setStatus('好呀！可以再跟提示講一次，或者聽返卡卡講嘅故事。', 'ok');
+    setStatus('好呀！可以再跟提示講一次，或者聽返標準答案。', 'ok');
   }
 
   function beginGuidedAgain() {
     practiceMode = 'guided';
+    playPhase = 'full';
+    applyPhaseChrome();
     $('stage-title').textContent = '跟住四個提示再講一次';
     $('stage-hint').textContent = '望住四幅圖，慢慢講；講幾多次都可以。';
-    $('prompt-text').textContent = '第一、然後、後來、最後，慢慢講一次。';
-    $('btn-record').textContent = '🎤 跟提示講故事';
     startRecording();
   }
 
   function beginIndependent() {
     if (guidedPracticeCount < 2) return;
-    practiceMode = 'independent';
-    $('stage-title').textContent = '試吓自己講';
-    $('stage-hint').textContent = '望住四幅圖自己講一次；四個提示詞仍然喺度幫你。';
-    $('prompt-text').textContent = '試吓用自己嘅說話，講返呢四幅圖。';
-    $('btn-record').textContent = '🎤 開始自主複述';
-    $('model-box').classList.add('hidden');
-    $('kid-panels').classList.add('hidden');
-    $('kid-self').classList.add('hidden');
-    $('parent-checks').classList.add('hidden');
-    $('play-actions').classList.add('hidden');
+    setPlayPhase('solo', { speak: false });
     startRecording();
   }
 
+  function onModelClick() {
+    if (!current) return;
+    if (playPhase === 'step') speakCurrentStep();
+    else speakLine(current.modelStory);
+  }
+
   $('btn-prompt').addEventListener('click', () => current && speakLine(current.prompt));
-  $('btn-model').addEventListener('click', () => current && speakLine(current.modelStory));
+  $('btn-model').addEventListener('click', onModelClick);
+  $('btn-start-step').addEventListener('click', beginStepPhase);
+  $('btn-step-listen').addEventListener('click', speakCurrentStep);
+  $('btn-step-done').addEventListener('click', finishCurrentStep);
+  $('btn-step-back').addEventListener('click', stepBack);
   $('btn-record').addEventListener('click', onRecordClick);
   $('btn-complete').addEventListener('click', completeLevel);
   $('btn-rerecord').addEventListener('click', rerecord);
@@ -603,8 +729,16 @@
     showReview,
     toggleKidPanel,
     toggleKidSelf,
+    beginStepPhase,
+    finishCurrentStep,
+    setPlayPhase,
+    getPlayPhase: () => playPhase,
+    getStepIndex: () => stepIndex,
     revealClosedLoopForTest() {
       if (!current) return;
+      playPhase = 'solo';
+      practiceMode = 'independent';
+      applyPhaseChrome();
       showReview();
       current.panels.forEach((panel) => {
         const btn = kidPanelButtons().find((item) => item.dataset.beat === panel.beat);

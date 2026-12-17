@@ -252,10 +252,193 @@ body.cs-comics {
 .cs-comics .record-btn { background: linear-gradient(#36cb8c, #19a875); box-shadow: 0 5px #11764f; }
 .cs-comics .record-btn.is-recording { background: linear-gradient(#ff5d6c, #c81e3a); }
 
+/* 關卡牆：封面大圖，唔靠超細 2×2 */
+.cs-comics .level-cover {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #d7e6f4;
+}
+.cs-comics .level-cover .cs-media {
+  aspect-ratio: 16 / 10;
+}
+.cs-comics .level-dots {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  display: flex;
+  gap: 6px;
+  z-index: 2;
+}
+.cs-comics .level-dot {
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(24, 52, 95, 0.88);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 900;
+}
+
+.cs-comics .phase-actions {
+  display: grid;
+  gap: 10px;
+  margin-top: 4px;
+}
+.cs-comics .phase-actions .primary-btn,
+.cs-comics .phase-actions .ghost-btn,
+.cs-comics .phase-actions .icon-btn {
+  width: 100%;
+  min-height: 52px;
+  font-weight: 900;
+}
+.cs-comics .phase-actions .primary-btn {
+  border: 0;
+  border-radius: 16px;
+  background: linear-gradient(#ffe17a, #ffbf35);
+  color: #18345f;
+  box-shadow: 0 4px #bb741c;
+}
+.cs-comics #step-actions {
+  grid-template-columns: 1fr;
+}
+.cs-comics #btn-step-listen {
+  order: 0;
+}
+.cs-comics #btn-step-done {
+  order: 1;
+}
+.cs-comics #btn-step-back {
+  order: 2;
+}
+
+.cs-comics .stage-art {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+.cs-comics .step-progress {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+.cs-comics .step-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #c5daf5;
+}
+.cs-comics .step-dot.is-active {
+  background: #d4782a;
+  transform: scale(1.25);
+}
+.cs-comics .step-dot.is-done {
+  background: #2a8f6f;
+}
+
+/* 逐格：單格大圖舞台 */
+.cs-comics #play[data-phase="step"] .comic-board {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+.cs-comics #play[data-phase="step"] .comic-panel.is-focus {
+  margin: 0;
+}
+.cs-comics #play[data-phase="step"] .comic-panel.is-focus .cs-media {
+  aspect-ratio: 4 / 3;
+  min-height: min(52vh, 420px);
+}
+.cs-comics #play[data-phase="step"] .comic-panel.is-focus figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 1.15rem;
+  font-weight: 900;
+  padding: 10px 8px 4px;
+}
+.cs-comics #play[data-phase="step"] .comic-panel.is-focus figcaption b {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #2a8f6f;
+  color: #fff;
+  font-size: 0.85rem;
+}
+.cs-comics .beat-cue.is-active {
+  border-color: #d4782a;
+  background: #fff6e4;
+  box-shadow: 0 0 0 2px rgba(212, 120, 42, 0.25);
+}
+.cs-comics .beat-cue.is-done {
+  border-color: #2a8f6f;
+  background: #e8f7f0;
+}
+
 @media (max-width: 430px) {
   .cs-comics .beat-cues { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
   .cs-comics .beat-cue { justify-content: flex-start; font-size: .86rem; gap: 5px; padding-inline: 8px; }
   .cs-comics .beat-cue b { width: 19px; height: 19px; font-size: .7rem; }
+  .cs-comics #play[data-phase="step"] .comic-panel.is-focus .cs-media {
+    min-height: 210px;
+  }
+}
+
+/* iPad mini／11"：直版上圖下講；橫版左圖右教練 */
+@media (min-width: 744px) {
+  .cs-comics .four-shell {
+    width: min(1080px, calc(100% - 28px));
+  }
+  .cs-comics .level-cover .cs-media {
+    aspect-ratio: 16 / 9;
+  }
+  .cs-comics #play[data-phase="step"] .comic-panel.is-focus .cs-media {
+    min-height: min(48vh, 460px);
+  }
+  .cs-comics .phase-actions .primary-btn,
+  .cs-comics .phase-actions .ghost-btn,
+  .cs-comics .phase-actions .icon-btn,
+  .cs-comics .record-btn,
+  .cs-comics .guided-actions .primary-btn {
+    min-height: 56px;
+    font-size: 1.05rem;
+  }
+}
+
+@media (min-width: 744px) and (orientation: portrait) {
+  .cs-comics .play-spread {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    gap: 14px;
+  }
+  .cs-comics .talk-panel {
+    max-height: none;
+  }
+}
+
+@media (min-width: 834px) and (orientation: landscape) {
+  .cs-comics .four-shell {
+    width: min(1180px, calc(100% - 36px));
+  }
+  .cs-comics .play-spread {
+    grid-template-columns: minmax(0, 1.25fr) minmax(320px, 0.9fr);
+    gap: 14px;
+    align-items: start;
+  }
+  .cs-comics #play[data-phase="step"] .comic-panel.is-focus .cs-media {
+    min-height: min(62vh, 520px);
+  }
+  .cs-comics #step-actions {
+    grid-template-columns: 1fr 1.4fr;
+  }
+  .cs-comics #btn-step-back {
+    grid-column: 1 / -1;
+  }
 }
 
 @media (min-width: 901px) and (max-width: 1360px) {

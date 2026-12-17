@@ -33,6 +33,9 @@ assert.match(js, /bothSidesAgree/);
 assert.match(js, /RETRY_LINE = '再講一次呀'/);
 assert.match(js, /guidedPracticeCount < 2/, '兩次提示練習後先開自主複述');
 assert.match(js, /speakLine\(current\.modelStory\)/, '入關先自動聽完整故事');
+assert.match(js, /beginStepPhase/, '聽完要有逐格跟講');
+assert.match(js, /finishCurrentStep/, '逐格要可進入下一格／串埋講');
+assert.match(js, /panelModelLine|modelLine/, '每格要有標準句');
 assert.match(js, /beginIndependent/, '要有自主複述模式');
 assert.match(js, /finishLivePractice/, '無咪裝置要支援現場練習');
 assert.match(js, /KakaInterviewComics/);
@@ -41,6 +44,9 @@ assert.doesNotMatch(js, /2\/5|五星|半星|half-star/);
 assert.match(css, /is-preview/);
 assert.match(css, /object-fit:\s*contain/, '面試四格圖卡要全幅 contain');
 assert.doesNotMatch(css, /object-fit:\s*cover/, '面試四格唔好 cover 裁圖');
+assert.match(css, /data-phase="step"/, '逐格大圖舞台');
+assert.match(css, /min-width:\s*744px/, 'iPad mini 斷點');
+assert.match(css, /min-width:\s*834px/, 'iPad 11 斷點');
 assert.match(css, /html,\s*\nbody/);
 assert.match(css, /background-color:\s*#eaf7ff/);
 assert.match(css, /color-scheme:\s*light/);
@@ -52,6 +58,8 @@ assert.doesNotMatch(css, /#090f30|#101a43/);
 assert.match(html, /extend-box/);
 assert.match(html, /id="btn-prompt"/);
 assert.match(html, /id="beat-cues"/, '每篇要有第一、然後、後來、最後提示');
+assert.match(html, /id="btn-start-step"/, '聽完後逐格入口');
+assert.match(html, /id="btn-step-done"/, '逐格講完掣');
 assert.match(html, /id="btn-guided-again"/);
 assert.match(html, /id="btn-independent"/);
 
@@ -82,7 +90,10 @@ for (const book of levels) {
   assert.ok(book.extendHints.length >= 2);
   for (const panel of book.panels) {
     assert.ok(fs.existsSync(path.join(root, panel.image)), panel.image);
+    assert.ok(panel.modelLine && panel.modelLine.includes(panel.beat), `${book.id} ${panel.beat} 缺 modelLine`);
   }
+  const joined = book.panels.map((p) => p.modelLine).join('');
+  assert.ok(joined.length >= book.modelStory.length * 0.6, `${book.id} 每格標準句要覆蓋成篇範讀`);
 }
 const mtr = levels.find((level) => level.id === 'mtr-need-seat');
 assert.match(mtr.modelStory, /婆婆，呢度有位呀，你坐呢個位啦，近啲/);
@@ -92,4 +103,4 @@ assert.match(mtr.panels[3].alt, /另一個空位/);
 assert.ok(fs.existsSync(path.join(root, mtr.panels[3].image)));
 assert.equal(context.window.INTERVIEW_COMICS_SOON.length, 3);
 
-console.log('PASS: interview-comics — 三篇先聽完整故事、四詞提示、兩次引導練習後自主複述；港鐵讓座圖文一致；獨立獎勵及本機錄音規則保留。');
+console.log('PASS: interview-comics — 聽標準答案→逐格跟講→串埋→自主複述；每格 modelLine；iPad mini/11 斷點；港鐵讓座圖文一致。');
