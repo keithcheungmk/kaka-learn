@@ -1,0 +1,229 @@
+{
+  "bookId": "apple",
+  "level": "K1",
+  "title": "蘋果",
+  "author": "卡卡學習樂園",
+  "defaultLang": "cmn",
+  "characterBible": "Characters (keep identical on every page): a cheerful preschool East Asian boy about 4 years old with short neat black hair, light blue T-shirt, khaki shorts, white sneakers; and his kind East Asian mother with shoulder-length black hair, soft lavender top, gentle smile. Keep the same character design, outfit, and colors on every page; only change pose, expression, and action. ",
+  "focusWords": [
+    {
+      "word": "蘋果",
+      "pinyin": "píng guǒ"
+    },
+    {
+      "word": "洗",
+      "pinyin": "xǐ"
+    },
+    {
+      "word": "切",
+      "pinyin": "qiē"
+    },
+    {
+      "word": "媽媽",
+      "pinyin": "mā ma"
+    }
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "type": "cover",
+      "text": "蘋果",
+      "chars": [
+        {
+          "c": "蘋",
+          "p": "píng"
+        },
+        {
+          "c": "果",
+          "p": "guǒ"
+        }
+      ],
+      "image": "assets/graded-readers/apple/images/p01_cover.webp",
+      "audio_cmn": "assets/graded-readers/apple/audio/cmn/p01.mp3",
+      "credit": "作者：卡卡學習樂園"
+    },
+    {
+      "page": 2,
+      "type": "story",
+      "text": "紅蘋果，",
+      "chars": [
+        {
+          "c": "紅",
+          "p": "hóng"
+        },
+        {
+          "c": "蘋",
+          "p": "píng"
+        },
+        {
+          "c": "果",
+          "p": "guǒ"
+        },
+        {
+          "c": "，",
+          "p": ""
+        }
+      ],
+      "image": "assets/graded-readers/apple/images/p02.webp",
+      "audio_cmn": "assets/graded-readers/apple/audio/cmn/p02.mp3"
+    },
+    {
+      "page": 3,
+      "type": "story",
+      "text": "洗一洗，",
+      "chars": [
+        {
+          "c": "洗",
+          "p": "xǐ"
+        },
+        {
+          "c": "一",
+          "p": "yī"
+        },
+        {
+          "c": "洗",
+          "p": "xǐ"
+        },
+        {
+          "c": "，",
+          "p": ""
+        }
+      ],
+      "image": "assets/graded-readers/apple/images/p03.webp",
+      "audio_cmn": "assets/graded-readers/apple/audio/cmn/p03.mp3"
+    },
+    {
+      "page": 4,
+      "type": "story",
+      "text": "咬一口，",
+      "chars": [
+        {
+          "c": "咬",
+          "p": "yǎo"
+        },
+        {
+          "c": "一",
+          "p": "yī"
+        },
+        {
+          "c": "口",
+          "p": "kǒu"
+        },
+        {
+          "c": "，",
+          "p": ""
+        }
+      ],
+      "image": "assets/graded-readers/apple/images/p04.webp",
+      "audio_cmn": "assets/graded-readers/apple/audio/cmn/p04.mp3"
+    },
+    {
+      "page": 5,
+      "type": "story",
+      "text": "太大了！",
+      "chars": [
+        {
+          "c": "太",
+          "p": "tài"
+        },
+        {
+          "c": "大",
+          "p": "dà"
+        },
+        {
+          "c": "了",
+          "p": "le"
+        },
+        {
+          "c": "！",
+          "p": ""
+        }
+      ],
+      "image": "assets/graded-readers/apple/images/p05.webp",
+      "audio_cmn": "assets/graded-readers/apple/audio/cmn/p05.mp3"
+    },
+    {
+      "page": 6,
+      "type": "story",
+      "text": "媽媽切開，",
+      "chars": [
+        {
+          "c": "媽",
+          "p": "mā"
+        },
+        {
+          "c": "媽",
+          "p": "mā"
+        },
+        {
+          "c": "切",
+          "p": "qiè"
+        },
+        {
+          "c": "開",
+          "p": "kāi"
+        },
+        {
+          "c": "，",
+          "p": ""
+        }
+      ],
+      "image": "assets/graded-readers/apple/images/p06.webp",
+      "audio_cmn": "assets/graded-readers/apple/audio/cmn/p06.mp3"
+    },
+    {
+      "page": 7,
+      "type": "story",
+      "text": "一人一半，",
+      "chars": [
+        {
+          "c": "一",
+          "p": "yī"
+        },
+        {
+          "c": "人",
+          "p": "rén"
+        },
+        {
+          "c": "一",
+          "p": "yī"
+        },
+        {
+          "c": "半",
+          "p": "bàn"
+        },
+        {
+          "c": "，",
+          "p": ""
+        }
+      ],
+      "image": "assets/graded-readers/apple/images/p07.webp",
+      "audio_cmn": "assets/graded-readers/apple/audio/cmn/p07.mp3"
+    },
+    {
+      "page": 8,
+      "type": "story",
+      "text": "真好吃！",
+      "chars": [
+        {
+          "c": "真",
+          "p": "zhēn"
+        },
+        {
+          "c": "好",
+          "p": "hǎo"
+        },
+        {
+          "c": "吃",
+          "p": "chī"
+        },
+        {
+          "c": "！",
+          "p": ""
+        }
+      ],
+      "image": "assets/graded-readers/apple/images/p08.webp",
+      "audio_cmn": "assets/graded-readers/apple/audio/cmn/p08.mp3"
+    }
+  ]
+}

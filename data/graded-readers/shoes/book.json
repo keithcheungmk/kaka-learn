@@ -1,0 +1,241 @@
+{
+  "bookId": "shoes",
+  "level": "K1",
+  "title": "鞋子",
+  "author": "卡卡學習樂園",
+  "defaultLang": "cmn",
+  "characterBible": "Characters (keep identical on every page): a cheerful preschool East Asian boy about 4 years old with short neat black hair, light blue T-shirt, khaki shorts, white sneakers; and his kind East Asian mother with shoulder-length black hair, soft lavender top, gentle smile. Keep the same character design, outfit, and colors on every page; only change pose, expression, and action. ",
+  "focusWords": [
+    {
+      "word": "鞋子",
+      "pinyin": "xié zi"
+    },
+    {
+      "word": "穿",
+      "pinyin": "chuān"
+    },
+    {
+      "word": "媽媽",
+      "pinyin": "mā ma"
+    },
+    {
+      "word": "反",
+      "pinyin": "fǎn"
+    }
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "type": "cover",
+      "text": "鞋子",
+      "chars": [
+        {
+          "c": "鞋",
+          "p": "xié"
+        },
+        {
+          "c": "子",
+          "p": "zi"
+        }
+      ],
+      "image": "assets/graded-readers/shoes/images/p01_cover.webp",
+      "audio_cmn": "assets/graded-readers/shoes/audio/cmn/p01.mp3",
+      "credit": "作者：卡卡學習樂園"
+    },
+    {
+      "page": 2,
+      "type": "story",
+      "text": "下雨了，",
+      "chars": [
+        {
+          "c": "下",
+          "p": "xià"
+        },
+        {
+          "c": "雨",
+          "p": "yǔ"
+        },
+        {
+          "c": "了",
+          "p": "le"
+        },
+        {
+          "c": "，",
+          "p": ""
+        }
+      ],
+      "image": "assets/graded-readers/shoes/images/p02.webp",
+      "audio_cmn": "assets/graded-readers/shoes/audio/cmn/p02.mp3"
+    },
+    {
+      "page": 3,
+      "type": "story",
+      "text": "穿上鞋子，",
+      "chars": [
+        {
+          "c": "穿",
+          "p": "chuān"
+        },
+        {
+          "c": "上",
+          "p": "shàng"
+        },
+        {
+          "c": "鞋",
+          "p": "xié"
+        },
+        {
+          "c": "子",
+          "p": "zi"
+        },
+        {
+          "c": "，",
+          "p": ""
+        }
+      ],
+      "image": "assets/graded-readers/shoes/images/p03.webp",
+      "audio_cmn": "assets/graded-readers/shoes/audio/cmn/p03.mp3"
+    },
+    {
+      "page": 4,
+      "type": "story",
+      "text": "穿反了！",
+      "chars": [
+        {
+          "c": "穿",
+          "p": "chuān"
+        },
+        {
+          "c": "反",
+          "p": "fǎn"
+        },
+        {
+          "c": "了",
+          "p": "le"
+        },
+        {
+          "c": "！",
+          "p": ""
+        }
+      ],
+      "image": "assets/graded-readers/shoes/images/p04.webp",
+      "audio_cmn": "assets/graded-readers/shoes/audio/cmn/p04.mp3"
+    },
+    {
+      "page": 5,
+      "type": "story",
+      "text": "再穿一次，",
+      "chars": [
+        {
+          "c": "再",
+          "p": "zài"
+        },
+        {
+          "c": "穿",
+          "p": "chuān"
+        },
+        {
+          "c": "一",
+          "p": "yī"
+        },
+        {
+          "c": "次",
+          "p": "cì"
+        },
+        {
+          "c": "，",
+          "p": ""
+        }
+      ],
+      "image": "assets/graded-readers/shoes/images/p05.webp",
+      "audio_cmn": "assets/graded-readers/shoes/audio/cmn/p05.mp3"
+    },
+    {
+      "page": 6,
+      "type": "story",
+      "text": "又穿反了。",
+      "chars": [
+        {
+          "c": "又",
+          "p": "yòu"
+        },
+        {
+          "c": "穿",
+          "p": "chuān"
+        },
+        {
+          "c": "反",
+          "p": "fǎn"
+        },
+        {
+          "c": "了",
+          "p": "le"
+        },
+        {
+          "c": "。",
+          "p": ""
+        }
+      ],
+      "image": "assets/graded-readers/shoes/images/p06.webp",
+      "audio_cmn": "assets/graded-readers/shoes/audio/cmn/p06.mp3"
+    },
+    {
+      "page": 7,
+      "type": "story",
+      "text": "媽媽幫忙，",
+      "chars": [
+        {
+          "c": "媽",
+          "p": "mā"
+        },
+        {
+          "c": "媽",
+          "p": "mā"
+        },
+        {
+          "c": "幫",
+          "p": "bāng"
+        },
+        {
+          "c": "忙",
+          "p": "máng"
+        },
+        {
+          "c": "，",
+          "p": ""
+        }
+      ],
+      "image": "assets/graded-readers/shoes/images/p07.webp",
+      "audio_cmn": "assets/graded-readers/shoes/audio/cmn/p07.mp3"
+    },
+    {
+      "page": 8,
+      "type": "story",
+      "text": "鞋子真好！",
+      "chars": [
+        {
+          "c": "鞋",
+          "p": "xié"
+        },
+        {
+          "c": "子",
+          "p": "zi"
+        },
+        {
+          "c": "真",
+          "p": "zhēn"
+        },
+        {
+          "c": "好",
+          "p": "hǎo"
+        },
+        {
+          "c": "！",
+          "p": ""
+        }
+      ],
+      "image": "assets/graded-readers/shoes/images/p08.webp",
+      "audio_cmn": "assets/graded-readers/shoes/audio/cmn/p08.mp3"
+    }
+  ]
+}

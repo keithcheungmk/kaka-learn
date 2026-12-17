@@ -1,0 +1,249 @@
+{
+  "bookId": "wash",
+  "level": "K1",
+  "title": "洗手",
+  "author": "卡卡學習樂園",
+  "defaultLang": "cmn",
+  "characterBible": "Characters (keep identical on every page): a cheerful preschool East Asian boy about 4 years old with short neat black hair, light blue T-shirt, khaki shorts, white sneakers; and his kind East Asian mother with shoulder-length black hair, soft lavender top, gentle smile. Keep the same character design, outfit, and colors on every page; only change pose, expression, and action. ",
+  "focusWords": [
+    {
+      "word": "洗手",
+      "pinyin": "xǐ shǒu"
+    },
+    {
+      "word": "水",
+      "pinyin": "shuǐ"
+    },
+    {
+      "word": "乾淨",
+      "pinyin": "gān jìng"
+    },
+    {
+      "word": "媽媽",
+      "pinyin": "mā ma"
+    }
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "type": "cover",
+      "text": "洗手",
+      "chars": [
+        {
+          "c": "洗",
+          "p": "xǐ"
+        },
+        {
+          "c": "手",
+          "p": "shǒu"
+        }
+      ],
+      "image": "assets/graded-readers/wash/images/p01_cover.webp",
+      "audio_cmn": "assets/graded-readers/wash/audio/cmn/p01.mp3",
+      "credit": "作者：卡卡學習樂園"
+    },
+    {
+      "page": 2,
+      "type": "story",
+      "text": "玩完了，",
+      "chars": [
+        {
+          "c": "玩",
+          "p": "wán"
+        },
+        {
+          "c": "完",
+          "p": "wán"
+        },
+        {
+          "c": "了",
+          "p": "le"
+        },
+        {
+          "c": "，",
+          "p": ""
+        }
+      ],
+      "image": "assets/graded-readers/wash/images/p02.webp",
+      "audio_cmn": "assets/graded-readers/wash/audio/cmn/p02.mp3"
+    },
+    {
+      "page": 3,
+      "type": "story",
+      "text": "手好髒，",
+      "chars": [
+        {
+          "c": "手",
+          "p": "shǒu"
+        },
+        {
+          "c": "好",
+          "p": "hǎo"
+        },
+        {
+          "c": "髒",
+          "p": "zāng"
+        },
+        {
+          "c": "，",
+          "p": ""
+        }
+      ],
+      "image": "assets/graded-readers/wash/images/p03.webp",
+      "audio_cmn": "assets/graded-readers/wash/audio/cmn/p03.mp3"
+    },
+    {
+      "page": 4,
+      "type": "story",
+      "text": "打開水龍頭，",
+      "chars": [
+        {
+          "c": "打",
+          "p": "dǎ"
+        },
+        {
+          "c": "開",
+          "p": "kāi"
+        },
+        {
+          "c": "水",
+          "p": "shuǐ"
+        },
+        {
+          "c": "龍",
+          "p": "lóng"
+        },
+        {
+          "c": "頭",
+          "p": "tóu"
+        },
+        {
+          "c": "，",
+          "p": ""
+        }
+      ],
+      "image": "assets/graded-readers/wash/images/p04.webp",
+      "audio_cmn": "assets/graded-readers/wash/audio/cmn/p04.mp3"
+    },
+    {
+      "page": 5,
+      "type": "story",
+      "text": "肥皂泡泡，",
+      "chars": [
+        {
+          "c": "肥",
+          "p": "féi"
+        },
+        {
+          "c": "皂",
+          "p": "zào"
+        },
+        {
+          "c": "泡",
+          "p": "pào"
+        },
+        {
+          "c": "泡",
+          "p": "pào"
+        },
+        {
+          "c": "，",
+          "p": ""
+        }
+      ],
+      "image": "assets/graded-readers/wash/images/p05.webp",
+      "audio_cmn": "assets/graded-readers/wash/audio/cmn/p05.mp3"
+    },
+    {
+      "page": 6,
+      "type": "story",
+      "text": "再沖一沖。",
+      "chars": [
+        {
+          "c": "再",
+          "p": "zài"
+        },
+        {
+          "c": "沖",
+          "p": "chōng"
+        },
+        {
+          "c": "一",
+          "p": "yī"
+        },
+        {
+          "c": "沖",
+          "p": "chōng"
+        },
+        {
+          "c": "。",
+          "p": ""
+        }
+      ],
+      "image": "assets/graded-readers/wash/images/p06.webp",
+      "audio_cmn": "assets/graded-readers/wash/audio/cmn/p06.mp3"
+    },
+    {
+      "page": 7,
+      "type": "story",
+      "text": "媽媽一起洗，",
+      "chars": [
+        {
+          "c": "媽",
+          "p": "mā"
+        },
+        {
+          "c": "媽",
+          "p": "mā"
+        },
+        {
+          "c": "一",
+          "p": "yī"
+        },
+        {
+          "c": "起",
+          "p": "qǐ"
+        },
+        {
+          "c": "洗",
+          "p": "xǐ"
+        },
+        {
+          "c": "，",
+          "p": ""
+        }
+      ],
+      "image": "assets/graded-readers/wash/images/p07.webp",
+      "audio_cmn": "assets/graded-readers/wash/audio/cmn/p07.mp3"
+    },
+    {
+      "page": 8,
+      "type": "story",
+      "text": "手真乾淨！",
+      "chars": [
+        {
+          "c": "手",
+          "p": "shǒu"
+        },
+        {
+          "c": "真",
+          "p": "zhēn"
+        },
+        {
+          "c": "乾",
+          "p": "qián"
+        },
+        {
+          "c": "淨",
+          "p": "jìng"
+        },
+        {
+          "c": "！",
+          "p": ""
+        }
+      ],
+      "image": "assets/graded-readers/wash/images/p08.webp",
+      "audio_cmn": "assets/graded-readers/wash/audio/cmn/p08.mp3"
+    }
+  ]
+}

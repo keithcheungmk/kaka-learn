@@ -1,0 +1,233 @@
+{
+  "bookId": "brush",
+  "level": "K1",
+  "title": "刷牙",
+  "author": "卡卡學習樂園",
+  "defaultLang": "cmn",
+  "characterBible": "Characters (keep identical on every page): a cheerful preschool East Asian boy about 4 years old with short neat black hair, light blue T-shirt, khaki shorts, white sneakers; and his kind East Asian mother with shoulder-length black hair, soft lavender top, gentle smile. Keep the same character design, outfit, and colors on every page; only change pose, expression, and action. ",
+  "focusWords": [
+    {
+      "word": "刷牙",
+      "pinyin": "shuā yá"
+    },
+    {
+      "word": "牙齒",
+      "pinyin": "yá chǐ"
+    },
+    {
+      "word": "上面",
+      "pinyin": "shàng miàn"
+    },
+    {
+      "word": "下面",
+      "pinyin": "xià miàn"
+    }
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "type": "cover",
+      "text": "刷牙",
+      "chars": [
+        {
+          "c": "刷",
+          "p": "shuā"
+        },
+        {
+          "c": "牙",
+          "p": "yá"
+        }
+      ],
+      "image": "assets/graded-readers/brush/images/p01_cover.webp",
+      "audio_cmn": "assets/graded-readers/brush/audio/cmn/p01.mp3",
+      "credit": "作者：卡卡學習樂園"
+    },
+    {
+      "page": 2,
+      "type": "story",
+      "text": "晚上了，",
+      "chars": [
+        {
+          "c": "晚",
+          "p": "wǎn"
+        },
+        {
+          "c": "上",
+          "p": "shàng"
+        },
+        {
+          "c": "了",
+          "p": "le"
+        },
+        {
+          "c": "，",
+          "p": ""
+        }
+      ],
+      "image": "assets/graded-readers/brush/images/p02.webp",
+      "audio_cmn": "assets/graded-readers/brush/audio/cmn/p02.mp3"
+    },
+    {
+      "page": 3,
+      "type": "story",
+      "text": "刷刷牙，",
+      "chars": [
+        {
+          "c": "刷",
+          "p": "shuā"
+        },
+        {
+          "c": "刷",
+          "p": "shuā"
+        },
+        {
+          "c": "牙",
+          "p": "yá"
+        },
+        {
+          "c": "，",
+          "p": ""
+        }
+      ],
+      "image": "assets/graded-readers/brush/images/p03.webp",
+      "audio_cmn": "assets/graded-readers/brush/audio/cmn/p03.mp3"
+    },
+    {
+      "page": 4,
+      "type": "story",
+      "text": "刷上面，",
+      "chars": [
+        {
+          "c": "刷",
+          "p": "shuā"
+        },
+        {
+          "c": "上",
+          "p": "shàng"
+        },
+        {
+          "c": "面",
+          "p": "miàn"
+        },
+        {
+          "c": "，",
+          "p": ""
+        }
+      ],
+      "image": "assets/graded-readers/brush/images/p04.webp",
+      "audio_cmn": "assets/graded-readers/brush/audio/cmn/p04.mp3"
+    },
+    {
+      "page": 5,
+      "type": "story",
+      "text": "刷下面，",
+      "chars": [
+        {
+          "c": "刷",
+          "p": "shuā"
+        },
+        {
+          "c": "下",
+          "p": "xià"
+        },
+        {
+          "c": "面",
+          "p": "miàn"
+        },
+        {
+          "c": "，",
+          "p": ""
+        }
+      ],
+      "image": "assets/graded-readers/brush/images/p05.webp",
+      "audio_cmn": "assets/graded-readers/brush/audio/cmn/p05.mp3"
+    },
+    {
+      "page": 6,
+      "type": "story",
+      "text": "後面漏了。",
+      "chars": [
+        {
+          "c": "後",
+          "p": "hòu"
+        },
+        {
+          "c": "面",
+          "p": "miàn"
+        },
+        {
+          "c": "漏",
+          "p": "lòu"
+        },
+        {
+          "c": "了",
+          "p": "le"
+        },
+        {
+          "c": "。",
+          "p": ""
+        }
+      ],
+      "image": "assets/graded-readers/brush/images/p06.webp",
+      "audio_cmn": "assets/graded-readers/brush/audio/cmn/p06.mp3"
+    },
+    {
+      "page": 7,
+      "type": "story",
+      "text": "再刷一次，",
+      "chars": [
+        {
+          "c": "再",
+          "p": "zài"
+        },
+        {
+          "c": "刷",
+          "p": "shuā"
+        },
+        {
+          "c": "一",
+          "p": "yī"
+        },
+        {
+          "c": "次",
+          "p": "cì"
+        },
+        {
+          "c": "，",
+          "p": ""
+        }
+      ],
+      "image": "assets/graded-readers/brush/images/p07.webp",
+      "audio_cmn": "assets/graded-readers/brush/audio/cmn/p07.mp3"
+    },
+    {
+      "page": 8,
+      "type": "story",
+      "text": "牙齒亮亮！",
+      "chars": [
+        {
+          "c": "牙",
+          "p": "yá"
+        },
+        {
+          "c": "齒",
+          "p": "chǐ"
+        },
+        {
+          "c": "亮",
+          "p": "liàng"
+        },
+        {
+          "c": "亮",
+          "p": "liàng"
+        },
+        {
+          "c": "！",
+          "p": ""
+        }
+      ],
+      "image": "assets/graded-readers/brush/images/p08.webp",
+      "audio_cmn": "assets/graded-readers/brush/audio/cmn/p08.mp3"
+    }
+  ]
+}
