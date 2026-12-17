@@ -73,11 +73,14 @@ assert.doesNotMatch(fourJs, /rain-no-umbrella/);
 const context = { window: {} };
 vm.runInNewContext(read('data/interview-comics.js'), context);
 const levels = context.window.INTERVIEW_COMICS;
-assert.equal(levels.length, 3);
-assert.equal(levels.map((l) => l.id).join('|'), 'rain-no-umbrella|mtr-need-seat|park-ball-lost');
+assert.equal(levels.length, 6);
+assert.equal(
+  levels.map((l) => l.id).join('|'),
+  'rain-no-umbrella|mtr-need-seat|park-ball-lost|almost-lost|spill-water|share-toys',
+);
 assert.equal(
   levels.map((l) => l.coinMode).join('|'),
-  'common-sense-comic-rain|common-sense-comic-mtr|common-sense-comic-park',
+  'common-sense-comic-rain|common-sense-comic-mtr|common-sense-comic-park|common-sense-comic-lost|common-sense-comic-spill|common-sense-comic-share',
 );
 for (const book of levels) {
   assert.equal(book.startLabel, '點此開始');
@@ -107,6 +110,13 @@ assert.match(rain.modelStory, /借咗把遮/);
 assert.match(rain.modelStory, /收起遮/);
 assert.match(rain.panels[2].modelLine, /借咗把遮/);
 assert.match(rain.panels[3].modelLine, /收起遮/);
-assert.equal(context.window.INTERVIEW_COMICS_SOON.length, 3);
+assert.equal(context.window.INTERVIEW_COMICS_SOON.length, 0);
+const lost = levels.find((level) => level.id === 'almost-lost');
+assert.match(lost.modelStory, /企定/);
+assert.match(lost.modelStory, /職員/);
+const spill = levels.find((level) => level.id === 'spill-water');
+assert.match(spill.modelStory, /唔踩濕地|叫老師/);
+const share = levels.find((level) => level.id === 'share-toys');
+assert.match(share.modelStory, /輪流/);
 
-console.log('PASS: interview-comics — 聽標準答案→逐格跟講→串埋→自主複述；每格 modelLine；iPad mini/11 斷點；港鐵讓座圖文一致。');
+console.log('PASS: interview-comics — B1–B6 可玩；聽→逐格→串埋→自主；每格 modelLine；無 soon 灰卡。');

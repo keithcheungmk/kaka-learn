@@ -1,4 +1,4 @@
-/** 卡卡常識樂園 · 線 B 面試四格（B1–B3；B4–B6 即將推出） */
+/** 卡卡常識樂園 · 線 B 面試四格（B1–B6 可玩） */
 window.INTERVIEW_COMICS = [
   {
     id: 'rain-no-umbrella',
@@ -135,10 +135,141 @@ window.INTERVIEW_COMICS = [
       },
     ],
   },
+  {
+    id: 'almost-lost',
+    title: '街上差啲走失',
+    place: '商場',
+    startLabel: '點此開始',
+    coinMode: 'common-sense-comic-lost',
+    prompt: '第一、然後、後來、最後，同我講個故事啦',
+    modelStory: '第一，卡卡同爸爸喺商場睇玩具。然後，卡卡行遠咗一陣，望唔到爸爸。後來，佢企定唔走，搵穿制服嘅職員幫手。最後，職員帶佢同爸爸重聚，卡卡學到唔好自己亂搵。',
+    extendPrompt: '喺商場望唔到大人，你會點做？',
+    extendHints: [
+      '企定喺原地，唔好到處跑',
+      '搵穿制服嘅職員或者保安',
+      '唔好同陌生人行開',
+    ],
+    panels: [
+      {
+        beat: '第一',
+        image: 'assets/common-sense/comics/lost-p01.webp',
+        alt: '卡卡同爸爸喺商場睇玩具',
+        caption: '一齊睇玩具',
+        modelLine: '第一，卡卡同爸爸喺商場睇玩具。',
+      },
+      {
+        beat: '然後',
+        image: 'assets/common-sense/comics/lost-p02.webp',
+        alt: '卡卡行遠咗，望唔到爸爸，有啲擔心',
+        caption: '望唔到爸爸',
+        modelLine: '然後，卡卡行遠咗一陣，望唔到爸爸。',
+      },
+      {
+        beat: '後來',
+        image: 'assets/common-sense/comics/lost-p03.webp',
+        alt: '卡卡企定搵商場職員幫手',
+        caption: '搵職員幫手',
+        modelLine: '後來，佢企定唔走，搵穿制服嘅職員幫手。',
+      },
+      {
+        beat: '最後',
+        image: 'assets/common-sense/comics/lost-p04.webp',
+        alt: '職員幫忙，卡卡同爸爸重聚',
+        caption: '搵返爸爸',
+        modelLine: '最後，職員帶佢同爸爸重聚，卡卡學到唔好自己亂搵。',
+      },
+    ],
+  },
+  {
+    id: 'spill-water',
+    title: '倒瀉水點處理',
+    place: '課室',
+    startLabel: '點此開始',
+    coinMode: 'common-sense-comic-spill',
+    prompt: '第一、然後、後來、最後，同我講個故事啦',
+    modelStory: '第一，卡卡喺課室小心攞住水杯。然後，水杯倒瀉咗，水灑咗一地。後來，佢唔踩濕地，即刻叫老師幫手。最後，老師同卡卡一齊抹乾，課室又安全喇。',
+    extendPrompt: '倒瀉水或者嘢，你會點做？',
+    extendHints: [
+      '唔好踩濕地，小心跣倒',
+      '即刻叫老師或者大人幫手',
+      '一齊抹乾先再玩',
+    ],
+    panels: [
+      {
+        beat: '第一',
+        image: 'assets/common-sense/comics/spill-p01.webp',
+        alt: '卡卡喺課室小心攞住水杯',
+        caption: '小心攞水杯',
+        modelLine: '第一，卡卡喺課室小心攞住水杯。',
+      },
+      {
+        beat: '然後',
+        image: 'assets/common-sense/comics/spill-p02.webp',
+        alt: '水杯倒瀉，水灑咗一地，卡卡嚇一跳',
+        caption: '水倒瀉咗',
+        modelLine: '然後，水杯倒瀉咗，水灑咗一地。',
+      },
+      {
+        beat: '後來',
+        image: 'assets/common-sense/comics/spill-p03.webp',
+        alt: '卡卡唔踩濕地，叫老師幫手',
+        caption: '叫老師幫手',
+        modelLine: '後來，佢唔踩濕地，即刻叫老師幫手。',
+      },
+      {
+        beat: '最後',
+        image: 'assets/common-sense/comics/spill-p04.webp',
+        alt: '老師同卡卡一齊抹乾地板',
+        caption: '一齊抹乾',
+        modelLine: '最後，老師同卡卡一齊抹乾，課室又安全喇。',
+      },
+    ],
+  },
+  {
+    id: 'share-toys',
+    title: '分享玩具爭執',
+    place: '公園',
+    startLabel: '點此開始',
+    coinMode: 'common-sense-comic-share',
+    prompt: '第一、然後、後來、最後，同我講個故事啦',
+    modelStory: '第一，卡卡同禧禧喺公園都想玩同一個玩具車。然後，兩個人都想先玩，有啲爭拗。後來，佢哋請爸爸幫手講清楚，約好輪流玩。最後，卡卡先玩一陣，禧禧開心等下一個，大家一齊玩得開心。',
+    extendPrompt: '兩個小朋友想玩同一個玩具，可以點做？',
+    extendHints: [
+      '講清楚「可唔可以輪流」',
+      '計時或者一個人玩完另一個玩',
+      '爭唔掂就請大人幫手',
+    ],
+    panels: [
+      {
+        beat: '第一',
+        image: 'assets/common-sense/comics/share-p01.webp',
+        alt: '卡卡同禧禧一齊望住公園嘅玩具車',
+        caption: '都想玩',
+        modelLine: '第一，卡卡同禧禧喺公園都想玩同一個玩具車。',
+      },
+      {
+        beat: '然後',
+        image: 'assets/common-sense/comics/share-p02.webp',
+        alt: '兩個人都攞住玩具，有啲爭拗',
+        caption: '有啲爭拗',
+        modelLine: '然後，兩個人都想先玩，有啲爭拗。',
+      },
+      {
+        beat: '後來',
+        image: 'assets/common-sense/comics/share-p03.webp',
+        alt: '爸爸蹲低幫佢哋講清楚輪流玩',
+        caption: '請爸爸幫手',
+        modelLine: '後來，佢哋請爸爸幫手講清楚，約好輪流玩。',
+      },
+      {
+        beat: '最後',
+        image: 'assets/common-sense/comics/share-p04.webp',
+        alt: '卡卡玩玩具車，禧禧開心等輪流',
+        caption: '輪流玩',
+        modelLine: '最後，卡卡先玩一陣，禧禧開心等下一個，大家一齊玩得開心。',
+      },
+    ],
+  },
 ];
 
-window.INTERVIEW_COMICS_SOON = [
-  { id: 'almost-lost', title: '街上差啲走失', place: '商場', blurb: '即將推出' },
-  { id: 'spill-water', title: '倒瀉水點處理', place: '課室', blurb: '即將推出' },
-  { id: 'share-toys', title: '分享玩具爭執', place: '公園', blurb: '即將推出' },
-];
+window.INTERVIEW_COMICS_SOON = [];

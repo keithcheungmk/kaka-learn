@@ -140,10 +140,17 @@ window.COMMON_SENSE_CATALOG = {
       "line": "B",
       "featured": true,
       "badge": "聽示範講故仔",
-      "coinModes": ["common-sense-comic-rain", "common-sense-comic-mtr", "common-sense-comic-park"],
+      "coinModes": [
+        "common-sense-comic-rain",
+        "common-sense-comic-mtr",
+        "common-sense-comic-park",
+        "common-sense-comic-lost",
+        "common-sense-comic-spill",
+        "common-sense-comic-share"
+      ],
       "status": "playable",
       "kicker": "面試四格",
-      "blurb": "落雨・港鐵讓座・公園波　跟住講故事",
+      "blurb": "六套看圖講故事：落雨・港鐵・公園・商場・課室・分享",
       "cover": "assets/common-sense/comics/rain-p01.webp",
       "buttonId": "btn-pack-comics",
       "href": "interview-comics.html"

@@ -445,6 +445,18 @@ def convert_comics() -> None:
         "park-p02.jpg": "park-p02.webp",
         "park-p03.jpg": "park-p03.webp",
         "park-p04.jpg": "park-p04.webp",
+        "lost-p01.jpg": "lost-p01.webp",
+        "lost-p02.jpg": "lost-p02.webp",
+        "lost-p03.jpg": "lost-p03.webp",
+        "lost-p04.jpg": "lost-p04.webp",
+        "spill-p01.jpg": "spill-p01.webp",
+        "spill-p02.jpg": "spill-p02.webp",
+        "spill-p03.jpg": "spill-p03.webp",
+        "spill-p04.jpg": "spill-p04.webp",
+        "share-p01.jpg": "share-p01.webp",
+        "share-p02.jpg": "share-p02.webp",
+        "share-p03.jpg": "share-p03.webp",
+        "share-p04.jpg": "share-p04.webp",
     }
     for src_name, dest_name in mapping.items():
         src = SRC / src_name
