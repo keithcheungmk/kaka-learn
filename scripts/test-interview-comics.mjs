@@ -101,6 +101,12 @@ assert.match(mtr.modelStory, /另一個位/);
 assert.equal(mtr.panels[3].image, 'assets/common-sense/comics/mtr-p04-retell.webp');
 assert.match(mtr.panels[3].alt, /另一個空位/);
 assert.ok(fs.existsSync(path.join(root, mtr.panels[3].image)));
+const rain = levels.find((level) => level.id === 'rain-no-umbrella');
+assert.match(rain.modelStory, /未帶遮/);
+assert.match(rain.modelStory, /借咗把遮/);
+assert.match(rain.modelStory, /收起遮/);
+assert.match(rain.panels[2].modelLine, /借咗把遮/);
+assert.match(rain.panels[3].modelLine, /收起遮/);
 assert.equal(context.window.INTERVIEW_COMICS_SOON.length, 3);
 
 console.log('PASS: interview-comics — 聽標準答案→逐格跟講→串埋→自主複述；每格 modelLine；iPad mini/11 斷點；港鐵讓座圖文一致。');
