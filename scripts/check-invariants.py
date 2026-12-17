@@ -543,6 +543,17 @@ def check_three_entries() -> None:
             fail("entries", f"英文學習分流頁唔見 #{btn}")
     if html.count('id="btn-start-english"') != 1:
         fail("entries", "主頁應該只有一個英文學習入口")
+    if 'id="btn-start-putonghua"' not in home:
+        fail("entries", "主頁要有普通話入口 #btn-start-putonghua")
+    if 'id="screen-putonghua-hub"' not in html:
+        fail("entries", "主頁要有普通話雙世界 #screen-putonghua-hub")
+    for btn in ["btn-putonghua-pinyin", "btn-putonghua-readers"]:
+        if f'id="{btn}"' not in html:
+            fail("entries", f"普通話學習世界唔見 #{btn}")
+    if "pth-demo.html" not in html or "graded-readers.html" not in html:
+        fail("entries", "普通話世界要連去拼音小隊同埋分級讀本書架")
+    if 'href="./pth-demo.html' in home or "pth-demo.html" in home:
+        fail("entries", "主頁普通話入口應開雙世界，唔好直連 pth-demo.html")
     if 'id="btn-start-common-sense"' not in home or "common-sense.html" not in home:
         fail("entries", "主頁要有頂層「卡卡常識樂園」入口，連去 common-sense.html")
     topics = html.split('id="screen-topics"', 1)[1] if 'id="screen-topics"' in html else ""
@@ -2000,8 +2011,13 @@ def check_one_level_back() -> None:
     if re.search(r'class="scene-back"[^>]*href="index\.html"', scene):
         fail("one-level-back", "書頁砌句頂欄唔可以用裸 index.html")
     pth = read("pth-demo.html")
-    if 'href="index.html#screen-home"' not in pth or "nav-back.js" not in pth:
-        fail("one-level-back", "普通話頂欄無 history 時要返主頁畫面，唔好重載跌去揀小朋友")
+    if 'href="index.html#screen-putonghua-hub"' not in pth or "nav-back.js" not in pth:
+        fail("one-level-back", "普通話拼音頂欄無 history 時要返普通話學習世界，唔好重載跌去揀小朋友")
+    if 'id="screen-putonghua-hub"' not in read("index.html"):
+        fail("one-level-back", "主頁要有普通話雙世界 #screen-putonghua-hub")
+    gr_hub = read("graded-readers.html")
+    if 'index.html#screen-putonghua-hub' not in gr_hub or "nav-back.js" not in gr_hub:
+        fail("one-level-back", "分級讀本書架頂欄要返普通話學習世界")
     node = shutil.which("node")
     if node:
         result = subprocess.run([node, "scripts/test-nav-back.mjs"], capture_output=True, text=True)

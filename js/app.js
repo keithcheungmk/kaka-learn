@@ -149,6 +149,7 @@ const RESTORE_SCREENS = new Set([
   'screen-topics',
   'screen-word-games',
   'screen-english-hub',
+  'screen-putonghua-hub',
   'screen-story-series',
   'screen-math-galaxy',
   'screen-phonics-topics',
@@ -196,6 +197,7 @@ function applyScreenId(id) {
   const openers = {
     'screen-topics': () => openTopics(),
     'screen-english-hub': () => window.KakaPhonics?.openEnglishHub?.(),
+    'screen-putonghua-hub': () => openPutonghuaHub(),
     'screen-story-series': () => window.KakaStoryDemo?.open?.(),
     'screen-story-demo': () => window.KakaStoryDemo?.open?.(),
     'screen-home': () => showScreen('home'),
@@ -428,6 +430,12 @@ function startBuildMode(ev) {
   startBuildRound();
 }
 
+function openPutonghuaHub() {
+  $$('.screen').forEach((el) => el.classList.remove('active'));
+  $('#screen-putonghua-hub')?.classList.add('active');
+  window.KakaStarFx?.hideRanger?.();
+}
+
 function bindHome() {
   const startBtn = $('#btn-start-topics');
   if (startBtn) startBtn.onclick = (ev) => {
@@ -436,10 +444,18 @@ function bindHome() {
     openTopics();
   };
 
+  $('#btn-start-putonghua')?.addEventListener('click', (ev) => {
+    if (ev) ev.preventDefault();
+    closeAllModals();
+    openPutonghuaHub();
+  });
+  $('#btn-back-putonghua-home')?.addEventListener('click', () => showScreen('home'));
+
   window.KakaLearn = Object.assign(window.KakaLearn || {}, {
     startMatch: startMatchMode,
     startBuild: startBuildMode,
     goHome: () => showScreen('home'),
+    openPutonghuaHub,
     applyLocationHash,
     openTopics,
     refreshRewards: refreshStarUI,

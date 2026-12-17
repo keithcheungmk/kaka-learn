@@ -827,6 +827,76 @@
   }
 }
 
+/* 普通話雙世界：沿用英文 hub 節奏，換暖黃／藍紫主色 */
+.putonghua-hub-screen .english-hub-kicker,
+.putonghua-hub-screen .english-hub-eyebrow {
+  color: #3e4f94;
+}
+
+.putonghua-hub-screen .english-hub-hero {
+  background: linear-gradient(135deg, #fff8e0 0%, #eef3ff 100%);
+  border-color: #c5d0f0;
+}
+
+.putonghua-hub-screen .english-hub-hero-copy h1 {
+  color: #2f3f7a;
+}
+
+.putonghua-hub-screen .english-hub-hero-copy p {
+  color: #4a5a88;
+}
+
+.putonghua-hub-screen .english-hub-world-count {
+  background: linear-gradient(160deg, #ffe77b, #ffc93e);
+  color: #48300a;
+  border-color: #e0a820;
+}
+
+.putonghua-hub-screen .english-hub-world-count span {
+  color: #5a3d08;
+}
+
+.putonghua-hub-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+a.english-hub-card {
+  text-decoration: none;
+  color: inherit;
+  appearance: none;
+  cursor: pointer;
+}
+
+.putonghua-hub-pinyin {
+  border-color: #9bb0e8;
+}
+
+.putonghua-hub-pinyin .english-hub-art {
+  object-fit: cover;
+  object-position: center 40%;
+  background: linear-gradient(160deg, #5369b9, #3e4f94);
+}
+
+.putonghua-hub-readers {
+  border-color: #f0c56a;
+}
+
+.putonghua-hub-readers .english-hub-art {
+  object-fit: cover;
+  object-position: center top;
+  background: #fff8e8;
+}
+
+.putonghua-hub-screen .english-hub-action {
+  color: #ad5800;
+}
+
+@media (max-width: 720px) {
+  .putonghua-hub-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 
 .english-track {
   width: min(100%, 1040px);

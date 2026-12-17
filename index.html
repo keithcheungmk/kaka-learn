@@ -25,7 +25,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://keithcheungmk.github.io/kaka-learn/assets/home-learning-picnic.jpg" />
   <link rel="stylesheet" href="./css/styles.css?v=20261007-word-wall" />
-  <link rel="stylesheet" href="./css/phonics.css?v=20261108-unified" />
+  <link rel="stylesheet" href="./css/phonics.css?v=20261217-pth-hub" />
   <link rel="stylesheet" href="./css/listen-find.css?v=20261121-zoo" />
   <link rel="stylesheet" href="./css/emoji-spelling.css?v=20261108-unified" />
   <link rel="stylesheet" href="./css/story-demo.css?v=20260911b" />
@@ -121,13 +121,13 @@
             </span>
             <img class="home-entry-illustration" src="./assets/home-subjects/english.webp" alt="" width="640" height="606" loading="lazy" decoding="async" />
           </button>
-          <a class="home-entry home-entry-putonghua" href="./pth-demo.html?v=20261217-umbrella" aria-label="普通話：聲母、韻母、拼音、分級讀本">
+          <button type="button" class="home-entry home-entry-putonghua" id="btn-start-putonghua" aria-label="普通話：拼音小隊、分級讀本">
             <span class="home-entry-copy">
               <strong>普通話</strong>
-              <span class="home-entry-detail">聲母・拼音・分級讀本</span>
+              <span class="home-entry-detail">拼音・分級讀本</span>
             </span>
             <img class="home-entry-illustration" src="./assets/home-subjects/putonghua.webp" alt="" width="640" height="568" loading="lazy" decoding="async" />
-          </a>
+          </button>
           <button type="button" class="home-entry home-entry-math" id="btn-start-math" aria-label="數學樂園：數數、加減、生活思考">
             <span class="home-entry-copy">
               <strong>數學樂園</strong>
@@ -468,6 +468,43 @@
         <div class="build-pool" id="build-pool" aria-label="可揀嘅漢字"></div>
       </div>
       <p class="feedback" id="build-feedback" aria-live="polite"></p>
+    </section>
+
+    <!-- 普通話：拼音小隊、分級讀本 -->
+    <section id="screen-putonghua-hub" class="screen phonics-screen english-hub-screen putonghua-hub-screen" aria-label="普通話學習・選擇學習方式">
+      <div class="english-hub-topbar">
+        <button type="button" class="btn btn-ghost" id="btn-back-putonghua-home">← 主頁</button>
+        <span class="english-hub-kicker">KAKA 普通話樂園</span>
+      </div>
+      <header class="english-hub-hero">
+        <div class="english-hub-hero-copy">
+          <span class="english-hub-eyebrow">PUTONGHUA PLAY</span>
+          <h1>普通話學習 <small>Putonghua</small></h1>
+          <p>學聲母拼音，或者讀有聲分級讀本；揀一個出發！</p>
+        </div>
+        <div class="english-hub-world-count" aria-label="兩個學習世界">
+          <strong>02</strong>
+          <span>個學習世界</span>
+        </div>
+      </header>
+      <div class="english-hub-grid putonghua-hub-grid">
+        <a class="english-hub-card putonghua-hub-pinyin" id="btn-putonghua-pinyin" href="./pth-demo.html?v=20261217-hub" aria-label="拼音小隊：聲母、嘴形、十星測試">
+          <img class="english-hub-art" src="assets/home-subjects/putonghua.webp" alt="" aria-hidden="true" width="640" height="568" fetchpriority="high">
+          <span class="english-hub-card-body">
+            <span class="english-hub-title">拼音小隊 <small>聲母・拼音</small></span>
+            <span class="english-hub-description">睇嘴形、聽例詞，學完挑戰 10 題攞星星。</span>
+            <span class="english-hub-action">去學拼音 →</span>
+          </span>
+        </a>
+        <a class="english-hub-card putonghua-hub-readers" id="btn-putonghua-readers" href="./graded-readers.html?v=20261217-hub" aria-label="分級讀本：普通話點讀、逐字高亮">
+          <img class="english-hub-art" src="assets/graded-readers/umbrella/images/p01_cover.webp" alt="" aria-hidden="true" width="864" height="1152" decoding="async">
+          <span class="english-hub-card-body">
+            <span class="english-hub-title">分級讀本 <small>點讀故事</small></span>
+            <span class="english-hub-description">聽普通話讀故事、逐字高亮，再玩聽音找字。</span>
+            <span class="english-hub-action">去揀讀本 →</span>
+          </span>
+        </a>
+      </div>
     </section>
 
     <!-- 英文學習：故事閱讀、主題詞語、字母音與拼讀 -->

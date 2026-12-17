@@ -16,6 +16,11 @@ h1,h2,h3,p{margin:0}h1{font-size:clamp(20px,2.6vw,30px)}h2{font-size:clamp(20px,
 .section-heading,.quiz-head{display:flex;justify-content:space-between;gap:18px;align-items:center}.section-heading .primary{width:auto;min-width:180px}
 .group-nav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.group-btn{padding:8px 16px;border:1px solid #80b8e8;background:#eff8ff;border-radius:12px;font-weight:800}
 .source-note{font-size:14px;line-height:1.6;color:var(--muted)}
+.learn-heading{margin-bottom:4px}
+.learn-cta-row{margin-top:18px}.learn-cta-row .primary{width:100%;max-width:420px;margin-inline:auto}
+.parent-note{margin-top:18px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:#f7fbff;color:var(--muted);font-size:13px;line-height:1.55}
+.parent-note summary{cursor:pointer;font-weight:800;color:var(--ink);min-height:40px;display:flex;align-items:center}
+.parent-note p{margin:8px 0 0}.parent-note a{color:var(--mint);font-weight:700}
 .lesson-grid{display:grid;grid-template-columns:repeat(var(--lesson-count,4),minmax(0,1fr));gap:18px;margin-top:16px}
 .lesson{min-width:0;background:#f7fbff;border:2px solid var(--line);border-radius:22px;padding:14px;display:flex;flex-direction:column;gap:14px}
 .lesson-head{display:grid;gap:4px}.lesson h3{color:#995008;font-size:clamp(34px,4vw,48px);line-height:1}.lesson-tip{font-size:15px;line-height:1.5;color:var(--muted)}

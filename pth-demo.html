@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>KAKA 普通話・拼音小隊</title>
-  <link rel="stylesheet" href="css/pth-demo.css?v=20261117-focus-card">
+  <link rel="stylesheet" href="css/pth-demo.css?v=20261217-hub">
   <link rel="stylesheet" href="css/pth-answer-contrast.css?v=20261004">
   <link rel="stylesheet" href="css/celebrate-finish.css?v=20261014-celebrate">
 </head>
 <body data-tab="learn">
   <main class="app-shell">
     <header class="topbar">
-      <a href="index.html#screen-home" class="back" id="back-home">← 主頁</a>
-      <div class="title"><p class="eyebrow">KAKA 普通話任務</p><h1>拼音小隊</h1></div>
+      <a href="index.html#screen-putonghua-hub" class="back" id="back-home">← 普通話</a>
+      <div class="title"><p class="eyebrow">普通話學習</p><h1>拼音小隊</h1></div>
       <label class="profile-label">玩家 <select id="profileSelect"><option value="guest">Guest 訪客</option><option value="kaka">卡卡</option><option value="heihei">禧禧</option></select></label>
       <div class="badge" id="progressBadge">0/10 ⭐</div>
     </header>
@@ -19,14 +19,21 @@
     <nav class="tabs" aria-label="課程步驟"><button class="tab active" data-tab="learn">先學一學</button><button class="tab" data-tab="quiz">測試 <span id="quizTabCount">0/10</span></button><button class="tab" data-tab="stars">星星記錄</button></nav>
     <p id="wordAudioStatus" class="audio-status" role="status" aria-live="polite" hidden></p>
     <section id="learn" class="panel">
-      <div class="section-heading"><div><span class="kicker">學一學 → 挑戰 10 題 → 收集 10 粒星</span><h2>嘴形、聲音、字形一齊記</h2></div><button class="primary" id="startQuiz">開始測試 →</button></div>
-      <p class="source-note" style="margin-top:0.4rem">
-        📘 <a href="graded-readers.html?v=20261217-batch1"><strong>K1 分級讀本書單</strong></a>
-        （雨傘・無人機・單車・跑步｜普通話點讀）
-      </p>
+      <div class="section-heading learn-heading">
+        <div>
+          <span class="kicker">揀小隊 → 學嘴形同例詞</span>
+          <h2>嘴形、聲音、字形一齊記</h2>
+        </div>
+      </div>
       <nav id="groupNav" class="group-nav" aria-label="拼音小隊"></nav>
-      <p class="source-note">🔊 例詞：固定普通話合成錄音（婷婷）。影片：學校教材原聲。例詞為延伸練習，並非書本原文。每張焦點卡放大拼音（聲母橙色底線）同「聽普通話」；測驗會混入「揀啱拼音」題。試用 <a href="pth-pinyin-pro-demo.html">pinyin-pro Demo</a>（未接正式課）。</p>
       <div id="lessonGrid" class="lesson-grid"></div>
+      <div class="learn-cta-row">
+        <button class="primary" id="startQuiz">開始測試 →</button>
+      </div>
+      <details class="parent-note">
+        <summary>家長備註</summary>
+        <p>例詞用固定普通話合成錄音（婷婷）；影片為學校教材原聲。例詞屬延伸練習，並非書本原文。測驗會混入「揀啱拼音」題。試用 <a href="pth-pinyin-pro-demo.html">pinyin-pro Demo</a>（未接正式課）。</p>
+      </details>
       <noscript>請啟用 JavaScript 以使用普通話學習及遊戲。</noscript>
     </section>
     <section id="quiz" class="panel" hidden>
@@ -40,6 +47,10 @@
       <div id="completeMessage" class="complete" hidden><strong>任務完成！</strong><span id="completeText"></span></div>
       <p id="rewardNote"></p><ul id="courseRecords"></ul>
       <button class="secondary" id="resetProgress">重新練習本課（保留已領星記錄）</button>
+      <details class="parent-note">
+        <summary>家長備註</summary>
+        <p>例詞用固定普通話合成錄音（婷婷）；影片為學校教材原聲。進度只存於此裝置瀏覽器。</p>
+      </details>
     </section>
   </main>
   <audio id="sharedAudio" preload="none"></audio>
@@ -51,7 +62,7 @@
   <script>
     document.getElementById('back-home')?.addEventListener('click', (event) => {
       event.preventDefault();
-      (window.KakaNav || { goBackOr: (href) => { location.assign(href); } }).goBackOr('index.html#screen-home');
+      (window.KakaNav || { goBackOr: (href) => { location.assign(href); } }).goBackOr('index.html#screen-putonghua-hub');
     });
   </script>
 </body></html>

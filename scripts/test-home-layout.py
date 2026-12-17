@@ -21,6 +21,7 @@ VIEWPORTS = [
 REQUIRED_HOME_IDS = [
     "btn-start-topics",
     "btn-start-english",
+    "btn-start-putonghua",
     "btn-start-math",
     "btn-start-common-sense",
     "btn-start-interview-prep",
