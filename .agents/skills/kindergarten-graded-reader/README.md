@@ -7,6 +7,6 @@
 | `kindergarten-graded-reader-skill.md` | 核心 Skill（必讀） |
 | `HANDOVER_PROMPT.md` | 複製貼上開工指令 |
 | `CHANGELOG.md` | 版本變更 |
-| `reference_images/` | 版面參考圖只放喺獨立 skill zip package（唔入 git，避免試閱本素材入庫） |
+| `reference_images/` | 版面／留白參考（嚴禁抄原文原圖；只對比例與紙感） |
 
 Live Demo（卡卡學習樂園）：https://keithcheungmk.github.io/kaka-learn/graded-reader.html

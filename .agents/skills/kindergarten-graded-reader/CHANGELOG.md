@@ -1,5 +1,8 @@
 # Changelog — kindergarten-graded-reader skill package
 
+## v3.1 — 2026-12-17
+- 將 `reference_images/p01_cover.png`–`p08.png` 一併放入 repo skill 目錄，方便其他 agent 直接讀圖對版面。
+
 ## v3 — 2026-12-17
 - 級別改對齊 **K1／K2／K3**；每頁字數約 **3–6／4–8／6–10**（淨計漢字）。
 - 全書頁數改為 **約 8–10（連封面）**，由 AI 按情節自決；結構改為節拍式，唔再綁死 P2–P8 頁碼。
