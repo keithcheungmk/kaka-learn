@@ -2850,7 +2850,7 @@ window.FAMILY_STORIES = [
       "image": "assets/family-stories/scenes/20261214-panda-place-birthday-beyblade-p01.webp"
     },
     {
-      "sentence": "我們來到悅來坊的川菜館慶祝生日，卡卡以為菜色好辣，一開始噘著嘴不想吃。爸爸溫柔地解釋今天是綺雯姨姨生日，大家要一起陪伴她慶祝。",
+      "sentence": "我們來到悅來坊的川菜館慶祝生日，卡卡以為菜式好辣，一開始噘著嘴不想吃。爸爸溫柔地解釋今天是綺雯姨姨生日，大家要一起陪伴她慶祝。",
       "tiles": [
         "我們",
         "來到",
@@ -2862,7 +2862,7 @@ window.FAMILY_STORIES = [
         "，",
         "卡卡",
         "以為",
-        "菜色",
+        "菜式",
         "好辣",
         "，",
         "一開始",
