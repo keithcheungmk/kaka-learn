@@ -857,7 +857,23 @@
 }
 
 .putonghua-hub-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.putonghua-hub-xiaopu {
+  border-color: #a9d28f;
+}
+
+.putonghua-hub-xiaopu .english-hub-art {
+  object-fit: contain;
+  padding: 10px 0 0;
+  background: radial-gradient(ellipse at 50% 30%, #fff3c4, #e3f3d6 75%);
+}
+
+@media (min-width: 721px) and (max-width: 980px) {
+  .putonghua-hub-grid .english-hub-description {
+    font-size: 0.95em;
+  }
 }
 
 a.english-hub-card {
