@@ -71,6 +71,15 @@
       "href": "graded-reader.html?book=data/graded-readers/brush/book.json",
       "blurb": "晚上刷牙",
       "cover": "assets/graded-readers/brush/images/p01_cover.webp"
+    },
+    {
+      "bookId": "bus",
+      "title": "坐巴士",
+      "level": "K2",
+      "category": "交通工具",
+      "href": "graded-reader.html?book=data/graded-readers/bus/book.json",
+      "blurb": "同爸爸坐雙層巴士",
+      "cover": "assets/graded-readers/bus/images/p01_cover.webp"
     }
   ]
 }
