@@ -50,20 +50,31 @@
     } catch (_) { /* ignore */ }
   }
 
+  let cachedMandarinVoice = null;
+
   function pickMandarinVoice() {
     if (!("speechSynthesis" in window)) return null;
-    const voices = speechSynthesis.getVoices();
+    const voices = speechSynthesis.getVoices().filter(
+      (v) => !/zh[-_]HK|cantonese|sinji|粵|粤/i.test(`${v.name} ${v.lang}`)
+    );
     const prefer = [
-      (v) => /zh[-_]CN/i.test(v.lang) && /female|tingting|xiaoxiao|xiaoyi|huihui|yaoyao/i.test(v.name),
+      (v) => /zh[-_]CN/i.test(v.lang) && /tingting|xiaoxiao|xiaoyi|huihui|yaoyao|female/i.test(v.name),
       (v) => /zh[-_]CN/i.test(v.lang),
       (v) => /zh[-_]TW/i.test(v.lang),
       (v) => /mandarin|putonghua|普通話|普通话/i.test(`${v.name} ${v.lang}`),
     ];
     for (const test of prefer) {
       const found = voices.find(test);
-      if (found) return found;
+      if (found) {
+        cachedMandarinVoice = found;
+        return found;
+      }
     }
-    return null;
+    return cachedMandarinVoice;
+  }
+
+  if ("speechSynthesis" in window && typeof speechSynthesis.addEventListener === "function") {
+    speechSynthesis.addEventListener("voiceschanged", () => { pickMandarinVoice(); });
   }
 
   function stopSpeech() {
@@ -251,6 +262,23 @@
     renderQuiz();
   }
 
+  function playQuizWord(item) {
+    stopSpeech();
+    const fallback = () => speakSynthesis(item.word, { rate: 0.8 });
+    if (!item?.audio_cmn || !els.audio) {
+      fallback();
+      return;
+    }
+    els.audio.src = item.audio_cmn;
+    els.audio.onended = () => { els.audio.onended = null; };
+    els.audio.onerror = () => {
+      els.audio.onerror = null;
+      fallback();
+    };
+    const p = els.audio.play();
+    if (p?.catch) p.catch(() => fallback());
+  }
+
   function renderQuiz() {
     const item = state.quizQueue[state.quizIndex];
     if (!item) {
@@ -274,7 +302,10 @@
     listenBtn.className = "gr-sound";
     listenBtn.setAttribute("aria-label", "聽普通話");
     listenBtn.innerHTML = els.sound.innerHTML;
-    listenBtn.addEventListener("click", () => speakSynthesis(item.word, { rate: 0.8 }));
+    listenBtn.addEventListener("click", () => {
+      unlockSpeech();
+      playQuizWord(item);
+    });
     const hint = document.createElement("span");
     hint.textContent = "聽一聽，揀啱嘅詞";
     els.gamePrompt.append(listenBtn, hint);
@@ -302,7 +333,7 @@
       els.gameChoices.append(btn);
     });
 
-    speakSynthesis(item.word, { rate: 0.8 });
+    playQuizWord(item);
   }
 
   function go(delta) {

@@ -8,19 +8,23 @@
   "focusWords": [
     {
       "word": "鞋子",
-      "pinyin": "xié zi"
+      "pinyin": "xié zi",
+      "audio_cmn": "assets/graded-readers/shoes/audio/cmn/w01.mp3"
     },
     {
       "word": "穿",
-      "pinyin": "chuān"
+      "pinyin": "chuān",
+      "audio_cmn": "assets/graded-readers/shoes/audio/cmn/w02.mp3"
     },
     {
       "word": "媽媽",
-      "pinyin": "mā ma"
+      "pinyin": "mā ma",
+      "audio_cmn": "assets/graded-readers/shoes/audio/cmn/w03.mp3"
     },
     {
       "word": "反",
-      "pinyin": "fǎn"
+      "pinyin": "fǎn",
+      "audio_cmn": "assets/graded-readers/shoes/audio/cmn/w04.mp3"
     }
   ],
   "pages": [

@@ -8,19 +8,23 @@
   "focusWords": [
     {
       "word": "跑步",
-      "pinyin": "pǎo bù"
+      "pinyin": "pǎo bù",
+      "audio_cmn": "assets/graded-readers/run/audio/cmn/w01.mp3"
     },
     {
       "word": "跑",
-      "pinyin": "pǎo"
+      "pinyin": "pǎo",
+      "audio_cmn": "assets/graded-readers/run/audio/cmn/w02.mp3"
     },
     {
       "word": "爸爸",
-      "pinyin": "bà ba"
+      "pinyin": "bà ba",
+      "audio_cmn": "assets/graded-readers/run/audio/cmn/w03.mp3"
     },
     {
       "word": "終點",
-      "pinyin": "zhōng diǎn"
+      "pinyin": "zhōng diǎn",
+      "audio_cmn": "assets/graded-readers/run/audio/cmn/w04.mp3"
     }
   ],
   "pages": [

@@ -7,19 +7,23 @@
   "focusWords": [
     {
       "word": "雨傘",
-      "pinyin": "yǔ sǎn"
+      "pinyin": "yǔ sǎn",
+      "audio_cmn": "assets/graded-readers/umbrella/audio/cmn/w01.mp3"
     },
     {
       "word": "下雨",
-      "pinyin": "xià yǔ"
+      "pinyin": "xià yǔ",
+      "audio_cmn": "assets/graded-readers/umbrella/audio/cmn/w02.mp3"
     },
     {
       "word": "風",
-      "pinyin": "fēng"
+      "pinyin": "fēng",
+      "audio_cmn": "assets/graded-readers/umbrella/audio/cmn/w03.mp3"
     },
     {
       "word": "媽媽",
-      "pinyin": "mā ma"
+      "pinyin": "mā ma",
+      "audio_cmn": "assets/graded-readers/umbrella/audio/cmn/w04.mp3"
     }
   ],
   "pages": [

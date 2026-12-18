@@ -8,19 +8,23 @@
   "focusWords": [
     {
       "word": "單車",
-      "pinyin": "dān chē"
+      "pinyin": "dān chē",
+      "audio_cmn": "assets/graded-readers/bike/audio/cmn/w01.mp3"
     },
     {
       "word": "踩",
-      "pinyin": "cǎi"
+      "pinyin": "cǎi",
+      "audio_cmn": "assets/graded-readers/bike/audio/cmn/w02.mp3"
     },
     {
       "word": "爸爸",
-      "pinyin": "bà ba"
+      "pinyin": "bà ba",
+      "audio_cmn": "assets/graded-readers/bike/audio/cmn/w03.mp3"
     },
     {
       "word": "快",
-      "pinyin": "kuài"
+      "pinyin": "kuài",
+      "audio_cmn": "assets/graded-readers/bike/audio/cmn/w04.mp3"
     }
   ],
   "pages": [

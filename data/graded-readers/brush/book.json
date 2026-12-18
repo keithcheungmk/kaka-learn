@@ -8,19 +8,23 @@
   "focusWords": [
     {
       "word": "刷牙",
-      "pinyin": "shuā yá"
+      "pinyin": "shuā yá",
+      "audio_cmn": "assets/graded-readers/brush/audio/cmn/w01.mp3"
     },
     {
       "word": "牙齒",
-      "pinyin": "yá chǐ"
+      "pinyin": "yá chǐ",
+      "audio_cmn": "assets/graded-readers/brush/audio/cmn/w02.mp3"
     },
     {
       "word": "上面",
-      "pinyin": "shàng miàn"
+      "pinyin": "shàng miàn",
+      "audio_cmn": "assets/graded-readers/brush/audio/cmn/w03.mp3"
     },
     {
       "word": "下面",
-      "pinyin": "xià miàn"
+      "pinyin": "xià miàn",
+      "audio_cmn": "assets/graded-readers/brush/audio/cmn/w04.mp3"
     }
   ],
   "pages": [

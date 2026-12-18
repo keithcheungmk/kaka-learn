@@ -8,19 +8,23 @@
   "focusWords": [
     {
       "word": "蘋果",
-      "pinyin": "píng guǒ"
+      "pinyin": "píng guǒ",
+      "audio_cmn": "assets/graded-readers/apple/audio/cmn/w01.mp3"
     },
     {
       "word": "洗",
-      "pinyin": "xǐ"
+      "pinyin": "xǐ",
+      "audio_cmn": "assets/graded-readers/apple/audio/cmn/w02.mp3"
     },
     {
       "word": "切",
-      "pinyin": "qiē"
+      "pinyin": "qiē",
+      "audio_cmn": "assets/graded-readers/apple/audio/cmn/w03.mp3"
     },
     {
       "word": "媽媽",
-      "pinyin": "mā ma"
+      "pinyin": "mā ma",
+      "audio_cmn": "assets/graded-readers/apple/audio/cmn/w04.mp3"
     }
   ],
   "pages": [

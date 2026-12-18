@@ -8,19 +8,23 @@
   "focusWords": [
     {
       "word": "洗手",
-      "pinyin": "xǐ shǒu"
+      "pinyin": "xǐ shǒu",
+      "audio_cmn": "assets/graded-readers/wash/audio/cmn/w01.mp3"
     },
     {
       "word": "水",
-      "pinyin": "shuǐ"
+      "pinyin": "shuǐ",
+      "audio_cmn": "assets/graded-readers/wash/audio/cmn/w02.mp3"
     },
     {
       "word": "乾淨",
-      "pinyin": "gān jìng"
+      "pinyin": "gān jìng",
+      "audio_cmn": "assets/graded-readers/wash/audio/cmn/w03.mp3"
     },
     {
       "word": "媽媽",
-      "pinyin": "mā ma"
+      "pinyin": "mā ma",
+      "audio_cmn": "assets/graded-readers/wash/audio/cmn/w04.mp3"
     }
   ],
   "pages": [

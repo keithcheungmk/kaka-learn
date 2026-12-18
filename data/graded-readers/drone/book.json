@@ -8,19 +8,23 @@
   "focusWords": [
     {
       "word": "無人機",
-      "pinyin": "wú rén jī"
+      "pinyin": "wú rén jī",
+      "audio_cmn": "assets/graded-readers/drone/audio/cmn/w01.mp3"
     },
     {
       "word": "飛",
-      "pinyin": "fēi"
+      "pinyin": "fēi",
+      "audio_cmn": "assets/graded-readers/drone/audio/cmn/w02.mp3"
     },
     {
       "word": "爸爸",
-      "pinyin": "bà ba"
+      "pinyin": "bà ba",
+      "audio_cmn": "assets/graded-readers/drone/audio/cmn/w03.mp3"
     },
     {
       "word": "高",
-      "pinyin": "gāo"
+      "pinyin": "gāo",
+      "audio_cmn": "assets/graded-readers/drone/audio/cmn/w04.mp3"
     }
   ],
   "pages": [
