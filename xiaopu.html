@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>熊貓小普・普通話樂園</title>
-  <link rel="stylesheet" href="css/xiaopu.css?v=20261218-planb">
+  <link rel="stylesheet" href="css/xiaopu.css?v=20261218-iosfix">
 </head>
 <body data-scene="map">
   <main class="xp-shell">
@@ -78,8 +78,10 @@
       <div class="xp-g2-controls">
         <button type="button" class="xp-round-btn" id="g2Hear" aria-label="再聽小普講">🔊</button>
         <button type="button" class="xp-mic" id="g2Mic" aria-label="撳一下錄音" disabled><span class="xp-mic-ring"></span>🎤</button>
+        <button type="button" class="xp-round-btn xp-mine-btn" id="g2Mine" aria-label="聽返自己把聲" hidden>▶</button>
         <button type="button" class="xp-round-btn" id="g2Funny" aria-label="熊貓聲再聽" hidden>🐼</button>
       </div>
+      <p class="xp-mic-note" id="g2MicNote" aria-live="polite" hidden></p>
       <button type="button" class="xp-big-btn xp-next" id="g2Next" hidden>下一個 ➜</button>
       <div class="xp-dots" id="g2Dots" aria-hidden="true"></div>
     </section>
@@ -97,8 +99,10 @@
         <div class="xp-g2-controls">
           <button type="button" class="xp-round-btn" id="g3Hear" aria-label="再聽示範">🔊</button>
           <button type="button" class="xp-mic" id="g3Mic" aria-label="撳一下講句子" disabled><span class="xp-mic-ring"></span>🎤</button>
+          <button type="button" class="xp-round-btn xp-mine-btn" id="g3Mine" aria-label="聽返自己把聲" hidden>▶</button>
           <button type="button" class="xp-round-btn" id="g3Funny" aria-label="熊貓聲再聽" hidden>🐼</button>
         </div>
+        <p class="xp-mic-note" id="g3MicNote" aria-live="polite" hidden></p>
         <button type="button" class="xp-big-btn xp-next" id="g3Next" hidden>下一個 ➜</button>
       </div>
       <div class="xp-dots" id="g3Dots" aria-hidden="true"></div>
@@ -200,7 +204,8 @@
     <noscript>請啟用 JavaScript 先可以同小普玩。</noscript>
   </main>
   <audio id="xpAudio" preload="auto" playsinline></audio>
+  <audio id="recAudio" preload="auto" playsinline></audio>
   <script src="js/storage.js?v=20261218-plana"></script>
   <script src="js/nav-back.js?v=20261011-one-level"></script>
-  <script type="module" src="js/xiaopu.js?v=20261218-planb"></script>
+  <script type="module" src="js/xiaopu.js?v=20261218-iosfix"></script>
 </body></html>

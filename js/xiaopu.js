@@ -11,6 +11,7 @@ import {wordAudioClips} from './pth-word-audio.js?v=20261004';
 
 const $ = s => document.querySelector(s);
 const player = $('#xpAudio');
+const recPlayer = $('#recAudio');
 const S = window.KakaStorage;
 const profileId = S?.getActiveProfileId?.() || 'guest';
 const persist = profileId !== 'guest' && Boolean(S);
@@ -46,7 +47,7 @@ const praiseClip = () => `praise-${1 + Math.floor(Math.random() * 3)}`;
 /* ---------- 音頻控制器（純普通話，每次只播一段） ---------- */
 let pending = null;
 function settle(value) { const p = pending; pending = null; if (p) { clearTimeout(p.timer); p.resolve(value); } }
-function stopAudio() { settle(false); player.onended = player.onerror = null; player.pause(); }
+function stopAudio() { settle(false); player.onended = player.onerror = null; player.pause(); stopRecordedPlayback(); }
 function playUrl(src, {rate = 1, keepPitch = true} = {}) {
   stopAudio();
   return new Promise(resolve => {
@@ -167,66 +168,125 @@ function show(id) {
   window.scrollTo(0, 0);
 }
 
-/* ---------- 錄音模組（只留記憶體，播完即棄） ---------- */
-let stream = null, recorder = null, recordTimer = null, meter = null, lastClip = null;
+/* ---------- 錄音模組（iOS Safari 兼容：錄完即釋放咪高峰 + Web Audio 穩定回放與變聲） ---------- */
+let stream = null, recorder = null, recordTimer = null, lastClip = null, lastBuffer = null;
+let playCtx = null, activeSource = null, recPending = null;
 const micSupported = () => Boolean(navigator.mediaDevices?.getUserMedia && window.MediaRecorder);
 let micBlocked = false;
-function dropClip() { if (lastClip) URL.revokeObjectURL(lastClip); lastClip = null; }
+
+function unlockPlayback() {
+  try {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (Ctx && !playCtx) playCtx = new Ctx();
+    if (playCtx && playCtx.state === 'suspended') playCtx.resume().catch(() => {});
+  } catch { /* ignore */ }
+}
+function stopMicTracks() {
+  if (!stream) return;
+  stream.getTracks().forEach(t => { try { t.stop(); } catch { /* ignore */ } });
+  stream = null;
+}
+function stopRecordedPlayback() {
+  if (activeSource) {
+    try { activeSource.onended = null; activeSource.stop(); } catch { /* ignore */ }
+    activeSource = null;
+  }
+  if (recPending) { clearTimeout(recPending.timer); const r = recPending.resolve; recPending = null; r(false); }
+  recPlayer.onended = recPlayer.onerror = null;
+  recPlayer.pause();
+}
+function dropClip() {
+  stopRecordedPlayback();
+  if (lastClip) URL.revokeObjectURL(lastClip);
+  lastClip = null; lastBuffer = null;
+}
 function stopRecording() {
   clearTimeout(recordTimer); recordTimer = null;
   if (recorder && recorder.state !== 'inactive') { try { recorder.stop(); } catch { recorder = null; } }
 }
 function releaseMic() {
-  stopRecording(); stopMeter();
-  stream?.getTracks().forEach(t => t.stop()); stream = null;
+  stopRecording(); stopMicTracks(); dropClip();
+}
+async function prepareRecordedClip(blob) {
   dropClip();
+  if (!blob || blob.size === 0) return false;
+  lastClip = URL.createObjectURL(blob);
+  if (playCtx) {
+    try {
+      const ab = await blob.arrayBuffer();
+      lastBuffer = await playCtx.decodeAudioData(ab.slice(0));
+    } catch { lastBuffer = null; }
+  }
+  return true;
 }
-function startMeter(micEl) {
-  try {
-    const Ctx = window.AudioContext || window.webkitAudioContext;
-    const ctx = new Ctx(); const source = ctx.createMediaStreamSource(stream); const analyser = ctx.createAnalyser();
-    analyser.fftSize = 256; source.connect(analyser);
-    const data = new Uint8Array(analyser.fftSize);
-    const tick = () => {
-      analyser.getByteTimeDomainData(data);
-      let sum = 0; for (const v of data) sum += (v - 128) ** 2;
-      micEl.style.setProperty('--level', Math.min(1, Math.sqrt(sum / data.length) / 40).toFixed(2));
-      meter.raf = requestAnimationFrame(tick);
+async function playRecorded({rate = 1} = {}) {
+  stopAudio();
+  if (playCtx && lastBuffer) {
+    try {
+      if (playCtx.state === 'suspended') await playCtx.resume();
+      return await new Promise(resolve => {
+        const src = playCtx.createBufferSource();
+        src.buffer = lastBuffer;
+        src.playbackRate.value = rate;
+        src.connect(playCtx.destination);
+        activeSource = src;
+        const done = ok => {
+          if (activeSource === src) activeSource = null;
+          if (recPending) { clearTimeout(recPending.timer); recPending = null; }
+          resolve(ok);
+        };
+        recPending = {resolve: () => done(false), timer: setTimeout(() => done(true), 8000)};
+        src.onended = () => done(true);
+        src.start(0);
+      });
+    } catch { /* fallback to <audio> */ }
+  }
+  if (!lastClip) return false;
+  return new Promise(resolve => {
+    const done = ok => {
+      if (recPending) { clearTimeout(recPending.timer); recPending = null; }
+      recPlayer.onended = recPlayer.onerror = null;
+      resolve(ok);
     };
-    meter = {ctx, micEl, raf: requestAnimationFrame(tick)};
-  } catch { meter = null; }
-}
-function stopMeter() {
-  if (!meter) return;
-  cancelAnimationFrame(meter.raf); meter.ctx.close?.().catch?.(() => {});
-  meter.micEl?.style.removeProperty('--level'); meter = null;
+    recPending = {resolve: () => done(false), timer: setTimeout(() => done(true), 8000)};
+    recPlayer.onended = () => done(true);
+    recPlayer.onerror = () => done(false);
+    recPlayer.src = lastClip;
+    recPlayer.playbackRate = rate;
+    recPlayer.preservesPitch = rate === 1; recPlayer.webkitPreservesPitch = rate === 1;
+    recPlayer.play().catch(() => done(false));
+  });
 }
 async function beginRecord(g, micEl, onDone, onFail) {
+  unlockPlayback();
   if (recorder) { stopRecording(); return; }
   stopAudio();
+  stopMicTracks();
   try {
-    if (!stream) stream = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: true, noiseSuppression: true}});
+    stream = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: true, noiseSuppression: true}});
   } catch { micBlocked = true; onFail(); return; }
-  if (!alive(g)) return;
+  if (!alive(g)) { stopMicTracks(); return; }
+  const type = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4'].find(t => {
+    try { return MediaRecorder.isTypeSupported(t); } catch { return false; }
+  });
   const chunks = [];
-  try { recorder = new MediaRecorder(stream); }
+  try { recorder = type ? new MediaRecorder(stream, {mimeType: type}) : new MediaRecorder(stream); }
   catch {
-    const type = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm'].find(t => { try { return MediaRecorder.isTypeSupported(t); } catch { return false; } });
-    try { recorder = type ? new MediaRecorder(stream, {mimeType: type}) : null; } catch { recorder = null; }
+    try { recorder = new MediaRecorder(stream); } catch { recorder = null; }
   }
-  if (!recorder) { micBlocked = true; onFail(); return; }
+  if (!recorder) { stopMicTracks(); micBlocked = true; onFail(); return; }
   const active = recorder;
   active.ondataavailable = e => { if (e.data?.size) chunks.push(e.data); };
   active.onstop = () => {
-    stopMeter();
+    stopMicTracks();
     if (recorder === active) recorder = null;
     micEl.classList.remove('rec');
     if (!alive(g)) return;
-    onDone(new Blob(chunks, {type: active.mimeType || chunks[0]?.type || ''}));
+    const blob = new Blob(chunks, {type: active.mimeType || type || chunks[0]?.type || 'audio/mp4'});
+    onDone(blob);
   };
   micEl.classList.remove('ready'); micEl.classList.add('rec');
-  startMeter(micEl);
-  active.start();
+  try { active.start(250); } catch { active.start(); }
   recordTimer = setTimeout(stopRecording, 2800);
 }
 window.addEventListener('pagehide', () => { stopAudio(); releaseMic(); });
@@ -334,7 +394,7 @@ async function g2Round(g, index, first = false) {
   dropClip();
   dots($('#g2Dots'), station.g2Rounds, index);
   $('#g2Item').innerHTML = renderArt(item, {word: true});
-  $('#g2Next').hidden = true; $('#g2Funny').hidden = true;
+  $('#g2Next').hidden = true; $('#g2Mine').hidden = true; $('#g2Funny').hidden = true; $('#g2MicNote').hidden = true;
   $('#g2Mic').disabled = true; $('#g2Mic').classList.remove('ready', 'rec');
   setPanda($('#g2Panda'), 'wave');
   if (first && !await say(g, 'g2-intro')) return;
@@ -358,24 +418,37 @@ async function g2Prompt(g) {
 }
 $('#g2Hear').onclick = () => { if (g2 && !g2.busy && !recorder && alive(g2.g)) say(g2.g, `w-${g2.item.id}`); };
 $('#g2Next').onclick = () => { if (g2 && alive(g2.g)) { stopAudio(); g2Round(g2.g, g2.index + 1); } };
-$('#g2Funny').onclick = () => { if (lastClip && g2 && !g2.busy) playUrl(lastClip, {rate: 1.45, keepPitch: false}); };
+$('#g2Mine').onclick = () => { unlockPlayback(); if (lastClip && g2 && !g2.busy) playRecorded({rate: 1}); };
+$('#g2Funny').onclick = () => { unlockPlayback(); if (lastClip && g2 && !g2.busy) playRecorded({rate: 1.42}); };
 $('#g2Mic').onclick = () => {
   if (!g2 || g2.busy || !alive(g2.g)) return;
   const round = g2;
+  $('#g2MicNote').hidden = true;
   beginRecord(round.g, $('#g2Mic'), async blob => {
     if (round !== g2) return;
     round.busy = true; $('#g2Mic').disabled = true;
-    dropClip(); if (blob.size > 0) lastClip = URL.createObjectURL(blob);
+    const ok = await prepareRecordedClip(blob);
+    if (!ok) {
+      round.busy = false;
+      $('#g2Mic').disabled = false; $('#g2Mic').classList.add('ready');
+      $('#g2MicNote').textContent = '未錄到聲音，再撳紅色咪大聲講一次！';
+      $('#g2MicNote').hidden = false;
+      return;
+    }
     addTalk(round.item.id); renderHud();
     setPanda($('#g2Panda'), 'listen');
-    if (lastClip && !await playUrl(lastClip)) return;
+    const played = await playRecorded({rate: 1});
     if (!alive(round.g) || round !== g2) return;
+    if (!played) {
+      $('#g2MicNote').textContent = '錄好喇！撳 ▶ 聽返你把聲';
+      $('#g2MicNote').hidden = false;
+    }
     if (!await say(round.g, `w-${round.item.id}`)) return;
     setPanda($('#g2Panda'), 'cheer');
     if (!await say(round.g, praiseClip())) return;
     round.busy = false;
     $('#g2Mic').disabled = false; $('#g2Mic').classList.add('ready');
-    $('#g2Funny').hidden = !lastClip; $('#g2Next').hidden = false;
+    $('#g2Mine').hidden = !lastClip; $('#g2Funny').hidden = !lastClip; $('#g2Next').hidden = false;
   }, () => { $('#g2Mic').disabled = true; $('#g2Mic').classList.remove('ready'); g2Prompt(round.g); });
 };
 
@@ -422,7 +495,7 @@ async function g3Round(g, index) {
 
   // 角色互換：卡卡講句子
   $('#g3Target').innerHTML = renderArt(item, {word: true});
-  $('#g3Next').hidden = true; $('#g3Funny').hidden = true;
+  $('#g3Next').hidden = true; $('#g3Mine').hidden = true; $('#g3Funny').hidden = true; $('#g3MicNote').hidden = true;
   $('#g3Mic').disabled = true; $('#g3Mic').classList.remove('ready', 'rec');
   setPanda($('#g3Panda'), 'wave');
   if (index === 2) {
@@ -451,7 +524,8 @@ async function g3PromptSpeak(g) {
 $('#g3Replay').onclick = () => { if (g3 && !g3.busy && !recorder && alive(g3.g)) say(g3.g, ...sentenceClips(g3.item)); };
 $('#g3Hear').onclick = () => { if (g3 && !g3.busy && !recorder && alive(g3.g)) say(g3.g, ...sentenceClips(g3.item)); };
 $('#g3Next').onclick = () => { if (g3 && alive(g3.g)) { stopAudio(); g3Round(g3.g, g3.index + 1); } };
-$('#g3Funny').onclick = () => { if (lastClip && g3 && !g3.busy) playUrl(lastClip, {rate: 1.45, keepPitch: false}); };
+$('#g3Mine').onclick = () => { unlockPlayback(); if (lastClip && g3 && !g3.busy) playRecorded({rate: 1}); };
+$('#g3Funny').onclick = () => { unlockPlayback(); if (lastClip && g3 && !g3.busy) playRecorded({rate: 1.42}); };
 async function g3Tap(card) {
   const round = g3;
   if (!round || round.busy || round.speakPhase || !alive(round.g)) return;
@@ -474,19 +548,31 @@ async function g3Tap(card) {
 $('#g3Mic').onclick = () => {
   if (!g3 || g3.busy || !g3.speakPhase || !alive(g3.g)) return;
   const round = g3;
+  $('#g3MicNote').hidden = true;
   beginRecord(round.g, $('#g3Mic'), async blob => {
     if (round !== g3) return;
     round.busy = true; $('#g3Mic').disabled = true;
-    dropClip(); if (blob.size > 0) lastClip = URL.createObjectURL(blob);
+    const ok = await prepareRecordedClip(blob);
+    if (!ok) {
+      round.busy = false;
+      $('#g3Mic').disabled = false; $('#g3Mic').classList.add('ready');
+      $('#g3MicNote').textContent = '未錄到聲音，再撳紅色咪大聲講一次！';
+      $('#g3MicNote').hidden = false;
+      return;
+    }
     addTalk(round.item.id); renderHud();
     setPanda($('#g3Panda'), 'listen');
-    if (lastClip && !await playUrl(lastClip)) return;
+    const played = await playRecorded({rate: 1});
     if (!alive(round.g) || round !== g3) return;
+    if (!played) {
+      $('#g3MicNote').textContent = '錄好喇！撳 ▶ 聽返你把聲';
+      $('#g3MicNote').hidden = false;
+    }
     setPanda($('#g3Panda'), 'cheer');
     if (!await say(round.g, station.g3Type === 'shop' ? 'g3-give' : praiseClip())) return;
     round.busy = false;
     $('#g3Mic').disabled = false; $('#g3Mic').classList.add('ready');
-    $('#g3Funny').hidden = !lastClip; $('#g3Next').hidden = false;
+    $('#g3Mine').hidden = !lastClip; $('#g3Funny').hidden = !lastClip; $('#g3Next').hidden = false;
   }, () => { $('#g3Mic').disabled = true; $('#g3Mic').classList.remove('ready'); g3PromptSpeak(round.g); });
 };
 

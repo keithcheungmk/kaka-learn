@@ -140,11 +140,14 @@ body:not([data-scene="g1"]):not([data-scene="g2"]):not([data-scene="g3"]):not([d
 .xp-g2-controls{display:flex;align-items:center;gap:20px;margin-top:16px}
 .xp-round-btn{width:76px;height:76px;border-radius:50%;border:4px solid #fff;background:#fff3c9;font-size:34px;box-shadow:0 6px 0 #e6c66a}
 .xp-round-btn:active{transform:translateY(4px);box-shadow:0 2px 0 #e6c66a}
-.xp-mic{--level:0;position:relative;width:132px;height:132px;border-radius:50%;border:6px solid #fff;background:var(--red);color:#fff;font-size:56px;box-shadow:0 8px 0 #9e2c22;transition:transform .1s}
+.xp-mine-btn{background:#dcfce7;color:#166534;box-shadow:0 6px 0 #86efac}
+.xp-mic-note{margin:4px 0 0;padding:6px 16px;border-radius:16px;background:#fff3c4;border:2px solid #f0cb66;font-size:16px;color:#7a4e00;text-align:center}
+.xp-mic{position:relative;width:132px;height:132px;border-radius:50%;border:6px solid #fff;background:var(--red);color:#fff;font-size:56px;box-shadow:0 8px 0 #9e2c22;transition:transform .1s}
 .xp-mic:disabled{background:#d8c9c3;box-shadow:0 8px 0 #b3a39c}
 .xp-mic.ready{animation:xp-pulse-red 1.3s ease-in-out infinite}
 @keyframes xp-pulse-red{0%,100%{box-shadow:0 8px 0 #9e2c22,0 0 0 0 #d9473a66}50%{box-shadow:0 8px 0 #9e2c22,0 0 0 18px #d9473a00}}
-.xp-mic.rec{transform:scale(calc(1 + var(--level) * .25));background:#e2332a}
+.xp-mic.rec{background:#e2332a;animation:xp-rec-wave .7s ease-in-out infinite}
+@keyframes xp-rec-wave{0%,100%{box-shadow:0 8px 0 #9e2c22,0 0 0 6px #ff6b6166}50%{box-shadow:0 8px 0 #9e2c22,0 0 0 22px #ff6b6122}}
 .xp-mic-ring{position:absolute;inset:-14px;border-radius:50%;border:8px solid transparent;pointer-events:none}
 .xp-mic.rec .xp-mic-ring{border-color:#ffb0a8;border-top-color:var(--red);animation:xp-spin 2.8s linear forwards}
 @keyframes xp-spin{to{transform:rotate(360deg)}}
@@ -226,16 +229,62 @@ body:not([data-scene="g1"]):not([data-scene="g2"]):not([data-scene="g3"]):not([d
 .xp-tone-card.hint{border-color:var(--gold);animation:xp-glow 1.2s ease-in-out infinite}
 
 @media (max-width:700px){
-  .xp-extra-row{grid-template-columns:minmax(0,1fr)}
-  .xp-tone-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .xp-station-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .xp-steps li{width:38px;height:38px;font-size:18px}
-  .xp-back{font-size:15px;padding:6px 10px}
-  .xp-pill,.xp-bamboo{font-size:16px;padding:6px 10px}
-  .xp-panda-side{height:135px}
-  .xp-bubble{width:74px;height:74px;font-size:32px}
-  .xp-card{border-radius:20px}
-  .xp-big-btn{min-width:170px;font-size:22px;min-height:60px}
-  .xp-mic{width:112px;height:112px;font-size:48px}
+  .xp-shell{padding:max(8px,env(safe-area-inset-top)) 12px 20px}
+  .xp-topbar{min-height:48px;gap:6px}
+  .xp-scene{justify-content:flex-start;gap:10px;padding:6px 0 12px}
+  .xp-map{gap:10px}
+  .xp-map-hero{gap:10px;padding:0}
+  .xp-panda-map{height:106px}
+  .xp-title{font-size:28px}
+  .xp-sub{font-size:15px}
+  .xp-mission-card{padding:10px 12px;border-radius:20px;gap:8px}
+  .xp-mission-badge{font-size:13px;padding:3px 9px}
+  .xp-mission-text{font-size:15px}
+  .xp-mission-coin{font-size:15px;padding:4px 10px}
+  .xp-station-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .xp-station{padding:12px 8px;border-radius:22px;gap:4px}
+  .xp-station-ico{font-size:38px}
+  .xp-station-title{font-size:19px}
+  .xp-station-grid .xp-station:last-child:nth-child(odd){grid-column:1 / -1;flex-direction:row;justify-content:center;gap:14px;padding:12px 16px}
+  .xp-extra-row{grid-template-columns:minmax(0,1fr);gap:10px}
+  .xp-monster-banner{padding:11px 14px;border-radius:20px;gap:10px}
+  .xp-mon-ico{font-size:34px}
+  .xp-mon-copy strong{font-size:18px}
+  .xp-mon-copy small{font-size:13px}
+  /* 手機直屏 3 卡改為上 2 下 1 大卡，放大 1.6 倍消滅上下留白 */
+  .xp-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:4px}
+  .xp-cards > :nth-child(3){grid-column:1 / -1;width:54%;justify-self:center}
+  .xp-card{border-radius:22px;padding:8%}
+  .xp-card-word{font-size:20px;bottom:-14px;padding:3px 14px}
+  .xp-prompt{gap:12px}
+  .xp-panda-side{height:118px}
+  .xp-bubble{width:68px;height:68px;font-size:30px}
+  .xp-sentence-pill{font-size:20px;padding:6px 14px}
+  .xp-g2-stage{gap:10px;align-items:center}
+  .xp-g2-item{width:min(54vw,210px);border-radius:26px}
+  .xp-g3-target{width:min(50vw,190px)}
+  .xp-g2-controls{gap:12px;margin-top:14px}
+  .xp-round-btn{width:62px;height:62px;font-size:26px}
+  .xp-mic{width:106px;height:106px;font-size:44px}
+  .xp-big-btn{min-width:160px;font-size:22px;min-height:56px;padding:10px 24px}
+  .xp-steps li{width:36px;height:36px;font-size:17px}
+  .xp-back{font-size:15px;padding:6px 10px;min-height:44px}
+  .xp-pill,.xp-bamboo{font-size:15px;padding:6px 10px;min-height:44px}
+  body[data-scene="g1"] .xp-pill,body[data-scene="g2"] .xp-pill,body[data-scene="g3"] .xp-pill,body[data-scene="feed"] .xp-pill{display:none}
+  /* 聲調過山車一屏緊湊排 */
+  .xp-tone-scene{gap:8px}
+  .xp-tone-word{padding:8px 16px;gap:10px;border-radius:22px}
+  .xp-tone-emoji{font-size:40px}
+  .xp-tone-word strong{font-size:34px}
+  .xp-tone-replay{width:56px;height:56px;font-size:26px}
+  .xp-coaster-box{padding:8px 12px;border-radius:22px}
+  .xp-coaster-svg{max-height:96px}
+  .xp-coaster-label{font-size:16px}
+  .xp-tone-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .xp-tone-card{padding:10px 8px;border-radius:20px;gap:4px}
+  .xp-tone-card svg{height:52px}
+  .xp-tone-card strong{font-size:19px}
+  .xp-tone-card small{font-size:13px}
+  .xp-wardrobe-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
