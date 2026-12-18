@@ -5,7 +5,7 @@
  * - 📒 貼紙簿：點貼紙播普通話
  * - 🦖 聲母怪獸：學校 K2 拼音遊戲化溫習（重用 pth-content.js 詞庫與錄音）
  */
-import {STATIONS, ALL_ITEMS, stationById, itemById, clipSrc, helloClipFor} from './xiaopu-data.js?v=20261218-plana';
+import {STATIONS, ALL_ITEMS, TONE_TRACKS, TONE_WORDS, stationById, itemById, clipSrc, helloClipFor} from './xiaopu-data.js?v=20261218-planb';
 import {sounds, groups, groupNames} from './pth-content.js?v=20261117-focus-card';
 import {wordAudioClips} from './pth-word-audio.js?v=20261004';
 
@@ -382,13 +382,13 @@ $('#g2Mic').onclick = () => {
 /* ---------- 遊戲 3：小普商店／句子時間（前 2 題聽句子、後 2 題講句子） ---------- */
 let g3 = null;
 function sentenceText(item) {
+  if (item.q) return item.q;
   if (station.g3Type === 'shop') return `我要${item.word}！`;
   if (station.g3Type === 'touch') return `摸摸你的${item.word}！`;
   return `這是${item.word}。`;
 }
 function sentenceClips(item) {
-  if (station.g3Type === 'shop') return [`q-${item.id}`];
-  if (station.g3Type === 'touch') return [`q-${item.id}`];
+  if (item.q || station.g3Type === 'shop' || station.g3Type === 'touch') return [`q-${item.id}`];
   return ['this-is', `w-${item.id}`];
 }
 async function g3Start(g) { show('g3'); g3Round(g, 0); }
@@ -719,6 +719,136 @@ $('#monHintAudio').onclick = () => { if (monCurrentWord && !monBusy) playPthWord
 $('#monAgainBtn').onclick = () => startMonsterFor(monTarget.id);
 $('#monMapBtn').onclick = openMap;
 $('#openMonsterBtn').onclick = openMonster;
+
+/* ---------- 遊戲 5：聲調過山車（四聲聽辨＋試坐小車） ---------- */
+const TONE_ROUNDS = 5;
+let toneMode = 'play', toneList = [], toneIdx = 0, toneBusy = false, toneWrong = 0, cartRaf = null;
+function setCoasterTrack(track) {
+  const path = $('#coasterTrack'), bg = $('#coasterTrackBg'), cart = $('#coasterCart');
+  path.setAttribute('d', track.path);
+  bg.setAttribute('d', track.path);
+  path.setAttribute('stroke', track.color);
+  const pt = path.getPointAtLength(0);
+  cart.setAttribute('transform', `translate(${pt.x.toFixed(1)},${pt.y.toFixed(1)})`);
+}
+function rideCoaster(track, duration = 900) {
+  if (cartRaf) cancelAnimationFrame(cartRaf);
+  setCoasterTrack(track);
+  const path = $('#coasterTrack'), cart = $('#coasterCart');
+  const total = path.getTotalLength();
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const end = path.getPointAtLength(total);
+    cart.setAttribute('transform', `translate(${end.x.toFixed(1)},${end.y.toFixed(1)})`);
+    return Promise.resolve();
+  }
+  return new Promise(resolve => {
+    const start = performance.now();
+    const step = now => {
+      const t = Math.min(1, (now - start) / duration);
+      const pt = path.getPointAtLength(t * total);
+      cart.setAttribute('transform', `translate(${pt.x.toFixed(1)},${pt.y.toFixed(1)})`);
+      if (t < 1) cartRaf = requestAnimationFrame(step);
+      else { cartRaf = null; resolve(); }
+    };
+    cartRaf = requestAnimationFrame(step);
+  });
+}
+function renderToneChoices() {
+  $('#toneChoices').innerHTML = TONE_TRACKS.map(tr => `
+    <button type="button" class="xp-tone-card" data-tone="${tr.tone}" style="--t-bg:${tr.bg};--t-c:${tr.color}">
+      <svg viewBox="0 0 300 150" aria-hidden="true">
+        <path d="${tr.path}" fill="none" stroke="${tr.color}" stroke-width="14" stroke-linecap="round"/>
+      </svg>
+      <strong>${tr.name}</strong>
+      <small>${tr.tone} 聲 · ${tr.demo}</small>
+    </button>`).join('');
+  $('#toneChoices').querySelectorAll('[data-tone]').forEach(btn => {
+    btn.onclick = () => onTonePick(Number(btn.dataset.tone), btn);
+  });
+}
+function setToneMode(mode) {
+  const g = ++gen; stopAudio();
+  toneMode = mode; toneBusy = false;
+  $('#toneModePlay').classList.toggle('active', mode === 'play');
+  $('#toneModeTry').classList.toggle('active', mode === 'try');
+  $('#toneEnd').hidden = true; $('#toneChoices').hidden = false;
+  $('#toneWordCard').hidden = mode === 'try';
+  $('#toneDots').hidden = mode === 'try';
+  renderToneChoices();
+  if (mode === 'try') {
+    setCoasterTrack(TONE_TRACKS[0]);
+    $('#coasterLabel').textContent = '點一條軌道，試坐小車！';
+    say(g, 'tone-try');
+    return;
+  }
+  toneList = shuffle(TONE_WORDS).slice(0, TONE_ROUNDS);
+  toneIdx = 0;
+  startToneRound(g, true);
+}
+async function startToneRound(g, first = false) {
+  if (!alive(g)) return;
+  if (toneIdx >= TONE_ROUNDS) {
+    $('#toneChoices').hidden = true; $('#toneEnd').hidden = false;
+    $('#coasterLabel').textContent = '🎉 過山車到站啦！';
+    addBamboo(); renderHud();
+    say(g, 'tone-win');
+    return;
+  }
+  const tw = toneList[toneIdx];
+  toneWrong = 0; toneBusy = true;
+  dots($('#toneDots'), TONE_ROUNDS, toneIdx);
+  $('#toneEmoji').textContent = tw.emoji;
+  $('#toneWord').textContent = tw.word;
+  $('#coasterLabel').textContent = '聽聲音，揀軌道！';
+  setCoasterTrack({path: 'M 20 75 L 280 75', color: '#94a3b8'});
+  $('#toneChoices').querySelectorAll('.xp-tone-card').forEach(c => c.classList.remove('yes', 'nope', 'hint'));
+  if (first && !await say(g, 'tone-intro')) return;
+  toneBusy = false;
+  say(g, `tw-${tw.id}`);
+}
+async function onTonePick(tone, btn) {
+  if (toneBusy) return;
+  const g = gen;
+  const track = TONE_TRACKS.find(t => t.tone === tone);
+  if (toneMode === 'try') {
+    toneBusy = true;
+    const sample = TONE_WORDS.find(w => w.tone === tone);
+    $('#coasterLabel').textContent = `${track.tone} 聲・${track.name}（${sample.word} ${sample.pinyin}）`;
+    await Promise.all([rideCoaster(track, 950), say(g, `tone-${tone}`, `tw-${sample.id}`)]);
+    toneBusy = false;
+    return;
+  }
+  const tw = toneList[toneIdx];
+  toneBusy = true;
+  if (tone === tw.tone) {
+    btn.classList.add('yes');
+    $('#coasterLabel').textContent = `✨ ${tw.word}（${tw.pinyin}）· ${track.name}！`;
+    toneIdx++;
+    dots($('#toneDots'), TONE_ROUNDS, toneIdx);
+    await Promise.all([rideCoaster(track, 950), say(g, 'yes', `tone-${tone}`, praiseClip())]);
+    if (!alive(g)) return;
+    await wait(300);
+    startToneRound(g);
+    return;
+  }
+  toneWrong++;
+  btn.classList.remove('nope'); void btn.offsetWidth; btn.classList.add('nope');
+  $('#coasterLabel').textContent = `呢條係 ${track.name}，再聽多次！`;
+  if (!await say(g, `tone-${tone}`, 'tone-wrong', `tw-${tw.id}`)) return;
+  if (toneWrong >= 2) $('#toneChoices').querySelector(`[data-tone="${tw.tone}"]`)?.classList.add('hint');
+  toneBusy = false;
+}
+function openTones() {
+  stopAudio(); releaseMic();
+  show('tones');
+  setToneMode('play');
+}
+$('#openTonesBtn').onclick = openTones;
+$('#toneModePlay').onclick = () => setToneMode('play');
+$('#toneModeTry').onclick = () => setToneMode('try');
+$('#toneReplay').onclick = () => { if (toneMode === 'play' && !toneBusy && toneList[toneIdx]) say(gen, `tw-${toneList[toneIdx].id}`); };
+$('#toneAgainBtn').onclick = () => setToneMode('play');
+$('#toneMapBtn').onclick = openMap;
 
 /* ---------- 返回掣：子頁返地圖，地圖返普通話 Hub ---------- */
 $('#backBtn').addEventListener('click', event => {

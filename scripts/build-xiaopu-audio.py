@@ -35,7 +35,7 @@ async def synth_one(sem: asyncio.Semaphore, tmp: Path, cid: str, text: str) -> d
         subprocess.run([
             "ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", str(mp3),
             "-af", "loudnorm=I=-18:TP=-2:LRA=7,apad=pad_dur=0.10",
-            "-ac", "1", "-ar", "24000", "-c:a", "aac", "-b:a", "16k",
+            "-ac", "1", "-ar", "24000", "-c:a", "aac", "-b:a", "24k",
             "-movflags", "+faststart", str(dst),
         ], check=True)
     dur = float(subprocess.check_output([

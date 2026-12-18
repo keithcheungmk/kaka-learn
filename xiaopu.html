@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>熊貓小普・普通話樂園</title>
-  <link rel="stylesheet" href="css/xiaopu.css?v=20261218-plana">
+  <link rel="stylesheet" href="css/xiaopu.css?v=20261218-planb">
 </head>
 <body data-scene="map">
   <main class="xp-shell">
@@ -39,11 +39,18 @@
 
       <div class="xp-station-grid" id="stationGrid"></div>
 
-      <button type="button" class="xp-monster-banner" id="openMonsterBtn">
-        <span class="xp-mon-ico" aria-hidden="true">🦖</span>
-        <span class="xp-mon-copy"><strong>聲母怪獸</strong><small id="monsterSub">學校拼音溫習・已餵飽 0/23 隻</small></span>
-        <span class="xp-mon-go" aria-hidden="true">➜</span>
-      </button>
+      <div class="xp-extra-row">
+        <button type="button" class="xp-monster-banner xp-tone-banner" id="openTonesBtn">
+          <span class="xp-mon-ico" aria-hidden="true">🎢</span>
+          <span class="xp-mon-copy"><strong>聲調過山車</strong><small>跟小普坐小車・聽辨四聲</small></span>
+          <span class="xp-mon-go" aria-hidden="true">➜</span>
+        </button>
+        <button type="button" class="xp-monster-banner" id="openMonsterBtn">
+          <span class="xp-mon-ico" aria-hidden="true">🦖</span>
+          <span class="xp-mon-copy"><strong>聲母怪獸</strong><small id="monsterSub">學校拼音溫習・已餵飽 0/23 隻</small></span>
+          <span class="xp-mon-go" aria-hidden="true">➜</span>
+        </button>
+      </div>
 
       <details class="xp-parent">
         <summary>家長</summary>
@@ -158,10 +165,42 @@
       </div>
     </section>
 
+    <!-- 遊戲 5：聲調過山車（四聲聽辨＋試坐小車） -->
+    <section class="xp-scene xp-tone-scene" id="tones" aria-label="聲調過山車" hidden>
+      <div class="xp-tone-modes" role="tablist" aria-label="過山車模式">
+        <button type="button" class="xp-chip active" id="toneModePlay">🎢 過山車挑戰</button>
+        <button type="button" class="xp-chip" id="toneModeTry">🎵 試坐小車</button>
+      </div>
+      <div class="xp-tone-stage">
+        <div class="xp-tone-word" id="toneWordCard">
+          <span class="xp-tone-emoji" id="toneEmoji" aria-hidden="true">🐴</span>
+          <strong id="toneWord">馬</strong>
+          <button type="button" class="xp-bubble xp-tone-replay" id="toneReplay" aria-label="再聽一次">🔊</button>
+        </div>
+        <div class="xp-coaster-box">
+          <svg viewBox="0 0 300 150" class="xp-coaster-svg" aria-hidden="true">
+            <path id="coasterTrackBg" d="M 20 75 L 280 75" fill="none" stroke="#e8dcbe" stroke-width="16" stroke-linecap="round"/>
+            <path id="coasterTrack" d="M 20 75 L 280 75" fill="none" stroke="#2563eb" stroke-width="10" stroke-linecap="round"/>
+            <g id="coasterCart" transform="translate(20,75)">
+              <circle r="22" fill="#fff" stroke="#f8bd35" stroke-width="4"/>
+              <text x="0" y="8" text-anchor="middle" font-size="24">🐼</text>
+            </g>
+          </svg>
+          <span class="xp-coaster-label" id="coasterLabel">聽聲音，揀軌道！</span>
+        </div>
+      </div>
+      <div class="xp-dots" id="toneDots" aria-hidden="true"></div>
+      <div class="xp-tone-grid" id="toneChoices"></div>
+      <div class="xp-end-actions" id="toneEnd" hidden>
+        <button type="button" class="xp-big-btn" id="toneAgainBtn">🎢 再玩一次</button>
+        <button type="button" class="xp-big-btn xp-ghost" id="toneMapBtn">🗺️ 返回地圖</button>
+      </div>
+    </section>
+
     <noscript>請啟用 JavaScript 先可以同小普玩。</noscript>
   </main>
   <audio id="xpAudio" preload="auto" playsinline></audio>
   <script src="js/storage.js?v=20261218-plana"></script>
   <script src="js/nav-back.js?v=20261011-one-level"></script>
-  <script type="module" src="js/xiaopu.js?v=20261218-plana"></script>
+  <script type="module" src="js/xiaopu.js?v=20261218-planb"></script>
 </body></html>

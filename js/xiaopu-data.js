@@ -107,6 +107,43 @@ export const STATIONS = Object.freeze([
       {id: 'zaijian', word: '再見', hans: '再见', emoji: '🤗', bg: '#fef2e4'},
     ],
   },
+  {
+    id: 'hkdaily', title: '生活小詞', icon: '🍦', color: '#dff7f6', accent: '#0f766e',
+    g1Rounds: 4, g2Rounds: 3, g3Rounds: 4,
+    g3Type: 'daily', // 生活常用普通話詞（對應港普易錯詞）
+    items: [
+      {id: 'icecream', word: '冰淇淋', hans: '冰淇淋', emoji: '🍦', bg: '#fff0f5', q: '我要吃冰淇淋！'},
+      {id: 'school', word: '上學', hans: '上学', emoji: '🎒', bg: '#eef6ff', q: '我去上学！'},
+      {id: 'water', word: '喝水', hans: '喝水', emoji: '🥤', bg: '#e8f9ff', q: '我要喝水！'},
+      {id: 'bath', word: '洗澡', hans: '洗澡', emoji: '🛁', bg: '#f0f7ff', q: '我去洗澡！'},
+      {id: 'shoes', word: '穿鞋', hans: '穿鞋', emoji: '👟', bg: '#fff5e6', q: '我自己穿鞋！'},
+      {id: 'waigong', word: '外公', hans: '外公', emoji: '👴', bg: '#f3f0ff', q: '外公在哪里？'},
+      {id: 'waipo', word: '外婆', hans: '外婆', emoji: '👵', bg: '#fff0e8', q: '外婆在哪里？'},
+      {id: 'play', word: '玩耍', hans: '玩耍', emoji: '🛝', bg: '#eaf9ee', q: '一起玩耍吧！'},
+    ],
+  },
+]);
+
+export const TONE_TRACKS = Object.freeze([
+  {tone: 1, name: '平平路', mark: 'ˉ', color: '#2563eb', bg: '#dbeafe', demo: 'mā', demoWord: '媽', path: 'M 20 55 L 280 55'},
+  {tone: 2, name: '上山坡', mark: 'ˊ', color: '#16a34a', bg: '#dcfce7', demo: 'yú', demoWord: '魚', path: 'M 20 115 Q 150 95 280 30'},
+  {tone: 3, name: '小山谷', mark: 'ˇ', color: '#d97706', bg: '#fef3c7', demo: 'mǎ', demoWord: '馬', path: 'M 20 75 Q 125 140 280 45'},
+  {tone: 4, name: '大滑梯', mark: 'ˋ', color: '#dc2626', bg: '#fee2e2', demo: 'bà', demoWord: '爸', path: 'M 20 30 Q 150 55 280 120'},
+]);
+
+export const TONE_WORDS = Object.freeze([
+  {id: 't1-ma', tone: 1, word: '媽', hans: '妈', pinyin: 'mā', emoji: '👩'},
+  {id: 't1-hua', tone: 1, word: '花', hans: '花', pinyin: 'huā', emoji: '🌸'},
+  {id: 't1-mao', tone: 1, word: '貓', hans: '猫', pinyin: 'māo', emoji: '🐱'},
+  {id: 't2-yu', tone: 2, word: '魚', hans: '鱼', pinyin: 'yú', emoji: '🐟'},
+  {id: 't2-niu', tone: 2, word: '牛', hans: '牛', pinyin: 'niú', emoji: '🐮'},
+  {id: 't2-cha', tone: 2, word: '茶', hans: '茶', pinyin: 'chá', emoji: '🍵'},
+  {id: 't3-ma', tone: 3, word: '馬', hans: '马', pinyin: 'mǎ', emoji: '🐴'},
+  {id: 't3-gou', tone: 3, word: '狗', hans: '狗', pinyin: 'gǒu', emoji: '🐶'},
+  {id: 't3-wu', tone: 3, word: '五', hans: '五', pinyin: 'wǔ', emoji: '5️⃣'},
+  {id: 't4-ba', tone: 4, word: '爸', hans: '爸', pinyin: 'bà', emoji: '👨'},
+  {id: 't4-tu', tone: 4, word: '兔', hans: '兔', pinyin: 'tù', emoji: '🐰'},
+  {id: 't4-da', tone: 4, word: '大', hans: '大', pinyin: 'dà', emoji: '🐘'},
 ]);
 
 export const ALL_ITEMS = Object.freeze(STATIONS.flatMap(s => s.items.map(it => ({...it, stationId: s.id}))));
@@ -154,16 +191,28 @@ export function audioLines() {
     'coin-win': '太棒了！你得到了今天的普通话金币！',
     'hat-unlock': '哇！小普解锁了新装扮！快去衣柜看看吧！',
     'wardrobe-intro': '欢迎来到小普的衣柜！点一点，帮我换装吧！',
+    'tone-intro': '声调过山车出发啦！听听声音，选对小车的轨道吧！',
+    'tone-try': '试坐小车！点一条轨道，听听小车怎么开！',
+    'tone-1': '一声，平平路！',
+    'tone-2': '二声，上山坡！',
+    'tone-3': '三声，小山谷！',
+    'tone-4': '四声，大滑梯！',
+    'tone-wrong': '不对哦，再听一次！',
+    'tone-win': '过山车到站啦！你太厉害了！',
   };
   for (const s of STATIONS) {
     for (const it of s.items) {
       lines[`w-${it.id}`] = it.hans;
-      if (s.id === 'food') lines[`q-${it.id}`] = `我要${it.hans}！`;
+      if (it.q) lines[`q-${it.id}`] = it.q;
+      else if (s.id === 'food') lines[`q-${it.id}`] = `我要${it.hans}！`;
       else if (s.id === 'body') lines[`q-${it.id}`] = `摸摸你的${it.hans}！`;
       else if (s.id === 'numbers') lines[`q-${it.id}`] = `数字${it.hans}在哪里？`;
       else if (s.id === 'family' && (it.id === 'nihao' || it.id === 'zaijian')) lines[`q-${it.id}`] = `哪一个是${it.hans}？`;
       else lines[`q-${it.id}`] = `${it.hans}在哪里？`;
     }
+  }
+  for (const tw of TONE_WORDS) {
+    lines[`tw-${tw.id}`] = `${tw.hans}，${tw.hans}。`;
   }
   return lines;
 }

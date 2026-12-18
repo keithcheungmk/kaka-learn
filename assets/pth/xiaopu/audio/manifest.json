@@ -209,6 +209,12 @@
       "bytes": 5341
     },
     {
+      "id": "q-bath",
+      "text": "我去洗澡！",
+      "duration": 1.97,
+      "bytes": 7790
+    },
+    {
       "id": "q-bear",
       "text": "熊在哪里？",
       "duration": 1.97,
@@ -345,6 +351,12 @@
       "text": "马在哪里？",
       "duration": 1.97,
       "bytes": 5065
+    },
+    {
+      "id": "q-icecream",
+      "text": "我要吃冰淇淋！",
+      "duration": 2.24,
+      "bytes": 7537
     },
     {
       "id": "q-lion",
@@ -485,6 +497,12 @@
       "bytes": 5402
     },
     {
+      "id": "q-play",
+      "text": "一起玩耍吧！",
+      "duration": 2.02,
+      "bytes": 7442
+    },
+    {
       "id": "q-rabbit",
       "text": "兔子在哪里？",
       "duration": 1.97,
@@ -497,16 +515,46 @@
       "bytes": 5189
     },
     {
+      "id": "q-school",
+      "text": "我去上学！",
+      "duration": 1.97,
+      "bytes": 7626
+    },
+    {
       "id": "q-sheep",
       "text": "羊在哪里？",
       "duration": 1.97,
       "bytes": 5200
     },
     {
+      "id": "q-shoes",
+      "text": "我自己穿鞋！",
+      "duration": 2.12,
+      "bytes": 7690
+    },
+    {
       "id": "q-tiger",
       "text": "老虎在哪里？",
       "duration": 2.04,
       "bytes": 5213
+    },
+    {
+      "id": "q-waigong",
+      "text": "外公在哪里？",
+      "duration": 2.02,
+      "bytes": 7403
+    },
+    {
+      "id": "q-waipo",
+      "text": "外婆在哪里？",
+      "duration": 2.04,
+      "bytes": 7403
+    },
+    {
+      "id": "q-water",
+      "text": "我要喝水！",
+      "duration": 1.97,
+      "bytes": 7511
     },
     {
       "id": "q-white",
@@ -545,10 +593,130 @@
       "bytes": 5354
     },
     {
+      "id": "tone-1",
+      "text": "一声，平平路！",
+      "duration": 2.48,
+      "bytes": 7550
+    },
+    {
+      "id": "tone-2",
+      "text": "二声，上山坡！",
+      "duration": 2.52,
+      "bytes": 8006
+    },
+    {
+      "id": "tone-3",
+      "text": "三声，小山谷！",
+      "duration": 2.57,
+      "bytes": 7813
+    },
+    {
+      "id": "tone-4",
+      "text": "四声，大滑梯！",
+      "duration": 2.52,
+      "bytes": 7817
+    },
+    {
+      "id": "tone-intro",
+      "text": "声调过山车出发啦！听听声音，选对小车的轨道吧！",
+      "duration": 6.2,
+      "bytes": 20137
+    },
+    {
+      "id": "tone-try",
+      "text": "试坐小车！点一条轨道，听听小车怎么开！",
+      "duration": 5.4,
+      "bytes": 16636
+    },
+    {
+      "id": "tone-win",
+      "text": "过山车到站啦！你太厉害了！",
+      "duration": 4.1,
+      "bytes": 12879
+    },
+    {
+      "id": "tone-wrong",
+      "text": "不对哦，再听一次！",
+      "duration": 2.64,
+      "bytes": 8571
+    },
+    {
       "id": "touch-your",
       "text": "摸摸你的",
       "duration": 1.97,
       "bytes": 5130
+    },
+    {
+      "id": "tw-t1-hua",
+      "text": "花，花。",
+      "duration": 1.97,
+      "bytes": 7356
+    },
+    {
+      "id": "tw-t1-ma",
+      "text": "妈，妈。",
+      "duration": 1.97,
+      "bytes": 7427
+    },
+    {
+      "id": "tw-t1-mao",
+      "text": "猫，猫。",
+      "duration": 1.97,
+      "bytes": 7387
+    },
+    {
+      "id": "tw-t2-cha",
+      "text": "茶，茶。",
+      "duration": 1.97,
+      "bytes": 7827
+    },
+    {
+      "id": "tw-t2-niu",
+      "text": "牛，牛。",
+      "duration": 1.97,
+      "bytes": 7357
+    },
+    {
+      "id": "tw-t2-yu",
+      "text": "鱼，鱼。",
+      "duration": 1.97,
+      "bytes": 7347
+    },
+    {
+      "id": "tw-t3-gou",
+      "text": "狗，狗。",
+      "duration": 1.97,
+      "bytes": 7618
+    },
+    {
+      "id": "tw-t3-ma",
+      "text": "马，马。",
+      "duration": 1.97,
+      "bytes": 7397
+    },
+    {
+      "id": "tw-t3-wu",
+      "text": "五，五。",
+      "duration": 1.97,
+      "bytes": 7397
+    },
+    {
+      "id": "tw-t4-ba",
+      "text": "爸，爸。",
+      "duration": 1.97,
+      "bytes": 7699
+    },
+    {
+      "id": "tw-t4-da",
+      "text": "大，大。",
+      "duration": 1.97,
+      "bytes": 7766
+    },
+    {
+      "id": "tw-t4-tu",
+      "text": "兔，兔。",
+      "duration": 1.97,
+      "bytes": 7632
     },
     {
       "id": "w-apple",
@@ -573,6 +741,12 @@
       "text": "包子",
       "duration": 1.97,
       "bytes": 5094
+    },
+    {
+      "id": "w-bath",
+      "text": "洗澡",
+      "duration": 1.97,
+      "bytes": 7385
     },
     {
       "id": "w-bear",
@@ -713,6 +887,12 @@
       "bytes": 5190
     },
     {
+      "id": "w-icecream",
+      "text": "冰淇淋",
+      "duration": 1.97,
+      "bytes": 7524
+    },
+    {
       "id": "w-lion",
       "text": "狮子",
       "duration": 1.97,
@@ -851,6 +1031,12 @@
       "bytes": 5146
     },
     {
+      "id": "w-play",
+      "text": "玩耍",
+      "duration": 1.97,
+      "bytes": 7382
+    },
+    {
       "id": "w-rabbit",
       "text": "兔子",
       "duration": 1.97,
@@ -863,16 +1049,46 @@
       "bytes": 5051
     },
     {
+      "id": "w-school",
+      "text": "上学",
+      "duration": 1.97,
+      "bytes": 7401
+    },
+    {
       "id": "w-sheep",
       "text": "羊",
       "duration": 1.97,
       "bytes": 5282
     },
     {
+      "id": "w-shoes",
+      "text": "穿鞋",
+      "duration": 1.97,
+      "bytes": 7708
+    },
+    {
       "id": "w-tiger",
       "text": "老虎",
       "duration": 1.97,
       "bytes": 5104
+    },
+    {
+      "id": "w-waigong",
+      "text": "外公",
+      "duration": 1.97,
+      "bytes": 7551
+    },
+    {
+      "id": "w-waipo",
+      "text": "外婆",
+      "duration": 1.97,
+      "bytes": 7480
+    },
+    {
+      "id": "w-water",
+      "text": "喝水",
+      "duration": 1.97,
+      "bytes": 7439
     },
     {
       "id": "w-white",
