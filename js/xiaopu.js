@@ -1,28 +1,43 @@
 /**
- * 熊貓小普・動物朋友（普通話 P1 MVP）
- * 流程：打招呼 → 遊戲 1「小普搵動物」（聽普通話撳圖）→ 遊戲 2「粵普變聲機」（錄音跟讀）→ 餵竹子。
- * 錄音只存在記憶體（blob URL），播完即棄；唔上傳、唔寫 localStorage。
+ * 熊貓小普・純普通話樂園（P1.5 + P2 + P3 完整版）
+ * 全程 100% 純普通話語音互動：
+ * - 6 大生活站：搵一搵（聽詞）→ 跟住講（錄音變聲）→ 小普商店（聽＋講句子）→ 餵竹子＋解鎖貼紙
+ * - 📒 貼紙簿：點貼紙播普通話
+ * - 🦖 聲母怪獸：學校 K2 拼音遊戲化溫習（重用 pth-content.js 詞庫與錄音）
  */
-import {ANIMALS, clipSrc} from './xiaopu-data.js?v=20261218-mvp';
+import {STATIONS, ALL_ITEMS, stationById, itemById, clipSrc, helloClipFor} from './xiaopu-data.js?v=20261218-p2p3';
+import {sounds, groups, groupNames} from './pth-content.js?v=20261117-focus-card';
+import {wordAudioClips} from './pth-word-audio.js?v=20261004';
 
 const $ = s => document.querySelector(s);
 const player = $('#xpAudio');
 const S = window.KakaStorage;
 const profileId = S?.getActiveProfileId?.() || 'guest';
 const persist = profileId !== 'guest' && Boolean(S);
-const G1_ROUNDS = 6, G2_ROUNDS = 4, BAMBOO_PER_DAY = 3;
-const IMG = {wave: 'assets/pth/xiaopu/xiaopu-wave.webp', listen: 'assets/pth/xiaopu/xiaopu-listen.webp', cheer: 'assets/pth/xiaopu/xiaopu-cheer.webp'};
+const BAMBOO_PER_DAY = 5, MON_ROUNDS = 5;
+const IMG = {
+  wave: 'assets/pth/xiaopu/xiaopu-wave.webp',
+  listen: 'assets/pth/xiaopu/xiaopu-listen.webp',
+  cheer: 'assets/pth/xiaopu/xiaopu-cheer.webp',
+};
+const MON_COLORS = [
+  ['#6366f1', '#4338ca'], ['#ec4899', '#be185d'], ['#10b981', '#047857'],
+  ['#f59e0b', '#b45309'], ['#3b82f6', '#1d4ed8'], ['#8b5cf6', '#6d28d9'], ['#ef4444', '#b91c1c'],
+];
 
-let gen = 0, pick = [], guestTalks = 0, guestBamboo = 0, greeted = false;
+let gen = 0, scene = 'map', station = STATIONS[0], pick = [], sessionItems = [];
+let guestTalks = 0, guestBamboo = 0;
+const guestStickers = new Set();
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const shuffle = arr => { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const alive = g => g === gen;
+const praiseClip = () => `praise-${1 + Math.floor(Math.random() * 3)}`;
 
-/* ---------- 音頻：每次只播一段；被打斷嘅 promise 即刻 resolve(false) ---------- */
+/* ---------- 音頻控制器（純普通話，每次只播一段） ---------- */
 let pending = null;
 function settle(value) { const p = pending; pending = null; if (p) { clearTimeout(p.timer); p.resolve(value); } }
 function stopAudio() { settle(false); player.onended = player.onerror = null; player.pause(); }
-function playClip(src, {rate = 1, keepPitch = true} = {}) {
+function playUrl(src, {rate = 1, keepPitch = true} = {}) {
   stopAudio();
   return new Promise(resolve => {
     pending = {resolve, timer: setTimeout(() => settle(true), 12000)};
@@ -37,7 +52,7 @@ function playClip(src, {rate = 1, keepPitch = true} = {}) {
 async function say(g, ...ids) {
   for (const id of ids) {
     if (!alive(g)) return false;
-    if (!await playClip(clipSrc(id)) || !alive(g)) return false;
+    if (!await playUrl(clipSrc(id)) || !alive(g)) return false;
   }
   return true;
 }
@@ -46,28 +61,54 @@ document.addEventListener('visibilitychange', () => {
   else if (pending && player.src) player.play().catch(() => settle(true));
 });
 
-/* ---------- 進度（只用 kaka-learn-v1 Profile：roundProgress 每日自動清、passedKeys 長存） ---------- */
+/* ---------- 進度儲存（沿用 kaka-learn-v1 Profile） ---------- */
 function talkCount() { return persist ? S.loadRoundProgress('xiaopu-talk').length : guestTalks; }
 function addTalk(id) {
   if (persist) S.saveRoundProgress('xiaopu-talk', [...S.loadRoundProgress('xiaopu-talk'), id]);
   else guestTalks++;
 }
-function bambooKeys() { return persist ? Object.keys(S.loadState().passedKeys || {}).filter(k => k.startsWith('xiaopu-bamboo|')) : []; }
-function bambooCount() { return persist ? bambooKeys().length : guestBamboo; }
+function passedKeys() { return persist ? Object.keys(S.loadState().passedKeys || {}) : []; }
+function bambooCount() { return persist ? passedKeys().filter(k => k.startsWith('xiaopu-bamboo|')).length : guestBamboo; }
 function addBamboo() {
   if (!persist) { guestBamboo++; return; }
   const day = S.todayKey();
-  const today = bambooKeys().filter(k => k.startsWith(`xiaopu-bamboo|${day}`)).length;
+  const today = passedKeys().filter(k => k.startsWith(`xiaopu-bamboo|${day}`)).length;
   if (today < BAMBOO_PER_DAY) S.markTopicPassed('xiaopu-bamboo', `${day}-${today + 1}`);
 }
-function renderBadge() {
-  $('#bambooBadge').textContent = `🎋 ${bambooCount()}`;
-  $('#parentStats').textContent = `今日開口講普通話：${talkCount()} 次・小普累積竹子：${bambooCount()} 枝`;
+function stickerSet() {
+  if (!persist) return guestStickers;
+  return new Set(passedKeys().filter(k => k.startsWith('xiaopu-sticker|')).map(k => k.slice('xiaopu-sticker|'.length)));
+}
+function unlockStickers(ids) {
+  for (const id of ids) {
+    if (persist) S.markTopicPassed('xiaopu-sticker', id);
+    else guestStickers.add(id);
+  }
+}
+function renderHud() {
+  const b = bambooCount(), st = stickerSet().size;
+  $('#bambooBadge').textContent = `🎋 ${b}`;
+  $('#stickerCount').textContent = String(st);
+  $('#parentStats').textContent = `今日開口講普通話：${talkCount()} 次・已收集貼紙：${st}/${ALL_ITEMS.length} 張・小普竹子：${b} 枝`;
 }
 
-/* ---------- 場景 ---------- */
-const ORDER = ['g1', 'g2', 'feed'];
+/* ---------- 通用繪製 ---------- */
+function renderArt(item, {word = false, hideWord = false} = {}) {
+  let art = '';
+  if (item.img) art = `<img class="xp-art-img" src="${item.img}" alt="" draggable="false">`;
+  else if (item.swatch) art = `<span class="xp-art-swatch" style="background:${item.swatch};${item.stroke ? `--swatch-stroke:${item.stroke}` : ''}"></span>`;
+  else if (item.num != null) art = `<span class="xp-art-num"><b>${item.num}</b><span class="xp-art-num-dots">${'⭐'.repeat(item.num)}</span></span>`;
+  else art = `<span class="xp-art-emoji" style="background:${item.bg || '#fff'}">${item.emoji}</span>`;
+  return art + (word ? `<span class="xp-card-word"${hideWord ? ' hidden' : ''}>${item.word}</span>` : '');
+}
+function dots(el, total, done) {
+  el.innerHTML = Array.from({length: total}, (_, i) => `<span class="${i < done ? 'on' : ''}"></span>`).join('');
+}
+function setPanda(el, pose) { el.src = IMG[pose]; el.classList.remove('xp-hop'); void el.offsetWidth; el.classList.add('xp-hop'); }
+
+const ORDER = ['g1', 'g2', 'g3', 'feed'];
 function show(id) {
+  scene = id;
   document.body.dataset.scene = id;
   document.querySelectorAll('.xp-scene').forEach(s => { s.hidden = s.id !== id; });
   const at = ORDER.indexOf(id);
@@ -75,168 +116,15 @@ function show(id) {
     li.classList.toggle('done', at > i);
     li.classList.toggle('now', at === i);
   });
+  $('#backBtn').textContent = id === 'map' ? '← 普通話' : '← 地圖';
   window.scrollTo(0, 0);
 }
-function dots(el, total, done) {
-  el.innerHTML = Array.from({length: total}, (_, i) => `<span class="${i < done ? 'on' : ''}"></span>`).join('');
-}
-function setPanda(el, pose) { el.src = IMG[pose]; el.classList.remove('xp-hop'); void el.offsetWidth; el.classList.add('xp-hop'); }
 
-/* ---------- 開始 ---------- */
-async function start() {
-  const g = ++gen;
-  stopRecording(); releaseMic();
-  pick = shuffle(ANIMALS).slice(0, G1_ROUNDS);
-  $('#startBtn').disabled = true;
-  if (!greeted) {
-    setPanda($('.xp-panda-hero'), 'wave');
-    if (!await say(g, 'm-hello', `c-intro-${profileId in {kaka: 1, heihei: 1} ? profileId : 'guest'}`)) return;
-    greeted = true;
-  }
-  show('g1');
-  if (!await say(g, 'c-g1')) return;
-  g1Round(g, 0);
-}
-
-/* ---------- 遊戲 1：小普搵動物 ---------- */
-let g1 = null;
-function g1Round(g, index) {
-  if (!alive(g)) return;
-  if (index >= G1_ROUNDS) { g2Start(g); return; }
-  const target = pick[index];
-  const others = shuffle(pick.filter(a => a.id !== target.id)).slice(0, 2);
-  g1 = {g, index, target, busy: false, wrong: 0};
-  dots($('#g1Dots'), G1_ROUNDS, index);
-  setPanda($('#g1Panda'), 'listen');
-  $('#g1Cards').innerHTML = shuffle([target, ...others]).map(a => `<button type="button" class="xp-card" data-id="${a.id}" aria-label="${a.word}">
-      <img src="${a.img}" alt="" width="800" height="800" draggable="false"><span class="xp-card-word" hidden>${a.word}</span></button>`).join('');
-  $('#g1Cards').querySelectorAll('.xp-card').forEach(card => { card.onclick = () => g1Tap(card); });
-  say(g, `m-where-${target.id}`);
-}
-$('#g1Replay').onclick = () => { if (g1 && !g1.busy && alive(g1.g)) say(g1.g, `m-where-${g1.target.id}`); };
-async function g1Tap(card) {
-  const round = g1;
-  if (!round || round.busy || !alive(round.g)) return;
-  round.busy = true;
-  const {g, target} = round;
-  const animal = ANIMALS.find(a => a.id === card.dataset.id);
-  if (animal.id === target.id) {
-    card.classList.add('yes'); card.querySelector('.xp-card-word').hidden = false;
-    $('#g1Cards').querySelectorAll('.xp-card').forEach(c => { if (c !== card) c.classList.add('fade'); });
-    setPanda($('#g1Panda'), 'cheer');
-    dots($('#g1Dots'), G1_ROUNDS, round.index + 1);
-    if (!await say(g, `m-yes-${target.id}`)) return;
-    await wait(350);
-    g1Round(g, round.index + 1);
-    return;
-  }
-  round.wrong++;
-  card.classList.remove('nope'); void card.offsetWidth; card.classList.add('nope');
-  card.querySelector('.xp-card-word').hidden = false;
-  if (!await say(g, `m-this-${animal.id}`)) return;
-  card.querySelector('.xp-card-word').hidden = true;
-  if (round.wrong >= 2) $('#g1Cards').querySelector(`[data-id="${target.id}"]`)?.classList.add('hint');
-  round.busy = false;
-  say(g, `m-where-${target.id}`);
-}
-
-/* ---------- 遊戲 2：粵普變聲機 ---------- */
-let g2 = null, stream = null, recorder = null, recordTimer = null, meter = null, lastClip = null;
+/* ---------- 錄音模組（只留記憶體，播完即棄） ---------- */
+let stream = null, recorder = null, recordTimer = null, meter = null, lastClip = null;
 const micSupported = () => Boolean(navigator.mediaDevices?.getUserMedia && window.MediaRecorder);
 let micBlocked = false;
-async function g2Start(g) {
-  show('g2');
-  g2Round(g, 0, true);
-}
-async function g2Round(g, index, first = false) {
-  if (!alive(g)) return;
-  if (index >= G2_ROUNDS) { releaseMic(); feedStart(g); return; }
-  const animal = pick[index];
-  g2 = {g, index, animal, busy: true};
-  dropClip();
-  dots($('#g2Dots'), G2_ROUNDS, index);
-  $('#g2Img').src = animal.img; $('#g2Img').alt = animal.word;
-  $('#g2Word').textContent = animal.word;
-  $('#g2Next').hidden = true; $('#g2Funny').hidden = true;
-  $('#g2Mic').disabled = true; $('#g2Mic').classList.remove('ready', 'rec');
-  setPanda($('#g2Panda'), 'wave');
-  if (first && !await say(g, 'c-g2')) return;
-  if (!await say(g, `c-canto-${animal.id}`, `m-word-${animal.id}`)) return;
-  await g2Prompt(g);
-}
-async function g2Prompt(g) {
-  if (!micSupported() || micBlocked) {
-    // 冇咪：叫小朋友跟住講，家長陪住；照樣當開口一次
-    if (!await say(g, 'c-nomic', `m-word-${g2.animal.id}`)) return;
-    await wait(2200); if (!alive(g)) return;
-    addTalk(g2.animal.id); renderBadge();
-    setPanda($('#g2Panda'), 'cheer');
-    if (!await say(g, `m-praise-${1 + Math.floor(Math.random() * 3)}`)) return;
-    g2.busy = false; $('#g2Next').hidden = false;
-    return;
-  }
-  setPanda($('#g2Panda'), 'listen');
-  if (!await say(g, 'm-yourturn')) return;
-  g2.busy = false;
-  $('#g2Mic').disabled = false; $('#g2Mic').classList.add('ready');
-}
-$('#g2Hear').onclick = () => { if (g2 && !g2.busy && !recorder && alive(g2.g)) say(g2.g, `m-word-${g2.animal.id}`); };
-$('#g2Next').onclick = () => { if (g2 && alive(g2.g)) { stopAudio(); g2Round(g2.g, g2.index + 1); } };
-$('#g2Funny').onclick = () => { if (lastClip && g2 && !g2.busy) playClip(lastClip, {rate: 1.45, keepPitch: false}); };
-$('#g2Mic').onclick = async () => {
-  if (!g2 || g2.busy || !alive(g2.g)) return;
-  if (recorder) { stopRecording(); return; }
-  const round = g2;
-  round.busy = true; stopAudio();
-  try {
-    if (!stream) stream = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: true, noiseSuppression: true}});
-  } catch {
-    micBlocked = true; round.busy = false;
-    $('#g2Mic').disabled = true; $('#g2Mic').classList.remove('ready');
-    g2Prompt(round.g);
-    return;
-  }
-  if (!alive(round.g) || round !== g2) return;
-  const chunks = [];
-  try { recorder = new MediaRecorder(stream); }
-  catch {
-    const type = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm'].find(t => { try { return MediaRecorder.isTypeSupported(t); } catch { return false; } });
-    try { recorder = type ? new MediaRecorder(stream, {mimeType: type}) : null; } catch { recorder = null; }
-  }
-  if (!recorder) { micBlocked = true; round.busy = false; g2Prompt(round.g); return; }
-  const active = recorder;
-  active.ondataavailable = e => { if (e.data?.size) chunks.push(e.data); };
-  active.onstop = () => {
-    stopMeter();
-    if (recorder === active) recorder = null;
-    $('#g2Mic').classList.remove('rec');
-    if (!alive(round.g) || round !== g2) return;
-    const blob = new Blob(chunks, {type: active.mimeType || chunks[0]?.type || ''});
-    g2AfterRecord(round, blob);
-  };
-  $('#g2Mic').classList.remove('ready'); $('#g2Mic').classList.add('rec');
-  round.busy = false; // 錄緊可以再撳一下提早停
-  startMeter();
-  active.start();
-  recordTimer = setTimeout(stopRecording, 2600);
-};
-async function g2AfterRecord(round, blob) {
-  round.busy = true;
-  $('#g2Mic').disabled = true;
-  const {g, animal} = round;
-  dropClip();
-  if (blob.size > 0) { lastClip = URL.createObjectURL(blob); }
-  addTalk(animal.id); renderBadge();
-  setPanda($('#g2Panda'), 'listen');
-  if (lastClip && !await playClip(lastClip)) return;
-  if (!alive(g) || round !== g2) return;
-  if (!await say(g, `m-word-${animal.id}`)) return;
-  setPanda($('#g2Panda'), 'cheer');
-  if (!await say(g, `m-praise-${1 + Math.floor(Math.random() * 3)}`)) return;
-  round.busy = false;
-  $('#g2Mic').disabled = false; $('#g2Mic').classList.add('ready');
-  $('#g2Funny').hidden = !lastClip; $('#g2Next').hidden = false;
-}
+function dropClip() { if (lastClip) URL.revokeObjectURL(lastClip); lastClip = null; }
 function stopRecording() {
   clearTimeout(recordTimer); recordTimer = null;
   if (recorder && recorder.state !== 'inactive') { try { recorder.stop(); } catch { recorder = null; } }
@@ -246,32 +134,304 @@ function releaseMic() {
   stream?.getTracks().forEach(t => t.stop()); stream = null;
   dropClip();
 }
-function dropClip() { if (lastClip) URL.revokeObjectURL(lastClip); lastClip = null; }
-function startMeter() {
+function startMeter(micEl) {
   try {
     const Ctx = window.AudioContext || window.webkitAudioContext;
     const ctx = new Ctx(); const source = ctx.createMediaStreamSource(stream); const analyser = ctx.createAnalyser();
     analyser.fftSize = 256; source.connect(analyser);
     const data = new Uint8Array(analyser.fftSize);
-    const mic = $('#g2Mic');
     const tick = () => {
       analyser.getByteTimeDomainData(data);
       let sum = 0; for (const v of data) sum += (v - 128) ** 2;
-      const level = Math.min(1, Math.sqrt(sum / data.length) / 40);
-      mic.style.setProperty('--level', level.toFixed(2));
+      micEl.style.setProperty('--level', Math.min(1, Math.sqrt(sum / data.length) / 40).toFixed(2));
       meter.raf = requestAnimationFrame(tick);
     };
-    meter = {ctx, raf: requestAnimationFrame(tick)};
+    meter = {ctx, micEl, raf: requestAnimationFrame(tick)};
   } catch { meter = null; }
 }
 function stopMeter() {
   if (!meter) return;
-  cancelAnimationFrame(meter.raf); meter.ctx.close?.().catch?.(() => {}); meter = null;
-  $('#g2Mic').style.removeProperty('--level');
+  cancelAnimationFrame(meter.raf); meter.ctx.close?.().catch?.(() => {});
+  meter.micEl?.style.removeProperty('--level'); meter = null;
+}
+async function beginRecord(g, micEl, onDone, onFail) {
+  if (recorder) { stopRecording(); return; }
+  stopAudio();
+  try {
+    if (!stream) stream = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: true, noiseSuppression: true}});
+  } catch { micBlocked = true; onFail(); return; }
+  if (!alive(g)) return;
+  const chunks = [];
+  try { recorder = new MediaRecorder(stream); }
+  catch {
+    const type = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm'].find(t => { try { return MediaRecorder.isTypeSupported(t); } catch { return false; } });
+    try { recorder = type ? new MediaRecorder(stream, {mimeType: type}) : null; } catch { recorder = null; }
+  }
+  if (!recorder) { micBlocked = true; onFail(); return; }
+  const active = recorder;
+  active.ondataavailable = e => { if (e.data?.size) chunks.push(e.data); };
+  active.onstop = () => {
+    stopMeter();
+    if (recorder === active) recorder = null;
+    micEl.classList.remove('rec');
+    if (!alive(g)) return;
+    onDone(new Blob(chunks, {type: active.mimeType || chunks[0]?.type || ''}));
+  };
+  micEl.classList.remove('ready'); micEl.classList.add('rec');
+  startMeter(micEl);
+  active.start();
+  recordTimer = setTimeout(stopRecording, 2800);
 }
 window.addEventListener('pagehide', () => { stopAudio(); releaseMic(); });
 
-/* ---------- 餵竹子 ---------- */
+/* ---------- 主地圖 ---------- */
+function renderMap() {
+  const unlocked = stickerSet();
+  $('#stationGrid').innerHTML = STATIONS.map(st => {
+    const got = st.items.filter(it => unlocked.has(it.id)).length;
+    return `<button type="button" class="xp-station" data-station="${st.id}" style="--st-bg:${st.color};--st-accent:${st.accent}">
+      <span class="xp-station-ico" aria-hidden="true">${st.icon}</span>
+      <span class="xp-station-title">${st.title}</span>
+      <span class="xp-station-meta">📒 ${got}/${st.items.length}</span>
+    </button>`;
+  }).join('');
+  $('#stationGrid').querySelectorAll('[data-station]').forEach(btn => {
+    btn.onclick = () => startStation(btn.dataset.station);
+  });
+  renderHud();
+}
+function openMap() {
+  gen++; stopAudio(); releaseMic();
+  renderMap(); show('map');
+}
+$('#heroPandaBtn').onclick = () => {
+  const g = ++gen; setPanda($('#mapPanda'), 'wave');
+  say(g, helloClipFor(profileId));
+};
+
+/* ---------- 開始一站（G1 → G2 → G3 → 餵竹子） ---------- */
+async function startStation(stationId) {
+  const g = ++gen;
+  stopAudio(); releaseMic();
+  station = stationById(stationId);
+  pick = shuffle(station.items).slice(0, station.g1Rounds);
+  sessionItems = [...pick];
+  show('g1');
+  if (!await say(g, 'g1-intro')) return;
+  g1Round(g, 0);
+}
+
+/* ---------- 遊戲 1：聽詞搵圖 ---------- */
+let g1 = null;
+function g1Round(g, index) {
+  if (!alive(g)) return;
+  if (index >= station.g1Rounds) { g2Start(g); return; }
+  const target = pick[index];
+  const others = shuffle(station.items.filter(it => it.id !== target.id)).slice(0, 2);
+  g1 = {g, index, target, busy: false, wrong: 0};
+  dots($('#g1Dots'), station.g1Rounds, index);
+  setPanda($('#g1Panda'), 'listen');
+  $('#g1Cards').innerHTML = shuffle([target, ...others]).map(it =>
+    `<button type="button" class="xp-card" data-id="${it.id}" aria-label="${it.word}">${renderArt(it, {word: true, hideWord: true})}</button>`
+  ).join('');
+  $('#g1Cards').querySelectorAll('.xp-card').forEach(card => { card.onclick = () => g1Tap(card); });
+  say(g, `q-${target.id}`);
+}
+$('#g1Replay').onclick = () => { if (g1 && !g1.busy && alive(g1.g)) say(g1.g, `q-${g1.target.id}`); };
+async function g1Tap(card) {
+  const round = g1;
+  if (!round || round.busy || !alive(round.g)) return;
+  round.busy = true;
+  const {g, target} = round;
+  const item = itemById(card.dataset.id);
+  if (item.id === target.id) {
+    card.classList.add('yes'); card.querySelector('.xp-card-word').hidden = false;
+    $('#g1Cards').querySelectorAll('.xp-card').forEach(c => { if (c !== card) c.classList.add('fade'); });
+    setPanda($('#g1Panda'), 'cheer');
+    dots($('#g1Dots'), station.g1Rounds, round.index + 1);
+    if (!await say(g, 'yes', `w-${target.id}`, praiseClip())) return;
+    await wait(300);
+    g1Round(g, round.index + 1);
+    return;
+  }
+  round.wrong++;
+  card.classList.remove('nope'); void card.offsetWidth; card.classList.add('nope');
+  card.querySelector('.xp-card-word').hidden = false;
+  if (!await say(g, 'this-is', `w-${item.id}`)) return;
+  card.querySelector('.xp-card-word').hidden = true;
+  if (round.wrong >= 2) $('#g1Cards').querySelector(`[data-id="${target.id}"]`)?.classList.add('hint');
+  round.busy = false;
+  say(g, `q-${target.id}`);
+}
+
+/* ---------- 遊戲 2：純普通話跟講變聲機 ---------- */
+let g2 = null;
+async function g2Start(g) { show('g2'); g2Round(g, 0, true); }
+async function g2Round(g, index, first = false) {
+  if (!alive(g)) return;
+  if (index >= station.g2Rounds) { g3Start(g); return; }
+  const item = pick[index % pick.length];
+  g2 = {g, index, item, busy: true};
+  dropClip();
+  dots($('#g2Dots'), station.g2Rounds, index);
+  $('#g2Item').innerHTML = renderArt(item, {word: true});
+  $('#g2Next').hidden = true; $('#g2Funny').hidden = true;
+  $('#g2Mic').disabled = true; $('#g2Mic').classList.remove('ready', 'rec');
+  setPanda($('#g2Panda'), 'wave');
+  if (first && !await say(g, 'g2-intro')) return;
+  if (!await say(g, 'listen-me', `w-${item.id}`)) return;
+  await g2Prompt(g);
+}
+async function g2Prompt(g) {
+  if (!micSupported() || micBlocked) {
+    if (!await say(g, 'nomic', `w-${g2.item.id}`)) return;
+    await wait(2000); if (!alive(g)) return;
+    addTalk(g2.item.id); renderHud();
+    setPanda($('#g2Panda'), 'cheer');
+    if (!await say(g, praiseClip())) return;
+    g2.busy = false; $('#g2Next').hidden = false;
+    return;
+  }
+  setPanda($('#g2Panda'), 'listen');
+  if (!await say(g, 'yourturn')) return;
+  g2.busy = false;
+  $('#g2Mic').disabled = false; $('#g2Mic').classList.add('ready');
+}
+$('#g2Hear').onclick = () => { if (g2 && !g2.busy && !recorder && alive(g2.g)) say(g2.g, `w-${g2.item.id}`); };
+$('#g2Next').onclick = () => { if (g2 && alive(g2.g)) { stopAudio(); g2Round(g2.g, g2.index + 1); } };
+$('#g2Funny').onclick = () => { if (lastClip && g2 && !g2.busy) playUrl(lastClip, {rate: 1.45, keepPitch: false}); };
+$('#g2Mic').onclick = () => {
+  if (!g2 || g2.busy || !alive(g2.g)) return;
+  const round = g2;
+  beginRecord(round.g, $('#g2Mic'), async blob => {
+    if (round !== g2) return;
+    round.busy = true; $('#g2Mic').disabled = true;
+    dropClip(); if (blob.size > 0) lastClip = URL.createObjectURL(blob);
+    addTalk(round.item.id); renderHud();
+    setPanda($('#g2Panda'), 'listen');
+    if (lastClip && !await playUrl(lastClip)) return;
+    if (!alive(round.g) || round !== g2) return;
+    if (!await say(round.g, `w-${round.item.id}`)) return;
+    setPanda($('#g2Panda'), 'cheer');
+    if (!await say(round.g, praiseClip())) return;
+    round.busy = false;
+    $('#g2Mic').disabled = false; $('#g2Mic').classList.add('ready');
+    $('#g2Funny').hidden = !lastClip; $('#g2Next').hidden = false;
+  }, () => { $('#g2Mic').disabled = true; $('#g2Mic').classList.remove('ready'); g2Prompt(round.g); });
+};
+
+/* ---------- 遊戲 3：小普商店／句子時間（前 2 題聽句子、後 2 題講句子） ---------- */
+let g3 = null;
+function sentenceText(item) {
+  if (station.g3Type === 'shop') return `我要${item.word}！`;
+  if (station.g3Type === 'touch') return `摸摸你的${item.word}！`;
+  return `這是${item.word}。`;
+}
+function sentenceClips(item) {
+  if (station.g3Type === 'shop') return [`q-${item.id}`];
+  if (station.g3Type === 'touch') return [`q-${item.id}`];
+  return ['this-is', `w-${item.id}`];
+}
+async function g3Start(g) { show('g3'); g3Round(g, 0); }
+async function g3Round(g, index) {
+  if (!alive(g)) return;
+  if (index >= station.g3Rounds) { releaseMic(); feedStart(g); return; }
+  const speakPhase = index >= 2;
+  const item = pick[index % pick.length];
+  g3 = {g, index, item, speakPhase, busy: true};
+  dropClip();
+  dots($('#g3Dots'), station.g3Rounds, index);
+  $('#g3Cards').hidden = speakPhase;
+  $('#g3Speak').hidden = !speakPhase;
+  $('#g3Sentence').textContent = speakPhase ? sentenceText(item) : (station.g3Type === 'shop' ? '🛒 小普商店' : '🗣️ 聽句子');
+
+  if (!speakPhase) {
+    setPanda($('#g3Panda'), 'listen');
+    const others = shuffle(station.items.filter(it => it.id !== item.id)).slice(0, 2);
+    $('#g3Cards').innerHTML = shuffle([item, ...others]).map(it =>
+      `<button type="button" class="xp-card" data-id="${it.id}" aria-label="${it.word}">${renderArt(it, {word: true})}</button>`
+    ).join('');
+    $('#g3Cards').querySelectorAll('.xp-card').forEach(card => { card.onclick = () => g3Tap(card); });
+    if (index === 0) {
+      const intro = station.g3Type === 'shop' ? 'g3-shop-listen' : station.g3Type === 'touch' ? 'g3-touch-listen' : 'g3-show-listen';
+      if (!await say(g, intro)) return;
+    }
+    g3.busy = false;
+    say(g, ...sentenceClips(item));
+    return;
+  }
+
+  // 角色互換：卡卡講句子
+  $('#g3Target').innerHTML = renderArt(item, {word: true});
+  $('#g3Next').hidden = true; $('#g3Funny').hidden = true;
+  $('#g3Mic').disabled = true; $('#g3Mic').classList.remove('ready', 'rec');
+  setPanda($('#g3Panda'), 'wave');
+  if (index === 2) {
+    const intro = station.g3Type === 'shop' ? 'g3-shop-speak' : station.g3Type === 'touch' ? 'g3-touch-speak' : 'g3-show-speak';
+    if (!await say(g, intro)) return;
+  }
+  const ask = station.g3Type === 'shop' ? 'g3-want-ask' : 'g3-what-ask';
+  if (!await say(g, ask, ...sentenceClips(item))) return;
+  await g3PromptSpeak(g);
+}
+async function g3PromptSpeak(g) {
+  if (!micSupported() || micBlocked) {
+    if (!await say(g, 'nomic', ...sentenceClips(g3.item))) return;
+    await wait(2200); if (!alive(g)) return;
+    addTalk(g3.item.id); renderHud();
+    setPanda($('#g3Panda'), 'cheer');
+    if (!await say(g, station.g3Type === 'shop' ? 'g3-give' : praiseClip())) return;
+    g3.busy = false; $('#g3Next').hidden = false;
+    return;
+  }
+  setPanda($('#g3Panda'), 'listen');
+  if (!await say(g, 'yourturn')) return;
+  g3.busy = false;
+  $('#g3Mic').disabled = false; $('#g3Mic').classList.add('ready');
+}
+$('#g3Replay').onclick = () => { if (g3 && !g3.busy && !recorder && alive(g3.g)) say(g3.g, ...sentenceClips(g3.item)); };
+$('#g3Hear').onclick = () => { if (g3 && !g3.busy && !recorder && alive(g3.g)) say(g3.g, ...sentenceClips(g3.item)); };
+$('#g3Next').onclick = () => { if (g3 && alive(g3.g)) { stopAudio(); g3Round(g3.g, g3.index + 1); } };
+$('#g3Funny').onclick = () => { if (lastClip && g3 && !g3.busy) playUrl(lastClip, {rate: 1.45, keepPitch: false}); };
+async function g3Tap(card) {
+  const round = g3;
+  if (!round || round.busy || round.speakPhase || !alive(round.g)) return;
+  round.busy = true;
+  const item = itemById(card.dataset.id);
+  if (item.id === round.item.id) {
+    card.classList.add('yes', 'fly-up');
+    setPanda($('#g3Panda'), 'cheer');
+    dots($('#g3Dots'), station.g3Rounds, round.index + 1);
+    if (!await say(round.g, station.g3Type === 'shop' ? 'g3-thanks' : praiseClip())) return;
+    await wait(250);
+    g3Round(round.g, round.index + 1);
+    return;
+  }
+  card.classList.remove('nope'); void card.offsetWidth; card.classList.add('nope');
+  if (!await say(round.g, 'this-is', `w-${item.id}`)) return;
+  round.busy = false;
+  say(round.g, ...sentenceClips(round.item));
+}
+$('#g3Mic').onclick = () => {
+  if (!g3 || g3.busy || !g3.speakPhase || !alive(g3.g)) return;
+  const round = g3;
+  beginRecord(round.g, $('#g3Mic'), async blob => {
+    if (round !== g3) return;
+    round.busy = true; $('#g3Mic').disabled = true;
+    dropClip(); if (blob.size > 0) lastClip = URL.createObjectURL(blob);
+    addTalk(round.item.id); renderHud();
+    setPanda($('#g3Panda'), 'listen');
+    if (lastClip && !await playUrl(lastClip)) return;
+    if (!alive(round.g) || round !== g3) return;
+    setPanda($('#g3Panda'), 'cheer');
+    if (!await say(round.g, station.g3Type === 'shop' ? 'g3-give' : praiseClip())) return;
+    round.busy = false;
+    $('#g3Mic').disabled = false; $('#g3Mic').classList.add('ready');
+    $('#g3Funny').hidden = !lastClip; $('#g3Next').hidden = false;
+  }, () => { $('#g3Mic').disabled = true; $('#g3Mic').classList.remove('ready'); g3PromptSpeak(round.g); });
+};
+
+/* ---------- 餵竹子＋解鎖貼紙 ---------- */
 let fed = false;
 function renderBambooRow() {
   const n = bambooCount();
@@ -281,9 +441,9 @@ async function feedStart(g) {
   show('feed'); fed = false;
   setPanda($('#feedPanda'), 'listen');
   $('#feedBtn').hidden = false; $('#feedBtn').classList.remove('fly'); $('#feedBtn').disabled = true;
-  $('#endActions').hidden = true;
+  $('#unlockedRow').hidden = true; $('#endActions').hidden = true;
   renderBambooRow();
-  if (!await say(g, 'c-feed')) return;
+  if (!await say(g, 'feed-ask')) return;
   $('#feedBtn').disabled = false;
 }
 $('#feedBtn').onclick = async () => {
@@ -291,16 +451,167 @@ $('#feedBtn').onclick = async () => {
   fed = true; const g = gen;
   stopAudio();
   $('#feedBtn').disabled = true; $('#feedBtn').classList.add('fly');
-  await wait(650); if (!alive(g)) return;
+  await wait(620); if (!alive(g)) return;
   $('#feedBtn').hidden = true;
-  addBamboo(); renderBadge(); renderBambooRow();
+  addBamboo();
+  unlockStickers(sessionItems.map(it => it.id));
+  renderHud(); renderBambooRow();
+  $('#unlockedRow').innerHTML = sessionItems.map(it => `<span class="xp-mini-sticker">✨ ${it.word}</span>`).join('');
+  $('#unlockedRow').hidden = false;
   setPanda($('#feedPanda'), 'cheer');
-  if (!await say(g, 'm-thanks')) return;
+  if (!await say(g, 'feed-thanks')) return;
   setPanda($('#feedPanda'), 'wave');
   $('#endActions').hidden = false;
-  say(g, 'c-done', 'm-bye');
+  say(g, 'done-bye');
 };
-$('#againBtn').onclick = () => { stopAudio(); start(); };
-$('#startBtn').onclick = start;
-renderBadge();
-show('intro');
+$('#againBtn').onclick = () => startStation(station.id);
+$('#toMapBtn').onclick = openMap;
+
+/* ---------- 貼紙簿（點貼紙播普通話） ---------- */
+function openStickers() {
+  const g = ++gen; stopAudio(); releaseMic();
+  const unlocked = stickerSet();
+  $('#stickerTotal').textContent = `已收集 ${unlocked.size}/${ALL_ITEMS.length} 張・點貼紙聽普通話`;
+  $('#stickerGroups').innerHTML = STATIONS.map(st => {
+    const got = st.items.filter(it => unlocked.has(it.id)).length;
+    return `<section class="xp-sticker-sec"><h3><span>${st.icon} ${st.title}</span><span>${got}/${st.items.length}</span></h3>
+      <div class="xp-sticker-grid">${st.items.map(it => {
+        const on = unlocked.has(it.id);
+        return `<button type="button" class="xp-sticker-tile ${on ? 'unlocked' : 'locked'}" data-st-item="${it.id}" ${on ? '' : 'disabled'} aria-label="${on ? it.word : '未解鎖'}">
+          ${renderArt(it)}<span class="lbl">${on ? it.word : '？'}</span></button>`;
+      }).join('')}</div></section>`;
+  }).join('');
+  $('#stickerGroups').querySelectorAll('.unlocked').forEach(btn => {
+    btn.onclick = () => {
+      const id = btn.dataset.stItem;
+      btn.classList.remove('xp-hop'); void btn.offsetWidth; btn.classList.add('xp-hop');
+      say(gen, `w-${id}`);
+    };
+  });
+  show('stickers');
+  say(g, 'sticker-intro');
+}
+$('#stickerBtn').onclick = openStickers;
+
+/* ---------- 遊戲 4：聲母怪獸（學校 K2 拼音溫習） ---------- */
+let monGroup = groups[0], monTarget = null, monRound = 0, monBusy = false, monCurrentWord = null;
+function playPthWord(g, word) {
+  const clip = wordAudioClips[word.audioKey];
+  if (!clip) return Promise.resolve(true);
+  return playUrl(clip.src);
+}
+function openMonster() {
+  const g = ++gen; stopAudio(); releaseMic();
+  show('monster');
+  renderMonsterGroups();
+  selectMonsterGroup(monGroup, true);
+  say(g, 'mon-intro');
+}
+function renderMonsterGroups() {
+  $('#monGroups').innerHTML = groups.map(grp =>
+    `<button type="button" class="xp-chip ${grp === monGroup ? 'active' : ''}" data-mgrp="${grp}">${groupNames[grp]}</button>`
+  ).join('');
+  $('#monGroups').querySelectorAll('[data-mgrp]').forEach(btn => {
+    btn.onclick = () => selectMonsterGroup(btn.dataset.mgrp, false);
+  });
+}
+function selectMonsterGroup(grp, silent = false) {
+  monGroup = grp;
+  const list = sounds.filter(s => s.group === grp);
+  const color = MON_COLORS[groups.indexOf(grp) % MON_COLORS.length];
+  $('#monAvatar').style.setProperty('--mon-c', color[0]);
+  $('#monAvatar').style.setProperty('--mon-h', color[1]);
+  renderMonsterGroups();
+  $('#monInitials').innerHTML = list.map((s, i) =>
+    `<button type="button" class="xp-chip xp-chip-init ${i === 0 ? 'active' : ''}" data-minit="${s.id}">${s.name}</button>`
+  ).join('');
+  $('#monInitials').querySelectorAll('[data-minit]').forEach(btn => {
+    btn.onclick = () => startMonsterFor(btn.dataset.minit);
+  });
+  startMonsterFor(list[0].id, silent);
+}
+function startMonsterFor(soundId, silent = false) {
+  const g = silent ? gen : ++gen;
+  if (!silent) stopAudio();
+  monTarget = sounds.find(s => s.id === soundId);
+  monRound = 0; monBusy = false;
+  $('#monBadge').textContent = monTarget.name;
+  $('#monEnd').hidden = true; $('#monCards').hidden = false;
+  $('#monInitials').querySelectorAll('[data-minit]').forEach(b => b.classList.toggle('active', b.dataset.minit === soundId));
+  nextMonsterRound(g, silent);
+}
+function nextMonsterRound(g, silent = false) {
+  if (!alive(g)) return;
+  if (monRound >= MON_ROUNDS) {
+    $('#monCards').hidden = true; $('#monEnd').hidden = false;
+    addBamboo(); renderHud();
+    popMonster('🎉');
+    say(g, 'mon-win');
+    return;
+  }
+  dots($('#monDots'), MON_ROUNDS, monRound);
+  const sameGroup = sounds.filter(s => s.group === monGroup && s.id !== monTarget.id);
+  const rightWord = monTarget.examples[monRound % monTarget.examples.length];
+  monCurrentWord = rightWord;
+  const distractors = shuffle(sameGroup.flatMap(s => s.examples)).slice(0, 2);
+  const choices = shuffle([rightWord, ...distractors]);
+  $('#monCards').innerHTML = choices.map(w => `
+    <div class="xp-card xp-mon-card" role="button" tabindex="0" data-mword="${w.audioKey}" data-minit="${w.initial}" aria-label="餵怪獸食${w.word}">
+      <button type="button" class="xp-mon-card-listen" data-mlisten="${w.audioKey}" aria-label="聽${w.word}">🔊</button>
+      <span class="xp-mon-card-emoji" aria-hidden="true">${w.emoji}</span>
+      <span class="xp-mon-card-word">${w.word}</span>
+    </div>`).join('');
+  $('#monCards').querySelectorAll('[data-mlisten]').forEach(btn => {
+    btn.onclick = e => {
+      e.stopPropagation();
+      const w = choices.find(x => x.audioKey === btn.dataset.mlisten);
+      if (w && !monBusy) playPthWord(gen, w);
+    };
+  });
+  $('#monCards').querySelectorAll('.xp-mon-card').forEach(card => {
+    const feed = () => feedMonster(card, choices.find(x => x.audioKey === card.dataset.mword));
+    card.onclick = feed;
+    card.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); feed(); } };
+  });
+  if (!silent) playPthWord(g, rightWord);
+}
+function popMonster(text) {
+  const el = $('#monPop'); el.textContent = text; el.hidden = false;
+  setTimeout(() => { el.hidden = true; }, 900);
+}
+async function feedMonster(card, word) {
+  if (monBusy || !word) return;
+  const g = gen; monBusy = true;
+  const av = $('#monAvatar');
+  if (word.initial === monTarget.id) {
+    card.classList.add('yes', 'fly-up');
+    av.classList.remove('chomp'); void av.offsetWidth; av.classList.add('chomp');
+    popMonster('啊嗚！');
+    monRound++;
+    dots($('#monDots'), MON_ROUNDS, monRound);
+    if (!await playPthWord(g, word) || !alive(g)) return;
+    if (!await say(g, 'mon-yum') || !alive(g)) return;
+    monBusy = false;
+    nextMonsterRound(g);
+    return;
+  }
+  card.classList.remove('nope'); void card.offsetWidth; card.classList.add('nope');
+  av.classList.remove('spit'); void av.offsetWidth; av.classList.add('spit');
+  popMonster('呸！');
+  if (!await playPthWord(g, word) || !alive(g)) return;
+  if (!await say(g, 'mon-yuck') || !alive(g)) return;
+  monBusy = false;
+}
+$('#monHintAudio').onclick = () => { if (monCurrentWord && !monBusy) playPthWord(gen, monCurrentWord); };
+$('#monAgainBtn').onclick = () => startMonsterFor(monTarget.id);
+$('#monMapBtn').onclick = openMap;
+$('#openMonsterBtn').onclick = openMonster;
+
+/* ---------- 返回掣：子頁返地圖，地圖返普通話 Hub ---------- */
+$('#backBtn').addEventListener('click', event => {
+  event.preventDefault();
+  if (scene !== 'map') { openMap(); return; }
+  (window.KakaNav || {goBackOr: href => location.assign(href)}).goBackOr('index.html#screen-putonghua-hub');
+});
+
+openMap();

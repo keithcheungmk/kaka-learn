@@ -1,575 +1,901 @@
 {
-  "version": 1,
+  "version": 2,
+  "locale": "zh_CN",
+  "voice": "Tingting",
   "items": [
     {
-      "id": "m-hello",
-      "voice": "mando",
-      "text": "你好！我是小普！",
-      "duration": 2.06
+      "id": "hello-kaka",
+      "text": "你好！我是熊猫小普！卡卡，和我一起玩吧！",
+      "duration": 5.22,
+      "bytes": 16933
     },
     {
-      "id": "m-yourturn",
-      "voice": "mando",
+      "id": "hello-heihei",
+      "text": "你好！我是熊猫小普！禧禧，和我一起玩吧！",
+      "duration": 5.32,
+      "bytes": 16781
+    },
+    {
+      "id": "hello-guest",
+      "text": "你好！我是熊猫小普！小朋友，和我一起玩吧！",
+      "duration": 5.62,
+      "bytes": 17794
+    },
+    {
+      "id": "g1-intro",
+      "text": "第一关！听小普说，找一找！",
+      "duration": 3.52,
+      "bytes": 11352
+    },
+    {
+      "id": "g2-intro",
+      "text": "第二关！听小普说，按下麦克风，跟着我大声说！",
+      "duration": 6.02,
+      "bytes": 19190
+    },
+    {
+      "id": "g3-shop-listen",
+      "text": "第三关，小普商店！听一听，小普要买什么？",
+      "duration": 5.52,
+      "bytes": 17573
+    },
+    {
+      "id": "g3-shop-speak",
+      "text": "现在换你买东西啦！按下麦克风，说，我要！",
+      "duration": 5.32,
+      "bytes": 16882
+    },
+    {
+      "id": "g3-show-listen",
+      "text": "第三关！听小普说句子，点一点！",
+      "duration": 4.02,
+      "bytes": 13196
+    },
+    {
+      "id": "g3-show-speak",
+      "text": "现在换你说句子啦！按下麦克风，跟着说！",
+      "duration": 4.82,
+      "bytes": 15510
+    },
+    {
+      "id": "g3-touch-listen",
+      "text": "第三关！听小普的口令，点一点！",
+      "duration": 3.92,
+      "bytes": 12926
+    },
+    {
+      "id": "g3-touch-speak",
+      "text": "现在换你发口令啦！按下麦克风，跟着说！",
+      "duration": 4.92,
+      "bytes": 15724
+    },
+    {
+      "id": "g3-want-ask",
+      "text": "你要什么？",
+      "duration": 0.98,
+      "bytes": 3942
+    },
+    {
+      "id": "g3-what-ask",
+      "text": "这是什么？",
+      "duration": 0.97,
+      "bytes": 3966
+    },
+    {
+      "id": "g3-give",
+      "text": "给你！你说得真好！",
+      "duration": 1.99,
+      "bytes": 6931
+    },
+    {
+      "id": "g3-thanks",
+      "text": "谢谢你！真棒！",
+      "duration": 1.71,
+      "bytes": 6134
+    },
+    {
+      "id": "listen-me",
+      "text": "听小普说。",
+      "duration": 1.38,
+      "bytes": 5006
+    },
+    {
+      "id": "yourturn",
       "text": "到你了！",
-      "duration": 0.68
+      "duration": 0.65,
+      "bytes": 2905
     },
     {
-      "id": "m-praise-1",
-      "voice": "mando",
+      "id": "nomic",
+      "text": "跟着小普，大声说一次！",
+      "duration": 2.76,
+      "bytes": 9380
+    },
+    {
+      "id": "yes",
+      "text": "对了！",
+      "duration": 0.49,
+      "bytes": 2339
+    },
+    {
+      "id": "this-is",
+      "text": "这是",
+      "duration": 0.65,
+      "bytes": 2959
+    },
+    {
+      "id": "i-want",
+      "text": "我要",
+      "duration": 0.61,
+      "bytes": 2751
+    },
+    {
+      "id": "touch-your",
+      "text": "摸摸你的",
+      "duration": 0.86,
+      "bytes": 3573
+    },
+    {
+      "id": "praise-1",
       "text": "真棒！",
-      "duration": 0.7
+      "duration": 0.67,
+      "bytes": 2990
     },
     {
-      "id": "m-praise-2",
-      "voice": "mando",
+      "id": "praise-2",
       "text": "你说得真好！",
-      "duration": 1.35
+      "duration": 1.32,
+      "bytes": 4936
     },
     {
-      "id": "m-praise-3",
-      "voice": "mando",
+      "id": "praise-3",
       "text": "太好了！",
-      "duration": 0.91
+      "duration": 0.88,
+      "bytes": 3565
     },
     {
-      "id": "m-thanks",
-      "voice": "mando",
+      "id": "feed-ask",
+      "text": "你真棒！小普肚子饿了，点竹子喂我吃吧！",
+      "duration": 4.62,
+      "bytes": 15142
+    },
+    {
+      "id": "feed-thanks",
       "text": "谢谢你！竹子真好吃！",
-      "duration": 2.53
+      "duration": 2.5,
+      "bytes": 8555
     },
     {
-      "id": "m-bye",
-      "voice": "mando",
-      "text": "再见！明天见！",
-      "duration": 1.85
+      "id": "done-bye",
+      "text": "小普吃饱了！贴纸也收好啦，明天见！",
+      "duration": 4.62,
+      "bytes": 14803
     },
     {
-      "id": "c-g1",
-      "voice": "canto",
-      "text": "第一關！小普講普通話，你幫佢搵動物出嚟。",
-      "duration": 4.95
+      "id": "sticker-intro",
+      "text": "这是你的贴纸簿！点贴纸听普通话吧！",
+      "duration": 4.02,
+      "bytes": 13047
     },
     {
-      "id": "c-g2",
-      "voice": "canto",
-      "text": "第二關，變聲機！聽完小普講，就撳個大咪高峰，學佢講一次。",
-      "duration": 7.25
+      "id": "mon-intro",
+      "text": "声母怪兽肚子饿了！只吃同一个声母的食物哦！",
+      "duration": 4.72,
+      "bytes": 15120
     },
     {
-      "id": "c-nomic",
-      "voice": "canto",
-      "text": "跟住小普，大聲講一次啦！",
-      "duration": 2.86
+      "id": "mon-yum",
+      "text": "啊呜！真好吃！",
+      "duration": 1.71,
+      "bytes": 6135
     },
     {
-      "id": "c-feed",
-      "voice": "canto",
-      "text": "好叻呀！小普肚餓喇，撳竹子餵佢食啦！",
-      "duration": 4.35
+      "id": "mon-yuck",
+      "text": "呸！不对哦，再试试！",
+      "duration": 2.51,
+      "bytes": 8698
     },
     {
-      "id": "c-done",
-      "voice": "canto",
-      "text": "小普食飽喇！聽日再嚟玩啦！",
-      "duration": 3.07
+      "id": "mon-win",
+      "text": "怪兽吃饱啦！你真厉害！",
+      "duration": 2.69,
+      "bytes": 9160
     },
     {
-      "id": "c-intro-kaka",
-      "voice": "canto",
-      "text": "我係熊貓小普，我淨係識講普通話。卡卡，同我一齊玩啦！",
-      "duration": 6.25
-    },
-    {
-      "id": "c-intro-heihei",
-      "voice": "canto",
-      "text": "我係熊貓小普，我淨係識講普通話。禧禧，同我一齊玩啦！",
-      "duration": 6.25
-    },
-    {
-      "id": "c-intro-guest",
-      "voice": "canto",
-      "text": "我係熊貓小普，我淨係識講普通話。小朋友，同我一齊玩啦！",
-      "duration": 6.45
-    },
-    {
-      "id": "m-word-cat",
-      "voice": "mando",
+      "id": "w-cat",
       "text": "猫",
-      "duration": 0.51
+      "duration": 0.48,
+      "bytes": 2384
     },
     {
-      "id": "m-where-cat",
-      "voice": "mando",
+      "id": "q-cat",
       "text": "猫在哪里？",
-      "duration": 1.09
+      "duration": 1.06,
+      "bytes": 4136
     },
     {
-      "id": "m-yes-cat",
-      "voice": "mando",
-      "text": "对了！是猫！",
-      "duration": 1.35
-    },
-    {
-      "id": "m-this-cat",
-      "voice": "mando",
-      "text": "这是猫。",
-      "duration": 0.9
-    },
-    {
-      "id": "c-canto-cat",
-      "voice": "canto",
-      "text": "我哋講，貓。",
-      "duration": 1.73
-    },
-    {
-      "id": "m-word-dog",
-      "voice": "mando",
+      "id": "w-dog",
       "text": "狗",
-      "duration": 0.45
+      "duration": 0.42,
+      "bytes": 2195
     },
     {
-      "id": "m-where-dog",
-      "voice": "mando",
+      "id": "q-dog",
       "text": "狗在哪里？",
-      "duration": 1.09
+      "duration": 1.06,
+      "bytes": 4161
     },
     {
-      "id": "m-yes-dog",
-      "voice": "mando",
-      "text": "对了！是狗！",
-      "duration": 1.36
-    },
-    {
-      "id": "m-this-dog",
-      "voice": "mando",
-      "text": "这是狗。",
-      "duration": 0.9
-    },
-    {
-      "id": "c-canto-dog",
-      "voice": "canto",
-      "text": "我哋講，狗。",
-      "duration": 1.68
-    },
-    {
-      "id": "m-word-rabbit",
-      "voice": "mando",
+      "id": "w-rabbit",
       "text": "兔子",
-      "duration": 0.63
+      "duration": 0.6,
+      "bytes": 2782
     },
     {
-      "id": "m-where-rabbit",
-      "voice": "mando",
+      "id": "q-rabbit",
       "text": "兔子在哪里？",
-      "duration": 1.31
+      "duration": 1.28,
+      "bytes": 4742
     },
     {
-      "id": "m-yes-rabbit",
-      "voice": "mando",
-      "text": "对了！是兔子！",
-      "duration": 1.56
-    },
-    {
-      "id": "m-this-rabbit",
-      "voice": "mando",
-      "text": "这是兔子。",
-      "duration": 1.1
-    },
-    {
-      "id": "c-canto-rabbit",
-      "voice": "canto",
-      "text": "我哋講，兔子。",
-      "duration": 1.93
-    },
-    {
-      "id": "m-word-pig",
-      "voice": "mando",
+      "id": "w-pig",
       "text": "猪",
-      "duration": 0.45
+      "duration": 0.42,
+      "bytes": 2191
     },
     {
-      "id": "m-where-pig",
-      "voice": "mando",
+      "id": "q-pig",
       "text": "猪在哪里？",
-      "duration": 1.07
+      "duration": 1.04,
+      "bytes": 4151
     },
     {
-      "id": "m-yes-pig",
-      "voice": "mando",
-      "text": "对了！是猪！",
-      "duration": 1.36
-    },
-    {
-      "id": "m-this-pig",
-      "voice": "mando",
-      "text": "这是猪。",
-      "duration": 0.9
-    },
-    {
-      "id": "c-canto-pig",
-      "voice": "canto",
-      "text": "我哋講，豬。",
-      "duration": 1.64
-    },
-    {
-      "id": "m-word-cow",
-      "voice": "mando",
+      "id": "w-cow",
       "text": "牛",
-      "duration": 0.57
+      "duration": 0.54,
+      "bytes": 2580
     },
     {
-      "id": "m-where-cow",
-      "voice": "mando",
+      "id": "q-cow",
       "text": "牛在哪里？",
-      "duration": 1.11
+      "duration": 1.08,
+      "bytes": 4097
     },
     {
-      "id": "m-yes-cow",
-      "voice": "mando",
-      "text": "对了！是牛！",
-      "duration": 1.43
-    },
-    {
-      "id": "m-this-cow",
-      "voice": "mando",
-      "text": "这是牛。",
-      "duration": 0.97
-    },
-    {
-      "id": "c-canto-cow",
-      "voice": "canto",
-      "text": "我哋講，牛。",
-      "duration": 1.66
-    },
-    {
-      "id": "m-word-sheep",
-      "voice": "mando",
+      "id": "w-sheep",
       "text": "羊",
-      "duration": 0.51
+      "duration": 0.48,
+      "bytes": 2286
     },
     {
-      "id": "m-where-sheep",
-      "voice": "mando",
+      "id": "q-sheep",
       "text": "羊在哪里？",
-      "duration": 1.14
+      "duration": 1.11,
+      "bytes": 4343
     },
     {
-      "id": "m-yes-sheep",
-      "voice": "mando",
-      "text": "对了！是羊！",
-      "duration": 1.39
-    },
-    {
-      "id": "m-this-sheep",
-      "voice": "mando",
-      "text": "这是羊。",
-      "duration": 0.94
-    },
-    {
-      "id": "c-canto-sheep",
-      "voice": "canto",
-      "text": "我哋講，羊。",
-      "duration": 1.73
-    },
-    {
-      "id": "m-word-horse",
-      "voice": "mando",
+      "id": "w-horse",
       "text": "马",
-      "duration": 0.47
+      "duration": 0.44,
+      "bytes": 2146
     },
     {
-      "id": "m-where-horse",
-      "voice": "mando",
+      "id": "q-horse",
       "text": "马在哪里？",
-      "duration": 1.07
+      "duration": 1.04,
+      "bytes": 4147
     },
     {
-      "id": "m-yes-horse",
-      "voice": "mando",
-      "text": "对了！是马！",
-      "duration": 1.31
-    },
-    {
-      "id": "m-this-horse",
-      "voice": "mando",
-      "text": "这是马。",
-      "duration": 0.85
-    },
-    {
-      "id": "c-canto-horse",
-      "voice": "canto",
-      "text": "我哋講，馬。",
-      "duration": 1.65
-    },
-    {
-      "id": "m-word-chicken",
-      "voice": "mando",
+      "id": "w-chicken",
       "text": "鸡",
-      "duration": 0.48
+      "duration": 0.45,
+      "bytes": 2053
     },
     {
-      "id": "m-where-chicken",
-      "voice": "mando",
+      "id": "q-chicken",
       "text": "鸡在哪里？",
-      "duration": 1.11
+      "duration": 1.08,
+      "bytes": 4110
     },
     {
-      "id": "m-yes-chicken",
-      "voice": "mando",
-      "text": "对了！是鸡！",
-      "duration": 1.38
-    },
-    {
-      "id": "m-this-chicken",
-      "voice": "mando",
-      "text": "这是鸡。",
-      "duration": 0.92
-    },
-    {
-      "id": "c-canto-chicken",
-      "voice": "canto",
-      "text": "我哋講，雞。",
-      "duration": 1.68
-    },
-    {
-      "id": "m-word-duck",
-      "voice": "mando",
+      "id": "w-duck",
       "text": "鸭",
-      "duration": 0.48
+      "duration": 0.45,
+      "bytes": 2170
     },
     {
-      "id": "m-where-duck",
-      "voice": "mando",
+      "id": "q-duck",
       "text": "鸭在哪里？",
-      "duration": 1.07
+      "duration": 1.04,
+      "bytes": 4094
     },
     {
-      "id": "m-yes-duck",
-      "voice": "mando",
-      "text": "对了！是鸭！",
-      "duration": 1.37
-    },
-    {
-      "id": "m-this-duck",
-      "voice": "mando",
-      "text": "这是鸭。",
-      "duration": 0.91
-    },
-    {
-      "id": "c-canto-duck",
-      "voice": "canto",
-      "text": "我哋講，鴨。",
-      "duration": 1.58
-    },
-    {
-      "id": "m-word-frog",
-      "voice": "mando",
+      "id": "w-frog",
       "text": "青蛙",
-      "duration": 0.75
+      "duration": 0.72,
+      "bytes": 3066
     },
     {
-      "id": "m-where-frog",
-      "voice": "mando",
+      "id": "q-frog",
       "text": "青蛙在哪里？",
-      "duration": 1.37
+      "duration": 1.34,
+      "bytes": 4875
     },
     {
-      "id": "m-yes-frog",
-      "voice": "mando",
-      "text": "对了！是青蛙！",
-      "duration": 1.65
-    },
-    {
-      "id": "m-this-frog",
-      "voice": "mando",
-      "text": "这是青蛙。",
-      "duration": 1.19
-    },
-    {
-      "id": "c-canto-frog",
-      "voice": "canto",
-      "text": "我哋講，青蛙。",
-      "duration": 1.89
-    },
-    {
-      "id": "m-word-lion",
-      "voice": "mando",
+      "id": "w-lion",
       "text": "狮子",
-      "duration": 0.68
+      "duration": 0.65,
+      "bytes": 2946
     },
     {
-      "id": "m-where-lion",
-      "voice": "mando",
+      "id": "q-lion",
       "text": "狮子在哪里？",
-      "duration": 1.36
+      "duration": 1.33,
+      "bytes": 4883
     },
     {
-      "id": "m-yes-lion",
-      "voice": "mando",
-      "text": "对了！是狮子！",
-      "duration": 1.54
-    },
-    {
-      "id": "m-this-lion",
-      "voice": "mando",
-      "text": "这是狮子。",
-      "duration": 1.09
-    },
-    {
-      "id": "c-canto-lion",
-      "voice": "canto",
-      "text": "我哋講，獅子。",
-      "duration": 1.99
-    },
-    {
-      "id": "m-word-tiger",
-      "voice": "mando",
+      "id": "w-tiger",
       "text": "老虎",
-      "duration": 0.73
+      "duration": 0.7,
+      "bytes": 2954
     },
     {
-      "id": "m-where-tiger",
-      "voice": "mando",
+      "id": "q-tiger",
       "text": "老虎在哪里？",
-      "duration": 1.36
+      "duration": 1.33,
+      "bytes": 4800
     },
     {
-      "id": "m-yes-tiger",
-      "voice": "mando",
-      "text": "对了！是老虎！",
-      "duration": 1.58
-    },
-    {
-      "id": "m-this-tiger",
-      "voice": "mando",
-      "text": "这是老虎。",
-      "duration": 1.12
-    },
-    {
-      "id": "c-canto-tiger",
-      "voice": "canto",
-      "text": "我哋講，老虎。",
-      "duration": 1.88
-    },
-    {
-      "id": "m-word-elephant",
-      "voice": "mando",
+      "id": "w-elephant",
       "text": "大象",
-      "duration": 0.72
+      "duration": 0.69,
+      "bytes": 2914
     },
     {
-      "id": "m-where-elephant",
-      "voice": "mando",
+      "id": "q-elephant",
       "text": "大象在哪里？",
-      "duration": 1.39
+      "duration": 1.36,
+      "bytes": 5079
     },
     {
-      "id": "m-yes-elephant",
-      "voice": "mando",
-      "text": "对了！是大象！",
-      "duration": 1.63
-    },
-    {
-      "id": "m-this-elephant",
-      "voice": "mando",
-      "text": "这是大象。",
-      "duration": 1.17
-    },
-    {
-      "id": "c-canto-elephant",
-      "voice": "canto",
-      "text": "我哋講，大象。",
-      "duration": 2
-    },
-    {
-      "id": "m-word-monkey",
-      "voice": "mando",
+      "id": "w-monkey",
       "text": "猴子",
-      "duration": 0.68
+      "duration": 0.65,
+      "bytes": 2818
     },
     {
-      "id": "m-where-monkey",
-      "voice": "mando",
+      "id": "q-monkey",
       "text": "猴子在哪里？",
-      "duration": 1.39
+      "duration": 1.36,
+      "bytes": 5118
     },
     {
-      "id": "m-yes-monkey",
-      "voice": "mando",
-      "text": "对了！是猴子！",
-      "duration": 1.54
-    },
-    {
-      "id": "m-this-monkey",
-      "voice": "mando",
-      "text": "这是猴子。",
-      "duration": 1.1
-    },
-    {
-      "id": "c-canto-monkey",
-      "voice": "canto",
-      "text": "我哋講，猴子。",
-      "duration": 1.93
-    },
-    {
-      "id": "m-word-bear",
-      "voice": "mando",
+      "id": "w-bear",
       "text": "熊",
-      "duration": 0.59
+      "duration": 0.56,
+      "bytes": 2569
     },
     {
-      "id": "m-where-bear",
-      "voice": "mando",
+      "id": "q-bear",
       "text": "熊在哪里？",
-      "duration": 1.2
+      "duration": 1.17,
+      "bytes": 4520
     },
     {
-      "id": "m-yes-bear",
-      "voice": "mando",
-      "text": "对了！是熊！",
-      "duration": 1.43
-    },
-    {
-      "id": "m-this-bear",
-      "voice": "mando",
-      "text": "这是熊。",
-      "duration": 0.97
-    },
-    {
-      "id": "c-canto-bear",
-      "voice": "canto",
-      "text": "我哋講，熊。",
-      "duration": 1.66
-    },
-    {
-      "id": "m-word-fish",
-      "voice": "mando",
+      "id": "w-fish",
       "text": "鱼",
-      "duration": 0.43
+      "duration": 0.4,
+      "bytes": 2072
     },
     {
-      "id": "m-where-fish",
-      "voice": "mando",
+      "id": "q-fish",
       "text": "鱼在哪里？",
-      "duration": 1.08
+      "duration": 1.05,
+      "bytes": 4148
     },
     {
-      "id": "m-yes-fish",
-      "voice": "mando",
-      "text": "对了！是鱼！",
-      "duration": 1.3
+      "id": "w-apple",
+      "text": "苹果",
+      "duration": 0.7,
+      "bytes": 2940
     },
     {
-      "id": "m-this-fish",
-      "voice": "mando",
-      "text": "这是鱼。",
-      "duration": 0.84
+      "id": "q-apple",
+      "text": "我要苹果！",
+      "duration": 1.15,
+      "bytes": 4322
     },
     {
-      "id": "c-canto-fish",
-      "voice": "canto",
-      "text": "我哋講，魚。",
-      "duration": 1.65
+      "id": "w-banana",
+      "text": "香蕉",
+      "duration": 0.85,
+      "bytes": 3557
+    },
+    {
+      "id": "q-banana",
+      "text": "我要香蕉！",
+      "duration": 1.23,
+      "bytes": 4726
+    },
+    {
+      "id": "w-baozi",
+      "text": "包子",
+      "duration": 0.58,
+      "bytes": 2586
+    },
+    {
+      "id": "q-baozi",
+      "text": "我要包子！",
+      "duration": 1.03,
+      "bytes": 3998
+    },
+    {
+      "id": "w-noodle",
+      "text": "面条",
+      "duration": 0.8,
+      "bytes": 3378
+    },
+    {
+      "id": "q-noodle",
+      "text": "我要面条！",
+      "duration": 1.22,
+      "bytes": 4531
+    },
+    {
+      "id": "w-milk",
+      "text": "牛奶",
+      "duration": 0.69,
+      "bytes": 2922
+    },
+    {
+      "id": "q-milk",
+      "text": "我要牛奶！",
+      "duration": 1.11,
+      "bytes": 4337
+    },
+    {
+      "id": "w-egg",
+      "text": "鸡蛋",
+      "duration": 0.65,
+      "bytes": 2739
+    },
+    {
+      "id": "q-egg",
+      "text": "我要鸡蛋！",
+      "duration": 1.07,
+      "bytes": 4181
+    },
+    {
+      "id": "w-melon",
+      "text": "西瓜",
+      "duration": 0.76,
+      "bytes": 3136
+    },
+    {
+      "id": "q-melon",
+      "text": "我要西瓜！",
+      "duration": 1.15,
+      "bytes": 4364
+    },
+    {
+      "id": "w-bread",
+      "text": "面包",
+      "duration": 0.69,
+      "bytes": 2962
+    },
+    {
+      "id": "q-bread",
+      "text": "我要面包！",
+      "duration": 1.11,
+      "bytes": 4333
+    },
+    {
+      "id": "w-eye",
+      "text": "眼睛",
+      "duration": 0.77,
+      "bytes": 3185
+    },
+    {
+      "id": "q-eye",
+      "text": "摸摸你的眼睛！",
+      "duration": 1.45,
+      "bytes": 5334
+    },
+    {
+      "id": "w-nose",
+      "text": "鼻子",
+      "duration": 0.56,
+      "bytes": 2559
+    },
+    {
+      "id": "q-nose",
+      "text": "摸摸你的鼻子！",
+      "duration": 1.27,
+      "bytes": 4730
+    },
+    {
+      "id": "w-mouth",
+      "text": "嘴巴",
+      "duration": 0.68,
+      "bytes": 2982
+    },
+    {
+      "id": "q-mouth",
+      "text": "摸摸你的嘴巴！",
+      "duration": 1.36,
+      "bytes": 5151
+    },
+    {
+      "id": "w-ear",
+      "text": "耳朵",
+      "duration": 0.65,
+      "bytes": 2799
+    },
+    {
+      "id": "q-ear",
+      "text": "摸摸你的耳朵！",
+      "duration": 1.31,
+      "bytes": 4947
+    },
+    {
+      "id": "w-hand",
+      "text": "手",
+      "duration": 0.53,
+      "bytes": 2536
+    },
+    {
+      "id": "q-hand",
+      "text": "摸摸你的手！",
+      "duration": 1.18,
+      "bytes": 4406
+    },
+    {
+      "id": "w-foot",
+      "text": "脚",
+      "duration": 0.49,
+      "bytes": 2358
+    },
+    {
+      "id": "q-foot",
+      "text": "摸摸你的脚！",
+      "duration": 1.18,
+      "bytes": 4425
+    },
+    {
+      "id": "w-head",
+      "text": "头",
+      "duration": 0.48,
+      "bytes": 2389
+    },
+    {
+      "id": "q-head",
+      "text": "摸摸你的头！",
+      "duration": 1.19,
+      "bytes": 4545
+    },
+    {
+      "id": "w-belly",
+      "text": "肚子",
+      "duration": 0.56,
+      "bytes": 2532
+    },
+    {
+      "id": "q-belly",
+      "text": "摸摸你的肚子！",
+      "duration": 1.28,
+      "bytes": 4758
+    },
+    {
+      "id": "w-red",
+      "text": "红色",
+      "duration": 0.71,
+      "bytes": 3021
+    },
+    {
+      "id": "q-red",
+      "text": "红色在哪里？",
+      "duration": 1.4,
+      "bytes": 5120
+    },
+    {
+      "id": "w-yellow",
+      "text": "黄色",
+      "duration": 0.74,
+      "bytes": 3167
+    },
+    {
+      "id": "q-yellow",
+      "text": "黄色在哪里？",
+      "duration": 1.36,
+      "bytes": 5104
+    },
+    {
+      "id": "w-blue",
+      "text": "蓝色",
+      "duration": 0.7,
+      "bytes": 2939
+    },
+    {
+      "id": "q-blue",
+      "text": "蓝色在哪里？",
+      "duration": 1.34,
+      "bytes": 4921
+    },
+    {
+      "id": "w-green",
+      "text": "绿色",
+      "duration": 0.63,
+      "bytes": 2743
+    },
+    {
+      "id": "q-green",
+      "text": "绿色在哪里？",
+      "duration": 1.3,
+      "bytes": 4939
+    },
+    {
+      "id": "w-white",
+      "text": "白色",
+      "duration": 0.65,
+      "bytes": 2880
+    },
+    {
+      "id": "q-white",
+      "text": "白色在哪里？",
+      "duration": 1.3,
+      "bytes": 4924
+    },
+    {
+      "id": "w-black",
+      "text": "黑色",
+      "duration": 0.7,
+      "bytes": 3020
+    },
+    {
+      "id": "q-black",
+      "text": "黑色在哪里？",
+      "duration": 1.37,
+      "bytes": 5154
+    },
+    {
+      "id": "w-orange",
+      "text": "橙色",
+      "duration": 0.7,
+      "bytes": 2939
+    },
+    {
+      "id": "q-orange",
+      "text": "橙色在哪里？",
+      "duration": 1.38,
+      "bytes": 5156
+    },
+    {
+      "id": "w-pink",
+      "text": "粉红色",
+      "duration": 0.98,
+      "bytes": 3950
+    },
+    {
+      "id": "q-pink",
+      "text": "粉红色在哪里？",
+      "duration": 1.65,
+      "bytes": 5887
+    },
+    {
+      "id": "w-n1",
+      "text": "一",
+      "duration": 0.4,
+      "bytes": 2206
+    },
+    {
+      "id": "q-n1",
+      "text": "数字一在哪里？",
+      "duration": 1.51,
+      "bytes": 5513
+    },
+    {
+      "id": "w-n2",
+      "text": "二",
+      "duration": 0.45,
+      "bytes": 2166
+    },
+    {
+      "id": "q-n2",
+      "text": "数字二在哪里？",
+      "duration": 1.55,
+      "bytes": 5667
+    },
+    {
+      "id": "w-n3",
+      "text": "三",
+      "duration": 0.56,
+      "bytes": 2610
+    },
+    {
+      "id": "q-n3",
+      "text": "数字三在哪里？",
+      "duration": 1.6,
+      "bytes": 5743
+    },
+    {
+      "id": "w-n4",
+      "text": "四",
+      "duration": 0.46,
+      "bytes": 2249
+    },
+    {
+      "id": "q-n4",
+      "text": "数字四在哪里？",
+      "duration": 1.57,
+      "bytes": 5727
+    },
+    {
+      "id": "w-n5",
+      "text": "五",
+      "duration": 0.41,
+      "bytes": 2054
+    },
+    {
+      "id": "q-n5",
+      "text": "数字五在哪里？",
+      "duration": 1.56,
+      "bytes": 5707
+    },
+    {
+      "id": "w-n6",
+      "text": "六",
+      "duration": 0.51,
+      "bytes": 2340
+    },
+    {
+      "id": "q-n6",
+      "text": "数字六在哪里？",
+      "duration": 1.54,
+      "bytes": 5476
+    },
+    {
+      "id": "w-n7",
+      "text": "七",
+      "duration": 0.51,
+      "bytes": 2363
+    },
+    {
+      "id": "q-n7",
+      "text": "数字七在哪里？",
+      "duration": 1.64,
+      "bytes": 5916
+    },
+    {
+      "id": "w-n8",
+      "text": "八",
+      "duration": 0.39,
+      "bytes": 2165
+    },
+    {
+      "id": "q-n8",
+      "text": "数字八在哪里？",
+      "duration": 1.55,
+      "bytes": 5566
+    },
+    {
+      "id": "w-n9",
+      "text": "九",
+      "duration": 0.48,
+      "bytes": 2371
+    },
+    {
+      "id": "q-n9",
+      "text": "数字九在哪里？",
+      "duration": 1.6,
+      "bytes": 5730
+    },
+    {
+      "id": "w-n10",
+      "text": "十",
+      "duration": 0.56,
+      "bytes": 2460
+    },
+    {
+      "id": "q-n10",
+      "text": "数字十在哪里？",
+      "duration": 1.59,
+      "bytes": 5669
+    },
+    {
+      "id": "w-baba",
+      "text": "爸爸",
+      "duration": 0.62,
+      "bytes": 2778
+    },
+    {
+      "id": "q-baba",
+      "text": "爸爸在哪里？",
+      "duration": 1.27,
+      "bytes": 4708
+    },
+    {
+      "id": "w-mama",
+      "text": "妈妈",
+      "duration": 0.62,
+      "bytes": 2755
+    },
+    {
+      "id": "q-mama",
+      "text": "妈妈在哪里？",
+      "duration": 1.21,
+      "bytes": 4521
+    },
+    {
+      "id": "w-gege",
+      "text": "哥哥",
+      "duration": 0.52,
+      "bytes": 2565
+    },
+    {
+      "id": "q-gege",
+      "text": "哥哥在哪里？",
+      "duration": 1.2,
+      "bytes": 4509
+    },
+    {
+      "id": "w-didi",
+      "text": "弟弟",
+      "duration": 0.46,
+      "bytes": 2381
+    },
+    {
+      "id": "q-didi",
+      "text": "弟弟在哪里？",
+      "duration": 1.15,
+      "bytes": 4319
+    },
+    {
+      "id": "w-yeye",
+      "text": "爷爷",
+      "duration": 0.64,
+      "bytes": 2762
+    },
+    {
+      "id": "q-yeye",
+      "text": "爷爷在哪里？",
+      "duration": 1.26,
+      "bytes": 4614
+    },
+    {
+      "id": "w-nainai",
+      "text": "奶奶",
+      "duration": 0.69,
+      "bytes": 2937
+    },
+    {
+      "id": "q-nainai",
+      "text": "奶奶在哪里？",
+      "duration": 1.33,
+      "bytes": 4907
+    },
+    {
+      "id": "w-nihao",
+      "text": "你好",
+      "duration": 0.72,
+      "bytes": 3132
+    },
+    {
+      "id": "q-nihao",
+      "text": "哪一个是你好？",
+      "duration": 1.51,
+      "bytes": 5516
+    },
+    {
+      "id": "w-zaijian",
+      "text": "再见",
+      "duration": 0.72,
+      "bytes": 3179
+    },
+    {
+      "id": "q-zaijian",
+      "text": "哪一个是再见？",
+      "duration": 1.56,
+      "bytes": 5749
     }
   ]
 }
