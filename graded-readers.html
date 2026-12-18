@@ -4,12 +4,24 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>普通話分級讀本｜卡卡學習樂園</title>
-  <meta name="description" content="K2 普通話有聲分級讀本書單（雨傘、無人機、單車、跑步、鞋子、洗手、蘋果、刷牙）。" />
-  <link rel="stylesheet" href="css/graded-reader.css?v=20261217-batch2" />
+  <meta name="description" content="K2 普通話有聲分級讀本書單，涵蓋生活習慣、交通工具、戶外自然與情緒社交。" />
+  <link rel="stylesheet" href="css/graded-reader.css?v=20261218-cat" />
   <style>
-    .gr-hub { width: min(560px, 100%); margin: 0 auto; padding: 0 0.5rem 1.5rem; }
+    .gr-hub { width: min(640px, 100%); margin: 0 auto; padding: 0 0.5rem 1.75rem; }
     .gr-hub h1 { margin: 0.2rem 0 0.35rem; font-size: 1.35rem; text-align: center; }
-    .gr-hub .lead { margin: 0 0 1.1rem; text-align: center; color: #7a7268; font-size: 0.92rem; }
+    .gr-hub .lead { margin: 0 0 0.85rem; text-align: center; color: #7a7268; font-size: 0.92rem; }
+    .gr-filters {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 0.45rem;
+      margin: 0 0 1rem; padding: 0;
+    }
+    .gr-filter-btn {
+      appearance: none; border: 1.5px solid #e9d39d; background: #fffdf7; color: #6b5328;
+      border-radius: 999px; padding: 0.38rem 0.85rem; font-size: 0.86rem; font-weight: 800;
+      cursor: pointer; touch-action: manipulation; transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+    }
+    .gr-filter-btn[aria-pressed="true"] {
+      background: #2f3f7a; border-color: #2f3f7a; color: #fff;
+    }
     .gr-book-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.85rem; }
     .gr-book-list a {
       display: grid;
@@ -33,9 +45,14 @@
     }
     .gr-book-list strong { display: block; font-size: 1.2rem; font-family: "BiauKai","KaiTi","STKaiti",serif; letter-spacing: 0.08em; color: #2f3f7a; }
     .gr-book-list span { display: block; margin-top: 0.2rem; color: #7a7268; font-size: 0.86rem; }
+    .gr-book-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; margin-bottom: 0.25rem; }
     .gr-book-level {
-      display: inline-block; margin-bottom: 0.25rem; padding: 0.15rem 0.55rem;
+      display: inline-block; margin: 0; padding: 0.15rem 0.55rem;
       border-radius: 999px; background: #ffe77b; color: #48300a; font-size: 0.72rem; font-weight: 800;
+    }
+    .gr-book-cat {
+      display: inline-block; margin: 0; padding: 0.15rem 0.55rem;
+      border-radius: 999px; background: #eef3ff; color: #364b8c; font-size: 0.72rem; font-weight: 700;
     }
     .gr-book-list em { font-style: normal; font-weight: 800; color: #ad5800; font-size: 0.95rem; }
   </style>
@@ -50,7 +67,8 @@
     <div></div>
   </header>
   <main class="gr-hub">
-    <p class="lead">揀一本書，聽普通話、逐字點讀。</p>
+    <p class="lead" data-gr-lead>揀一本書，聽普通話、逐字點讀。</p>
+    <div class="gr-filters" role="group" aria-label="分類篩選" data-gr-filters></div>
     <ul class="gr-book-list" data-gr-catalog>
       <li>載入中…</li>
     </ul>
@@ -61,38 +79,80 @@
       event.preventDefault();
       (window.KakaNav || { goBackOr: (href) => location.assign(href) }).goBackOr("index.html#screen-putonghua-hub");
     });
+    const ul = document.querySelector("[data-gr-catalog]");
+    const filtersEl = document.querySelector("[data-gr-filters]");
+    const leadEl = document.querySelector("[data-gr-lead]");
+    let allBooks = [];
+    let activeCat = "全部";
+
+    function renderBooks() {
+      const list = activeCat === "全部" ? allBooks : allBooks.filter((b) => (b.category || "生活習慣") === activeCat);
+      ul.replaceChildren();
+      list.forEach((book) => {
+        const li = document.createElement("li");
+        const a = document.createElement("a");
+        a.href = book.href;
+        const img = document.createElement("img");
+        img.src = book.cover || `assets/graded-readers/${book.bookId}/images/p01_cover.webp`;
+        img.alt = "";
+        img.width = 84;
+        img.height = 108;
+        img.loading = "lazy";
+        const mid = document.createElement("div");
+        const tags = document.createElement("div");
+        tags.className = "gr-book-tags";
+        const level = document.createElement("span");
+        level.className = "gr-book-level";
+        level.textContent = book.level || "K2";
+        tags.append(level);
+        if (book.category) {
+          const cat = document.createElement("span");
+          cat.className = "gr-book-cat";
+          cat.textContent = book.category;
+          tags.append(cat);
+        }
+        const strong = document.createElement("strong");
+        strong.textContent = book.title;
+        const span = document.createElement("span");
+        span.textContent = book.blurb || "普通話點讀";
+        mid.append(tags, strong, span);
+        const go = document.createElement("em");
+        go.textContent = "讀 →";
+        a.append(img, mid, go);
+        li.append(a);
+        ul.append(li);
+      });
+    }
+
+    function renderFilters() {
+      const cats = ["全部", ...Array.from(new Set(allBooks.map((b) => b.category).filter(Boolean)))];
+      filtersEl.replaceChildren();
+      if (cats.length <= 2) return;
+      cats.forEach((cat) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "gr-filter-btn";
+        btn.setAttribute("aria-pressed", String(cat === activeCat));
+        const count = cat === "全部" ? allBooks.length : allBooks.filter((b) => b.category === cat).length;
+        btn.textContent = `${cat} (${count})`;
+        btn.addEventListener("click", () => {
+          activeCat = cat;
+          renderFilters();
+          renderBooks();
+        });
+        filtersEl.append(btn);
+      });
+    }
+
     fetch("data/graded-readers/catalog.json")
       .then((r) => r.json())
       .then((data) => {
-        const ul = document.querySelector("[data-gr-catalog]");
-        ul.replaceChildren();
-        (data.books || []).forEach((book) => {
-          const li = document.createElement("li");
-          const a = document.createElement("a");
-          a.href = book.href;
-          const img = document.createElement("img");
-          img.src = book.cover || `assets/graded-readers/${book.bookId}/images/p01_cover.webp`;
-          img.alt = "";
-          img.width = 84;
-          img.height = 108;
-          const mid = document.createElement("div");
-          const level = document.createElement("span");
-          level.className = "gr-book-level";
-          level.textContent = book.level || "K2";
-          const strong = document.createElement("strong");
-          strong.textContent = book.title;
-          const span = document.createElement("span");
-          span.textContent = book.blurb || "普通話點讀";
-          mid.append(level, strong, span);
-          const go = document.createElement("em");
-          go.textContent = "讀 →";
-          a.append(img, mid, go);
-          li.append(a);
-          ul.append(li);
-        });
+        allBooks = data.books || [];
+        if (leadEl) leadEl.textContent = `共 ${allBooks.length} 本 K2 讀本，揀一本聽普通話、逐字點讀。`;
+        renderFilters();
+        renderBooks();
       })
       .catch(() => {
-        const ul = document.querySelector("[data-gr-catalog]");
         ul.innerHTML = "<li>書單載入失敗，請稍後再試。</li>";
       });
   </script>
