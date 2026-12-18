@@ -151,6 +151,9 @@ export function audioLines() {
     'mon-yum': '啊呜！真好吃！',
     'mon-yuck': '呸！不对哦，再试试！',
     'mon-win': '怪兽吃饱啦！你真厉害！',
+    'coin-win': '太棒了！你得到了今天的普通话金币！',
+    'hat-unlock': '哇！小普解锁了新装扮！快去衣柜看看吧！',
+    'wardrobe-intro': '欢迎来到小普的衣柜！点一点，帮我换装吧！',
   };
   for (const s of STATIONS) {
     for (const it of s.items) {

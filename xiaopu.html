@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>熊貓小普・普通話樂園</title>
-  <link rel="stylesheet" href="css/xiaopu.css?v=20261218-p2p3">
+  <link rel="stylesheet" href="css/xiaopu.css?v=20261218-plana">
 </head>
 <body data-scene="map">
   <main class="xp-shell">
@@ -13,39 +13,49 @@
         <li data-step="g1">🎯</li><li data-step="g2">🎤</li><li data-step="g3">🛒</li><li data-step="feed">🎋</li>
       </ol>
       <div class="xp-top-right">
+        <button type="button" class="xp-pill" id="wardrobeBtn" aria-label="小普衣櫃換裝">👗</button>
         <button type="button" class="xp-pill" id="stickerBtn" aria-label="貼紙簿">📒 <b id="stickerCount">0</b></button>
         <span class="xp-bamboo" id="bambooBadge" aria-label="小普竹子">🎋 0</span>
       </div>
     </header>
 
-    <!-- 主地圖：6 大生活站 + 聲母怪獸 -->
+    <!-- 主地圖：今日任務 + 6 大生活站 + 聲母怪獸 -->
     <section class="xp-scene xp-map" id="map" aria-label="熊貓小普主地圖">
       <div class="xp-map-hero">
         <button type="button" class="xp-panda-tap" id="heroPandaBtn" aria-label="同小普打招呼">
-          <img class="xp-panda xp-panda-map" id="mapPanda" src="assets/pth/xiaopu/xiaopu-wave.webp" alt="熊貓小普揮手" width="474" height="640">
+          <span class="xp-panda-wrap"><img class="xp-panda xp-panda-map" id="mapPanda" src="assets/pth/xiaopu/xiaopu-wave.webp" alt="熊貓小普揮手" width="474" height="640"><span class="xp-acc" aria-hidden="true"></span></span>
         </button>
         <div class="xp-map-copy">
           <h1 class="xp-title">熊貓小普</h1>
           <p class="xp-sub">純普通話・聽同講</p>
         </div>
       </div>
+
+      <button type="button" class="xp-mission-card" id="dailyMission">
+        <span class="xp-mission-badge" id="missionBadge">⭐ 今日任務</span>
+        <span class="xp-mission-text" id="missionText">玩「動物朋友」賺今日普通話金幣</span>
+        <span class="xp-mission-coin" id="missionCoin">🪙 +1</span>
+      </button>
+
       <div class="xp-station-grid" id="stationGrid"></div>
+
       <button type="button" class="xp-monster-banner" id="openMonsterBtn">
         <span class="xp-mon-ico" aria-hidden="true">🦖</span>
-        <span class="xp-mon-copy"><strong>聲母怪獸</strong><small>學校拼音溫習・餵怪獸食字</small></span>
+        <span class="xp-mon-copy"><strong>聲母怪獸</strong><small id="monsterSub">學校拼音溫習・已餵飽 0/23 隻</small></span>
         <span class="xp-mon-go" aria-hidden="true">➜</span>
       </button>
+
       <details class="xp-parent">
         <summary>家長</summary>
         <p id="parentStats">今日開口講普通話：0 次・小普累積竹子：0 枝</p>
-        <p>全程 100% 純普通話語音互動：聽詞搵圖 → 錄音跟講 → 小普商店講句子 → 餵竹子解鎖貼紙。錄音只留喺本機記憶體即時播放，唔儲存、唔上傳。如需睇學校 K2 教材口形影片，可去 <a href="pth-demo.html">拼音小隊（教材版）</a>。</p>
+        <p>全程 100% 純普通話神經語音互動（XiaoxiaoNeural）：聽詞搵圖 → 錄音跟講 → 小普商店講句子 → 餵竹子解鎖貼紙同小普裝扮；每日完成 1 站即派 1 個普通話金幣。錄音只留喺本機記憶體即時播放，唔儲存、唔上傳。如需睇學校 K2 教材口形影片，可去 <a href="pth-demo.html">拼音小隊（教材版）</a>。</p>
       </details>
     </section>
 
     <!-- 遊戲 1：聽詞搵圖 -->
     <section class="xp-scene" id="g1" aria-label="小普搵一搵" hidden>
       <div class="xp-prompt">
-        <img class="xp-panda xp-panda-side" id="g1Panda" src="assets/pth/xiaopu/xiaopu-listen.webp" alt="小普" width="437" height="640">
+        <span class="xp-panda-wrap"><img class="xp-panda xp-panda-side" id="g1Panda" src="assets/pth/xiaopu/xiaopu-listen.webp" alt="小普" width="437" height="640"><span class="xp-acc" aria-hidden="true"></span></span>
         <button type="button" class="xp-bubble" id="g1Replay" aria-label="再聽一次">🔊</button>
         <div class="xp-dots" id="g1Dots" aria-hidden="true"></div>
       </div>
@@ -56,7 +66,7 @@
     <section class="xp-scene" id="g2" aria-label="跟小普講" hidden>
       <div class="xp-g2-stage">
         <div class="xp-g2-item" id="g2Item"></div>
-        <img class="xp-panda xp-panda-side" id="g2Panda" src="assets/pth/xiaopu/xiaopu-wave.webp" alt="小普" width="474" height="640">
+        <span class="xp-panda-wrap"><img class="xp-panda xp-panda-side" id="g2Panda" src="assets/pth/xiaopu/xiaopu-wave.webp" alt="小普" width="474" height="640"><span class="xp-acc" aria-hidden="true"></span></span>
       </div>
       <div class="xp-g2-controls">
         <button type="button" class="xp-round-btn" id="g2Hear" aria-label="再聽小普講">🔊</button>
@@ -70,13 +80,11 @@
     <!-- 遊戲 3：小普商店 / 句子時間 -->
     <section class="xp-scene" id="g3" aria-label="小普商店" hidden>
       <div class="xp-prompt">
-        <img class="xp-panda xp-panda-side" id="g3Panda" src="assets/pth/xiaopu/xiaopu-wave.webp" alt="小普" width="474" height="640">
+        <span class="xp-panda-wrap"><img class="xp-panda xp-panda-side" id="g3Panda" src="assets/pth/xiaopu/xiaopu-wave.webp" alt="小普" width="474" height="640"><span class="xp-acc" aria-hidden="true"></span></span>
         <button type="button" class="xp-bubble" id="g3Replay" aria-label="再聽一次">🔊</button>
         <div class="xp-sentence-pill" id="g3Sentence"></div>
       </div>
-      <!-- 前半：聽句子撳圖 -->
       <div class="xp-cards" id="g3Cards"></div>
-      <!-- 後半：交換角色講句子 -->
       <div class="xp-g3-speak" id="g3Speak" hidden>
         <div class="xp-g2-item xp-g3-target" id="g3Target"></div>
         <div class="xp-g2-controls">
@@ -89,16 +97,27 @@
       <div class="xp-dots" id="g3Dots" aria-hidden="true"></div>
     </section>
 
-    <!-- 餵竹子 + 解鎖貼紙 -->
+    <!-- 餵竹子 + 解鎖貼紙 / 金幣 / 裝扮 -->
     <section class="xp-scene" id="feed" aria-label="餵小普食竹" hidden>
-      <img class="xp-panda xp-panda-hero" id="feedPanda" src="assets/pth/xiaopu/xiaopu-listen.webp" alt="小普" width="437" height="640">
+      <span class="xp-panda-wrap"><img class="xp-panda xp-panda-hero" id="feedPanda" src="assets/pth/xiaopu/xiaopu-listen.webp" alt="小普" width="437" height="640"><span class="xp-acc" aria-hidden="true"></span></span>
       <button type="button" class="xp-bamboo-btn" id="feedBtn" aria-label="餵小普食竹">🎋</button>
+      <div class="xp-reward-banners" id="rewardBanners" hidden></div>
       <div class="xp-unlocked-row" id="unlockedRow" hidden></div>
       <div class="xp-bamboo-row" id="bambooRow" aria-label="小普收到嘅竹子"></div>
       <div class="xp-end-actions" id="endActions" hidden>
         <button type="button" class="xp-big-btn" id="againBtn">↻ 再玩</button>
         <button type="button" class="xp-big-btn xp-ghost" id="toMapBtn">🗺️ 揀站</button>
       </div>
+    </section>
+
+    <!-- 小普衣櫃（換裝成長） -->
+    <section class="xp-scene xp-wardrobe" id="wardrobe" aria-label="小普衣櫃" hidden>
+      <div class="xp-sticker-head">
+        <h2>👗 小普衣櫃</h2>
+        <span class="xp-sticker-sub" id="wardrobeSub">餵竹子解鎖新裝扮！</span>
+      </div>
+      <span class="xp-panda-wrap xp-panda-wardrobe"><img class="xp-panda xp-panda-hero" id="wardrobePanda" src="assets/pth/xiaopu/xiaopu-wave.webp" alt="小普試衫" width="474" height="640"><span class="xp-acc" aria-hidden="true"></span></span>
+      <div class="xp-wardrobe-grid" id="wardrobeGrid"></div>
     </section>
 
     <!-- 貼紙簿 -->
@@ -142,7 +161,7 @@
     <noscript>請啟用 JavaScript 先可以同小普玩。</noscript>
   </main>
   <audio id="xpAudio" preload="auto" playsinline></audio>
-  <script src="js/storage.js?v=20261004"></script>
+  <script src="js/storage.js?v=20261218-plana"></script>
   <script src="js/nav-back.js?v=20261011-one-level"></script>
-  <script type="module" src="js/xiaopu.js?v=20261218-p2p3"></script>
+  <script type="module" src="js/xiaopu.js?v=20261218-plana"></script>
 </body></html>

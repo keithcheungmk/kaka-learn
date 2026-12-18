@@ -112,6 +112,7 @@ const COIN_MODE_LABELS = {
   'interview-prep-colors': '面試練習室・顏色',
   'interview-prep-animals': '面試練習室・動物昆蟲',
   'interview-prep-english': '面試練習室・英文睇字認圖',
+  xiaopu: '普通話・熊貓小普',
 };
 
 /** 中文認字每日三個幣位（聽／配／砌） */
@@ -169,6 +170,7 @@ const EXTRA_COIN_MODES = [
   'interview-prep-colors',
   'interview-prep-animals',
   'interview-prep-english',
+  'xiaopu',
 ];
 const ALL_COIN_MODES = COIN_MODES.concat(EXTRA_COIN_MODES);
 

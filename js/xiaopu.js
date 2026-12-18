@@ -5,7 +5,7 @@
  * - 📒 貼紙簿：點貼紙播普通話
  * - 🦖 聲母怪獸：學校 K2 拼音遊戲化溫習（重用 pth-content.js 詞庫與錄音）
  */
-import {STATIONS, ALL_ITEMS, stationById, itemById, clipSrc, helloClipFor} from './xiaopu-data.js?v=20261218-p2p3';
+import {STATIONS, ALL_ITEMS, stationById, itemById, clipSrc, helloClipFor} from './xiaopu-data.js?v=20261218-plana';
 import {sounds, groups, groupNames} from './pth-content.js?v=20261117-focus-card';
 import {wordAudioClips} from './pth-word-audio.js?v=20261004';
 
@@ -24,10 +24,20 @@ const MON_COLORS = [
   ['#6366f1', '#4338ca'], ['#ec4899', '#be185d'], ['#10b981', '#047857'],
   ['#f59e0b', '#b45309'], ['#3b82f6', '#1d4ed8'], ['#8b5cf6', '#6d28d9'], ['#ef4444', '#b91c1c'],
 ];
+const WARDROBE = Object.freeze([
+  {id: 'none', name: '原裝小普', ico: '🐼', emoji: '', need: 0},
+  {id: 'hat', name: '小草帽', ico: '👒', emoji: '👒', need: 2},
+  {id: 'glasses', name: '太陽眼鏡', ico: '🕶️', emoji: '🕶️', need: 5},
+  {id: 'crown', name: '小皇冠', ico: '👑', emoji: '👑', need: 8},
+  {id: 'bow', name: '蝴蝶結', ico: '🎀', emoji: '🎀', need: 11},
+  {id: 'space', name: '太空頭盔', ico: '🚀', emoji: '🪖', need: 14},
+]);
+const WEAR_KEY = `kaka-xiaopu-wear:${profileId}`;
 
 let gen = 0, scene = 'map', station = STATIONS[0], pick = [], sessionItems = [];
-let guestTalks = 0, guestBamboo = 0;
-const guestStickers = new Set();
+let guestTalks = 0, guestBamboo = 0, guestCoinToday = false, equipped = 'none';
+const guestStickers = new Set(), guestMonsters = new Set();
+try { equipped = localStorage.getItem(WEAR_KEY) || 'none'; } catch { equipped = 'none'; }
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const shuffle = arr => { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const alive = g => g === gen;
@@ -85,11 +95,48 @@ function unlockStickers(ids) {
     else guestStickers.add(id);
   }
 }
+function monsterDoneSet() {
+  if (!persist) return guestMonsters;
+  return new Set(passedKeys().filter(k => k.startsWith('xiaopu-mon|')).map(k => k.slice('xiaopu-mon|'.length)));
+}
+function markMonsterDone(soundId) {
+  if (persist) S.markTopicPassed('xiaopu-mon', soundId);
+  else guestMonsters.add(soundId);
+}
+function hasTodayCoin() {
+  if (!persist) return guestCoinToday;
+  return Boolean(S.loadState().coinsToday?.xiaopu);
+}
+function awardTodayCoin() {
+  if (!persist) { if (guestCoinToday) return false; guestCoinToday = true; return true; }
+  return Boolean(S.earnCoinForMode?.('xiaopu', '普通話・熊貓小普')?.gained);
+}
+function todayStation() {
+  const key = S?.todayKey?.() || new Date().toISOString().slice(0, 10);
+  const hash = [...key].reduce((a, c) => a + c.charCodeAt(0), 0);
+  return STATIONS[hash % STATIONS.length];
+}
+function applyAccessory() {
+  const b = bambooCount();
+  let item = WARDROBE.find(w => w.id === equipped) || WARDROBE[0];
+  if (b < item.need) item = WARDROBE[0];
+  document.querySelectorAll('.xp-acc').forEach(el => {
+    el.dataset.acc = item.id;
+    el.textContent = item.emoji;
+  });
+}
+function setEquipped(id) {
+  equipped = id;
+  try { localStorage.setItem(WEAR_KEY, id); } catch { /* ignore */ }
+  applyAccessory();
+}
 function renderHud() {
-  const b = bambooCount(), st = stickerSet().size;
+  const b = bambooCount(), st = stickerSet().size, mon = monsterDoneSet().size;
   $('#bambooBadge').textContent = `🎋 ${b}`;
   $('#stickerCount').textContent = String(st);
-  $('#parentStats').textContent = `今日開口講普通話：${talkCount()} 次・已收集貼紙：${st}/${ALL_ITEMS.length} 張・小普竹子：${b} 枝`;
+  $('#monsterSub').textContent = `學校拼音溫習・已餵飽 ${mon}/${sounds.length} 隻`;
+  $('#parentStats').textContent = `今日開口講普通話：${talkCount()} 次・已收集貼紙：${st}/${ALL_ITEMS.length} 張・已餵飽怪獸：${mon}/${sounds.length} 隻・小普竹子：${b} 枝`;
+  applyAccessory();
 }
 
 /* ---------- 通用繪製 ---------- */
@@ -187,9 +234,21 @@ window.addEventListener('pagehide', () => { stopAudio(); releaseMic(); });
 /* ---------- 主地圖 ---------- */
 function renderMap() {
   const unlocked = stickerSet();
+  const todaySt = todayStation();
+  const coinDone = hasTodayCoin();
+  $('#dailyMission').classList.toggle('done', coinDone);
+  $('#missionBadge').textContent = coinDone ? '✅ 今日完成' : '⭐ 今日任務';
+  $('#missionText').textContent = coinDone
+    ? `今日普通話金幣已領取！再玩「${todaySt.title}」賺竹子`
+    : `玩「${todaySt.title}」賺今日普通話金幣`;
+  $('#missionCoin').textContent = coinDone ? '🪙 已領' : '🪙 +1';
+  $('#dailyMission').onclick = () => startStation(todaySt.id);
+
   $('#stationGrid').innerHTML = STATIONS.map(st => {
     const got = st.items.filter(it => unlocked.has(it.id)).length;
-    return `<button type="button" class="xp-station" data-station="${st.id}" style="--st-bg:${st.color};--st-accent:${st.accent}">
+    const isToday = st.id === todaySt.id;
+    return `<button type="button" class="xp-station ${isToday ? 'is-today' : ''}" data-station="${st.id}" style="--st-bg:${st.color};--st-accent:${st.accent}">
+      ${isToday ? '<span class="xp-station-star" aria-hidden="true">⭐</span>' : ''}
       <span class="xp-station-ico" aria-hidden="true">${st.icon}</span>
       <span class="xp-station-title">${st.title}</span>
       <span class="xp-station-meta">📒 ${got}/${st.items.length}</span>
@@ -441,7 +500,7 @@ async function feedStart(g) {
   show('feed'); fed = false;
   setPanda($('#feedPanda'), 'listen');
   $('#feedBtn').hidden = false; $('#feedBtn').classList.remove('fly'); $('#feedBtn').disabled = true;
-  $('#unlockedRow').hidden = true; $('#endActions').hidden = true;
+  $('#rewardBanners').hidden = true; $('#unlockedRow').hidden = true; $('#endActions').hidden = true;
   renderBambooRow();
   if (!await say(g, 'feed-ask')) return;
   $('#feedBtn').disabled = false;
@@ -453,19 +512,65 @@ $('#feedBtn').onclick = async () => {
   $('#feedBtn').disabled = true; $('#feedBtn').classList.add('fly');
   await wait(620); if (!alive(g)) return;
   $('#feedBtn').hidden = true;
+  const before = bambooCount();
   addBamboo();
+  const after = bambooCount();
+  const gainedCoin = awardTodayCoin();
+  const newWear = WARDROBE.find(w => w.need > before && w.need <= after);
+  if (newWear) setEquipped(newWear.id);
   unlockStickers(sessionItems.map(it => it.id));
   renderHud(); renderBambooRow();
+  const pills = [];
+  if (gainedCoin) pills.push('<span class="xp-reward-pill">🪙 今日普通話金幣 +1！</span>');
+  if (newWear) pills.push(`<span class="xp-reward-pill">👗 解鎖新裝扮：${newWear.ico} ${newWear.name}！</span>`);
+  $('#rewardBanners').innerHTML = pills.join('');
+  $('#rewardBanners').hidden = pills.length === 0;
   $('#unlockedRow').innerHTML = sessionItems.map(it => `<span class="xp-mini-sticker">✨ ${it.word}</span>`).join('');
   $('#unlockedRow').hidden = false;
   setPanda($('#feedPanda'), 'cheer');
-  if (!await say(g, 'feed-thanks')) return;
+  const clips = ['feed-thanks'];
+  if (gainedCoin) clips.push('coin-win');
+  if (newWear) clips.push('hat-unlock');
+  if (!await say(g, ...clips)) return;
   setPanda($('#feedPanda'), 'wave');
   $('#endActions').hidden = false;
   say(g, 'done-bye');
 };
 $('#againBtn').onclick = () => startStation(station.id);
 $('#toMapBtn').onclick = openMap;
+
+/* ---------- 小普衣櫃（換裝成長） ---------- */
+function renderWardrobeGrid() {
+  const b = bambooCount();
+  const nextLock = WARDROBE.find(w => b < w.need);
+  $('#wardrobeSub').textContent = nextLock
+    ? `目前有 ${b} 枝竹・再儲 ${nextLock.need - b} 枝解鎖 ${nextLock.ico} ${nextLock.name}`
+    : `全部裝扮都解鎖喇！點一下幫小普換衫！`;
+  $('#wardrobeGrid').innerHTML = WARDROBE.map(w => {
+    const unlocked = b >= w.need;
+    const isOn = unlocked && equipped === w.id;
+    return `<button type="button" class="xp-wear-tile ${isOn ? 'active' : ''} ${unlocked ? '' : 'locked'}" data-wear="${w.id}" ${unlocked ? '' : 'disabled'}>
+      <span class="xp-wear-ico" aria-hidden="true">${w.ico}</span>
+      <span class="xp-wear-name">${w.name}</span>
+      <span class="xp-wear-req">${isOn ? '✓ 戴緊' : unlocked ? '點我換上' : `🎋 ${b}/${w.need}`}</span>
+    </button>`;
+  }).join('');
+  $('#wardrobeGrid').querySelectorAll('[data-wear]:not(:disabled)').forEach(btn => {
+    btn.onclick = () => {
+      setEquipped(btn.dataset.wear);
+      setPanda($('#wardrobePanda'), 'cheer');
+      renderWardrobeGrid();
+      say(gen, praiseClip());
+    };
+  });
+}
+function openWardrobe() {
+  const g = ++gen; stopAudio(); releaseMic();
+  renderWardrobeGrid(); applyAccessory();
+  show('wardrobe');
+  say(g, 'wardrobe-intro');
+}
+$('#wardrobeBtn').onclick = openWardrobe;
 
 /* ---------- 貼紙簿（點貼紙播普通話） ---------- */
 function openStickers() {
@@ -508,9 +613,12 @@ function openMonster() {
   say(g, 'mon-intro');
 }
 function renderMonsterGroups() {
-  $('#monGroups').innerHTML = groups.map(grp =>
-    `<button type="button" class="xp-chip ${grp === monGroup ? 'active' : ''}" data-mgrp="${grp}">${groupNames[grp]}</button>`
-  ).join('');
+  const done = monsterDoneSet();
+  $('#monGroups').innerHTML = groups.map(grp => {
+    const list = sounds.filter(s => s.group === grp);
+    const got = list.filter(s => done.has(s.id)).length;
+    return `<button type="button" class="xp-chip ${grp === monGroup ? 'active' : ''}" data-mgrp="${grp}">${groupNames[grp]}${got ? ` (${got}/${list.length})` : ''}</button>`;
+  }).join('');
   $('#monGroups').querySelectorAll('[data-mgrp]').forEach(btn => {
     btn.onclick = () => selectMonsterGroup(btn.dataset.mgrp, false);
   });
@@ -518,12 +626,13 @@ function renderMonsterGroups() {
 function selectMonsterGroup(grp, silent = false) {
   monGroup = grp;
   const list = sounds.filter(s => s.group === grp);
+  const done = monsterDoneSet();
   const color = MON_COLORS[groups.indexOf(grp) % MON_COLORS.length];
   $('#monAvatar').style.setProperty('--mon-c', color[0]);
   $('#monAvatar').style.setProperty('--mon-h', color[1]);
   renderMonsterGroups();
   $('#monInitials').innerHTML = list.map((s, i) =>
-    `<button type="button" class="xp-chip xp-chip-init ${i === 0 ? 'active' : ''}" data-minit="${s.id}">${s.name}</button>`
+    `<button type="button" class="xp-chip xp-chip-init ${i === 0 ? 'active' : ''}" data-minit="${s.id}">${s.name}${done.has(s.id) ? ' ⭐' : ''}</button>`
   ).join('');
   $('#monInitials').querySelectorAll('[data-minit]').forEach(btn => {
     btn.onclick = () => startMonsterFor(btn.dataset.minit);
@@ -544,7 +653,11 @@ function nextMonsterRound(g, silent = false) {
   if (!alive(g)) return;
   if (monRound >= MON_ROUNDS) {
     $('#monCards').hidden = true; $('#monEnd').hidden = false;
+    markMonsterDone(monTarget.id);
     addBamboo(); renderHud();
+    renderMonsterGroups();
+    const activeBtn = $('#monInitials').querySelector(`[data-minit="${monTarget.id}"]`);
+    if (activeBtn && !activeBtn.textContent.includes('⭐')) activeBtn.textContent = `${monTarget.name} ⭐`;
     popMonster('🎉');
     say(g, 'mon-win');
     return;
