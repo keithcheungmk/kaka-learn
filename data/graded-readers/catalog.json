@@ -3,7 +3,7 @@
     {
       "bookId": "umbrella",
       "title": "雨傘",
-      "level": "K1",
+      "level": "K2",
       "href": "graded-reader.html?book=data/graded-readers/umbrella/book.json",
       "blurb": "下雨撐傘",
       "cover": "assets/graded-readers/umbrella/images/p01_cover.webp"
@@ -11,7 +11,7 @@
     {
       "bookId": "drone",
       "title": "無人機",
-      "level": "K1",
+      "level": "K2",
       "href": "graded-reader.html?book=data/graded-readers/drone/book.json",
       "blurb": "公園同爸爸飛",
       "cover": "assets/graded-readers/drone/images/p01_cover.webp"
@@ -19,7 +19,7 @@
     {
       "bookId": "bike",
       "title": "單車",
-      "level": "K1",
+      "level": "K2",
       "href": "graded-reader.html?book=data/graded-readers/bike/book.json",
       "blurb": "爸爸扶住踩",
       "cover": "assets/graded-readers/bike/images/p01_cover.webp"
@@ -27,7 +27,7 @@
     {
       "bookId": "run",
       "title": "跑步",
-      "level": "K1",
+      "level": "K2",
       "href": "graded-reader.html?book=data/graded-readers/run/book.json",
       "blurb": "運動場一起跑",
       "cover": "assets/graded-readers/run/images/p01_cover.webp"
@@ -35,7 +35,7 @@
     {
       "bookId": "shoes",
       "title": "鞋子",
-      "level": "K1",
+      "level": "K2",
       "href": "graded-reader.html?book=data/graded-readers/shoes/book.json",
       "blurb": "穿鞋出門",
       "cover": "assets/graded-readers/shoes/images/p01_cover.webp"
@@ -43,7 +43,7 @@
     {
       "bookId": "wash",
       "title": "洗手",
-      "level": "K1",
+      "level": "K2",
       "href": "graded-reader.html?book=data/graded-readers/wash/book.json",
       "blurb": "玩完洗手",
       "cover": "assets/graded-readers/wash/images/p01_cover.webp"
@@ -51,7 +51,7 @@
     {
       "bookId": "apple",
       "title": "蘋果",
-      "level": "K1",
+      "level": "K2",
       "href": "graded-reader.html?book=data/graded-readers/apple/book.json",
       "blurb": "切開分享",
       "cover": "assets/graded-readers/apple/images/p01_cover.webp"
@@ -59,7 +59,7 @@
     {
       "bookId": "brush",
       "title": "刷牙",
-      "level": "K1",
+      "level": "K2",
       "href": "graded-reader.html?book=data/graded-readers/brush/book.json",
       "blurb": "晚上刷牙",
       "cover": "assets/graded-readers/brush/images/p01_cover.webp"
