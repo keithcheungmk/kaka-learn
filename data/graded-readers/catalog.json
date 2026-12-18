@@ -80,6 +80,15 @@
       "href": "graded-reader.html?book=data/graded-readers/bus/book.json",
       "blurb": "同爸爸坐雙層巴士",
       "cover": "assets/graded-readers/bus/images/p01_cover.webp"
+    },
+    {
+      "bookId": "fire-truck",
+      "title": "消防車",
+      "level": "K2",
+      "category": "交通工具",
+      "href": "graded-reader.html?book=data/graded-readers/fire-truck/book.json",
+      "blurb": "聽警笛看消防車",
+      "cover": "assets/graded-readers/fire-truck/images/p01_cover.webp"
     }
   ]
 }
