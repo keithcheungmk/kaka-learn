@@ -188,6 +188,15 @@
       "href": "graded-reader.html?book=data/graded-readers/beach/book.json",
       "blurb": "堆沙堡踏清涼海浪",
       "cover": "assets/graded-readers/beach/images/p01_cover.webp"
+    },
+    {
+      "bookId": "dim-sum",
+      "title": "去飲茶",
+      "level": "K2",
+      "category": "情緒社交",
+      "href": "graded-reader.html?book=data/graded-readers/dim-sum/book.json",
+      "blurb": "一家人開心去飲茶",
+      "cover": "assets/graded-readers/dim-sum/images/p01_cover.webp"
     }
   ]
 }
