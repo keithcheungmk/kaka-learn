@@ -206,6 +206,24 @@
       "href": "graded-reader.html?book=data/graded-readers/doctor/book.json",
       "blurb": "勇敢配合醫生檢查",
       "cover": "assets/graded-readers/doctor/images/p01_cover.webp"
+    },
+    {
+      "bookId": "library",
+      "title": "圖書館",
+      "level": "K2",
+      "category": "情緒社交",
+      "href": "graded-reader.html?book=data/graded-readers/library/book.json",
+      "blurb": "安靜看書把書放好",
+      "cover": "assets/graded-readers/library/images/p01_cover.webp"
+    },
+    {
+      "bookId": "ferry",
+      "title": "坐渡輪",
+      "level": "K2",
+      "category": "交通工具",
+      "href": "graded-reader.html?book=data/graded-readers/ferry/book.json",
+      "blurb": "乘渡輪吹海風看海",
+      "cover": "assets/graded-readers/ferry/images/p01_cover.webp"
     }
   ]
 }
