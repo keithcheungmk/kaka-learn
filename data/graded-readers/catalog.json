@@ -152,6 +152,15 @@
       "href": "graded-reader.html?book=data/graded-readers/seed/book.json",
       "blurb": "在窗台澆水等發芽",
       "cover": "assets/graded-readers/seed/images/p01_cover.webp"
+    },
+    {
+      "bookId": "bedtime",
+      "title": "說晚安",
+      "level": "K2",
+      "category": "生活習慣",
+      "href": "graded-reader.html?book=data/graded-readers/bedtime/book.json",
+      "blurb": "看繪本抱抱說晚安",
+      "cover": "assets/graded-readers/bedtime/images/p01_cover.webp"
     }
   ]
 }

@@ -1,0 +1,166 @@
+{
+  "bookId": "bedtime",
+  "level": "K2",
+  "title": "說晚安",
+  "author": "卡卡學習樂園",
+  "defaultLang": "cmn",
+  "characterBible": "Characters (keep identical on every page): a cheerful 4-year-old East Asian boy with short neat black hair wearing light blue vertical-striped pajamas; his kind East Asian mother with black hair tied in a low bun and a soft lavender long-sleeve top; and his kind East Asian father with short neat black hair, a light grey-green polo shirt, dark grey trousers and dark brown shoes. Fixed setting: a cozy bedroom at night with cream bedding, a warm bedside lamp and a window showing a crescent moon. Keep the same character design, outfit, and colors on every page; only change pose, expression, and action.",
+  "focusWords": [
+    {
+      "word": "月亮",
+      "pinyin": "yuè liang",
+      "audio_cmn": "assets/graded-readers/bedtime/audio/cmn/w01.mp3"
+    },
+    {
+      "word": "故事",
+      "pinyin": "gù shi",
+      "audio_cmn": "assets/graded-readers/bedtime/audio/cmn/w02.mp3"
+    },
+    {
+      "word": "抱抱",
+      "pinyin": "bào bao",
+      "audio_cmn": "assets/graded-readers/bedtime/audio/cmn/w03.mp3"
+    },
+    {
+      "word": "晚安",
+      "pinyin": "wǎn ān",
+      "audio_cmn": "assets/graded-readers/bedtime/audio/cmn/w04.mp3"
+    }
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "type": "cover",
+      "text": "說晚安",
+      "chars": [
+        { "c": "說", "p": "shuō" },
+        { "c": "晚", "p": "wǎn" },
+        { "c": "安", "p": "ān" }
+      ],
+      "image": "assets/graded-readers/bedtime/images/p01_cover.webp",
+      "audio_cmn": "assets/graded-readers/bedtime/audio/cmn/p01.mp3",
+      "credit": "作者：卡卡學習樂園"
+    },
+    {
+      "page": 2,
+      "type": "story",
+      "text": "天黑了，月亮出來，",
+      "chars": [
+        { "c": "天", "p": "tiān" },
+        { "c": "黑", "p": "hēi" },
+        { "c": "了", "p": "le" },
+        { "c": "，", "p": "" },
+        { "c": "月", "p": "yuè" },
+        { "c": "亮", "p": "liang" },
+        { "c": "出", "p": "chū" },
+        { "c": "來", "p": "lái" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/bedtime/images/p02.webp",
+      "audio_cmn": "assets/graded-readers/bedtime/audio/cmn/p02.mp3"
+    },
+    {
+      "page": 3,
+      "type": "story",
+      "text": "媽媽陪我看故事，",
+      "chars": [
+        { "c": "媽", "p": "mā" },
+        { "c": "媽", "p": "ma" },
+        { "c": "陪", "p": "péi" },
+        { "c": "我", "p": "wǒ" },
+        { "c": "看", "p": "kàn" },
+        { "c": "故", "p": "gù" },
+        { "c": "事", "p": "shi" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/bedtime/images/p03.webp",
+      "audio_cmn": "assets/graded-readers/bedtime/audio/cmn/p03.mp3"
+    },
+    {
+      "page": 4,
+      "type": "story",
+      "text": "爸爸輕輕關大燈，",
+      "chars": [
+        { "c": "爸", "p": "bà" },
+        { "c": "爸", "p": "ba" },
+        { "c": "輕", "p": "qīng" },
+        { "c": "輕", "p": "qīng" },
+        { "c": "關", "p": "guān" },
+        { "c": "大", "p": "dà" },
+        { "c": "燈", "p": "dēng" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/bedtime/images/p04.webp",
+      "audio_cmn": "assets/graded-readers/bedtime/audio/cmn/p04.mp3"
+    },
+    {
+      "page": 5,
+      "type": "story",
+      "text": "給爸爸媽媽抱抱，",
+      "chars": [
+        { "c": "給", "p": "gěi" },
+        { "c": "爸", "p": "bà" },
+        { "c": "爸", "p": "ba" },
+        { "c": "媽", "p": "mā" },
+        { "c": "媽", "p": "ma" },
+        { "c": "抱", "p": "bào" },
+        { "c": "抱", "p": "bao" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/bedtime/images/p05.webp",
+      "audio_cmn": "assets/graded-readers/bedtime/audio/cmn/p05.mp3"
+    },
+    {
+      "page": 6,
+      "type": "story",
+      "text": "蓋好軟軟的小被，",
+      "chars": [
+        { "c": "蓋", "p": "gài" },
+        { "c": "好", "p": "hǎo" },
+        { "c": "軟", "p": "ruǎn" },
+        { "c": "軟", "p": "ruǎn" },
+        { "c": "的", "p": "de" },
+        { "c": "小", "p": "xiǎo" },
+        { "c": "被", "p": "bèi" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/bedtime/images/p06.webp",
+      "audio_cmn": "assets/graded-readers/bedtime/audio/cmn/p06.mp3"
+    },
+    {
+      "page": 7,
+      "type": "story",
+      "text": "揮揮手，說聲晚安！",
+      "chars": [
+        { "c": "揮", "p": "huī" },
+        { "c": "揮", "p": "huī" },
+        { "c": "手", "p": "shǒu" },
+        { "c": "，", "p": "" },
+        { "c": "說", "p": "shuō" },
+        { "c": "聲", "p": "shēng" },
+        { "c": "晚", "p": "wǎn" },
+        { "c": "安", "p": "ān" },
+        { "c": "！", "p": "" }
+      ],
+      "image": "assets/graded-readers/bedtime/images/p07.webp",
+      "audio_cmn": "assets/graded-readers/bedtime/audio/cmn/p07.mp3"
+    },
+    {
+      "page": 8,
+      "type": "story",
+      "text": "在月光下香香睡！",
+      "chars": [
+        { "c": "在", "p": "zài" },
+        { "c": "月", "p": "yuè" },
+        { "c": "光", "p": "guāng" },
+        { "c": "下", "p": "xià" },
+        { "c": "香", "p": "xiāng" },
+        { "c": "香", "p": "xiāng" },
+        { "c": "睡", "p": "shuì" },
+        { "c": "！", "p": "" }
+      ],
+      "image": "assets/graded-readers/bedtime/images/p08.webp",
+      "audio_cmn": "assets/graded-readers/bedtime/audio/cmn/p08.mp3"
+    }
+  ]
+}
