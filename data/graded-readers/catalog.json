@@ -107,6 +107,15 @@
       "href": "graded-reader.html?book=data/graded-readers/slide/book.json",
       "blurb": "乖乖排隊玩滑梯",
       "cover": "assets/graded-readers/slide/images/p01_cover.webp"
+    },
+    {
+      "bookId": "lego",
+      "title": "搭積木",
+      "level": "K2",
+      "category": "情緒社交",
+      "href": "graded-reader.html?book=data/graded-readers/lego/book.json",
+      "blurb": "倒了再搭，不生氣",
+      "cover": "assets/graded-readers/lego/images/p01_cover.webp"
     }
   ]
 }
