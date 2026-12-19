@@ -7,7 +7,7 @@
 
 | 功能／範圍 | 認領人 | 分支／worktree | 撞車高危檔案 | 狀態 |
 |---|---|---|---|---|
-| （目前無活認領） | — | — | — | — |
+| 分級讀本 #15《分蛋糕》（share-cake）出圖＋入庫 | WorkBuddy（Keith 指派） | `workbuddy/share-cake-book` / `/Users/keith/Documents/kaka-wt-cake` | `data/graded-readers/catalog.json`, `data/graded-readers/share-cake/book.json` | 做緊；8 張圖用 ImageGen＋`ref_boy_mom.png` 生成（`source-materials/graded-readers/share-cake/`），文字稿／book.json／WebP／普通話 MP3 由本 agent 產生；完結條件＝live |
 
 ## 待 Keith 話事
 
