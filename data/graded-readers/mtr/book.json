@@ -1,0 +1,166 @@
+{
+  "bookId": "mtr",
+  "level": "K2",
+  "title": "坐地鐵",
+  "author": "卡卡學習樂園",
+  "defaultLang": "cmn",
+  "characterBible": "Characters (keep identical on every page): a cheerful 4-year-old East Asian boy with short neat black hair, light blue short-sleeve T-shirt, khaki shorts and white sneakers; and his kind East Asian father with short neat black hair, a light grey-green polo shirt, dark grey trousers and dark brown shoes. Fixed setting: a bright, clean modern metro station with a silver and red streamlined train. Keep the same character design, outfit, and colors on every page; only change pose, expression, and action.",
+  "focusWords": [
+    {
+      "word": "地鐵",
+      "pinyin": "dì tiě",
+      "audio_cmn": "assets/graded-readers/mtr/audio/cmn/w01.mp3"
+    },
+    {
+      "word": "排隊",
+      "pinyin": "pái duì",
+      "audio_cmn": "assets/graded-readers/mtr/audio/cmn/w02.mp3"
+    },
+    {
+      "word": "拉手",
+      "pinyin": "lā shǒu",
+      "audio_cmn": "assets/graded-readers/mtr/audio/cmn/w03.mp3"
+    },
+    {
+      "word": "到站",
+      "pinyin": "dào zhàn",
+      "audio_cmn": "assets/graded-readers/mtr/audio/cmn/w04.mp3"
+    }
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "type": "cover",
+      "text": "坐地鐵",
+      "chars": [
+        { "c": "坐", "p": "zuò" },
+        { "c": "地", "p": "dì" },
+        { "c": "鐵", "p": "tiě" }
+      ],
+      "image": "assets/graded-readers/mtr/images/p01_cover.webp",
+      "audio_cmn": "assets/graded-readers/mtr/audio/cmn/p01.mp3",
+      "credit": "作者：卡卡學習樂園"
+    },
+    {
+      "page": 2,
+      "type": "story",
+      "text": "進站嗶嗶拍車票，",
+      "chars": [
+        { "c": "進", "p": "jìn" },
+        { "c": "站", "p": "zhàn" },
+        { "c": "嗶", "p": "bì" },
+        { "c": "嗶", "p": "bì" },
+        { "c": "拍", "p": "pāi" },
+        { "c": "車", "p": "chē" },
+        { "c": "票", "p": "piào" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/mtr/images/p02.webp",
+      "audio_cmn": "assets/graded-readers/mtr/audio/cmn/p02.mp3"
+    },
+    {
+      "page": 3,
+      "type": "story",
+      "text": "黃線後面乖排隊，",
+      "chars": [
+        { "c": "黃", "p": "huáng" },
+        { "c": "線", "p": "xiàn" },
+        { "c": "後", "p": "hòu" },
+        { "c": "面", "p": "miàn" },
+        { "c": "乖", "p": "guāi" },
+        { "c": "排", "p": "pái" },
+        { "c": "隊", "p": "duì" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/mtr/images/p03.webp",
+      "audio_cmn": "assets/graded-readers/mtr/audio/cmn/p03.mp3"
+    },
+    {
+      "page": 4,
+      "type": "story",
+      "text": "銀色大車開過來，",
+      "chars": [
+        { "c": "銀", "p": "yín" },
+        { "c": "色", "p": "sè" },
+        { "c": "大", "p": "dà" },
+        { "c": "車", "p": "chē" },
+        { "c": "開", "p": "kāi" },
+        { "c": "過", "p": "guò" },
+        { "c": "來", "p": "lái" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/mtr/images/p04.webp",
+      "audio_cmn": "assets/graded-readers/mtr/audio/cmn/p04.mp3"
+    },
+    {
+      "page": 5,
+      "type": "story",
+      "text": "車門開，先下後上，",
+      "chars": [
+        { "c": "車", "p": "chē" },
+        { "c": "門", "p": "mén" },
+        { "c": "開", "p": "kāi" },
+        { "c": "，", "p": "" },
+        { "c": "先", "p": "xiān" },
+        { "c": "下", "p": "xià" },
+        { "c": "後", "p": "hòu" },
+        { "c": "上", "p": "shàng" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/mtr/images/p05.webp",
+      "audio_cmn": "assets/graded-readers/mtr/audio/cmn/p05.mp3"
+    },
+    {
+      "page": 6,
+      "type": "story",
+      "text": "車廂裏拉好扶手，",
+      "chars": [
+        { "c": "車", "p": "chē" },
+        { "c": "廂", "p": "xiāng" },
+        { "c": "裏", "p": "lǐ" },
+        { "c": "拉", "p": "lā" },
+        { "c": "好", "p": "hǎo" },
+        { "c": "扶", "p": "fú" },
+        { "c": "手", "p": "shǒu" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/mtr/images/p06.webp",
+      "audio_cmn": "assets/graded-readers/mtr/audio/cmn/p06.mp3"
+    },
+    {
+      "page": 7,
+      "type": "story",
+      "text": "看燈一閃快到站，",
+      "chars": [
+        { "c": "看", "p": "kàn" },
+        { "c": "燈", "p": "dēng" },
+        { "c": "一", "p": "yì" },
+        { "c": "閃", "p": "shǎn" },
+        { "c": "快", "p": "kuài" },
+        { "c": "到", "p": "dào" },
+        { "c": "站", "p": "zhàn" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/mtr/images/p07.webp",
+      "audio_cmn": "assets/graded-readers/mtr/audio/cmn/p07.mp3"
+    },
+    {
+      "page": 8,
+      "type": "story",
+      "text": "到站啦，拉手出去！",
+      "chars": [
+        { "c": "到", "p": "dào" },
+        { "c": "站", "p": "zhàn" },
+        { "c": "啦", "p": "la" },
+        { "c": "，", "p": "" },
+        { "c": "拉", "p": "lā" },
+        { "c": "手", "p": "shǒu" },
+        { "c": "出", "p": "chū" },
+        { "c": "去", "p": "qù" },
+        { "c": "！", "p": "" }
+      ],
+      "image": "assets/graded-readers/mtr/images/p08.webp",
+      "audio_cmn": "assets/graded-readers/mtr/audio/cmn/p08.mp3"
+    }
+  ]
+}

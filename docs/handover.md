@@ -7,7 +7,7 @@
 
 | 功能／範圍 | 認領人 | 分支／worktree | 撞車高危檔案 | 狀態 |
 |---|---|---|---|---|
-| K2 分級讀本 #16–#25（10 本長任務，逐本上線） | WorkBuddy | `workbuddy/batch4-readers`（`/tmp/kaka-batch4`） | `data/graded-readers/catalog.json`、`docs/handover.md` | 進行中（#18 說晚安 已上線） |
+| K2 分級讀本 #16–#25（10 本長任務，逐本上線） | WorkBuddy | `workbuddy/batch4-readers`（`/tmp/kaka-batch4`） | `data/graded-readers/catalog.json`、`docs/handover.md` | 進行中（#19 坐地鐵 已上線） |
 
 ## 待 Keith 話事
 
@@ -23,6 +23,7 @@
 
 ## 最近改動（精簡摘要）
 
+- **2026-12-20 WorkBuddy（Keith 指派）— 分級讀本 #19《坐地鐵》（`mtr`）上線：** 8 頁插圖（ImageGen＋角色參考圖，864×1152 WebP）、`book.json`（K2、8 頁、4 核心詞）、普通話 MP3 12 段（edge-tts XiaoxiaoNeural -15%）、`catalog.json` 條目。驗證：chars==text、focusWords 在文中、資產齊、Playwright 靜音走查乾淨、invariants exit 0。
 - **2026-12-20 WorkBuddy（Keith 指派）— 分級讀本 #18《說晚安》（`bedtime`）上線：** 8 頁插圖（ImageGen＋角色參考圖，864×1152 WebP）、`book.json`（K2、8 頁、4 核心詞）、普通話 MP3 12 段（edge-tts XiaoxiaoNeural -15%）、`catalog.json` 條目。驗證：chars==text、focusWords 在文中、資產齊、Playwright 靜音走查乾淨、invariants exit 0。
 - **2026-12-20 WorkBuddy（Keith 指派）— 分級讀本 #17《種豆芽》（`seed`）上線：** 8 頁插圖（ImageGen＋角色參考圖，864×1152 WebP）、`book.json`（K2、8 頁、4 核心詞）、普通話 MP3 12 段（edge-tts XiaoxiaoNeural -15%）、`catalog.json` 條目。驗證：chars==text、focusWords 在文中、資產齊、Playwright 靜音走查乾淨、invariants exit 0。
 - **2026-12-20 WorkBuddy（Keith 指派）— 分級讀本 #16《踩水坑》（`rain-puddle`）上線：** 8 頁插圖（ImageGen＋角色參考圖，864×1152 WebP）、`book.json`（K2、8 頁、4 核心詞）、普通話 MP3 12 段（edge-tts XiaoxiaoNeural -15%）、`catalog.json` 條目。驗證：chars==text、focusWords 在文中、資產齊、Playwright 靜音走查乾淨、invariants exit 0。

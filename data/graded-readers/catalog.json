@@ -161,6 +161,15 @@
       "href": "graded-reader.html?book=data/graded-readers/bedtime/book.json",
       "blurb": "看繪本抱抱說晚安",
       "cover": "assets/graded-readers/bedtime/images/p01_cover.webp"
+    },
+    {
+      "bookId": "mtr",
+      "title": "坐地鐵",
+      "level": "K2",
+      "category": "交通工具",
+      "href": "graded-reader.html?book=data/graded-readers/mtr/book.json",
+      "blurb": "和爸爸排隊坐地鐵",
+      "cover": "assets/graded-readers/mtr/images/p01_cover.webp"
     }
   ]
 }
