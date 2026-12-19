@@ -89,6 +89,15 @@
       "href": "graded-reader.html?book=data/graded-readers/fire-truck/book.json",
       "blurb": "聽警笛看消防車",
       "cover": "assets/graded-readers/fire-truck/images/p01_cover.webp"
+    },
+    {
+      "bookId": "kite",
+      "title": "放風箏",
+      "level": "K2",
+      "category": "戶外自然",
+      "href": "graded-reader.html?book=data/graded-readers/kite/book.json",
+      "blurb": "和爸爸在公園放風箏",
+      "cover": "assets/graded-readers/kite/images/p01_cover.webp"
     }
   ]
 }
