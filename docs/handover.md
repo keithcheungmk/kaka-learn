@@ -7,7 +7,7 @@
 
 | 功能／範圍 | 認領人 | 分支／worktree | 撞車高危檔案 | 狀態 |
 |---|---|---|---|---|
-| （目前無活認領） | — | — | — | — |
+| K2 分級讀本 #16–#25（10 本長任務，逐本上線） | WorkBuddy | `workbuddy/batch4-readers`（`/tmp/kaka-batch4`） | `data/graded-readers/catalog.json`、`docs/handover.md` | 進行中（#16 踩水坑 已上線） |
 
 ## 待 Keith 話事
 
@@ -23,6 +23,7 @@
 
 ## 最近改動（精簡摘要）
 
+- **2026-12-20 WorkBuddy（Keith 指派）— 分級讀本 #16《踩水坑》（`rain-puddle`）上線：** 8 頁插圖（ImageGen＋角色參考圖，864×1152 WebP）、`book.json`（K2、8 頁、4 核心詞）、普通話 MP3 12 段（edge-tts XiaoxiaoNeural -15%）、`catalog.json` 條目。驗證：chars==text、focusWords 在文中、資產齊、Playwright 靜音走查乾淨、invariants exit 0。
 - **2026-12-19 WorkBuddy（Keith 指派）— 《分蛋糕》弟弟改為妹妹（`98eda181`）：** `book.json` p03／p06／p08 文字與 chars、focusWords（弟弟 `dì di` → 妹妹 `mèi mei`）、characterBible（toddler sister，兩條小辮＋黃色髮圈）與 `catalog.json` blurb 全部更新；8 頁圖以 ImageGen edit 模式由原圖重出（1728×2368 → WebP 876×1200，原稿 `source-materials/graded-readers/share-cake/share-cake-sis-p0Xv.png`）；重出普通話 MP3 4 條（p03／p06／p08／w02）。驗證：chars==text、focusWords 在文中、資產齊、invariants exit 0、CI 綠、live `version.json` 對 SHA、資源 HTTP 200。
 - **2026-12-19 WorkBuddy（Keith 指派）— 分級讀本 #15《分蛋糕》（share-cake）上線：** 8 張插圖用 ImageGen＋`ref_boy_mom.png` 生成（p04 首次出圖變成戶外場景，已重出並改用 `share-cake-p04b.png`），原稿存 `source-materials/graded-readers/share-cake/`。入庫：WebP 8 張（876×1200，84–117KB）、`data/graded-readers/share-cake/book.json`（K2、8 頁、核心詞 蛋糕／弟弟／媽媽／分享）、普通話 MP3（8 頁＋4 詞，edge-tts XiaoxiaoNeural -15%）、`catalog.json` 條目（情緒社交）。驗證：chars==text、資產齊、focusWords 在文中、Playwright 靜音載入無錯、invariants exit 0。
 - **2026-12-19 WorkBuddy（Keith 指派）— 分級讀本 #14《收玩具》（tidy）上線：** 8 張插圖由 Anti-Gravity 交付（已存 `source-materials/graded-readers/tidy/`，864×1152），本 agent 完成入庫：WebP 8 張（94–108KB）、`data/graded-readers/tidy/book.json`（K2、8 頁、核心詞 玩具／媽媽／收拾／小車）、普通話 MP3（8 頁＋4 詞，edge-tts XiaoxiaoNeural -15%）、`catalog.json` 條目（生活習慣）。驗證：chars==text、資產齊、focusWords 在文中、Playwright 靜音載入無錯、invariants exit 0。

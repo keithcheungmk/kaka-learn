@@ -134,6 +134,15 @@
       "href": "graded-reader.html?book=data/graded-readers/share-cake/book.json",
       "blurb": "和妹妹分享蛋糕",
       "cover": "assets/graded-readers/share-cake/images/p01_cover.webp"
+    },
+    {
+      "bookId": "rain-puddle",
+      "title": "踩水坑",
+      "level": "K2",
+      "category": "戶外自然",
+      "href": "graded-reader.html?book=data/graded-readers/rain-puddle/book.json",
+      "blurb": "穿雨靴踩水坑看彩虹",
+      "cover": "assets/graded-readers/rain-puddle/images/p01_cover.webp"
     }
   ]
 }
