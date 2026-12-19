@@ -1,0 +1,165 @@
+{
+  "bookId": "doctor",
+  "level": "K2",
+  "title": "看醫生",
+  "author": "卡卡學習樂園",
+  "defaultLang": "cmn",
+  "characterBible": "Characters (keep identical on every page): a cheerful 4-year-old East Asian boy with short neat black hair, light blue short-sleeve T-shirt, khaki shorts and white sneakers; his kind East Asian mother with black hair tied in a low bun and a soft lavender long-sleeve top; and a kind East Asian female doctor with black hair tied back, a white coat and a stethoscope around her neck. Fixed setting: a warm, bright paediatric clinic. Keep the same character design, outfit, and colors on every page; only change pose, expression, and action.",
+  "focusWords": [
+    {
+      "word": "醫生",
+      "pinyin": "yī shēng",
+      "audio_cmn": "assets/graded-readers/doctor/audio/cmn/w01.mp3"
+    },
+    {
+      "word": "聽診器",
+      "pinyin": "tīng zhěn qì",
+      "audio_cmn": "assets/graded-readers/doctor/audio/cmn/w02.mp3"
+    },
+    {
+      "word": "張開",
+      "pinyin": "zhāng kāi",
+      "audio_cmn": "assets/graded-readers/doctor/audio/cmn/w03.mp3"
+    },
+    {
+      "word": "勇敢",
+      "pinyin": "yǒng gǎn",
+      "audio_cmn": "assets/graded-readers/doctor/audio/cmn/w04.mp3"
+    }
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "type": "cover",
+      "text": "看醫生",
+      "chars": [
+        { "c": "看", "p": "kàn" },
+        { "c": "醫", "p": "yī" },
+        { "c": "生", "p": "shēng" }
+      ],
+      "image": "assets/graded-readers/doctor/images/p01_cover.webp",
+      "audio_cmn": "assets/graded-readers/doctor/audio/cmn/p01.mp3",
+      "credit": "作者：卡卡學習樂園"
+    },
+    {
+      "page": 2,
+      "type": "story",
+      "text": "今天要去見醫生，",
+      "chars": [
+        { "c": "今", "p": "jīn" },
+        { "c": "天", "p": "tiān" },
+        { "c": "要", "p": "yào" },
+        { "c": "去", "p": "qù" },
+        { "c": "見", "p": "jiàn" },
+        { "c": "醫", "p": "yī" },
+        { "c": "生", "p": "shēng" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/doctor/images/p02.webp",
+      "audio_cmn": "assets/graded-readers/doctor/audio/cmn/p02.mp3"
+    },
+    {
+      "page": 3,
+      "type": "story",
+      "text": "醫生阿姨笑眯眯，",
+      "chars": [
+        { "c": "醫", "p": "yī" },
+        { "c": "生", "p": "shēng" },
+        { "c": "阿", "p": "ā" },
+        { "c": "姨", "p": "yí" },
+        { "c": "笑", "p": "xiào" },
+        { "c": "眯", "p": "mī" },
+        { "c": "眯", "p": "mī" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/doctor/images/p03.webp",
+      "audio_cmn": "assets/graded-readers/doctor/audio/cmn/p03.mp3"
+    },
+    {
+      "page": 4,
+      "type": "story",
+      "text": "聽診器聽小肚子，",
+      "chars": [
+        { "c": "聽", "p": "tīng" },
+        { "c": "診", "p": "zhěn" },
+        { "c": "器", "p": "qì" },
+        { "c": "聽", "p": "tīng" },
+        { "c": "小", "p": "xiǎo" },
+        { "c": "肚", "p": "dù" },
+        { "c": "子", "p": "zi" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/doctor/images/p04.webp",
+      "audio_cmn": "assets/graded-readers/doctor/audio/cmn/p04.mp3"
+    },
+    {
+      "page": 5,
+      "type": "story",
+      "text": "張開大嘴說聲啊！",
+      "chars": [
+        { "c": "張", "p": "zhāng" },
+        { "c": "開", "p": "kāi" },
+        { "c": "大", "p": "dà" },
+        { "c": "嘴", "p": "zuǐ" },
+        { "c": "說", "p": "shuō" },
+        { "c": "聲", "p": "shēng" },
+        { "c": "啊", "p": "a" },
+        { "c": "！", "p": "" }
+      ],
+      "image": "assets/graded-readers/doctor/images/p05.webp",
+      "audio_cmn": "assets/graded-readers/doctor/audio/cmn/p05.mp3"
+    },
+    {
+      "page": 6,
+      "type": "story",
+      "text": "一二三，檢查好了！",
+      "chars": [
+        { "c": "一", "p": "yī" },
+        { "c": "二", "p": "èr" },
+        { "c": "三", "p": "sān" },
+        { "c": "，", "p": "" },
+        { "c": "檢", "p": "jiǎn" },
+        { "c": "查", "p": "chá" },
+        { "c": "好", "p": "hǎo" },
+        { "c": "了", "p": "le" },
+        { "c": "！", "p": "" }
+      ],
+      "image": "assets/graded-readers/doctor/images/p06.webp",
+      "audio_cmn": "assets/graded-readers/doctor/audio/cmn/p06.mp3"
+    },
+    {
+      "page": 7,
+      "type": "story",
+      "text": "送你一張小貼紙，",
+      "chars": [
+        { "c": "送", "p": "sòng" },
+        { "c": "你", "p": "nǐ" },
+        { "c": "一", "p": "yì" },
+        { "c": "張", "p": "zhāng" },
+        { "c": "小", "p": "xiǎo" },
+        { "c": "貼", "p": "tiē" },
+        { "c": "紙", "p": "zhǐ" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/doctor/images/p07.webp",
+      "audio_cmn": "assets/graded-readers/doctor/audio/cmn/p07.mp3"
+    },
+    {
+      "page": 8,
+      "type": "story",
+      "text": "看醫生我最勇敢！",
+      "chars": [
+        { "c": "看", "p": "kàn" },
+        { "c": "醫", "p": "yī" },
+        { "c": "生", "p": "shēng" },
+        { "c": "我", "p": "wǒ" },
+        { "c": "最", "p": "zuì" },
+        { "c": "勇", "p": "yǒng" },
+        { "c": "敢", "p": "gǎn" },
+        { "c": "！", "p": "" }
+      ],
+      "image": "assets/graded-readers/doctor/images/p08.webp",
+      "audio_cmn": "assets/graded-readers/doctor/audio/cmn/p08.mp3"
+    }
+  ]
+}

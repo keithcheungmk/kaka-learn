@@ -197,6 +197,15 @@
       "href": "graded-reader.html?book=data/graded-readers/dim-sum/book.json",
       "blurb": "一家人開心去飲茶",
       "cover": "assets/graded-readers/dim-sum/images/p01_cover.webp"
+    },
+    {
+      "bookId": "doctor",
+      "title": "看醫生",
+      "level": "K2",
+      "category": "生活習慣",
+      "href": "graded-reader.html?book=data/graded-readers/doctor/book.json",
+      "blurb": "勇敢配合醫生檢查",
+      "cover": "assets/graded-readers/doctor/images/p01_cover.webp"
     }
   ]
 }
