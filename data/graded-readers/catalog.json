@@ -170,6 +170,24 @@
       "href": "graded-reader.html?book=data/graded-readers/mtr/book.json",
       "blurb": "和爸爸排隊坐地鐵",
       "cover": "assets/graded-readers/mtr/images/p01_cover.webp"
+    },
+    {
+      "bookId": "supermarket",
+      "title": "逛超市",
+      "level": "K2",
+      "category": "生活習慣",
+      "href": "graded-reader.html?book=data/graded-readers/supermarket/book.json",
+      "blurb": "推小車陪媽媽買菜",
+      "cover": "assets/graded-readers/supermarket/images/p01_cover.webp"
+    },
+    {
+      "bookId": "beach",
+      "title": "去海灘",
+      "level": "K2",
+      "category": "戶外自然",
+      "href": "graded-reader.html?book=data/graded-readers/beach/book.json",
+      "blurb": "堆沙堡踏清涼海浪",
+      "cover": "assets/graded-readers/beach/images/p01_cover.webp"
     }
   ]
 }
