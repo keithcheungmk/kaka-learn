@@ -143,6 +143,15 @@
       "href": "graded-reader.html?book=data/graded-readers/rain-puddle/book.json",
       "blurb": "穿雨靴踩水坑看彩虹",
       "cover": "assets/graded-readers/rain-puddle/images/p01_cover.webp"
+    },
+    {
+      "bookId": "seed",
+      "title": "種豆芽",
+      "level": "K2",
+      "category": "戶外自然",
+      "href": "graded-reader.html?book=data/graded-readers/seed/book.json",
+      "blurb": "在窗台澆水等發芽",
+      "cover": "assets/graded-readers/seed/images/p01_cover.webp"
     }
   ]
 }
