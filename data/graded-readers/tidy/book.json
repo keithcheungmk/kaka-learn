@@ -1,0 +1,162 @@
+{
+  "bookId": "tidy",
+  "level": "K2",
+  "title": "收玩具",
+  "author": "卡卡學習樂園",
+  "defaultLang": "cmn",
+  "characterBible": "Characters (keep identical on every page): a cheerful preschool East Asian boy about 4 years old with short neat black hair, light blue T-shirt, khaki shorts, white sneakers; his kind East Asian mother with black hair in a low bun, soft lavender long-sleeve top, cream trousers; and a pale mint-green toy storage box with colorful wooden blocks, a brown teddy bear and a small blue toy car on a cozy living room play mat. Keep the same character design, outfit, and colors on every page; only change pose, expression, and action.",
+  "focusWords": [
+    {
+      "word": "玩具",
+      "pinyin": "wán jù",
+      "audio_cmn": "assets/graded-readers/tidy/audio/cmn/w01.mp3"
+    },
+    {
+      "word": "媽媽",
+      "pinyin": "mā ma",
+      "audio_cmn": "assets/graded-readers/tidy/audio/cmn/w02.mp3"
+    },
+    {
+      "word": "收拾",
+      "pinyin": "shōu shi",
+      "audio_cmn": "assets/graded-readers/tidy/audio/cmn/w03.mp3"
+    },
+    {
+      "word": "小車",
+      "pinyin": "xiǎo chē",
+      "audio_cmn": "assets/graded-readers/tidy/audio/cmn/w04.mp3"
+    }
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "type": "cover",
+      "text": "收玩具",
+      "chars": [
+        { "c": "收", "p": "shōu" },
+        { "c": "玩", "p": "wán" },
+        { "c": "具", "p": "jù" }
+      ],
+      "image": "assets/graded-readers/tidy/images/p01_cover.webp",
+      "audio_cmn": "assets/graded-readers/tidy/audio/cmn/p01.mp3",
+      "credit": "作者：卡卡學習樂園"
+    },
+    {
+      "page": 2,
+      "type": "story",
+      "text": "玩具散了一地，",
+      "chars": [
+        { "c": "玩", "p": "wán" },
+        { "c": "具", "p": "jù" },
+        { "c": "散", "p": "sàn" },
+        { "c": "了", "p": "le" },
+        { "c": "一", "p": "yī" },
+        { "c": "地", "p": "dì" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/tidy/images/p02.webp",
+      "audio_cmn": "assets/graded-readers/tidy/audio/cmn/p02.mp3"
+    },
+    {
+      "page": 3,
+      "type": "story",
+      "text": "我的小車不見了，",
+      "chars": [
+        { "c": "我", "p": "wǒ" },
+        { "c": "的", "p": "de" },
+        { "c": "小", "p": "xiǎo" },
+        { "c": "車", "p": "chē" },
+        { "c": "不", "p": "bú" },
+        { "c": "見", "p": "jiàn" },
+        { "c": "了", "p": "le" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/tidy/images/p03.webp",
+      "audio_cmn": "assets/graded-readers/tidy/audio/cmn/p03.mp3"
+    },
+    {
+      "page": 4,
+      "type": "story",
+      "text": "媽媽教我收拾，",
+      "chars": [
+        { "c": "媽", "p": "mā" },
+        { "c": "媽", "p": "ma" },
+        { "c": "教", "p": "jiāo" },
+        { "c": "我", "p": "wǒ" },
+        { "c": "收", "p": "shōu" },
+        { "c": "拾", "p": "shi" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/tidy/images/p04.webp",
+      "audio_cmn": "assets/graded-readers/tidy/audio/cmn/p04.mp3"
+    },
+    {
+      "page": 5,
+      "type": "story",
+      "text": "我把積木放進箱，",
+      "chars": [
+        { "c": "我", "p": "wǒ" },
+        { "c": "把", "p": "bǎ" },
+        { "c": "積", "p": "jī" },
+        { "c": "木", "p": "mù" },
+        { "c": "放", "p": "fàng" },
+        { "c": "進", "p": "jìn" },
+        { "c": "箱", "p": "xiāng" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/tidy/images/p05.webp",
+      "audio_cmn": "assets/graded-readers/tidy/audio/cmn/p05.mp3"
+    },
+    {
+      "page": 6,
+      "type": "story",
+      "text": "我找到小車了！",
+      "chars": [
+        { "c": "我", "p": "wǒ" },
+        { "c": "找", "p": "zhǎo" },
+        { "c": "到", "p": "dào" },
+        { "c": "小", "p": "xiǎo" },
+        { "c": "車", "p": "chē" },
+        { "c": "了", "p": "le" },
+        { "c": "！", "p": "" }
+      ],
+      "image": "assets/graded-readers/tidy/images/p06.webp",
+      "audio_cmn": "assets/graded-readers/tidy/audio/cmn/p06.mp3"
+    },
+    {
+      "page": 7,
+      "type": "story",
+      "text": "客廳變得好整齊，",
+      "chars": [
+        { "c": "客", "p": "kè" },
+        { "c": "廳", "p": "tīng" },
+        { "c": "變", "p": "biàn" },
+        { "c": "得", "p": "de" },
+        { "c": "好", "p": "hǎo" },
+        { "c": "整", "p": "zhěng" },
+        { "c": "齊", "p": "qí" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/tidy/images/p07.webp",
+      "audio_cmn": "assets/graded-readers/tidy/audio/cmn/p07.mp3"
+    },
+    {
+      "page": 8,
+      "type": "story",
+      "text": "媽媽開心地抱抱我！",
+      "chars": [
+        { "c": "媽", "p": "mā" },
+        { "c": "媽", "p": "ma" },
+        { "c": "開", "p": "kāi" },
+        { "c": "心", "p": "xīn" },
+        { "c": "地", "p": "de" },
+        { "c": "抱", "p": "bào" },
+        { "c": "抱", "p": "bào" },
+        { "c": "我", "p": "wǒ" },
+        { "c": "！", "p": "" }
+      ],
+      "image": "assets/graded-readers/tidy/images/p08.webp",
+      "audio_cmn": "assets/graded-readers/tidy/audio/cmn/p08.mp3"
+    }
+  ]
+}

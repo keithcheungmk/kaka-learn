@@ -7,7 +7,7 @@
 
 | 功能／範圍 | 認領人 | 分支／worktree | 撞車高危檔案 | 狀態 |
 |---|---|---|---|---|
-| 分級讀本 #14《收玩具》（tidy）入庫 | WorkBuddy（Keith 指派） | `workbuddy/tidy-book` / `/Users/keith/Documents/kaka-wt-tidy` | `data/graded-readers/catalog.json`, `data/graded-readers/tidy/book.json` | 做緊；8 張圖由 Anti-Gravity 交付（`source-materials/graded-readers/tidy/`），文字稿／book.json／WebP／普通話 MP3 由本 agent 產生；完結條件＝live |
+| （目前無活認領） | — | — | — | — |
 
 ## 待 Keith 話事
 
@@ -23,6 +23,7 @@
 
 ## 最近改動（精簡摘要）
 
+- **2026-12-19 WorkBuddy（Keith 指派）— 分級讀本 #14《收玩具》（tidy）上線：** 8 張插圖由 Anti-Gravity 交付（已存 `source-materials/graded-readers/tidy/`，864×1152），本 agent 完成入庫：WebP 8 張（94–108KB）、`data/graded-readers/tidy/book.json`（K2、8 頁、核心詞 玩具／媽媽／收拾／小車）、普通話 MP3（8 頁＋4 詞，edge-tts XiaoxiaoNeural -15%）、`catalog.json` 條目（生活習慣）。驗證：chars==text、資產齊、focusWords 在文中、Playwright 靜音載入無錯、invariants exit 0。
 - **2026-12-19 WorkBuddy（Keith 指派）— 分級讀本 #13《搭積木》（lego）上線：** 8 張插圖由 Anti-Gravity 交付（已存 `source-materials/graded-readers/lego/`，864×1152），本 agent 完成入庫：WebP 8 張（864×1152，94–105KB）、`data/graded-readers/lego/book.json`（K2、8 頁、核心詞 積木／爸爸／深呼吸／城堡）、普通話 MP3（8 頁＋4 詞，edge-tts XiaoxiaoNeural -15%）、`catalog.json` 條目（情緒社交）。驗證：chars==text、資產齊、focusWords 在文中、Playwright 靜音載入無錯、invariants exit 0。
 - **2026-12-13 Anti-Gravity（Keith 批准 Phase 2）— 「卡卡學習樂園」Landing Page 重設計：** 按 `.agents/skills/kaka-ui-design/SKILL.md` 完成主頁簡化與互動升級：①品牌名定為「卡卡學習樂園」，6 張科目世界卡拎走重覆「卡卡」前綴與冗長 kicker（中文樂園／英文樂園／普通話／數學樂園／常識與科學／面試特訓），並為「面試特訓」補齊同畫風透明 3D 繪本插圖 `assets/home-subjects/interview-prep.webp` 構成統一 3×2 滿格；②Hero 新增「🚀 今日一鍵出發」與「👋 聽卡卡打氣」（點海報或掣播粵語打氣＋輕跳動畫）；③底欄保留「禧禧遊戲樂園」並將「書本掃描」移入「我的進度與家長設定（`#screen-progress`）」。已過全套 invariants 及 Playwright iPad 直／橫＋iPhone 畫面實測。
 - **2026-12-13 Anti-Gravity（Keith 批准 Phase 1）— Ruleset 瘦身與 Token 優化：** 移除 `CLAUDE.md`（保留 `CODEX.md`）；`AGENTS.md` 由 52 KB 瘦身至 ~3.8 KB（舊細則封存至 `docs/subject-specs-reference.md`）；`docs/handover.md` 由 204 KB 歸檔至 `docs/handover-archive/2026-Q4-handover.md`；確立 L1/L2/L3 分層驗證與禁止多輪輪詢 CI/Pages；`scripts/check-invariants.py` 新增 `--scope` 支援分科快跑；建立 `.agents/skills/kaka-ui-design/SKILL.md`（同步 `skills/`）。

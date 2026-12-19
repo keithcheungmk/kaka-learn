@@ -116,6 +116,15 @@
       "href": "graded-reader.html?book=data/graded-readers/lego/book.json",
       "blurb": "倒了再搭，不生氣",
       "cover": "assets/graded-readers/lego/images/p01_cover.webp"
+    },
+    {
+      "bookId": "tidy",
+      "title": "收玩具",
+      "level": "K2",
+      "category": "生活習慣",
+      "href": "graded-reader.html?book=data/graded-readers/tidy/book.json",
+      "blurb": "玩完自己收拾好",
+      "cover": "assets/graded-readers/tidy/images/p01_cover.webp"
     }
   ]
 }
