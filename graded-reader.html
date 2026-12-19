@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>幼稚園分級讀本</title>
+  <meta name="description" content="卡卡學習樂園 K1 普通話有聲分級讀本。" />
+  <link rel="stylesheet" href="css/graded-reader.css?v=8ccbc50" />
+</head>
+<body>
+  <header class="gr-topbar">
+    <a class="gr-back" id="gr-back" href="./graded-readers.html">← 分級讀本</a>
+    <div class="gr-title-block">
+      <p class="eyebrow">K1 · 普通話點讀</p>
+      <h1 data-gr-title>讀本</h1>
+    </div>
+    <div class="gr-toggles" role="group" aria-label="閱讀設定">
+      <button type="button" class="gr-toggle" data-gr-pinyin aria-pressed="false">拼音</button>
+      <button type="button" class="gr-toggle" data-gr-auto aria-pressed="false">自動朗讀</button>
+    </div>
+  </header>
+
+  <main class="gr-stage">
+    <article class="gr-page" data-gr-page aria-label="書頁">
+      <img class="gr-art" data-gr-art alt="" width="864" height="1152" decoding="async" />
+      <div class="gr-dots" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="gr-text-layer">
+        <div class="gr-line">
+          <button type="button" class="gr-sound" data-gr-sound aria-label="播放整句普通話">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 9v6h3l5 4V5L7 9H4zm11.5 3a3.5 3.5 0 0 0-1.8-3.05v6.1A3.5 3.5 0 0 0 15.5 12zM13.7 4.1v2.06a6.5 6.5 0 0 1 0 11.68V19.9a8.5 8.5 0 0 0 0-15.8z"/>
+            </svg>
+          </button>
+          <div class="gr-sentence" data-gr-sentence></div>
+        </div>
+        <p class="gr-credit" data-gr-credit hidden></p>
+      </div>
+      <span class="gr-page-no" data-gr-page-no>1</span>
+    </article>
+
+    <div class="gr-nav" data-gr-nav>
+      <button type="button" data-gr-prev>← 上一頁</button>
+      <button type="button" class="primary" data-gr-next>下一頁 →</button>
+    </div>
+    <p class="gr-status" data-gr-status role="status">載入中…</p>
+
+    <section class="gr-game" data-gr-game hidden aria-label="聽音找字">
+      <h2>聽普通話，搵詞卡</h2>
+      <p data-gr-game-feedback>讀完啦！嚟玩兩題。</p>
+      <div class="gr-game-prompt" data-gr-game-prompt></div>
+      <div class="gr-choices" data-gr-game-choices></div>
+      <div class="gr-nav" style="margin-top:0.9rem">
+        <button type="button" data-gr-game-replay>再讀一次</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="gr-celebrate" data-gr-celebrate aria-hidden="true"><strong>讀完啦！真棒！</strong></div>
+  <audio data-gr-audio preload="none"></audio>
+
+  <script src="js/nav-back.js?v=8ccbc50"></script>
+  <script src="js/graded-reader.js?v=8ccbc50"></script>
+  <script>
+    document.getElementById("gr-back")?.addEventListener("click", (event) => {
+      event.preventDefault();
+      (window.KakaNav || { goBackOr: (href) => { location.assign(href); } }).goBackOr("graded-readers.html");
+    });
+  </script>
+</body>
+</html>
