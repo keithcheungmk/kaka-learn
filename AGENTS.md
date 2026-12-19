@@ -20,7 +20,7 @@
 | **Codex**（保留不主用） | 只按 Keith 明確指派參與指定範圍（見 `CODEX.md`），不取代 Chief |
 | **Grok** | 外部顧問，預設唯讀，不改檔不 push |
 
-- 按當次授權（包括明示授權或由任務合理涵蓋）完成提交、推送或部署，署名反映實際執行者。GitHub CLI 疑難見 `docs/github-access-troubleshooting.md`。
+- 按當次授權（包括明示授權或由任務合理涵蓋）完成提交、推送或部署，署名反映實際執行者。GitHub CLI 疑難、連接器 401（先開新 session 或改用 `gh`，唔好即刻叫 Keith 重新授權）見 `docs/github-access-troubleshooting.md`。
 - 開工前先 `git fetch origin main`（若本機 `main` 乾淨就直接 `git pull --ff-only`）。**單次做完上線嘅任務唔使改 `docs/handover.md`**（有 `git log` 已夠）；只有跨工具交棒或留有未完事項先寫 handover。
 
 ## 3. Outcome 完結定義與「3 級分層驗證」（省 Token 鐵律）

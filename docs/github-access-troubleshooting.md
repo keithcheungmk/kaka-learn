@@ -25,6 +25,16 @@ gh auth refresh --hostname github.com --scopes workflow
 
 The user completes GitHub's browser consent. Then confirm the granted scopes with `gh auth status` and retry the original operation. Do not request a broader scope as a shortcut.
 
+## Connector (MCP) 401 is not a re-authorization request
+
+A connector token can expire inside a long-running session while the authorization itself stays valid. The gateway may still return HTTP 200 with the stale token, and GitHub then answers `401 Bad credentials`. Do not tell the user to toggle or re-authorize the connector before trying the cheaper fixes, in this order:
+
+1. **Start a new session** and retry the same read-only call. A fresh session issues a fresh token; this resolves most cases at zero cost.
+2. **Use `gh` CLI instead** for the push / PR / merge step. Run `gh auth status` first; if it is logged in with `repo` and `workflow`, the write path is available without touching the connector.
+3. **Re-authorize the connector only if both steps above fail.**
+
+Do not conclude that the gateway lacks a refresh mechanism, or that a token has been dead for days, from a single failing call in one session. Compare at least one other path before reporting a credential failure.
+
 ## Keep credentials private
 
 - Do not run `gh auth token`, print environment variables, or enable shell tracing around authentication commands.
