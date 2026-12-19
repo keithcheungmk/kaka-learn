@@ -7,7 +7,7 @@
 
 | 功能／範圍 | 認領人 | 分支／worktree | 撞車高危檔案 | 狀態 |
 |---|---|---|---|---|
-| K2 分級讀本 #16–#25（10 本長任務，逐本上線） | WorkBuddy | `workbuddy/batch4-readers`（`/tmp/kaka-batch4`） | `data/graded-readers/catalog.json`、`docs/handover.md` | 進行中（#25 坐渡輪 已上線） |
+| （目前無活認領） | — | — | — | — |
 
 ## 待 Keith 話事
 
@@ -23,6 +23,7 @@
 
 ## 最近改動（精簡摘要）
 
+- **2026-12-20 WorkBuddy（Keith 指派）— K2 分級讀本 #16–#25（10 本）全部上線：** #16 踩水坑 `9931c008`、#17 種豆芽 `79b2289e`、#18 說晚安 `8fee484`、#19 坐地鐵 `138e392`、#20 逛超市 `79bf42a`、#21 去海灘 `c35b2bd`、#22 去飲茶 `cd9b4dc`、#23 看醫生 `5b6012a`、#24 圖書館 `962fcbc`、#25 坐渡輪 `b809364`。每本 8 頁、864×1152 WebP、12 段普通話 MP3、catalog 條目；逐本 invariants＋Playwright 靜音走查後 push main 並確認 live。註：#20 原定核心詞「購物車」不在鎖定正文內（違反 skill「focusWord 必須出現於正文」），已改用正文 P3 的「蘋果」。
 - **2026-12-20 WorkBuddy（Keith 指派）— 分級讀本 #25《坐渡輪》（`ferry`）上線：** 8 頁插圖（ImageGen＋角色參考圖，864×1152 WebP）、`book.json`（K2、8 頁、4 核心詞）、普通話 MP3 12 段（edge-tts XiaoxiaoNeural -15%）、`catalog.json` 條目。驗證：chars==text、focusWords 在文中、資產齊、Playwright 靜音走查乾淨、invariants exit 0。
 - **2026-12-20 WorkBuddy（Keith 指派）— 分級讀本 #24《圖書館》（`library`）上線：** 8 頁插圖（ImageGen＋角色參考圖，864×1152 WebP）、`book.json`（K2、8 頁、4 核心詞）、普通話 MP3 12 段（edge-tts XiaoxiaoNeural -15%）、`catalog.json` 條目。驗證：chars==text、focusWords 在文中、資產齊、Playwright 靜音走查乾淨、invariants exit 0。
 - **2026-12-20 WorkBuddy（Keith 指派）— 分級讀本 #23《看醫生》（`doctor`）上線：** 8 頁插圖（ImageGen＋角色參考圖，864×1152 WebP）、`book.json`（K2、8 頁、4 核心詞）、普通話 MP3 12 段（edge-tts XiaoxiaoNeural -15%）、`catalog.json` 條目。驗證：chars==text、focusWords 在文中、資產齊、Playwright 靜音走查乾淨、invariants exit 0。
