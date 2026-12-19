@@ -98,6 +98,15 @@
       "href": "graded-reader.html?book=data/graded-readers/kite/book.json",
       "blurb": "和爸爸在公園放風箏",
       "cover": "assets/graded-readers/kite/images/p01_cover.webp"
+    },
+    {
+      "bookId": "slide",
+      "title": "滑梯",
+      "level": "K2",
+      "category": "情緒社交",
+      "href": "graded-reader.html?book=data/graded-readers/slide/book.json",
+      "blurb": "乖乖排隊玩滑梯",
+      "cover": "assets/graded-readers/slide/images/p01_cover.webp"
     }
   ]
 }
