@@ -2,10 +2,10 @@
 (function () {
   const PLANET_ID = 'number-relations'; // 保留舊水星進度鍵，避免重置家庭資料
   const OBJECTS = [
-    { emoji: '🍓', name: '士多啤梨', counter: '粒' },
-    { emoji: '🫐', name: '藍莓', counter: '粒' },
-    { emoji: '🪙', name: '硬幣', counter: '個' },
-    { emoji: '🍊', name: '橙', counter: '個' },
+    { emoji: '🚒', name: '消防車', counter: '架' },
+    { emoji: '🚜', name: '挖掘機', counter: '架' },
+    { emoji: '🚚', name: '泥頭車', counter: '架' },
+    { emoji: '⛑️', name: '安全帽', counter: '頂' },
   ];
   const ZH = ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十', '十一', '十二', '十三', '十四', '十五', '十六', '十七', '十八', '十九', '二十'];
 
@@ -21,7 +21,7 @@
   function stageForCompletedRounds(completedRounds = 0) {
     if (completedRounds >= 3) return { min: 5, max: 20, skillId: 'count.oneToOne.1to20' };
     if (completedRounds >= 1) return { min: 5, max: 15, skillId: 'count.oneToOne.1to20' };
-    return { min: 5, max: 10, skillId: 'count.oneToOne.1to20' };
+    return { min: 1, max: 10, skillId: 'count.oneToOne.1to20' };
   }
 
   function completedRoundsFromState(state = {}) {
@@ -41,6 +41,10 @@
     if (!Number.isInteger(count) || count < 1 || count > max) {
       throw new RangeError(`Mercury count must be between 1 and ${max}`);
     }
+    const fiveGroups = Array.from({ length: Math.floor(count / 5) }, (_, i) => ZH[(i + 1) * 5]).join('、');
+    const groupText = count >= 5
+      ? `我哋五個一組數：${fiveGroups}${count % 5 ? `，再加${ZH[count % 5]}` : ''}。`
+      : '';
     return {
       type: 'count-objects',
       count,
@@ -48,14 +52,14 @@
       max,
       answer: count,
       skillId: 'count.oneToOne.1to20',
-      prompt: `數字探險：睇睇有幾多${object.counter}${object.name}？`,
-      speak: `我哋一齊數數，有幾多${object.counter}${object.name}？可以五個五個咁數。`,
-      spokenCorrect: `一共有${ZH[count]}${object.counter}${object.name}。我哋五個一組數：${Array.from({ length: Math.floor(count / 5) }, (_, i) => ZH[(i + 1) * 5]).join('、')}${count % 5 ? `，再加${ZH[count % 5]}` : ''}。答案係${ZH[count]}。`,
+      prompt: `逐個撳嚟數一數：有幾多${object.counter}${object.name}？`,
+      speak: `逐個撳嚟數一數，有幾多${object.counter}${object.name}？`,
+      spokenCorrect: `一共有${ZH[count]}${object.counter}${object.name}。${groupText}答案係${ZH[count]}。`,
       choices: makeChoices(count, max, random),
     };
   }
 
-  function generateMission({ completedRounds = 0, random = Math.random, length = 10 } = {}) {
+  function generateMission({ completedRounds = 0, random = Math.random, length = 5 } = {}) {
     const stage = stageForCompletedRounds(completedRounds);
     return Array.from({ length }, (_, index) => {
       const count = Math.floor(random() * (stage.max - stage.min + 1)) + stage.min;

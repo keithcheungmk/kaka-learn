@@ -52,6 +52,7 @@
     skillProgress: {},
     mistakeHistory: [],
     missionHistory: [],
+    truckBadges: [],
   };
 
   const PROFILE_FIELD_KEYS = Object.keys(DEFAULT_STATE);
@@ -94,6 +95,7 @@
       skillProgress: {},
       mistakeHistory: [],
       missionHistory: [],
+      truckBadges: [],
     };
   }
 
@@ -200,6 +202,8 @@
     else out.mistakeHistory = out.mistakeHistory.slice(-50).map((item) => ({ ...item }));
     if (!Array.isArray(out.missionHistory)) out.missionHistory = [];
     else out.missionHistory = out.missionHistory.slice(-30).map((item) => ({ ...item }));
+    if (!Array.isArray(out.truckBadges)) out.truckBadges = [];
+    else out.truckBadges = [...new Set(out.truckBadges.filter((id) => typeof id === 'string' && id.trim()))];
     if (out.starsDate !== todayKey()) {
       out.starsToday = 0;
       out.starsDate = todayKey();
@@ -465,6 +469,16 @@
     state.numberBondsProgress = prog; saveState(state); return state;
   }
 
+  function unlockTruckBadge(badgeId) {
+    if (typeof badgeId !== 'string' || !badgeId.trim()) return loadState();
+    const state = loadState();
+    const list = Array.isArray(state.truckBadges) ? [...state.truckBadges] : [];
+    if (!list.includes(badgeId)) list.push(badgeId);
+    state.truckBadges = list;
+    saveState(state);
+    return state;
+  }
+
   window.KakaMathStorage = {
     STORAGE_KEY,
     SCHEMA_VERSION,
@@ -493,5 +507,6 @@
     isNumberBondsMissionDone,
     completeNumberBondsMission,
     completeNumberBondsLevel,
+    unlockTruckBadge,
   };
 })();

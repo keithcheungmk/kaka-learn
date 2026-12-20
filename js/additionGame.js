@@ -1,7 +1,8 @@
 /** 地球加法星球 — Montessori 物件拖放＋十題一輪。 */
 (function () {
   const PLANET_ID = 'compare-size';
-  let deps = null, levels = [], currentLevelIndex = 0, currentMissionIndex = 0;
+  const ROUND_SIZE = 5;
+  let deps = null, levels = [], currentLevelIndex = 0, currentMissionIndex = 0, roundStartIndex = 0;
   let filledCount = 0, busy = false, dragState = null, suppressClickUntil = 0, flightTimer = null;
   const $ = (sel) => document.querySelector(sel);
   const storage = () => deps?.storage || window.KakaMathStorage;
@@ -179,6 +180,11 @@
   }
 
   function showReward(level) {
+    const nextStart = roundStartIndex + ROUND_SIZE < level.missions.length ? roundStartIndex + ROUND_SIZE : 0;
+    if (deps?.showMathRoundReward) {
+      deps.showMathRoundReward(`消防加法隊 5 題完成！攞到一粒星星！`, () => { roundStartIndex = nextStart; startMission(currentLevelIndex, nextStart); });
+      return;
+    }
     const overlay = $('#math-round-finish'); if (!overlay) return;
     const msg = $('#math-round-finish-msg'); if (msg) msg.textContent = `${level.title}完成！攞到一個獎勵！`;
     overlay.hidden = false; deps?.playMathStarReward?.();
@@ -187,12 +193,13 @@
       deps?.speech?.playStarCue?.({ muted: deps.isMuted?.() });
       deps?.speak?.('今輪玩完喇！你好叻呀！攞到一個獎勵！');
     }
-    $('#btn-math-round-again').onclick = () => { overlay.hidden = true; startMission(currentLevelIndex, 0); };
+    $('#btn-math-round-again').onclick = () => { overlay.hidden = true; roundStartIndex = nextStart; startMission(currentLevelIndex, nextStart); };
     $('#btn-math-round-galaxy').onclick = () => { overlay.hidden = true; deps?.openGalaxy?.(); };
   }
 
   function onComplete(mission, level) {
     if (busy) return; busy = true; $('#addition-slot')?.classList.add('is-merging');
+    deps?.celebrateMathCorrect?.($('#btn-addition-answer'));
     const measureName = `${mission.visual.measure}${mission.visual.label}`;
     const praiseLines = deps?.speech?.FEEDBACK_CORRECT_LINES || ['你好叻呀！'];
     const praise = praiseLines[Math.floor(Math.random() * praiseLines.length)];
@@ -201,8 +208,12 @@
       $('#addition-slot')?.classList.remove('is-merging');
       if (!isMissionDone(mission.id)) storage()?.completeAdditionMission?.(mission.id);
       updateStarsDisplay();
-      if (currentMissionIndex < level.missions.length - 1) { busy = false; currentMissionIndex += 1; startMission(currentLevelIndex, currentMissionIndex); }
-      else { storage()?.completeAdditionLevel?.(level.level); if (level.level === 1) storage()?.unlockAdditionLevel?.(2); deps?.tryEarnStar?.(); busy = false; showReward(level); }
+      const roundEnd = Math.min(level.missions.length - 1, roundStartIndex + ROUND_SIZE - 1);
+      if (currentMissionIndex < roundEnd) { busy = false; currentMissionIndex += 1; startMission(currentLevelIndex, currentMissionIndex); }
+      else {
+        if (currentMissionIndex >= level.missions.length - 1) { storage()?.completeAdditionLevel?.(level.level); if (level.level === 1) storage()?.unlockAdditionLevel?.(2); }
+        deps?.tryEarnStar?.(); busy = false; showReward(level);
+      }
     };
     deps?.speech?.playCorrectCue?.({ muted: deps.isMuted?.() });
     if (deps?.speech?.speakThen) deps.speech.speakThen(spoken, { muted: deps.isMuted?.(), rate: 0.86, pitch: 1.06, delayMs: 120 }, advance);
@@ -213,10 +224,12 @@
     clearTransientObjects();
     currentLevelIndex = levelIndex; currentMissionIndex = missionIndex; busy = false; dragState = null; suppressClickUntil = 0;
     const level = levels[levelIndex], mission = level.missions[missionIndex];
-    $('#addition-play-title').textContent = level.title; $('#addition-scenario').textContent = `${mission.visual.emoji} ${mission.scenario}`; $('#addition-desc').textContent = `已有 ${mission.a}${mission.visual.measure}${mission.visual.label}，要有 ${mission.targetNumber}${mission.visual.measure}${mission.visual.label}，仲差幾多？`;
+    const roundTotal = Math.min(ROUND_SIZE, level.missions.length - roundStartIndex);
+    const roundPos = Math.max(1, missionIndex - roundStartIndex + 1);
+    $('#addition-play-title').textContent = level.title; $('#addition-scenario').textContent = `🚒 ${mission.visual.emoji} ${mission.scenario}`; $('#addition-desc').textContent = `已有 ${mission.a}${mission.visual.measure}${mission.visual.label}，要有 ${mission.targetNumber}${mission.visual.measure}${mission.visual.label}，仲差幾多？`;
     $('#addition-target-num').textContent = String(mission.targetNumber); $('#addition-target-label').textContent = `${mission.visual.label}（目標 ${mission.targetNumber}${mission.visual.measure}）`;
     const boardLabel = document.querySelector('.addition-board-label'); if (boardLabel) boardLabel.textContent = '物品區：再加入';
-    $('#addition-mission-progress').textContent = `今輪第 ${missionIndex + 1} / ${level.missions.length} 題`; $('#addition-feedback').textContent = '';
+    $('#addition-mission-progress').textContent = `第 ${roundPos} / ${roundTotal} 題`; $('#addition-feedback').textContent = '';
     renderSlot(mission); renderWarehouse(mission); renderEquation(mission); updateStarsDisplay(); deps.showMathScreen('additionPlay');
     requestAnimationFrame(() => positionBoardObjects());
     deps.speak(mission.desc);
@@ -227,14 +240,14 @@
     levels.forEach((level, index) => {
       const unlocked = isLevelUnlocked(level), complete = isLevelComplete(level), button = document.createElement('button');
       button.type = 'button'; button.className = `addition-level-card${unlocked ? '' : ' is-locked'}${complete ? ' is-done' : ''}`; button.style.setProperty('--addition-accent', level.color); button.disabled = !unlocked;
-      const visual = level.level === 1 ? '🍓 ＋ 🍓' : '🔟 ＋ 🐥';
-      button.innerHTML = `<span class="addition-level-kicker">LEVEL ${level.level}</span><span class="addition-level-visual" aria-hidden="true">${visual}</span><strong>${level.targetRange}</strong><span class="addition-level-label">${level.title.split('・')[1]}</span><small>${level.blurb}</small><span class="addition-level-status">${complete ? '已完成・再玩' : unlocked ? '10 題任務' : '完成 Level 1 後解鎖'}</span>`;
-      button.onclick = () => { const first = level.missions.findIndex((mission) => !isMissionDone(mission.id)); startMission(index, first >= 0 ? first : 0); }; grid.appendChild(button);
+      const visual = level.level === 1 ? '🚒 ＋ 🚒' : '🔟 ＋ 🚜';
+      button.innerHTML = `<span class="addition-level-kicker">LEVEL ${level.level}</span><span class="addition-level-visual" aria-hidden="true">${visual}</span><strong>${level.targetRange}</strong><span class="addition-level-label">${level.title.split('・')[1]}</span><small>${level.blurb}</small><span class="addition-level-status">${complete ? '已完成・再玩' : unlocked ? '5 題任務' : '完成 Level 1 後解鎖'}</span>`;
+      button.onclick = () => { const first = level.missions.findIndex((mission) => !isMissionDone(mission.id)); roundStartIndex = first >= 0 ? first : 0; startMission(index, roundStartIndex); }; grid.appendChild(button);
     });
     updateStarsDisplay(); deps.showMathScreen('additionSelect');
   }
 
   function openEarthAddition() { renderLevelSelect(); }
-  function init(options) { deps = options; levels = (window.KakaAdditionData?.additionLevels || []).map((level) => ({ ...level, missions: shuffleMissions(level.missions) })); $('#btn-back-math-addition-select')?.addEventListener('click', () => deps.openGalaxy()); $('#btn-back-math-addition-play')?.addEventListener('click', () => renderLevelSelect()); $('#btn-addition-answer')?.addEventListener('click', () => { const mission = levels[currentLevelIndex]?.missions[currentMissionIndex]; if (mission) answer(mission); }); return levels.length > 0; }
+  function init(options) { deps = options; levels = (window.KakaAdditionData?.additionLevels || []).map((level) => ({ ...level, missions: shuffleMissions(level.missions) })); $('#btn-back-math-addition-select')?.addEventListener('click', () => deps.openGalaxy()); $('#btn-back-math-addition-play')?.addEventListener('click', () => renderLevelSelect()); $('#btn-addition-speak')?.addEventListener('click', () => { const mission = levels[currentLevelIndex]?.missions[currentMissionIndex]; if (mission) deps?.speak?.(mission.desc); }); $('#btn-addition-answer')?.addEventListener('click', () => { const mission = levels[currentLevelIndex]?.missions[currentMissionIndex]; if (mission) answer(mission); }); return levels.length > 0; }
   window.KakaAdditionGame = { init, openEarthAddition, renderLevelSelect, startMission };
 })();

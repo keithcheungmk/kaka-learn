@@ -1,7 +1,8 @@
 /** 月球減法拿走 — 以拖走具體物件理解「原有 − 拿走 = 剩低」。 */
 (function () {
   const PLANET_ID = 'moon';
-  let deps = null, levels = [], currentLevelIndex = 0, currentMissionIndex = 0, removedCount = 0, busy = false;
+  const ROUND_SIZE = 5;
+  let deps = null, levels = [], currentLevelIndex = 0, currentMissionIndex = 0, roundStartIndex = 0, removedCount = 0, wrongAttempts = 0, busy = false;
   const $ = (selector) => document.querySelector(selector);
   const storage = () => deps?.storage || window.KakaMathStorage;
   function done(id) { return storage()?.isSubtractionMissionDone?.(id) ?? false; }
@@ -18,6 +19,7 @@
   }
   function finish(mission, level) {
     if (busy) return; busy = true;
+    deps?.celebrateMathCorrect?.($('#btn-subtraction-answer'));
     const measureName = `${mission.visual.measure}${mission.visual.label}`;
     const praiseLines = deps?.speech?.FEEDBACK_CORRECT_LINES || ['你好叻呀！'];
     const praise = praiseLines[Math.floor(Math.random() * praiseLines.length)];
@@ -25,21 +27,48 @@
     const advance = () => {
       if (!done(mission.id)) storage()?.completeSubtractionMission?.(mission.id);
       updateStars();
-      if (currentMissionIndex < level.missions.length - 1) { currentMissionIndex += 1; busy = false; startMission(currentLevelIndex, currentMissionIndex); return; }
-      storage()?.completeSubtractionLevel?.(level.level); deps?.tryEarnStar?.();
+      const roundEnd = Math.min(level.missions.length - 1, roundStartIndex + ROUND_SIZE - 1);
+      if (currentMissionIndex < roundEnd) { currentMissionIndex += 1; busy = false; startMission(currentLevelIndex, currentMissionIndex); return; }
+      if (currentMissionIndex >= level.missions.length - 1) storage()?.completeSubtractionLevel?.(level.level);
+      deps?.tryEarnStar?.();
       busy = false; showReward(level);
     };
     deps.speech?.playCorrectCue?.({ muted: deps.isMuted?.() });
     if (deps?.speech?.speakThen) deps.speech.speakThen(spoken, { muted: deps.isMuted?.(), rate: 0.86, pitch: 1.06, delayMs: 120 }, advance);
     else { deps.speak?.(spoken, { rate: 0.86 }); setTimeout(advance, 3000); }
   }
-  function moveToTakeaway(el, mission) { if (busy || !el?.parentElement || removedCount >= mission.remove) return; $('#subtraction-takeaway')?.appendChild(el); el.classList.add('is-taken'); sync(mission); }
+  function moveToTakeaway(el, mission) {
+    if (busy || !el?.parentElement) return;
+    const takeaway = $('#subtraction-takeaway');
+    const slot = $('#subtraction-slot');
+    if (el.parentElement === takeaway && slot) {
+      el.classList.remove('is-taken');
+      slot.appendChild(el);
+      positionInitialObjects();
+      sync(mission);
+      return;
+    }
+    if (takeaway) {
+      takeaway.appendChild(el);
+      el.classList.add('is-taken');
+      el.style.left = '';
+      el.style.top = '';
+      sync(mission);
+    }
+  }
   function answer(mission) {
     if (busy) return;
     const feedback = $('#subtraction-feedback');
     if (removedCount !== mission.remove) {
-      if (feedback) feedback.textContent = `請拿走 ${mission.remove}${mission.visual.measure}${mission.visual.label}，再撳回答。`;
-      deps.speak?.(`請拿走${mission.remove}${mission.visual.measure}${mission.visual.label}`);
+      wrongAttempts += 1;
+      deps.speech?.playTryAgainCue?.({ muted: deps.isMuted?.() });
+      const leftNow = mission.start - removedCount;
+      const measureName = `${mission.visual.measure}${mission.visual.label}`;
+      const hint = wrongAttempts === 1
+        ? `而家剩低 ${leftNow}${measureName}，目標要剩 ${mission.remaining}${measureName}，再搬一搬試吓？`
+        : `試吓搬走 ${mission.remove}${measureName}，再撳回答。`;
+      if (feedback) feedback.textContent = hint;
+      deps.speak?.(hint);
       return;
     }
     if (feedback) feedback.textContent = '答啱喇！';
@@ -79,14 +108,19 @@
     });
   }
   function showReward(level) {
+    const nextStart = roundStartIndex + ROUND_SIZE < level.missions.length ? roundStartIndex + ROUND_SIZE : 0;
+    if (deps?.showMathRoundReward) {
+      deps.showMathRoundReward(`工程車減法隊 5 題完成！攞到一粒星星！`, () => { roundStartIndex = nextStart; startMission(currentLevelIndex, nextStart); });
+      return;
+    }
     const overlay = $('#math-round-finish'); if (!overlay) return; const msg = $('#math-round-finish-msg'); if (msg) msg.textContent = `${level.title}完成！攞到一個獎勵！`; overlay.hidden = false; deps.playMathStarReward?.();
     if (window.KakaCelebrate?.play) window.KakaCelebrate.play({ root: overlay, muted: deps.isMuted?.() });
     else { deps.speech?.playStarCue?.({ muted: deps.isMuted?.() }); deps.speak?.('今輪玩完喇！你好叻呀！攞到一個獎勵！'); }
-    $('#btn-math-round-again').onclick = () => { overlay.hidden = true; startMission(currentLevelIndex, 0); }; $('#btn-math-round-galaxy').onclick = () => { overlay.hidden = true; deps.openGalaxy?.(); };
+    $('#btn-math-round-again').onclick = () => { overlay.hidden = true; roundStartIndex = nextStart; startMission(currentLevelIndex, nextStart); }; $('#btn-math-round-galaxy').onclick = () => { overlay.hidden = true; deps.openGalaxy?.(); };
   }
-  function startMission(levelIndex, missionIndex) { currentLevelIndex = levelIndex; currentMissionIndex = missionIndex; busy = false; const level = levels[levelIndex]; const mission = level.missions[missionIndex]; $('#subtraction-play-title').textContent = level.title; $('#subtraction-scenario').textContent = `${mission.scenario} · ${mission.visual.emoji}`; $('#subtraction-desc').textContent = `${mission.desc} 完成後撳「回答」。`; $('#subtraction-target-num').textContent = String(mission.remaining); $('#subtraction-target-label').textContent = `${mission.visual.label}（目標剩 ${mission.remaining}${mission.visual.measure}）`; $('#subtraction-mission-progress').textContent = `今輪第 ${missionIndex + 1} / ${level.missions.length} 題`; $('#subtraction-feedback').textContent = ''; renderMission(mission); updateStars(); deps.showMathScreen('subtractionPlay'); requestAnimationFrame(() => positionInitialObjects()); deps.speak?.(mission.desc); }
-  function renderSelect() { const grid = $('#subtraction-level-grid'); if (!grid) return; grid.innerHTML = ''; levels.forEach((level, index) => { const complete = level.missions.every((m) => done(m.id)); const card = document.createElement('button'); card.type = 'button'; card.className = `subtraction-level-card${unlocked(level.level) ? '' : ' is-locked'}${complete ? ' is-done' : ''}`; card.style.setProperty('--subtraction-accent', level.color); card.disabled = !unlocked(level.level); card.innerHTML = `<span class="subtraction-level-kicker">LEVEL ${level.level}</span><strong>${level.targetRange}</strong><span>${level.title.split('・')[1]}</span><small>${level.blurb}</small><span class="subtraction-level-status">${complete ? '已完成・可以再玩' : unlocked(level.level) ? '10 題任務' : '完成 Level 1 後解鎖'}</span>`; card.onclick = () => { const first = level.missions.findIndex((m) => !done(m.id)); startMission(index, first < 0 ? 0 : first); }; grid.appendChild(card); }); updateStars(); deps.showMathScreen('subtractionSelect'); }
+  function startMission(levelIndex, missionIndex) { currentLevelIndex = levelIndex; currentMissionIndex = missionIndex; wrongAttempts = 0; busy = false; const level = levels[levelIndex]; const mission = level.missions[missionIndex]; const roundTotal = Math.min(ROUND_SIZE, level.missions.length - roundStartIndex); const roundPos = Math.max(1, missionIndex - roundStartIndex + 1); $('#subtraction-play-title').textContent = level.title; $('#subtraction-scenario').textContent = `🚜 ${mission.scenario} · ${mission.visual.emoji}`; $('#subtraction-desc').textContent = `${mission.desc} 完成後撳「回答」。`; $('#subtraction-target-num').textContent = String(mission.remaining); $('#subtraction-target-label').textContent = `${mission.visual.label}（目標剩 ${mission.remaining}${mission.visual.measure}）`; $('#subtraction-mission-progress').textContent = `第 ${roundPos} / ${roundTotal} 題`; $('#subtraction-feedback').textContent = ''; renderMission(mission); updateStars(); deps.showMathScreen('subtractionPlay'); requestAnimationFrame(() => positionInitialObjects()); deps.speak?.(mission.desc); }
+  function renderSelect() { const grid = $('#subtraction-level-grid'); if (!grid) return; grid.innerHTML = ''; levels.forEach((level, index) => { const complete = level.missions.every((m) => done(m.id)); const card = document.createElement('button'); card.type = 'button'; card.className = `subtraction-level-card${unlocked(level.level) ? '' : ' is-locked'}${complete ? ' is-done' : ''}`; card.style.setProperty('--subtraction-accent', level.color); card.disabled = !unlocked(level.level); card.innerHTML = `<span class="subtraction-level-kicker">LEVEL ${level.level}</span><strong>${level.targetRange}</strong><span>${level.title.split('・')[1]}</span><small>${level.blurb}</small><span class="subtraction-level-status">${complete ? '已完成・可以再玩' : unlocked(level.level) ? '5 題任務' : '完成 Level 1 後解鎖'}</span>`; card.onclick = () => { const first = level.missions.findIndex((m) => !done(m.id)); roundStartIndex = first < 0 ? 0 : first; startMission(index, roundStartIndex); }; grid.appendChild(card); }); updateStars(); deps.showMathScreen('subtractionSelect'); }
   function openMoonSubtraction() { renderSelect(); }
-  function init(options) { deps = options; levels = window.KakaSubtractionData?.subtractionLevels || []; $('#btn-back-math-subtraction-select')?.addEventListener('click', () => deps.openGalaxy()); $('#btn-back-math-subtraction-play')?.addEventListener('click', () => renderSelect()); $('#btn-subtraction-answer')?.addEventListener('click', () => { const mission = levels[currentLevelIndex]?.missions[currentMissionIndex]; if (mission) answer(mission); }); return levels.length > 0; }
+  function init(options) { deps = options; levels = window.KakaSubtractionData?.subtractionLevels || []; $('#btn-back-math-subtraction-select')?.addEventListener('click', () => deps.openGalaxy()); $('#btn-back-math-subtraction-play')?.addEventListener('click', () => renderSelect()); $('#btn-subtraction-speak')?.addEventListener('click', () => { const mission = levels[currentLevelIndex]?.missions[currentMissionIndex]; if (mission) deps.speak?.(mission.desc); }); $('#btn-subtraction-answer')?.addEventListener('click', () => { const mission = levels[currentLevelIndex]?.missions[currentMissionIndex]; if (mission) answer(mission); }); return levels.length > 0; }
   window.KakaSubtractionGame = { init, openMoonSubtraction, renderSelect, startMission };
 })();

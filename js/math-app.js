@@ -31,9 +31,20 @@
     const mastery = window.KakaMathMastery || null;
     const speech = window.KakaSpeech || null;
 
-    const LIT_TARGET = 10;
+    const LIT_TARGET = 5;
 
-    /** 時間資料：先以四分一鐘（00／15／30／45）練習，適合初學者。 */
+    const MATH_TRUCK_BADGES = [
+      { id: 'fire-ladder', icon: '🚒', name: '雲梯消防車' },
+      { id: 'excavator', icon: '🚜', name: '挖掘機' },
+      { id: 'dump-truck', icon: '🚚', name: '泥頭車' },
+      { id: 'crane', icon: '🏗️', name: '大吊車' },
+      { id: 'mixer-truck', icon: '🚛', name: '水泥車' },
+      { id: 'ambulance', icon: '🚑', name: '救護車' },
+      { id: 'fire-boat', icon: '🚤', name: '消防滅火輪' },
+      { id: 'work-train', icon: '🚂', name: '工程火車' },
+    ];
+
+    /** 時間資料：先以整點與半點（00／30）練習，與「先學」對齊。 */
     const ZH_HOUR = ['十二', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十', '十一'];
     function clockItem(h, halfOrMinute) {
       const minute = typeof halfOrMinute === 'number' ? halfOrMinute : (halfOrMinute ? 30 : 0);
@@ -48,7 +59,7 @@
     }
     const CLOCK_ITEMS = [];
     for (let h = 1; h <= 12; h += 1) {
-      for (let minute = 0; minute < 60; minute += 15) CLOCK_ITEMS.push(clockItem(h, minute));
+      CLOCK_ITEMS.push(clockItem(h, 0), clockItem(h, 30));
     }
 
     /** 先學：模擬鐘 + 電子鐘（整點／半點） */
@@ -209,18 +220,54 @@
       });
     }
 
+    function celebrateMathCorrect(anchorEl) {
+      const screen = document.querySelector('.math-screen.active');
+      if (!screen) return;
+      const layer = document.createElement('div');
+      layer.className = 'math-mini-confetti';
+      layer.setAttribute('aria-hidden', 'true');
+      const icons = ['⭐', '🚒', '🚜', '✨', '🎉', '🌟'];
+      const rect = anchorEl?.getBoundingClientRect?.();
+      const originX = rect ? rect.left + rect.width / 2 : window.innerWidth / 2;
+      const originY = rect ? rect.top + rect.height / 2 : window.innerHeight * 0.45;
+      for (let i = 0; i < 12; i += 1) {
+        const piece = document.createElement('span');
+        piece.className = 'math-mini-confetti-piece';
+        piece.textContent = icons[i % icons.length];
+        const angle = (Math.PI * 2 * i) / 12 + (Math.random() - 0.5) * 0.35;
+        const dist = 55 + Math.random() * 65;
+        piece.style.left = `${originX}px`;
+        piece.style.top = `${originY}px`;
+        piece.style.setProperty('--dx', `${Math.round(Math.cos(angle) * dist)}px`);
+        piece.style.setProperty('--dy', `${Math.round(Math.sin(angle) * dist - 35)}px`);
+        layer.appendChild(piece);
+      }
+      document.body.appendChild(layer);
+      setTimeout(() => layer.remove(), 950);
+    }
+
+    function awardNextTruckBadge() {
+      const state = loadState();
+      const owned = Array.isArray(state.truckBadges) ? state.truckBadges : [];
+      const nextBadge = MATH_TRUCK_BADGES.find((b) => !owned.includes(b.id)) || MATH_TRUCK_BADGES[owned.length % MATH_TRUCK_BADGES.length];
+      window.KakaMathStorage?.unlockTruckBadge?.(nextBadge.id);
+      return nextBadge;
+    }
+
     function showMathRoundReward(message, onAgain) {
       const overlay = $('#math-round-finish');
       if (!overlay) return;
+      const badge = awardNextTruckBadge();
       const msg = $('#math-round-finish-msg');
-      if (msg) msg.textContent = message || '今輪玩完喇！攞到一個獎勵！';
+      const badgeLine = badge ? ` 解鎖車隊徽章：${badge.icon} ${badge.name}！` : '';
+      if (msg) msg.textContent = `${message || '今輪玩完喇！攞到一粒星星！'}${badgeLine}`;
       overlay.hidden = false;
       playMathStarReward();
       if (window.KakaCelebrate?.play) {
         window.KakaCelebrate.play({ root: overlay, muted: isMuted() });
       } else {
         speech?.playStarCue?.({ muted: isMuted() });
-        speak(message || '今輪玩完喇！你好叻呀！攞到一個獎勵！');
+        speak(`${message || '今輪玩完喇！你好叻呀！'}${badgeLine}`);
       }
       $('#btn-math-round-again').onclick = () => { overlay.hidden = true; onAgain?.(); };
       $('#btn-math-round-galaxy').onclick = () => { overlay.hidden = true; openGalaxy(); };
@@ -240,15 +287,15 @@
       };
       const categories = {
         count: [
-          { id: 'numbers', icon: '🍓', name: '數字探險', skill: '五個一組・數到 20', copy: '數水果和硬幣，完成十題攞一粒星。', open: () => window.KakaMathMercuryCountGame.openMission() },
+          { id: 'numbers', icon: '🚒', name: '消防數數隊', skill: '逐個撳・數一數', copy: '數消防車同工程裝備，完成 5 題攞車隊徽章。', open: () => window.KakaMathMercuryCountGame.openMission() },
           life('quantity-compare', '🔎'),
         ],
         operations: [
-          { id: 'addition', icon: '🍊', name: '加法果園', skill: '加法・湊十法', copy: '將兩盤水果合埋，先湊成十。', open: () => window.KakaAdditionGame.openEarthAddition() },
-          { id: 'subtraction', icon: '🫐', name: '減法籃球場', skill: '減法・三種計算法', copy: '拎走水果，再試點樣拆十。', open: () => window.KakaSubtractionGame?.openMoonSubtraction() },
+          { id: 'addition', icon: '🚒', name: '消防加法隊', skill: '加法・湊十法', copy: '將兩隊合埋，先湊成十。', open: () => window.KakaAdditionGame.openEarthAddition() },
+          { id: 'subtraction', icon: '🚜', name: '工程車減法隊', skill: '減法・破十／平十法', copy: '用工程車搬走物件，再試點樣拆十。', open: () => window.KakaSubtractionGame?.openMoonSubtraction() },
           life('number-bonds', '🧩'),
         ],
-        time: [{ id: 'clock', icon: '⏰', name: '時鐘遊樂屋', skill: '模擬鐘・電子鐘', copy: '聽時間、認鐘面，自己轉指針。', open: () => openVenusLearn() }],
+        time: [{ id: 'clock', icon: '⏰', name: '時鐘遊樂屋', skill: '整點・半點', copy: '聽時間、認鐘面，自己轉指針。', open: () => openVenusLearn() }],
         life: [life('shape-patterns', '🔺'), life('little-shop', '🛒'), life('measure-compare', '📏')],
       };
       const routes = categories[activeMathCategory];
@@ -257,12 +304,22 @@
         btn.type = 'button';
         btn.className = `math-galaxy-card math-playground-card math-route-${route.id}`;
         btn.setAttribute('aria-label', `${route.name}：${route.skill}。${route.copy}`);
-        btn.innerHTML = `<span class="math-route-icon" aria-hidden="true">${route.icon}</span><span class="math-galaxy-name">${route.name}</span><span class="math-galaxy-skill">${route.skill}</span><span class="math-route-copy">${route.copy}</span><span class="math-galaxy-status">開始闖關 →</span>`;
+        btn.innerHTML = `<span class="math-route-icon" aria-hidden="true">${route.icon}</span><span class="math-galaxy-name">${route.name}</span><span class="math-galaxy-skill">${route.skill}</span><span class="math-galaxy-status">出發 →</span>`;
         btn.addEventListener('click', route.open);
         grid.appendChild(btn);
       });
       const summary = $('#math-park-star-summary');
       if (summary) summary.textContent = `⭐ 今日星星 ${state.starsToday}/10`;
+      const garage = $('#math-truck-garage');
+      if (garage) {
+        const owned = Array.isArray(state.truckBadges) ? state.truckBadges : [];
+        garage.innerHTML = MATH_TRUCK_BADGES.map((b) => {
+          const unlocked = owned.includes(b.id);
+          return `<span class="math-truck-badge${unlocked ? ' is-unlocked' : ''}" title="${b.name}" aria-label="${b.name}${unlocked ? '已解鎖' : '未解鎖'}">${unlocked ? b.icon : '❓'}</span>`;
+        }).join('');
+        const countEl = $('#math-truck-garage-count');
+        if (countEl) countEl.textContent = `${owned.length}/${MATH_TRUCK_BADGES.length}`;
+      }
     }
 
     /** Render and show the math playground. */
@@ -309,7 +366,7 @@
       const finish = $('#math-venus-learn-finish-row');
       if (prev) prev.disabled = vLearnIndex <= 0;
       if (next) next.hidden = vLearnIndex >= VENUS_TIME_LEARN_CARDS.length - 1;
-      if (finish) finish.hidden = vLearnIndex < VENUS_TIME_LEARN_CARDS.length - 1;
+      if (finish) finish.hidden = false;
 
       if (autoSpeak) speakVenusLearn();
     }
@@ -398,7 +455,7 @@
         const cy = rect.top + rect.height / 2;
         const angle = (Math.atan2(clientY - cy, clientX - cx) * 180 / Math.PI + 90 + 360) % 360;
         if (timeSetActiveHand === 'minute') {
-          timeSetSelection.minute = (Math.round(angle / 90) * 15) % 60;
+          timeSetSelection.minute = (Math.round(angle / 180) * 30) % 60;
         } else {
           const h = Math.max(1, Math.min(12, Math.round(angle / 30) || 12));
           timeSetSelection.h = h;
@@ -435,6 +492,7 @@
       if (ok) {
         btn.classList.add('is-ok');
         speech?.playCorrectCue?.({ muted });
+        celebrateMathCorrect(btn);
         timeCorrect += 1;
         updateTimeProgress();
         const praise =
@@ -443,10 +501,10 @@
 
         if (timeCorrect >= LIT_TARGET) {
           tryEarnStar();
-          if (fb) fb.textContent = `${praise} 十題完成，攞到一粒星星！`;
+          if (fb) fb.textContent = `${praise} 五題完成，攞到一粒星星！`;
           setTimeout(() => {
             timeBusy = false;
-            showMathRoundReward('時鐘遊樂屋十題完成！攞到一粒星星，你好叻呀！', () => openTimeQuiz(timeMode));
+            showMathRoundReward('時鐘遊樂屋 5 題完成！攞到一粒星星，你好叻呀！', () => openTimeQuiz(timeMode));
           }, 900);
           return;
         }
@@ -487,6 +545,17 @@
           tab.setAttribute('aria-pressed', String(tab === button));
         });
         renderGalaxy();
+        const tabSpeech = {
+          count: '數數任務！揀一個出發啦！',
+          operations: '消防車同工程車加減隊！揀一關玩啦！',
+          time: '時鐘遊樂屋！一齊睇時間！',
+          life: '生活數學挑戰！',
+        };
+        speak(tabSpeech[activeMathCategory] || '揀個任務出發啦！');
+      });
+
+      $('#btn-math-fire-guide-speak')?.addEventListener('click', () => {
+        speak('哈囉卡卡！我係消防員卡卡！完成五題就解鎖一架消防車或者工程車徽章！揀個任務出發啦！');
       });
 
       $('#btn-back-math-galaxy')?.addEventListener('click', () => goHome());
@@ -528,6 +597,8 @@
       tryEarnStar,
       openGalaxy,
       showMathScreen,
+      showMathRoundReward,
+      celebrateMathCorrect,
       speak,
       speech,
       isMuted,
@@ -540,6 +611,8 @@
       tryEarnStar,
       openGalaxy,
       showMathScreen,
+      showMathRoundReward,
+      celebrateMathCorrect,
       speak,
       speech,
       isMuted,
@@ -558,6 +631,7 @@
       openGalaxy,
       showMathScreen,
       showMathRoundReward,
+      celebrateMathCorrect,
       isMuted,
     });
 
@@ -569,13 +643,24 @@
       openGalaxy,
       showMathScreen,
       showMathRoundReward,
+      celebrateMathCorrect,
       speak,
       speech,
       isMuted,
       playMathStarReward,
     });
 
-    window.KakaMathStrategiesGame.init({ openGalaxy, showMathScreen, speak, speech, isMuted });
+    window.KakaMathStrategiesGame.init({
+      openGalaxy,
+      showMathScreen,
+      showMathRoundReward,
+      celebrateMathCorrect,
+      tryEarnStar,
+      playMathStarReward,
+      speak,
+      speech,
+      isMuted,
+    });
 
     window.KakaMath = {
       goHome,

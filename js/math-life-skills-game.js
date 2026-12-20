@@ -232,6 +232,7 @@
       ? [...shopSelected].map((coinIndex) => question.coins[coinIndex].value).join('+')
       : choice.id;
     recordAttempt(question, true, pickedAnswer); deps?.speech?.playCorrectCue?.({ muted: deps.isMuted?.() });
+    deps?.celebrateMathCorrect?.(button);
     const explanation = question.kind === 'shop-payment'
       ? `${[...shopSelected].map((coinIndex) => `$${question.coins[coinIndex].value}`).join('＋')}＝$${question.price}，啱啱好！`
       : question.explain;
@@ -264,7 +265,7 @@
   }
   function start(activityId) {
     const found = data().ACTIVITIES.find((item) => item.id === activityId); if (!found) return;
-    generation += 1; activity = found; mission = data().makeMission(activityId, { length: 10 }); index = 0;
+    generation += 1; activity = found; mission = data().makeMission(activityId, { length: 5 }); index = 0;
     $('math-life-skill-title').textContent = found.title; $('math-life-skill-planet').textContent = `生活挑戰・${found.subtitle}`;
     const screen = $('screen-math-life-skill'); if (screen) screen.dataset.activity = activityId;
     $('btn-back-math-life-skill').onclick = () => deps?.openGalaxy?.();
@@ -276,10 +277,21 @@
   function next() {
     if (!locked) return;
     if (index + 1 < mission.length) { index += 1; renderQuestion(); speakThen(mission[index].prompt || activity.title, () => {}); return; }
-    const current = activity; deps.tryEarnStar?.(); deps.showMathRoundReward(`${current.title}十題完成！攞到一粒星星，你好叻呀！`, () => start(current.id));
+    const current = activity; deps.tryEarnStar?.(); deps.showMathRoundReward(`${current.title} 5 題完成！攞到一粒星星，你好叻呀！`, () => start(current.id));
+  }
+  function preloadCoins() {
+    [1, 2, 5, 10].forEach((val) => {
+      const img = new Image();
+      img.src = `./assets/math-life/coin-${val}.svg`;
+    });
   }
   function init(dependencies) {
     deps = dependencies; $('btn-math-life-skill-next')?.addEventListener('click', next);
+    $('btn-math-life-skill-speak')?.addEventListener('click', () => {
+      const q = mission[index];
+      if (q) speakThen(q.prompt || activity?.title || '', () => {});
+    });
+    preloadCoins();
     const grid = $('math-extra-mission-grid'); if (!grid) return; grid.replaceChildren();
     data().ACTIVITIES.forEach((item, index) => {
       const button = el('button', `math-extra-mission-card mission-${index + 1}`); button.type = 'button';

@@ -30,7 +30,7 @@ for (const step of D.LEARN_STEPS) {
   assert.ok(step.speak.includes(step.object.name));
 }
 assert.equal(D.stageForCompletedRounds(0).max, 10);
-assert.equal(D.stageForCompletedRounds(0).min, 5);
+assert.equal(D.stageForCompletedRounds(0).min, 1);
 assert.equal(D.stageForCompletedRounds(1).max, 15);
 assert.equal(D.stageForCompletedRounds(3).max, 20);
 assert.equal(D.stageForCompletedRounds(3).skillId, 'count.oneToOne.1to20');
@@ -41,13 +41,15 @@ assert.equal(D.completedRoundsFromState({ mercuryCountProgress: { completedRound
 assert.throws(() => D.makeQuestion({ count: 0, max: 3 }), RangeError);
 
 for (const completedRounds of [0, 1, 3]) {
-  const expectedMax = D.stageForCompletedRounds(completedRounds).max;
+  const stage = D.stageForCompletedRounds(completedRounds);
+  const expectedMin = stage.min;
+  const expectedMax = stage.max;
   for (let seed = 1; seed <= 250; seed += 1) {
     const mission = D.generateMission({ completedRounds, random: seeded(seed) });
-    assert.equal(mission.length, 10);
+    assert.equal(mission.length, 5);
     mission.forEach((question) => {
       assert.equal(question.type, 'count-objects');
-      assert.ok(question.count >= 5 && question.count <= expectedMax);
+      assert.ok(question.count >= expectedMin && question.count <= expectedMax);
       assert.equal(question.answer, question.count);
       assert.equal(question.choices.length, 3);
       assert.equal(new Set(question.choices).size, 3);

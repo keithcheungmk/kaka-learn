@@ -27,8 +27,12 @@
     setTimeout(finish, deps?.isMuted?.() ? 250 : fallbackMs);
   }
 
-  function renderCountSet(root, count, object, { numbered = false } = {}) {
+  const ZH_NUMS = ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十', '十一', '十二', '十三', '十四', '十五', '十六', '十七', '十八', '十九', '二十'];
+  let tappedCount = 0;
+
+  function renderCountSet(root, count, object, { numbered = false, interactive = false } = {}) {
     if (!root) return;
+    tappedCount = 0;
     root.className = 'math-counting-set';
     root.setAttribute('role', 'group');
     root.setAttribute('aria-label', `${count}${object.counter}${object.name}`);
@@ -44,9 +48,10 @@
         group.append(groupLabel);
         root.append(group);
       }
-      const item = document.createElement('span');
-      item.className = 'math-counting-object';
-      item.setAttribute('aria-label', `${i + 1}${object.counter}${object.name}`);
+      const item = document.createElement(interactive ? 'button' : 'span');
+      if (interactive) item.type = 'button';
+      item.className = `math-counting-object${interactive ? ' is-tappable' : ''}`;
+      item.setAttribute('aria-label', `點一下數${object.name}`);
       const emoji = document.createElement('span');
       emoji.className = 'math-counting-emoji';
       emoji.setAttribute('aria-hidden', 'true');
@@ -58,6 +63,20 @@
         number.setAttribute('aria-hidden', 'true');
         number.textContent = String(i + 1);
         item.append(number);
+      }
+      if (interactive) {
+        item.addEventListener('click', () => {
+          if (busy || item.dataset.counted === '1') return;
+          tappedCount += 1;
+          item.dataset.counted = '1';
+          item.classList.add('is-counted');
+          const badge = document.createElement('span');
+          badge.className = 'math-counting-number';
+          badge.setAttribute('aria-hidden', 'true');
+          badge.textContent = String(tappedCount);
+          item.append(badge);
+          deps?.speak?.(ZH_NUMS[tappedCount] || String(tappedCount), { rate: 1.05 });
+        });
       }
       (group || root).append(item);
     }
@@ -118,11 +137,11 @@
     const explain = $('math-relations-explain');
     const next = $('btn-math-relations-explain-next');
     const demo = $('btn-math-relations-explain-demo');
-    if (title) title.textContent = '數字探險・數一數';
+    if (title) title.textContent = '消防數數隊・逐個撳';
     if (progress) progress.textContent = `${missionIndex + 1}/${mission.length}`;
     if (prompt) prompt.textContent = question.prompt;
     if (feedback) feedback.textContent = '';
-    renderCountSet($('math-relations-line'), question.count, question.object);
+    renderCountSet($('math-relations-line'), question.count, question.object, { interactive: true });
     if (choices) {
       choices.className = 'math-counting-choices';
       choices.replaceChildren();
@@ -176,13 +195,24 @@
       wrongAttempts += 1;
       recordAttempt(question, false);
       button.classList.add('is-wrong');
+      deps?.speech?.playTryAgainCue?.({ muted: deps.isMuted?.() });
+      if (wrongAttempts === 1) {
+        if (feedback) feedback.textContent = '差少少！試吓逐個撳嚟再數一次？';
+        speak('差少少！試吓逐個撳嚟再數一次？', () => {
+          button.classList.remove('is-wrong');
+          busy = false;
+          setChoiceButtonsDisabled(false);
+        });
+        return;
+      }
       const groups = Array.from({ length: Math.floor(question.count / 5) }, (_, i) => (i + 1) * 5);
       const remainder = question.count % 5;
-      const guide = `${groups.join('、')}${remainder ? `，再加${remainder}` : ''}`;
+      const guide = question.count >= 5
+        ? `一齊五個一組數：${groups.join('、')}${remainder ? `，再加${remainder}` : ''}。`
+        : '';
       renderCountSet($('math-relations-line'), question.count, question.object, { numbered: true });
-      if (feedback) feedback.textContent = `一齊五個一組數：${guide}。答案係 ${question.answer}。`;
-      deps?.speech?.playTryAgainCue?.({ muted: deps.isMuted?.() });
-      speak(`唔緊要，我哋五個一組數：${guide}。總共有${question.answer}${question.object.counter}${question.object.name}。`, () => {
+      if (feedback) feedback.textContent = `${guide}總共有 ${question.answer} ${question.object.counter}！`;
+      speak(`唔緊要，${guide}總共有${question.answer}${question.object.counter}${question.object.name}。`, () => {
         button.classList.remove('is-wrong');
         busy = false;
         setChoiceButtonsDisabled(false);
@@ -194,6 +224,7 @@
     // correct selection as another failed first attempt in mastery history.
     if (wrongAttempts === 0) recordAttempt(question, true);
     button.classList.add('is-correct');
+    deps?.celebrateMathCorrect?.(button);
     // Leave the chosen answer visible and make room for the explanation.
     $('math-relations-distance-choices')?.querySelectorAll('button').forEach((choice) => {
       if (choice !== button) choice.hidden = true;
@@ -223,7 +254,7 @@
         questionTypeCounts: { ...(progress.questionTypeCounts || {}), 'count-objects': mission.length },
       },
     });
-    deps?.showMathRoundReward?.('數字探險十題完成！五個一組數得好清楚，攞到一粒星星！', () => openMission());
+    deps?.showMathRoundReward?.('消防數數隊 5 題完成！逐個數得好清楚，攞到一粒星星！', () => openMission());
   }
 
   function advance() {

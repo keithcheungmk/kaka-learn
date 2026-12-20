@@ -10,6 +10,10 @@
     renderCards();
     $('btn-back-math-strategy')?.addEventListener('click', backToGalaxy);
     $('btn-math-strategy-start')?.addEventListener('click', startRound);
+    $('btn-math-strategy-speak')?.addEventListener('click', () => {
+      if (question) speak(`${question.concretePrompt} ${$('math-strategy-action-copy')?.textContent || ''}`);
+      else if (activeMethod) speak(`${activeMethod.title}。${activeMethod.intro}`);
+    });
     $('btn-math-strategy-next')?.addEventListener('click', next);
     $('btn-math-strategy-replay')?.addEventListener('click', () => open(activeMethod?.id));
     $('btn-math-strategy-finish-back')?.addEventListener('click', backToGalaxy);
@@ -31,7 +35,7 @@
     if (!activeMethod || !deps) return;
     generation += 1;
     $('math-strategy-title').textContent = activeMethod.title;
-    $('math-strategy-method-label').textContent = `水果格仔・${activeMethod.title}`;
+    $('math-strategy-method-label').textContent = `🚒 工程車十格貨斗・${activeMethod.title}`;
     $('math-strategy-intro').textContent = activeMethod.intro;
     $('math-strategy-example-equation').textContent = `${activeMethod.example.a}${methodSign()}${activeMethod.example.b}＝${activeMethod.example.answer}`;
     $('math-strategy-example-steps').innerHTML = activeMethod.example.steps.map((step, i) => `<li><span>${i + 1}</span>${esc(step)}</li>`).join('');
@@ -41,15 +45,15 @@
     $('math-strategy-finish-panel').hidden = true;
     deps.showMathScreen('strategy');
     const startButton = $('btn-math-strategy-start');
-    startButton.disabled = true;
-    speakThen(`${activeMethod.title}。${activeMethod.intro}`, () => { startButton.disabled = false; });
+    if (startButton) startButton.disabled = false;
+    speakThen(`${activeMethod.title}。${activeMethod.intro}`, () => {});
   }
 
   function methodSign() { return activeMethod?.id === 'make-ten' ? '＋' : '－'; }
   function startRound() {
     if (!activeMethod) return;
     generation += 1;
-    rounds = window.KakaMathStrategiesData.makeRound(activeMethod.id, { length: 10 });
+    rounds = window.KakaMathStrategiesData.makeRound(activeMethod.id, { length: 5 });
     index = 0;
     $('math-strategy-intro-panel').hidden = true;
     $('math-strategy-finish-panel').hidden = true;
@@ -62,12 +66,12 @@
     if (!question) return finish();
     stage = 0; moved = 0; locked = false;
     $('math-strategy-progress').textContent = `${index + 1} / ${rounds.length}`;
-    $('math-strategy-question-count').textContent = `第 ${index + 1} 題，共 ${rounds.length} 題・完成十題攞一粒星`;
+    $('math-strategy-question-count').textContent = `第 ${index + 1} 題，共 ${rounds.length} 題・完成 ${rounds.length} 題攞車隊徽章`;
     $('math-strategy-prompt').textContent = question.concretePrompt;
     $('math-strategy-equation').textContent = question.equation;
     $('math-strategy-feedback').textContent = '';
     $('math-strategy-feedback').className = 'math-strategy-feedback';
-    $('math-strategy-board-hint').textContent = `${question.emoji} ${question.itemName}數字格`;
+    $('math-strategy-board-hint').textContent = `🚚 ${question.emoji} ${question.itemName}十格貨斗`;
     $('math-strategy-action-copy').textContent = '';
     $('math-strategy-move-count').textContent = '';
     $('btn-math-strategy-next').hidden = true;
@@ -96,12 +100,12 @@
     const takeaway = `<section class="math-fruit-group math-fruit-takeaway"><h4>已拿走／已放入 <span>${moved} 粒</span></h4><div class="math-fruit-frame" style="--frame-columns:5">${Array.from({ length: Math.max(1, moved) }, (_, i) => `<span class="math-fruit-cell is-filled is-moved" aria-hidden="true">${i < moved ? question.emoji : ''}</span>`).join('')}</div></section>`;
     if (activeMethod.id === 'make-ten') {
       const need = 10 - a;
-      board.innerHTML = frame('湊十格', a + Math.min(moved, need), 10, 'none') + frame('再加水果', Math.max(0, moved - need), Math.max(1, b - need), 'none') + tray('等住加入', b - moved, 'tray') + takeaway;
+      board.innerHTML = frame('🚒 十格貨斗', a + Math.min(moved, need), 10, 'none') + frame('🚚 仲有', Math.max(0, moved - need), Math.max(1, b - need), 'none') + tray('等住上車', b - moved, 'tray') + takeaway;
     } else if (activeMethod.id === 'break-ten') {
-      board.innerHTML = frame('十格', Math.max(0, 10 - moved), 10, 'take-ten', stage === 0 ? Math.min(b - moved, 10 - moved) : 0) + frame('多出嚟', Math.max(0, a - 10), 10, 'none') + takeaway;
+      board.innerHTML = frame('🚒 十格貨斗', Math.max(0, 10 - moved), 10, 'take-ten', stage === 0 ? Math.min(b - moved, 10 - moved) : 0) + frame('多出嚟', Math.max(0, a - 10), 10, 'none') + takeaway;
     } else if (activeMethod.id === 'flat-ten') {
       const loose = a % 10;
-      board.innerHTML = frame('先用散出嚟嘅水果減到十', Math.max(0, loose - moved), Math.max(1, loose), 'take-loose', stage === 0 ? loose - moved : 0) + frame('十格', Math.max(0, 10 - Math.max(0, moved - loose)), 10, 'take-ten-flat', stage === 1 ? b - loose - (moved - loose) : 0) + takeaway;
+      board.innerHTML = frame('先搬走散開嗰啲到十', Math.max(0, loose - moved), Math.max(1, loose), 'take-loose', stage === 0 ? loose - moved : 0) + frame('🚒 十格貨斗', Math.max(0, 10 - Math.max(0, moved - loose)), 10, 'take-ten-flat', stage === 1 ? b - loose - (moved - loose) : 0) + takeaway;
     } else {
       board.innerHTML = frame('由減數加到原數', Math.min(a, b + moved), a, 'none') + frame('待加入', Math.max(0, moved - (10 - b)), Math.max(1, a - 10), 'none') + tray('搬入目標格', a - b - moved, 'tray-add') + takeaway;
     }
@@ -175,13 +179,15 @@
   function completeQuestion() {
     if (locked) return;
     locked = true;
+    deps?.speech?.playCorrectCue?.({ muted: deps.isMuted?.() });
+    deps?.celebrateMathCorrect?.($('math-strategy-equation'));
     const message = `答啱喇！${question.explanation}你好叻！`;
     $('math-strategy-feedback').textContent = message;
     $('math-strategy-feedback').className = 'math-strategy-feedback is-correct';
     $('math-strategy-equation').textContent = question.equation.replace('？', String(question.answer));
     $('math-strategy-action-copy').textContent = question.steps.join(' → ');
     $('btn-math-strategy-next').hidden = true;
-    $('btn-math-strategy-next').textContent = index === rounds.length - 1 ? '完成十題 →' : '下一題 →';
+    $('btn-math-strategy-next').textContent = index === rounds.length - 1 ? '完成任務 →' : '下一題 →';
     speakThen(message, () => { $('btn-math-strategy-next').hidden = false; });
     $('math-strategy-board').querySelectorAll('button').forEach((button) => { button.disabled = true; });
   }
@@ -201,8 +207,8 @@
     $('math-strategy-finish-panel').hidden = false;
     $('math-strategy-progress').textContent = '完成';
     $('math-strategy-finish-title').textContent = `完成${activeMethod.title}！`;
-    $('math-strategy-finish-copy').textContent = '十題做完，攞到一粒星星！水果格仔做得好清楚，再玩一輪都得！';
-    deps?.showMathRoundReward?.(`完成${activeMethod.title}十題，攞到一粒星星！你好叻呀！`, () => open(activeMethod.id));
+    $('math-strategy-finish-copy').textContent = '5 題做完，攞到一粒星星同車隊徽章！再玩一輪都得！';
+    deps?.showMathRoundReward?.(`完成${activeMethod.title} 5 題，攞到一粒星星！你好叻呀！`, () => open(activeMethod.id));
   }
   function backToGalaxy() { generation += 1; deps?.openGalaxy?.(); }
   window.KakaMathStrategiesGame = { init, open };

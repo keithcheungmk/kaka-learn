@@ -2811,3 +2811,241 @@ html.math-canvas-mode .math-screen .math-nline-choice.is-selected {
   html.math-canvas-mode #screen-math-play.math-screen.active,
   html.math-canvas-mode #screen-math-venus-play.math-screen.active { height: auto; min-height: 100dvh; overflow: visible; }
 }
+
+/* ===== Phase 1: 消防員卡卡・工程車隊・逐個撳數數・即時慶祝 ＋ Live Bug 修正 ===== */
+.math-fire-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  width: min(100%, 960px);
+  margin: 0 auto 12px;
+  padding: 10px 16px;
+  border: 2px solid #ffd59e;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #fff8eb, #fff0d8);
+  box-shadow: 0 8px 20px rgba(217, 119, 6, .1);
+  box-sizing: border-box;
+}
+
+.math-fire-guide {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 10px 4px 4px;
+  border: 0;
+  border-radius: 18px;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  min-height: 48px;
+}
+
+.math-fire-guide img {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 16px;
+  border: 2px solid #f59e0b;
+  background: #fff;
+  flex: 0 0 auto;
+}
+
+.math-fire-guide-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.math-fire-guide-text strong {
+  font-size: 1.08rem;
+  color: #9a3412;
+  font-weight: 900;
+}
+
+.math-fire-guide-text span {
+  font-size: .92rem;
+  color: #7c2d12;
+  font-weight: 700;
+}
+
+.math-truck-garage-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.math-truck-garage-label {
+  font-size: .88rem;
+  font-weight: 850;
+  color: #7c2d12;
+}
+
+.math-truck-garage {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.math-truck-badge {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  border: 2px dashed #e2b887;
+  background: rgba(255, 255, 255, .7);
+  font-size: 1.05rem;
+  opacity: .6;
+}
+
+.math-truck-badge.is-unlocked {
+  border: 2px solid #f59e0b;
+  background: #fff;
+  font-size: 1.25rem;
+  opacity: 1;
+  box-shadow: 0 3px 8px rgba(245, 158, 11, .2);
+}
+
+.math-inline-prompt-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 14px;
+}
+
+.math-mini-speak {
+  min-height: 44px;
+  padding: 8px 16px;
+  font-size: .95rem;
+  border-radius: 999px;
+}
+
+.math-life-skill-prompt-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 14px;
+}
+
+/* 逐個撳數數互動按鈕 */
+.math-counting-object.is-tappable {
+  border: 3px solid #cbd5e1;
+  background: #ffffff;
+  border-radius: 18px;
+  min-width: 68px;
+  min-height: 68px;
+  padding: 6px;
+  cursor: pointer;
+  position: relative;
+  touch-action: manipulation;
+  transition: transform .16s ease, border-color .16s ease, background .16s ease, box-shadow .16s ease;
+}
+
+.math-counting-object.is-tappable:active {
+  transform: scale(.92);
+}
+
+.math-counting-object.is-tappable.is-counted {
+  border-color: #f59e0b;
+  background: #fffbeb;
+  transform: scale(1.06);
+  box-shadow: 0 6px 14px rgba(245, 158, 11, .25);
+}
+
+.math-counting-object.is-counted .math-counting-number {
+  position: absolute;
+  top: -10px;
+  right: -8px;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #ea580c;
+  color: #ffffff;
+  font-size: .9rem;
+  font-weight: 900;
+  display: inline-grid;
+  place-items: center;
+  box-shadow: 0 2px 6px rgba(234, 88, 12, .35);
+}
+
+/* 每題答啱即時輕量彩紙 */
+.math-mini-confetti {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  overflow: hidden;
+}
+
+.math-mini-confetti-piece {
+  position: fixed;
+  font-size: 1.5rem;
+  line-height: 1;
+  transform: translate(-50%, -50%) scale(.4);
+  animation: mathMiniConfettiBurst .9s cubic-bezier(.18, .89, .32, 1.28) forwards;
+}
+
+@keyframes mathMiniConfettiBurst {
+  0% { opacity: 1; transform: translate(-50%, -50%) scale(.5) rotate(0deg); }
+  75% { opacity: 1; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.15) rotate(180deg); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy) + 28px)) scale(.8) rotate(240deg); }
+}
+
+/* 修正減法關卡頁白底白字對比問題 */
+#screen-math-moon-subtraction-select .subtraction-level-card small {
+  color: #334e68 !important;
+  opacity: 1 !important;
+  font-weight: 700;
+}
+
+#screen-math-moon-subtraction-select .subtraction-level-card.is-locked small {
+  color: #64748b !important;
+}
+
+/* 修正細鐘面指針過粗、睇唔清、標籤斷行問題 */
+.math-clock-face--small {
+  max-width: 176px;
+}
+
+.math-clock-face--small .math-clock-hand--hour {
+  width: 6px;
+  height: 24%;
+}
+
+.math-clock-face--small .math-clock-hand--min {
+  width: 4px;
+  height: 34%;
+}
+
+.math-clock-face--small .math-clock-center {
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+}
+
+.math-clock-label {
+  white-space: nowrap;
+  font-size: clamp(.95rem, 1.8vw, 1.15rem);
+}
+
+/* 修正 $10 硬幣載入前偶爾空白圓圈問題（加雙色金屬後備底色） */
+.math-life-hk-coin--10 {
+  border-radius: 50%;
+  background-color: #d4af37;
+  background-image: url("../assets/math-life/coin-10.svg"), radial-gradient(circle, #f3d266 0 48%, #d8dee9 50% 100%);
+}
+
+@media (max-width: 700px) {
+  .math-fire-hero {
+    justify-content: center;
+  }
+  .math-truck-garage-wrap {
+    align-items: center;
+  }
+}
