@@ -3463,19 +3463,46 @@ html.math-canvas-mode #screen-math-earth-addition-select .math-strategy-route {
   backdrop-filter: blur(8px);
 }
 
-/* 3D 數數精靈圖玩具按鈕 */
-.math-counting-sprite {
-  width: clamp(54px, 7.2vw, 76px);
-  height: clamp(54px, 7.2vw, 76px);
-  object-fit: contain;
-  display: block;
-  filter: drop-shadow(0 4px 5px rgba(15, 23, 42, .2));
-  pointer-events: none;
+/* 3D 數數精靈圖玩具按鈕（精準置中，唔會超出框外） */
+.math-counting-five-group {
+  max-width: min(100%, 460px);
+  gap: 8px;
+  padding: 12px;
+  box-sizing: border-box;
+}
+
+.math-counting-five-group .math-counting-object.is-tappable {
+  width: clamp(64px, 6.2vw, 78px);
+  height: clamp(64px, 6.2vw, 78px);
+  min-width: 0;
+  min-height: 0;
+  padding: 6px;
+  border-radius: 18px;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .math-counting-object.is-tappable {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   border-color: #fde68a;
   box-shadow: 0 5px 0 #d97706, 0 8px 16px rgba(15, 23, 42, .12);
+}
+
+.math-counting-sprite {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
+  margin: 0;
+  filter: drop-shadow(0 3px 4px rgba(15, 23, 42, .18));
+  pointer-events: none;
 }
 
 .math-counting-object.is-tappable.is-counted {
