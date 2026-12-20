@@ -75,6 +75,7 @@
     $('math-strategy-action-copy').textContent = '';
     $('math-strategy-move-count').textContent = '';
     $('btn-math-strategy-next').hidden = true;
+    $('math-strategy-board')?.classList.remove('is-cargo-complete');
     renderBoard();
     updateStageCopy();
     speakThen(`${question.concretePrompt} ${$('math-strategy-action-copy').textContent}`, () => {});
@@ -114,6 +115,7 @@
 
   function moveFruit(zone) {
     if (locked) return;
+    deps?.playToyPop?.(moved);
     const { a, b } = question;
     if (activeMethod.id === 'make-ten') {
       if (zone !== 'tray' || moved >= b) return;
@@ -179,8 +181,10 @@
   function completeQuestion() {
     if (locked) return;
     locked = true;
+    deps?.playTruckHorn?.();
     deps?.speech?.playCorrectCue?.({ muted: deps.isMuted?.() });
     deps?.celebrateMathCorrect?.($('math-strategy-equation'));
+    $('math-strategy-board')?.classList.add('is-cargo-complete');
     const message = `答啱喇！${question.explanation}你好叻！`;
     $('math-strategy-feedback').textContent = message;
     $('math-strategy-feedback').className = 'math-strategy-feedback is-correct';

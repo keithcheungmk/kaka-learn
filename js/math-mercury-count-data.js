@@ -2,10 +2,10 @@
 (function () {
   const PLANET_ID = 'number-relations'; // 保留舊水星進度鍵，避免重置家庭資料
   const OBJECTS = [
-    { emoji: '🚒', name: '消防車', counter: '架' },
-    { emoji: '🚜', name: '挖掘機', counter: '架' },
-    { emoji: '🚚', name: '泥頭車', counter: '架' },
-    { emoji: '⛑️', name: '安全帽', counter: '頂' },
+    { emoji: '🚒', img: './assets/math-trucks/fire-truck.webp', name: '消防車', counter: '架' },
+    { emoji: '🚜', img: './assets/math-trucks/excavator.webp', name: '挖掘機', counter: '架' },
+    { emoji: '🚒', img: './assets/math-trucks/fire-truck.webp', name: '雲梯消防車', counter: '架' },
+    { emoji: '🚜', img: './assets/math-trucks/excavator.webp', name: '黃色挖掘機', counter: '架' },
   ];
   const ZH = ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十', '十一', '十二', '十三', '十四', '十五', '十六', '十七', '十八', '十九', '二十'];
 

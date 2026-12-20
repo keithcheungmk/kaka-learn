@@ -1232,33 +1232,97 @@
       <p class="feedback" id="math-time-feedback" aria-live="polite"></p>
     </section>
 
-    <!-- 數學遊樂園：四條主線＋生活挑戰 -->
-    <section id="screen-math-galaxy" class="screen math-screen math-playground-screen" aria-label="數學遊樂園">
-      <div class="game-header">
-        <button type="button" class="btn btn-ghost" id="btn-back-math-galaxy">← 主頁</button>
-        <h1>數學遊樂園</h1>
-        <div class="math-park-star-summary" id="math-park-star-summary" aria-live="polite">⭐ 今日星星 0/10</div>
-      </div>
-      <div class="math-fire-hero" id="math-fire-hero">
-        <button type="button" class="math-fire-guide" id="btn-math-fire-guide-speak" aria-label="聽消防員卡卡講歡迎語">
-          <img src="./assets/fire-rescue/kaka-firefighter.webp" alt="消防員卡卡" width="72" height="72" />
-          <span class="math-fire-guide-text">
-            <strong>🚒 消防員卡卡出動！</strong>
-            <span>每玩完 5 題，解鎖一架工程車！🔊</span>
-          </span>
-        </button>
-        <div class="math-truck-garage-wrap" aria-label="已解鎖工程車徽章">
-          <span class="math-truck-garage-label">車隊收藏 <strong id="math-truck-garage-count">0/8</strong></span>
-          <div class="math-truck-garage" id="math-truck-garage"></div>
+    <!-- 數學遊樂園：全屏 3D 消防工程小鎮互動地圖 -->
+    <section id="screen-math-galaxy" class="screen math-screen math-playground-screen math-town-screen" aria-label="數學遊樂園">
+      <div class="math-town-stage">
+        <img class="math-town-bg" src="./assets/math-trucks/town-map.webp" alt="" aria-hidden="true" />
+
+        <div class="game-header math-town-topbar">
+          <button type="button" class="btn btn-ghost math-toy-pill" id="btn-back-math-galaxy">← 主頁</button>
+          <h1 class="math-town-title">🚒 卡卡數學小鎮</h1>
+          <div class="math-park-star-summary math-toy-pill" id="math-park-star-summary" aria-live="polite">⭐ 今日星星 0/10</div>
+        </div>
+
+        <div class="math-town-landmarks" aria-label="小鎮遊戲地點">
+          <div class="math-landmark math-landmark--fire" style="--lx:21%;--ly:40%">
+            <button type="button" class="math-landmark-btn math-landmark-btn--red" data-town-action="numbers">
+              <img class="math-landmark-sprite" src="./assets/math-trucks/fire-truck.webp" alt="" />
+              <span class="math-landmark-label">消防數數隊</span>
+            </button>
+            <button type="button" class="math-landmark-sub" data-town-action="quantity-compare">🔎 比多少</button>
+          </div>
+
+          <div class="math-landmark math-landmark--add" style="--lx:50%;--ly:38%">
+            <button type="button" class="math-landmark-btn math-landmark-btn--orange" data-town-action="addition">
+              <span class="math-landmark-badge" aria-hidden="true">➕</span>
+              <span class="math-landmark-label">消防加法・湊十</span>
+            </button>
+            <button type="button" class="math-landmark-sub" data-town-action="number-bonds">🧩 數字好朋友</button>
+          </div>
+
+          <div class="math-landmark math-landmark--sub" style="--lx:80%;--ly:39%">
+            <button type="button" class="math-landmark-btn math-landmark-btn--amber" data-town-action="subtraction">
+              <img class="math-landmark-sprite" src="./assets/math-trucks/excavator.webp" alt="" />
+              <span class="math-landmark-label">工程車減法・破十</span>
+            </button>
+          </div>
+
+          <div class="math-landmark math-landmark--clock" style="--lx:27%;--ly:74%">
+            <button type="button" class="math-landmark-btn math-landmark-btn--teal" data-town-action="clock">
+              <span class="math-landmark-badge" aria-hidden="true">⏰</span>
+              <span class="math-landmark-label">小鎮鐘樓</span>
+            </button>
+          </div>
+
+          <div class="math-landmark math-landmark--shop" style="--lx:76%;--ly:73%">
+            <button type="button" class="math-landmark-btn math-landmark-btn--green" data-town-action="little-shop">
+              <span class="math-landmark-badge" aria-hidden="true">🛒</span>
+              <span class="math-landmark-label">卡卡小店</span>
+            </button>
+            <div class="math-landmark-sub-row">
+              <button type="button" class="math-landmark-sub" data-town-action="shape-patterns">🔺 形狀</button>
+              <button type="button" class="math-landmark-sub" data-town-action="measure-compare">📏 量厘米</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="math-town-dock">
+          <button type="button" class="math-fire-guide math-dock-buddy" id="btn-math-fire-guide-speak" aria-label="聽消防員卡卡講歡迎語">
+            <img src="./assets/fire-rescue/kaka-firefighter.webp" alt="消防員卡卡" width="72" height="72" />
+            <span class="math-fire-guide-text">
+              <strong>🚒 揀個地點出發！</strong>
+              <span>完成 5 題解鎖工程車 🔊</span>
+            </span>
+          </button>
+
+          <button type="button" class="math-garage-dock-btn" id="btn-open-math-garage" aria-label="打開卡卡工程車車庫">
+            <img src="./assets/math-trucks/fire-truck.webp" alt="" aria-hidden="true" />
+            <span class="math-garage-dock-copy">
+              <strong>🏠 我的車庫</strong>
+              <span id="math-truck-garage-count">0/8</span>
+            </span>
+          </button>
         </div>
       </div>
-      <nav class="math-playground-tabs" id="math-playground-tabs" aria-label="數學遊戲分類">
+
+      <div class="math-garage-modal" id="math-garage-modal" role="dialog" aria-modal="true" aria-labelledby="math-garage-title" hidden>
+        <div class="math-garage-card">
+          <div class="math-garage-header">
+            <h2 id="math-garage-title">🏠 卡卡嘅消防工程車庫</h2>
+            <button type="button" class="btn btn-ghost math-garage-close" id="btn-close-math-garage" aria-label="關閉車庫">✕</button>
+          </div>
+          <p class="math-garage-lead">撳一撳你儲到嘅消防車同工程車，會響咇咇聲㗎！</p>
+          <div class="math-garage-grid" id="math-truck-garage"></div>
+        </div>
+      </div>
+
+      <nav class="math-playground-tabs" id="math-playground-tabs" aria-label="數學遊戲分類" hidden>
         <button type="button" data-math-category="count" aria-pressed="true">🔢 數數</button>
         <button type="button" data-math-category="operations" aria-pressed="false">➕ 加減</button>
         <button type="button" data-math-category="time" aria-pressed="false">🕒 時間</button>
         <button type="button" data-math-category="life" aria-pressed="false">🍓 生活數學</button>
       </nav>
-      <div class="topic-grid math-galaxy-grid math-playground-grid" id="math-galaxy-grid"></div>
+      <div class="topic-grid math-galaxy-grid math-playground-grid" id="math-galaxy-grid" hidden></div>
       <section class="math-extra-missions" aria-labelledby="math-extra-missions-title" hidden>
         <div class="math-extra-missions-heading">
           <span class="math-extra-missions-kicker">遊樂園支線・動手玩</span>

@@ -52,11 +52,20 @@
       if (interactive) item.type = 'button';
       item.className = `math-counting-object${interactive ? ' is-tappable' : ''}`;
       item.setAttribute('aria-label', `點一下數${object.name}`);
-      const emoji = document.createElement('span');
-      emoji.className = 'math-counting-emoji';
-      emoji.setAttribute('aria-hidden', 'true');
-      emoji.textContent = object.emoji;
-      item.append(emoji);
+      if (object.img) {
+        const sprite = document.createElement('img');
+        sprite.className = 'math-counting-sprite';
+        sprite.src = object.img;
+        sprite.alt = '';
+        sprite.setAttribute('aria-hidden', 'true');
+        item.append(sprite);
+      } else {
+        const emoji = document.createElement('span');
+        emoji.className = 'math-counting-emoji';
+        emoji.setAttribute('aria-hidden', 'true');
+        emoji.textContent = object.emoji;
+        item.append(emoji);
+      }
       if (numbered) {
         const number = document.createElement('span');
         number.className = 'math-counting-number';
@@ -75,6 +84,7 @@
           badge.setAttribute('aria-hidden', 'true');
           badge.textContent = String(tappedCount);
           item.append(badge);
+          deps?.playToyPop?.(tappedCount - 1);
           deps?.speak?.(ZH_NUMS[tappedCount] || String(tappedCount), { rate: 1.05 });
         });
       }

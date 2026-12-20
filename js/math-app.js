@@ -34,15 +34,60 @@
     const LIT_TARGET = 5;
 
     const MATH_TRUCK_BADGES = [
-      { id: 'fire-ladder', icon: '🚒', name: '雲梯消防車' },
-      { id: 'excavator', icon: '🚜', name: '挖掘機' },
-      { id: 'dump-truck', icon: '🚚', name: '泥頭車' },
+      { id: 'fire-ladder', icon: '🚒', img: './assets/math-trucks/fire-truck.webp', name: '雲梯消防車' },
+      { id: 'excavator', icon: '🚜', img: './assets/math-trucks/excavator.webp', name: '黃色挖掘機' },
+      { id: 'dump-truck', icon: '🚚', name: '橙色泥頭車' },
       { id: 'crane', icon: '🏗️', name: '大吊車' },
       { id: 'mixer-truck', icon: '🚛', name: '水泥車' },
       { id: 'ambulance', icon: '🚑', name: '救護車' },
       { id: 'fire-boat', icon: '🚤', name: '消防滅火輪' },
       { id: 'work-train', icon: '🚂', name: '工程火車' },
     ];
+
+    let toyAudioCtx = null;
+    function getToyAudio() {
+      if (isMuted()) return null;
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return null;
+      if (!toyAudioCtx) toyAudioCtx = new Ctx();
+      if (toyAudioCtx.state === 'suspended') toyAudioCtx.resume().catch(() => {});
+      return toyAudioCtx;
+    }
+
+    function playToyPop(pitchIndex = 0) {
+      try {
+        const ctx = getToyAudio();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        const base = 420 + (pitchIndex % 10) * 42;
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(base, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(base * 1.45, ctx.currentTime + 0.09);
+        gain.gain.setValueAtTime(0.16, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.13);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(); osc.stop(ctx.currentTime + 0.14);
+      } catch { /* ignore audio errors */ }
+    }
+
+    function playTruckHorn() {
+      try {
+        const ctx = getToyAudio();
+        if (!ctx) return;
+        [0, 0.16].forEach((offset) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(520, ctx.currentTime + offset);
+          osc.frequency.setValueAtTime(440, ctx.currentTime + offset + 0.06);
+          gain.gain.setValueAtTime(0.18, ctx.currentTime + offset);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + offset + 0.13);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + offset); osc.stop(ctx.currentTime + offset + 0.14);
+        });
+      } catch { /* ignore audio errors */ }
+    }
 
     /** 時間資料：先以整點與半點（00／30）練習，與「先學」對齊。 */
     const ZH_HOUR = ['十二', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十', '十一'];
@@ -315,8 +360,21 @@
         const owned = Array.isArray(state.truckBadges) ? state.truckBadges : [];
         garage.innerHTML = MATH_TRUCK_BADGES.map((b) => {
           const unlocked = owned.includes(b.id);
-          return `<span class="math-truck-badge${unlocked ? ' is-unlocked' : ''}" title="${b.name}" aria-label="${b.name}${unlocked ? '已解鎖' : '未解鎖'}">${unlocked ? b.icon : '❓'}</span>`;
+          const art = b.img
+            ? `<img class="math-garage-sprite${unlocked ? '' : ' is-silhouette'}" src="${b.img}" alt="${b.name}" />`
+            : `<span class="math-garage-emoji${unlocked ? '' : ' is-silhouette'}" aria-hidden="true">${b.icon}</span>`;
+          return `<button type="button" class="math-garage-bay${unlocked ? ' is-unlocked' : ''}" data-badge-id="${b.id}" ${unlocked ? '' : 'disabled'} aria-label="${b.name}${unlocked ? '已解鎖，點一下響咇咇聲' : '未解鎖'}">${art}<span class="math-garage-bay-name">${unlocked ? b.name : '🔒 未解鎖'}</span></button>`;
         }).join('');
+        garage.querySelectorAll('.math-garage-bay.is-unlocked').forEach((bay) => {
+          bay.addEventListener('click', () => {
+            const badge = MATH_TRUCK_BADGES.find((b) => b.id === bay.dataset.badgeId);
+            bay.classList.remove('is-honking');
+            void bay.offsetWidth;
+            bay.classList.add('is-honking');
+            playTruckHorn();
+            if (badge) speak(`咇咇！${badge.name}出動！`);
+          });
+        });
         const countEl = $('#math-truck-garage-count');
         if (countEl) countEl.textContent = `${owned.length}/${MATH_TRUCK_BADGES.length}`;
       }
@@ -555,7 +613,41 @@
       });
 
       $('#btn-math-fire-guide-speak')?.addEventListener('click', () => {
-        speak('哈囉卡卡！我係消防員卡卡！完成五題就解鎖一架消防車或者工程車徽章！揀個任務出發啦！');
+        playTruckHorn();
+        speak('哈囉卡卡！歡迎嚟到消防工程小鎮！撳一棟建築就出發，完成五題解鎖一架消防車或者工程車！');
+      });
+
+      const townActions = {
+        numbers: () => window.KakaMathMercuryCountGame.openMission(),
+        'quantity-compare': () => window.KakaMathLifeSkillsGame.start('quantity-compare'),
+        addition: () => window.KakaAdditionGame.openEarthAddition(),
+        'number-bonds': () => window.KakaMathLifeSkillsGame.start('number-bonds'),
+        subtraction: () => window.KakaSubtractionGame?.openMoonSubtraction(),
+        clock: () => openVenusLearn(),
+        'little-shop': () => window.KakaMathLifeSkillsGame.start('little-shop'),
+        'shape-patterns': () => window.KakaMathLifeSkillsGame.start('shape-patterns'),
+        'measure-compare': () => window.KakaMathLifeSkillsGame.start('measure-compare'),
+      };
+      document.querySelectorAll('[data-town-action]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          playToyPop(3);
+          const fn = townActions[btn.dataset.townAction];
+          fn?.();
+        });
+      });
+
+      $('#btn-open-math-garage')?.addEventListener('click', () => {
+        playTruckHorn();
+        renderGalaxy();
+        const modal = $('#math-garage-modal');
+        if (modal) modal.hidden = false;
+      });
+      $('#btn-close-math-garage')?.addEventListener('click', () => {
+        const modal = $('#math-garage-modal');
+        if (modal) modal.hidden = true;
+      });
+      $('#math-garage-modal')?.addEventListener('click', (event) => {
+        if (event.target === event.currentTarget) event.currentTarget.hidden = true;
       });
 
       $('#btn-back-math-galaxy')?.addEventListener('click', () => goHome());
@@ -632,6 +724,7 @@
       showMathScreen,
       showMathRoundReward,
       celebrateMathCorrect,
+      playToyPop,
       isMuted,
     });
 
@@ -655,6 +748,8 @@
       showMathScreen,
       showMathRoundReward,
       celebrateMathCorrect,
+      playToyPop,
+      playTruckHorn,
       tryEarnStar,
       playMathStarReward,
       speak,
