@@ -83,20 +83,21 @@
     const pool = method.pool();
     const questions = shuffle(pool, random).slice(0, Math.min(length, pool.length));
     const objects = [
-      { emoji: '🍓', itemName: '士多啤梨', measure: '粒' },
-      { emoji: '🫐', itemName: '藍莓', measure: '粒' },
-      { emoji: '🍊', itemName: '橙', measure: '個' },
-      { emoji: '🍪', itemName: '曲奇', measure: '塊' },
+      { emoji: '🚒', img: './assets/math-trucks/fire-truck.webp', itemName: '消防車', measure: '架' },
+      { emoji: '🚜', img: './assets/math-trucks/excavator.webp', itemName: '挖掘機', measure: '架' },
+      { emoji: '🚚', img: './assets/math-trucks/dump-truck.webp', itemName: '泥頭車', measure: '架' },
+      { emoji: '🏗️', img: './assets/math-trucks/crane-truck.webp', itemName: '大吊車', measure: '架' },
+      { emoji: '🚜', img: './assets/math-trucks/bulldozer.webp', itemName: '推土機', measure: '架' },
     ];
     return questions.map(([a, b], round) => {
       const built = method.build(a, b);
       const object = objects[Math.floor(random() * objects.length)];
       const result = a + (methodId === 'make-ten' ? b : -b);
       const concretePrompt = methodId === 'make-ten'
-        ? `水果盤有 ${a}${object.measure}${object.itemName}，再放入 ${b}${object.measure}，一共有幾多？一齊湊十！`
+        ? `車庫有 ${a}${object.measure}${object.itemName}，再駛入 ${b}${object.measure}，一共有幾多？一齊湊十！`
         : methodId === 'think-add-subtract'
           ? `要由 ${b}${object.measure} 加到 ${a}${object.measure}，要加幾多？用加法幫手諗！`
-          : `有 ${a}${object.measure}${object.itemName}，要拿走 ${b}${object.measure}，仲剩幾多？一齊動手！`;
+          : `工地有 ${a}${object.measure}${object.itemName}，要開走 ${b}${object.measure}，仲剩幾多？一齊動手！`;
       return { ...built, methodId, round, a, b, answer: result, ...object, concretePrompt };
     });
   }

@@ -8,7 +8,24 @@
   function done(id) { return storage()?.isSubtractionMissionDone?.(id) ?? false; }
   function unlocked(level) { return storage()?.isSubtractionLevelUnlocked?.(level) ?? level === 1; }
   function updateStars() { const el = $('#subtraction-play-stars') || $('#subtraction-select-stars'); if (el) el.textContent = `${deps.loadState().starsToday}/10`; }
-  function object(visual) { const el = document.createElement('button'); el.type = 'button'; el.className = `subtraction-object math-native-emoji subtraction-object--${visual.id}`; el.textContent = visual.emoji; el.setAttribute('aria-label', `一${visual.measure}${visual.label}`); el.dataset.object = '1'; return el; }
+  function object(visual) {
+    const el = document.createElement('button');
+    el.type = 'button';
+    el.className = `subtraction-object math-native-emoji subtraction-object--${visual.id}`;
+    if (visual.img) {
+      const img = document.createElement('img');
+      img.className = 'math-truck-token';
+      img.src = visual.img;
+      img.alt = '';
+      img.setAttribute('aria-hidden', 'true');
+      el.appendChild(img);
+    } else {
+      el.textContent = visual.emoji;
+    }
+    el.setAttribute('aria-label', `一${visual.measure}${visual.label}`);
+    el.dataset.object = '1';
+    return el;
+  }
   function renderEquation(mission) { const el = $('#subtraction-equation'); if (el) el.innerHTML = `${mission.start} − <span class="subtraction-removed">?</span> = <span class="subtraction-result">${mission.remaining}</span>`; }
   function sync(mission) {
     removedCount = document.querySelectorAll('#subtraction-takeaway .subtraction-object').length;

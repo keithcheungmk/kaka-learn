@@ -81,24 +81,29 @@
     speakThen(`${question.concretePrompt} ${$('math-strategy-action-copy').textContent}`, () => {});
   }
 
+  function tokenHtml() {
+    if (question?.img) return `<img class="math-cargo-sprite" src="${esc(question.img)}" alt="" aria-hidden="true" />`;
+    return question?.emoji || '';
+  }
+
   function frame(title, amount, capacity, zone, clickableCount = 0) {
     const cells = Array.from({ length: capacity }, (_, i) => {
       const filled = i < amount;
       const clickable = filled && i < clickableCount;
-      return `<button type="button" class="math-fruit-cell${filled ? ' is-filled' : ''}${clickable ? ' is-actionable' : ''}" ${clickable ? `data-zone="${zone}" data-cell="${i}" aria-label="移動一${esc(question.measure)}${esc(question.itemName)}"` : 'disabled aria-hidden="true"'}>${filled ? question.emoji : ''}</button>`;
+      return `<button type="button" class="math-fruit-cell${filled ? ' is-filled' : ''}${clickable ? ' is-actionable' : ''}" ${clickable ? `data-zone="${zone}" data-cell="${i}" aria-label="移動一${esc(question.measure)}${esc(question.itemName)}"` : 'disabled aria-hidden="true"'}>${filled ? tokenHtml() : ''}</button>`;
     }).join('');
     return `<section class="math-fruit-group"><h4>${esc(title)} <span>${amount}/${capacity}</span></h4><div class="math-fruit-frame" style="--frame-columns:5">${cells}</div></section>`;
   }
   function tray(title, amount, zone) {
-    const cells = Array.from({ length: amount }, (_, i) => `<button type="button" class="math-fruit-cell is-filled is-actionable" data-zone="${zone}" data-cell="${i}" aria-label="搬一${esc(question.measure)}${esc(question.itemName)}">${question.emoji}</button>`).join('');
-    return `<section class="math-fruit-group math-fruit-tray"><h4>${esc(title)} <span>${amount} 粒</span></h4><div class="math-fruit-frame" style="--frame-columns:5">${cells || '<span class="math-fruit-empty">已搬晒喇</span>'}</div></section>`;
+    const cells = Array.from({ length: amount }, (_, i) => `<button type="button" class="math-fruit-cell is-filled is-actionable" data-zone="${zone}" data-cell="${i}" aria-label="搬一${esc(question.measure)}${esc(question.itemName)}">${tokenHtml()}</button>`).join('');
+    return `<section class="math-fruit-group math-fruit-tray"><h4>${esc(title)} <span>${amount} ${esc(question.measure)}</span></h4><div class="math-fruit-frame" style="--frame-columns:5">${cells || '<span class="math-fruit-empty">已搬晒喇</span>'}</div></section>`;
   }
 
   function renderBoard() {
     const board = $('math-strategy-board');
     if (!board || !question) return;
     const { a, b } = question;
-    const takeaway = `<section class="math-fruit-group math-fruit-takeaway"><h4>已拿走／已放入 <span>${moved} 粒</span></h4><div class="math-fruit-frame" style="--frame-columns:5">${Array.from({ length: Math.max(1, moved) }, (_, i) => `<span class="math-fruit-cell is-filled is-moved" aria-hidden="true">${i < moved ? question.emoji : ''}</span>`).join('')}</div></section>`;
+    const takeaway = `<section class="math-fruit-group math-fruit-takeaway"><h4>已開走／已駛入 <span>${moved} ${esc(question.measure)}</span></h4><div class="math-fruit-frame" style="--frame-columns:5">${Array.from({ length: Math.max(1, moved) }, (_, i) => `<span class="math-fruit-cell is-filled is-moved" aria-hidden="true">${i < moved ? tokenHtml() : ''}</span>`).join('')}</div></section>`;
     if (activeMethod.id === 'make-ten') {
       const need = 10 - a;
       board.innerHTML = frame('🚒 十格貨斗', a + Math.min(moved, need), 10, 'none') + frame('🚚 仲有', Math.max(0, moved - need), Math.max(1, b - need), 'none') + tray('等住上車', b - moved, 'tray') + takeaway;
@@ -150,27 +155,27 @@
   }
 
   function updateMoveCount() {
-    $('math-strategy-move-count').textContent = `已搬 ${moved} 粒`;
+    $('math-strategy-move-count').textContent = `已移動 ${moved} ${question?.measure || '架'}`;
   }
 
   function updateStageCopy() {
-    const { a, b, answer } = question;
+    const { a, b, answer, measure = '架', itemName = '工程車' } = question;
     let line = '', feedback = '';
     if (activeMethod.id === 'make-ten') {
       const need = 10 - a;
-      if (stage === 0) { line = `由 ${b} 粒入面搬 ${need} 粒入十格，先湊成 10。`; feedback = `仲要搬 ${need - moved} 粒就湊到十！`; }
-      else { line = `好喇，${a}＋${need}＝10。再將剩低 ${b - moved} 粒放入第二格。`; feedback = `十粒再加剩低水果，就係 ${answer} 粒。`; }
+      if (stage === 0) { line = `由 ${b} ${measure}入面駛入 ${need} ${measure}去十格，先湊成 10。`; feedback = `仲要駛入 ${need - moved} ${measure}就湊到十！`; }
+      else { line = `好喇，${a}＋${need}＝10。再將剩低 ${b - moved} ${measure}放入第二格。`; feedback = `十${measure}再加剩低${itemName}，就係 ${answer} ${measure}。`; }
     } else if (activeMethod.id === 'break-ten') {
-      line = `將 ${b} 粒由十格拿走；十格剩低 ${10 - moved} 粒，再加返外面 ${a - 10} 粒。`;
-      feedback = `由十格拿走 ${b} 粒，再數埋外面嘅水果。`;
+      line = `將 ${b} ${measure}由十格開走；十格剩低 ${10 - moved} ${measure}，再加返外面 ${a - 10} ${measure}。`;
+      feedback = `由十格開走 ${b} ${measure}，再數埋外面嘅${itemName}。`;
     } else if (activeMethod.id === 'flat-ten') {
       const loose = a % 10;
-      if (stage === 0) { line = `先拿走散出嚟嘅 ${loose} 粒，將 ${a} 減到 10。`; feedback = `仲有 ${loose - moved} 粒散果要先拿走。`; }
-      else { line = `而家 10 減剩低要拿走嘅 ${b - loose} 粒。`; feedback = `由十格再拿走 ${b - loose} 粒。`; }
+      if (stage === 0) { line = `先開走散出嚟嘅 ${loose} ${measure}，將 ${a} 減到 10。`; feedback = `仲有 ${loose - moved} ${measure}要先開走。`; }
+      else { line = `而家 10 減剩低要開走嘅 ${b - loose} ${measure}。`; feedback = `由十格再開走 ${b - loose} ${measure}。`; }
     } else {
       const first = 10 - b;
-      if (stage === 0) { line = `由 ${b} 開始加，先搬 ${first} 粒，去到 10。`; feedback = `仲要搬 ${first - moved} 粒先到十。`; }
-      else { line = `已到 10 喇！再搬 ${a - 10} 粒，就到 ${a}。`; feedback = `總共加咗 ${answer} 粒，所以 ${a}－${b}＝${answer}。`; }
+      if (stage === 0) { line = `由 ${b} 開始加，先駛入 ${first} ${measure}，去到 10。`; feedback = `仲要駛入 ${first - moved} ${measure}先到十。`; }
+      else { line = `已到 10 喇！再駛入 ${a - 10} ${measure}，就到 ${a}。`; feedback = `總共加咗 ${answer} ${measure}，所以 ${a}－${b}＝${answer}。`; }
     }
     $('math-strategy-action-copy').textContent = line;
     $('math-strategy-feedback').textContent = feedback;

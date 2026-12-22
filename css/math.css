@@ -3374,7 +3374,7 @@ html.math-canvas-mode #screen-math-galaxy.math-town-screen {
 
 .math-garage-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
 }
 
@@ -3433,23 +3433,42 @@ html.math-canvas-mode #screen-math-galaxy.math-town-screen {
   color: #7c2d12;
 }
 
-/* 全屏 3D 玩具舞台背景（取代純白框） */
-html.math-canvas-mode #screen-math-relations-play.math-screen,
-html.math-canvas-mode #screen-math-earth-addition-select.math-screen,
-html.math-canvas-mode #screen-math-earth-addition-play.math-screen {
-  background: linear-gradient(180deg, rgba(255, 251, 235, .48), rgba(254, 243, 199, .58)), url("../assets/math-trucks/stage-fire.webp") center / cover no-repeat !important;
+/* 全屏 3D 玩具舞台背景（直接覆蓋 ::before 令 3D 場景完整顯現，去走白框工作紙感） */
+html.math-canvas-mode #screen-math-relations-play.math-screen.active::before,
+html.math-canvas-mode #screen-math-earth-addition-select.math-screen.active::before,
+html.math-canvas-mode #screen-math-earth-addition-play.math-screen.active::before {
+  background: linear-gradient(180deg, rgba(255, 250, 232, .42), rgba(254, 243, 199, .54)), url("../assets/math-trucks/stage-fire.webp") center / cover no-repeat !important;
 }
 
-html.math-canvas-mode #screen-math-moon-subtraction-select.math-screen,
-html.math-canvas-mode #screen-math-moon-subtraction-play.math-screen,
-html.math-canvas-mode #screen-math-strategy.math-screen {
-  background: linear-gradient(180deg, rgba(255, 251, 235, .5), rgba(254, 249, 195, .6)), url("../assets/math-trucks/stage-site.webp") center / cover no-repeat !important;
+html.math-canvas-mode #screen-math-moon-subtraction-select.math-screen.active::before,
+html.math-canvas-mode #screen-math-moon-subtraction-play.math-screen.active::before,
+html.math-canvas-mode #screen-math-strategy.math-screen.active::before {
+  background: linear-gradient(180deg, rgba(255, 250, 232, .44), rgba(254, 249, 195, .56)), url("../assets/math-trucks/stage-site.webp") center / cover no-repeat !important;
 }
 
-html.math-canvas-mode #screen-math-venus-learn.math-screen,
-html.math-canvas-mode #screen-math-venus-play.math-screen,
-html.math-canvas-mode #screen-math-time.math-screen {
-  background: linear-gradient(180deg, rgba(240, 249, 255, .58), rgba(254, 249, 195, .64)), url("../assets/math-trucks/town-map.webp") center / cover no-repeat !important;
+html.math-canvas-mode #screen-math-venus-learn.math-screen.active::before,
+html.math-canvas-mode #screen-math-venus-play.math-screen.active::before,
+html.math-canvas-mode #screen-math-time.math-screen.active::before {
+  background: linear-gradient(180deg, rgba(240, 249, 255, .48), rgba(254, 249, 195, .56)), url("../assets/math-trucks/town-map.webp") center / cover no-repeat !important;
+}
+
+/* 統一內頁頂欄膠囊與暖色磨砂玩具舞台卡片 */
+html.math-canvas-mode .math-screen .game-header .btn-ghost,
+html.math-canvas-mode .math-screen .game-header .progress-pill,
+html.math-canvas-mode .math-screen .game-header .star-panel {
+  background: rgba(255, 255, 255, .92) !important;
+  border: 3px solid #fbbf24 !important;
+  border-radius: 999px !important;
+  box-shadow: 0 4px 0 rgba(180, 83, 9, .24), 0 8px 18px rgba(15, 23, 42, .12) !important;
+}
+
+html.math-canvas-mode .math-screen .game-header h1:not(.math-town-title) {
+  padding: 6px 20px;
+  border-radius: 999px;
+  background: rgba(255, 251, 240, .92);
+  border: 3px solid #f59e0b;
+  color: #9a3412;
+  box-shadow: 0 4px 0 rgba(217, 119, 6, .26), 0 8px 18px rgba(15, 23, 42, .12);
 }
 
 html.math-canvas-mode #screen-math-relations-play .math-counting-set,
@@ -3458,9 +3477,60 @@ html.math-canvas-mode #screen-math-relations-play .prompt-box,
 html.math-canvas-mode #screen-math-moon-subtraction-select .subtraction-level-card,
 html.math-canvas-mode #screen-math-moon-subtraction-select .math-strategy-route,
 html.math-canvas-mode #screen-math-earth-addition-select .addition-level-card,
-html.math-canvas-mode #screen-math-earth-addition-select .math-strategy-route {
-  background: rgba(255, 253, 246, .88) !important;
+html.math-canvas-mode #screen-math-earth-addition-select .math-strategy-route,
+html.math-canvas-mode #screen-math-time .prompt-box,
+html.math-canvas-mode #screen-math-time .math-clock-pick,
+html.math-canvas-mode #screen-math-strategy .math-strategy-intro-panel,
+html.math-canvas-mode #screen-math-strategy .math-strategy-question-card,
+html.math-canvas-mode #screen-math-strategy .math-strategy-answer-area {
+  background: rgba(255, 253, 245, .86) !important;
+  border-color: #fcd34d !important;
+  box-shadow: 0 6px 0 rgba(217, 119, 6, .18), 0 14px 28px rgba(15, 23, 42, .1) !important;
   backdrop-filter: blur(8px);
+}
+
+/* 3D 工程車精靈圖用於加減法拖曳物件與十格貨斗 */
+.math-truck-token {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 4px rgba(15, 23, 42, .22));
+}
+
+.addition-object,
+.subtraction-object {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  padding: 4px !important;
+  box-sizing: border-box;
+}
+
+.math-cargo-sprite {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 3px rgba(15, 23, 42, .18));
+}
+
+#screen-math-strategy .math-fruit-cell {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  box-sizing: border-box;
+}
+
+.math-garage-sprite {
+  border-radius: 14px;
 }
 
 /* 3D 數數精靈圖玩具按鈕（精準置中，唔會超出框外） */

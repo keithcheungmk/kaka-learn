@@ -36,12 +36,10 @@
     const MATH_TRUCK_BADGES = [
       { id: 'fire-ladder', icon: '🚒', img: './assets/math-trucks/fire-truck.webp', name: '雲梯消防車' },
       { id: 'excavator', icon: '🚜', img: './assets/math-trucks/excavator.webp', name: '黃色挖掘機' },
-      { id: 'dump-truck', icon: '🚚', name: '橙色泥頭車' },
-      { id: 'crane', icon: '🏗️', name: '大吊車' },
-      { id: 'mixer-truck', icon: '🚛', name: '水泥車' },
-      { id: 'ambulance', icon: '🚑', name: '救護車' },
-      { id: 'fire-boat', icon: '🚤', name: '消防滅火輪' },
-      { id: 'work-train', icon: '🚂', name: '工程火車' },
+      { id: 'dump-truck', icon: '🚚', img: './assets/math-trucks/dump-truck.webp', name: '橙色泥頭車' },
+      { id: 'crane', icon: '🏗️', img: './assets/math-trucks/crane-truck.webp', name: '紅黃大吊車' },
+      { id: 'bulldozer', icon: '🚜', img: './assets/math-trucks/bulldozer.webp', name: '黃色推土機' },
+      { id: 'fire-captain', icon: '🧑‍🚒', img: './assets/fire-rescue/kaka-firefighter.webp', name: '消防隊長卡卡' },
     ];
 
     let toyAudioCtx = null;
@@ -163,12 +161,9 @@
       const sel = screens[name] || screens.galaxy;
       const el = $(sel);
       el?.classList.add('active');
+      window.KakaStarFx?.hideRanger?.();
       if (['relationsPlay', 'additionPlay', 'subtractionPlay', 'time', 'lifeSkill', 'strategy'].includes(name)) {
-        const fx = window.KakaStarFx;
-        fx?.mountPlayScreen?.(el);
-        fx?.ensureMathStarTarget?.(el, `${loadState().starsToday}/10`);
-      } else {
-        window.KakaStarFx?.hideRanger?.();
+        window.KakaStarFx?.ensureMathStarTarget?.(el, `${loadState().starsToday}/10`);
       }
     }
 

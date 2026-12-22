@@ -33,7 +33,17 @@
   function createObject(visual) {
     const item = document.createElement('button');
     item.type = 'button'; item.className = `addition-object math-native-emoji addition-object--${visual.id}`;
-    item.textContent = visual.emoji; item.setAttribute('aria-label', `一${visual.measure}${visual.label}`); item.dataset.draggable = '1';
+    if (visual.img) {
+      const img = document.createElement('img');
+      img.className = 'math-truck-token';
+      img.src = visual.img;
+      img.alt = '';
+      img.setAttribute('aria-hidden', 'true');
+      item.appendChild(img);
+    } else {
+      item.textContent = visual.emoji;
+    }
+    item.setAttribute('aria-label', `一${visual.measure}${visual.label}`); item.dataset.draggable = '1';
     return item;
   }
   function clearTransientObjects() {
