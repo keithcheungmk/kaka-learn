@@ -623,17 +623,17 @@ def check_story_next_reachable() -> None:
 
 
 def check_phonics_ranger_theme() -> None:
-    """Phonics 已由鹿主題轉做 KAKA Ranger，舊鹿圖唔可以再接入畫面。"""
+    """Phonics 已升級為 Alphablocks 積木魔法小鎮 3D 地圖，舊鹿圖唔可以再接入畫面。"""
     html = read("index.html")
     css = read("css/phonics.css")
     joined = html + css
     for old_asset in ["phonics-hero.jpg", "phonics-space-bg.jpg"]:
         if old_asset in joined:
             fail("phonics-theme", f"Phonics 仍引用舊鹿素材 {old_asset}")
-    if "kaka-ranger-solo.png" not in html:
-        fail("phonics-theme", "Phonics hero 必須顯示 KAKA Ranger")
-    if "phonics-energy-word" not in html or "SOUND MISSION" not in html:
-        fail("phonics-theme", "Phonics hero 缺少 Ranger Sound Mission／能量字母")
+    if "alphablocks-town-map.webp" not in html:
+        fail("phonics-theme", "Phonics 入口必須顯示 Alphablocks 3D 積木小鎮地圖")
+    if "phonics-town-pin" not in html:
+        fail("phonics-theme", "Phonics 3D 小鎮地圖缺少互動建築入口")
 
 
 def check_phonics_sound_energy() -> None:

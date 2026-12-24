@@ -121,10 +121,16 @@
     return profileId && storage.getActiveProfileId() === profileId;
   }
 
+  let toyBoxWords = new Set();
+
   function loadProgress() {
     rounds = {};
+    toyBoxWords = new Set();
     const saved = storage.loadState()?.phonicsRescueProgress;
     if (saved && typeof saved === 'object') {
+      if (Array.isArray(saved.toyBox)) {
+        saved.toyBox.forEach((w) => { if (typeof w === 'string' && w) toyBoxWords.add(w); });
+      }
       for (const ch of CHAPTERS) {
         const r = saved[ch.id];
         if (r && Array.isArray(r.wordIds) && r.wordIds.length === ch.words.length && Number.isInteger(r.index) && r.index >= 0) {
@@ -136,7 +142,7 @@
 
   function persistProgress() {
     if (!isCurrentProfile()) return;
-    storage.updateState({ phonicsRescueProgress: rounds });
+    storage.updateState({ phonicsRescueProgress: { ...rounds, toyBox: [...toyBoxWords] } });
   }
 
   function routeFor(ch) {
@@ -384,6 +390,82 @@
     }, 240);
   }
 
+  function alphablockInnerHtml(ch) {
+    return (
+      '<span class="ab-cap" aria-hidden="true"></span>'
+      + '<span class="ab-arm ab-arm-l" aria-hidden="true"></span>'
+      + '<span class="ab-arm ab-arm-r" aria-hidden="true"></span>'
+      + '<span class="ab-face" aria-hidden="true">'
+      + '<span class="ab-eyes"><span class="ab-eye"></span><span class="ab-eye"></span></span>'
+      + '<span class="ab-mouth"></span>'
+      + '</span>'
+      + `<span class="ab-letter">${ch}</span>`
+    );
+  }
+
+  function attachDragOrTap(btn, ch, targetSelector, onActivate) {
+    let startX = 0;
+    let startY = 0;
+    let dragging = false;
+    let ghost = null;
+    let dropEl = null;
+
+    const cleanup = () => {
+      if (ghost) { ghost.remove(); ghost = null; }
+      if (dropEl) { dropEl.classList.remove('is-drop-ready'); dropEl = null; }
+      dragging = false;
+    };
+
+    btn.addEventListener('pointerdown', (ev) => {
+      if (btn.disabled || btn.classList.contains('is-used') || ev.button > 0) return;
+      startX = ev.clientX;
+      startY = ev.clientY;
+      dragging = false;
+      btn.setPointerCapture?.(ev.pointerId);
+    });
+
+    btn.addEventListener('pointermove', (ev) => {
+      if (btn.disabled || btn.classList.contains('is-used')) return;
+      if (ev.buttons === 0 && ev.pointerType === 'mouse') return;
+      const dist = Math.hypot(ev.clientX - startX, ev.clientY - startY);
+      if (!dragging && dist > 10) {
+        dragging = true;
+        dropEl = document.querySelector(targetSelector);
+        dropEl?.classList.add('is-drop-ready');
+        ghost = document.createElement('div');
+        ghost.className = `ab-drag-ghost ${VOWELS.has(ch) ? 'is-vowel' : 'is-consonant'}`;
+        ghost.style.width = `${Math.max(64, btn.offsetWidth)}px`;
+        ghost.style.height = `${Math.max(68, btn.offsetHeight)}px`;
+        ghost.innerHTML = alphablockInnerHtml(ch);
+        document.body.appendChild(ghost);
+      }
+      if (dragging && ghost) {
+        ghost.style.left = `${ev.clientX}px`;
+        ghost.style.top = `${ev.clientY}px`;
+      }
+    });
+
+    btn.addEventListener('pointerup', (ev) => {
+      if (!dragging) return;
+      const target = document.querySelector(targetSelector);
+      const hit = target ? target.getBoundingClientRect() : null;
+      const pad = 42;
+      const inside = hit
+        && ev.clientX >= hit.left - pad && ev.clientX <= hit.right + pad
+        && ev.clientY >= hit.top - pad && ev.clientY <= hit.bottom + pad;
+      cleanup();
+      btn.dataset.justDragged = '1';
+      setTimeout(() => { delete btn.dataset.justDragged; }, 80);
+      if (inside) onActivate();
+    });
+
+    btn.addEventListener('pointercancel', cleanup);
+    btn.addEventListener('click', () => {
+      if (btn.dataset.justDragged) return;
+      onActivate();
+    });
+  }
+
   function renderBlendTrack() {
     const track = $('blend-track');
     track.classList.remove('is-blending', 'is-blended');
@@ -395,7 +477,11 @@
         + (filled ? ' is-filled' : '')
         + (!filled && idx === blendFilled.length ? ' is-active' : '');
       slot.dataset.slotIndex = String(idx);
-      slot.textContent = filled ? filled.ch : '·';
+      if (filled) {
+        slot.innerHTML = alphablockInnerHtml(filled.ch);
+      } else {
+        slot.textContent = '·';
+      }
       return slot;
     }));
   }
@@ -409,9 +495,9 @@
       const isV = VOWELS.has(tile.ch);
       btn.className = `p-tile ${isV ? 'is-vowel' : 'is-consonant'}${usedIds.has(tile.id) ? ' is-used' : ''}`;
       btn.dataset.tileId = tile.id;
-      btn.textContent = tile.ch;
+      btn.innerHTML = alphablockInnerHtml(tile.ch);
       btn.setAttribute('aria-label', `音素 ${tile.ch}`);
-      btn.addEventListener('click', () => onBlendTileTap(tile, btn));
+      attachDragOrTap(btn, tile.ch, '#blend-track', () => onBlendTileTap(tile, btn));
       return btn;
     }));
   }
@@ -431,8 +517,14 @@
       renderBlendTray();
 
       if (blendFilled.length === blendWord.letters.length) {
-        $('blend-status').textContent = '齊晒喇！撳「拖手合體」或掃過方塊變魔術！';
+        $('blend-status').textContent = '齊晒喇！積木拖手合體變魔術！✨';
         $('blend-go-wrap').hidden = false;
+        const autoToken = blendToken;
+        setTimeout(() => {
+          if (autoToken === blendToken && !blendLocked && phase === 'blending') {
+            runHandHoldBlend();
+          }
+        }, 320);
       } else {
         $('blend-status').textContent = `好叻！跟住搵第 ${blendFilled.length + 1} 個音素！`;
       }
@@ -484,7 +576,8 @@
     $('blend-magic-word').textContent = blendWord.word;
     $('blend-magic-emoji').textContent = blendWord.emoji;
     $('blend-magic-burst').hidden = false;
-    $('blend-status').textContent = `Word Magic! ${blendWord.word.toUpperCase()}!`;
+    $('blend-status').textContent = `Word Magic! ${blendWord.word.toUpperCase()}! 🎁 已收入玩具盒！`;
+    collectToyWord(blendWord.word);
     speech.playCorrectCue?.();
     speakEnglish(blendWord.word);
     storage.recordPhonicsSkillResult?.('blending', blendWord.id, true);
@@ -876,10 +969,10 @@
       btn.type = 'button';
       const collected = magicMode === 'free' && set.has(item.word);
       btn.className = `p-tile is-consonant${collected ? ' is-collected' : ''}`;
-      btn.textContent = item.onset;
+      btn.innerHTML = alphablockInnerHtml(item.onset);
       btn.disabled = magicAnimating;
       btn.setAttribute('aria-label', `開頭音 ${item.onset}`);
-      btn.addEventListener('click', () => onMagicOnsetTap(item, btn));
+      attachDragOrTap(btn, item.onset, '#magic-blocks', () => onMagicOnsetTap(item, btn));
       return btn;
     }));
   }
@@ -1028,6 +1121,7 @@
       playSfxMagicDing();
       spawnMagicConfetti(16);
       speakEnglish(item.word);
+      collectToyWord(item.word);
       storage.recordPhonicsSkillResult?.('blending', item.word, true);
 
       if (magicMode === 'quiz' && magicQuizTarget) {
@@ -1127,6 +1221,79 @@
   $('round-new').onclick = () => { const c = pendingChapter; pendingChapter = null; $('round-choice').hidden = true; if (c) { newRound(c); startChapter(c); } };
   $('round-cancel').onclick = () => { pendingChapter = null; $('round-choice').hidden = true; };
 
+  /* ── 🎁 卡卡魔法玩具盒（本機永久收藏） ── */
+  function allToyCatalog() {
+    const map = new Map();
+    CHAPTERS.forEach((ch) => (ch.words || []).forEach((w) => {
+      if (!map.has(w.word)) map.set(w.word, { word: w.word, emoji: w.emoji, zh: w.zh });
+    }));
+    MAGIC_FAMILIES.forEach((f) => (f.items || []).forEach((w) => {
+      if (!map.has(w.word)) map.set(w.word, { word: w.word, emoji: w.emoji, zh: w.zh });
+    }));
+    return [...map.values()];
+  }
+
+  function getToyBoxSet() {
+    return toyBoxWords;
+  }
+
+  function collectToyWord(word) {
+    if (!word || !isCurrentProfile()) return;
+    if (toyBoxWords.has(word)) return;
+    toyBoxWords.add(word);
+    persistProgress();
+    refreshToyBoxBadge();
+  }
+
+  function refreshToyBoxBadge() {
+    const total = allToyCatalog().length;
+    const count = getToyBoxSet().size;
+    const introCount = $('intro-toybox-count');
+    if (introCount) introCount.textContent = `已收集 ${count} / ${total} 個玩具`;
+    const btn = $('btn-open-toybox');
+    if (btn) btn.textContent = `🎁 玩具盒 (${count})`;
+  }
+
+  function openToyBox() {
+    stopPhoneme();
+    speech.warmAudio?.();
+    speech.warmEnglishVoice?.();
+    const catalog = allToyCatalog();
+    const owned = getToyBoxSet();
+    $('toybox-progress').textContent = `已收集 ${owned.size} / ${catalog.length}`;
+    const grid = $('toybox-grid');
+    grid.replaceChildren(...catalog.map((toy) => {
+      const unlocked = owned.has(toy.word);
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = `toybox-item${unlocked ? '' : ' is-locked'}`;
+      card.disabled = !unlocked;
+      card.innerHTML = unlocked
+        ? `<span class="toy-emoji" aria-hidden="true">${toy.emoji}</span><span class="toy-word">${toy.word}</span><span class="toy-zh">${toy.zh}</span>`
+        : `<span class="toy-emoji" aria-hidden="true">🎁</span><span class="toy-word">???</span><span class="toy-zh">拼字解鎖</span>`;
+      if (unlocked) {
+        card.addEventListener('click', () => {
+          card.classList.remove('is-pop');
+          void card.offsetWidth;
+          card.classList.add('is-pop');
+          setTimeout(() => card.classList.remove('is-pop'), 320);
+          playSfxMagicDing();
+          speakEnglish(toy.word);
+        });
+      }
+      return card;
+    }));
+    $('toybox-overlay').hidden = false;
+  }
+
+  function closeToyBox() {
+    $('toybox-overlay').hidden = true;
+  }
+
+  $('btn-open-toybox').onclick = openToyBox;
+  $('btn-intro-toybox').onclick = openToyBox;
+  $('btn-toybox-close').onclick = closeToyBox;
+
   $('btn-open-magic').onclick = openMagicBox;
   $('btn-intro-magic').onclick = openMagicBox;
   $('btn-magic-close').onclick = closeMagicBox;
@@ -1145,15 +1312,18 @@
   function startProfile() {
     profileId = storage.getActiveProfileId();
     loadProgress();
+    refreshToyBoxBadge();
     showChapters();
   }
   $('profile-kaka').onclick = () => { storage.setActiveProfile('kaka'); $('profile-overlay').hidden = true; startProfile(); };
   $('profile-heihei').onclick = () => { storage.setActiveProfile('heihei'); $('profile-overlay').hidden = true; startProfile(); };
 
-  // 支援 URL query ?mode=magic 直接開換頭魔術箱
+  // 支援 URL query ?mode=magic 或 ?mode=toybox 直接開對應遊戲
   if (storage.hasActiveProfile()) {
     startProfile();
-    if (new URLSearchParams(location.search).get('mode') === 'magic') openMagicBox();
+    const qMode = new URLSearchParams(location.search).get('mode');
+    if (qMode === 'magic') openMagicBox();
+    else if (qMode === 'toybox') openToyBox();
   } else {
     $('profile-overlay').hidden = false;
   }

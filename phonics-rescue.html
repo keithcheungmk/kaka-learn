@@ -39,6 +39,7 @@
         <div class="meter"><div id="bar"></div></div>
       </div>
       <div class="top-actions">
+        <button type="button" class="reset toybox-shortcut" id="btn-open-toybox">🎁 玩具盒</button>
         <button type="button" class="reset magic-shortcut" id="btn-open-magic">🪄 魔術箱</button>
         <button type="button" class="reset" id="btn-chapters">選關卡</button>
         <button type="button" class="reset" id="btn-reset">重來</button>
@@ -77,6 +78,15 @@
             <p>鎖住 <b>-at / -an / -ig / -og</b>，換開頭音素即刻變魔術，仲有 5 題魔術挑戰！</p>
           </div>
           <button type="button" class="primary magic-launch-btn" id="btn-intro-magic">玩換頭魔術箱 <span>›</span></button>
+        </div>
+
+        <div class="toybox-banner">
+          <div class="mode-banner-copy">
+            <span class="mode-pill toybox-pill">🎁 收藏冊</span>
+            <h2>卡卡魔法玩具盒 <small id="intro-toybox-count">已收集 0 個玩具</small></h2>
+            <p>每次拼啱英文字或者變完魔術，實物玩具就會飛入玩具盒！</p>
+          </div>
+          <button type="button" class="primary toybox-launch-btn" id="btn-intro-toybox">打開玩具盒 <span>›</span></button>
         </div>
 
         <h2 class="section-subhead">🚒 揀一個 Phonics 救援關卡</h2>
@@ -242,6 +252,24 @@
           </div>
           <div class="magic-shelf-cards" id="magic-shelf-cards"></div>
         </div>
+      </section>
+    </div>
+
+    <!-- 卡卡魔法玩具盒 Overlay -->
+    <div class="magic-overlay toybox-overlay" id="toybox-overlay" hidden>
+      <section class="magic-card toybox-card" role="dialog" aria-modal="true" aria-labelledby="toybox-title">
+        <div class="magic-head">
+          <div>
+            <span class="blend-kicker">ALPHABLOCKS TOY COLLECTION</span>
+            <h2 id="toybox-title">🎁 卡卡魔法玩具盒</h2>
+          </div>
+          <div class="magic-head-actions">
+            <strong class="toybox-progress-pill" id="toybox-progress">已收集 0 / 0</strong>
+            <button type="button" class="close" id="btn-toybox-close" aria-label="關閉玩具盒">✕</button>
+          </div>
+        </div>
+        <p class="status toybox-lead" id="toybox-lead">撳一隻已解鎖嘅玩具，佢會跳起講英文俾你聽！</p>
+        <div class="toybox-grid" id="toybox-grid" aria-label="魔法玩具收藏清單"></div>
       </section>
     </div>
 
