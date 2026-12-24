@@ -1,0 +1,532 @@
+/* Phonics 魔法釣魚池 — 陽光立體繪本風（iPad 橫直屏＋手機一屏適配） */
+:root {
+  --sky-top: #e0f2fe;
+  --sky-bottom: #fef9c3;
+  --pond-top: #38bdf8;
+  --pond-mid: #0284c7;
+  --pond-deep: #0369a1;
+  --ink: #0f172a;
+  --muted: #475569;
+  --card: rgba(255, 255, 255, 0.94);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100dvh;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "Noto Sans TC", "Helvetica Neue", sans-serif;
+  background: linear-gradient(180deg, var(--sky-top) 0%, #f0f9ff 48%, #e0f2fe 100%);
+  color: var(--ink);
+  overflow-x: clip;
+}
+
+[hidden] { display: none !important; }
+
+.fish-app {
+  width: min(1080px, 100%);
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: max(10px, env(safe-area-inset-top)) 14px max(12px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* 頂欄 */
+.fish-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.fish-back {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--card);
+  border: 2px solid #7dd3fc;
+  color: #0369a1;
+  font-weight: 800;
+  font-size: 0.92rem;
+  text-decoration: none;
+  box-shadow: 0 4px 0 rgba(3, 105, 161, 0.16);
+}
+
+.fish-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.fish-brand-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #fef3c7;
+  border: 2px solid #f59e0b;
+  display: grid;
+  place-items: center;
+  font-size: 1.45rem;
+}
+
+.fish-brand h1 {
+  margin: 0;
+  font-size: clamp(1.1rem, 2.6vw, 1.45rem);
+  font-weight: 900;
+  color: #0c4a6e;
+  line-height: 1.15;
+}
+
+.fish-brand small {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #475569;
+}
+
+.fish-bucket-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #fef3c7;
+  border: 2px solid #f59e0b;
+  color: #92400e;
+  font-size: 1.05rem;
+  font-weight: 900;
+  box-shadow: 0 4px 0 rgba(180, 83, 9, 0.2);
+}
+
+/* 模式切換列 */
+.fish-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.fish-mode-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.fish-mode-btn,
+.fish-toggle-btn {
+  appearance: none;
+  border: 2px solid #bae6fd;
+  background: var(--card);
+  color: #0369a1;
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 0.88rem;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 3px 0 rgba(3, 105, 161, 0.14);
+  transition: transform 120ms ease, background 120ms ease;
+}
+
+.fish-mode-btn[aria-selected="true"] {
+  background: #0284c7;
+  border-color: #0369a1;
+  color: #ffffff;
+}
+
+.fish-toggle-btn[aria-pressed="false"] {
+  background: #fff7ed;
+  border-color: #fdba74;
+  color: #9a3412;
+}
+
+/* 池塘主舞台 */
+.fish-stage {
+  position: relative;
+  flex: 1;
+  min-height: 490px;
+  border-radius: 28px;
+  overflow: hidden;
+  border: 3px solid #7dd3fc;
+  box-shadow: 0 12px 0 rgba(3, 105, 161, 0.16), 0 18px 36px rgba(15, 23, 42, 0.14);
+  display: flex;
+  flex-direction: column;
+}
+
+.fish-sky {
+  position: relative;
+  padding: 14px 18px 16px;
+  background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 58%, #fef9c3 100%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 148px;
+}
+
+.fish-cloud {
+  position: absolute;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
+  pointer-events: none;
+}
+
+.fish-cloud--1 { top: 14px; left: 8%; width: 96px; height: 28px; }
+.fish-cloud--2 { top: 20px; right: 24%; width: 118px; height: 32px; }
+
+/* 魚鉤目標牌 */
+.hook-rig {
+  position: relative;
+  z-index: 2;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hook-rod {
+  width: 120px;
+  height: 7px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #92400e, #d97706);
+  transform: rotate(-8deg);
+  margin-bottom: -2px;
+}
+
+.hook-string {
+  width: 2.5px;
+  height: 16px;
+  background: #64748b;
+}
+
+.hook-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border-radius: 24px;
+  background: #ffffff;
+  border: 3px solid #f59e0b;
+  box-shadow: 0 6px 0 rgba(217, 119, 6, 0.25), 0 12px 24px rgba(15, 23, 42, 0.14);
+  animation: hookSway 3.4s ease-in-out infinite alternate;
+}
+
+@keyframes hookSway {
+  from { transform: rotate(-1.6deg) translateY(0); }
+  to { transform: rotate(1.6deg) translateY(3px); }
+}
+
+.hook-metal { font-size: 1.5rem; }
+
+.hook-visual {
+  font-size: clamp(2.1rem, 4.5vw, 2.8rem);
+  line-height: 1;
+}
+
+.hook-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.hook-text strong {
+  font-size: clamp(1.35rem, 3vw, 1.85rem);
+  font-weight: 900;
+  color: #0f172a;
+  letter-spacing: 0.04em;
+}
+
+.hook-text small {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #64748b;
+}
+
+.hook-speak-btn {
+  appearance: none;
+  border: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #38bdf8, #0284c7);
+  color: #fff;
+  font-size: 1.35rem;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 4px 0 #0369a1;
+  flex-shrink: 0;
+}
+
+.hook-speak-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #0369a1; }
+
+/* 小水桶 */
+.bucket-box {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 12px;
+  border-radius: 18px;
+  background: rgba(255, 251, 235, 0.92);
+  border: 2px solid #fbbf24;
+  min-width: 112px;
+}
+
+.bucket-fishes {
+  display: flex;
+  gap: 4px;
+  min-height: 28px;
+  align-items: center;
+  font-size: 1.3rem;
+}
+
+.bucket-rim {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #92400e;
+}
+
+/* 動態魚線 SVG */
+.cast-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+}
+
+#cast-line {
+  stroke: #475569;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  opacity: 0;
+}
+
+.is-casting #cast-line { opacity: 1; }
+
+#cast-splash {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.92);
+  stroke-width: 6;
+  opacity: 0;
+}
+
+.is-splashing #cast-splash {
+  opacity: 1;
+  animation: splashRing 520ms ease-out forwards;
+}
+
+@keyframes splashRing {
+  0% { r: 8; opacity: 0.95; stroke-width: 8; }
+  100% { r: 58; opacity: 0; stroke-width: 1; }
+}
+
+/* 水面池塘 */
+.fish-pond {
+  position: relative;
+  flex: 1;
+  min-height: 340px;
+  background: linear-gradient(180deg, #38bdf8 0%, #0284c7 52%, #0369a1 100%);
+  padding: 14px 16px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.pond-wave {
+  position: absolute;
+  left: -10%;
+  width: 120%;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  pointer-events: none;
+}
+
+.pond-wave--1 { top: -8px; }
+.pond-wave--2 { top: 44%; opacity: 0.55; }
+
+.pond-status {
+  position: relative;
+  z-index: 2;
+  align-self: center;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 800;
+  text-align: center;
+  backdrop-filter: blur(4px);
+}
+
+.fish-swim-layer {
+  position: relative;
+  z-index: 3;
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 2.8vw, 28px);
+  align-items: center;
+  justify-items: center;
+  padding: 12px 6px;
+}
+
+/* 彩色卡通小魚按鈕 */
+.swim-fish {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  position: relative;
+  width: min(100%, 248px);
+  height: clamp(92px, 14vh, 118px);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  animation: fishFloat var(--dur, 3.6s) ease-in-out infinite alternate;
+  animation-delay: var(--delay, 0s);
+  transition: transform 220ms cubic-bezier(.34, 1.56, .64, 1), opacity 220ms ease;
+}
+
+.swim-fish:hover { transform: scale(1.06); }
+.swim-fish:active { transform: scale(0.96); }
+
+.swim-fish svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 8px 12px rgba(7, 89, 133, 0.34));
+}
+
+.swim-fish .fish-word {
+  position: relative;
+  z-index: 2;
+  font-size: clamp(1.65rem, 3.8vw, 2.35rem);
+  font-weight: 900;
+  color: #ffffff;
+  text-shadow: 0 2px 0 rgba(15, 23, 42, 0.35);
+  letter-spacing: 0.04em;
+  padding-right: 22px;
+}
+
+.swim-fish.is-caught {
+  animation: none !important;
+  transform: translateY(-170px) scale(0.75) rotate(-14deg) !important;
+  opacity: 0;
+}
+
+.swim-fish.is-wrong {
+  animation: fishWiggle 420ms ease !important;
+}
+
+@keyframes fishFloat {
+  0% { transform: translate(-10px, -4px) rotate(-1.5deg); }
+  50% { transform: translate(6px, 5px) rotate(1deg); }
+  100% { transform: translate(12px, -3px) rotate(-1deg); }
+}
+
+@keyframes fishWiggle {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-10px) rotate(-4deg); }
+  75% { transform: translateX(10px) rotate(4deg); }
+}
+
+/* 過關慶祝 Modal */
+.fish-win-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(15, 23, 42, 0.56);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+
+.fish-win-card {
+  width: min(460px, 100%);
+  border-radius: 28px;
+  background: linear-gradient(180deg, #fffef9 0%, #fef9c3 100%);
+  border: 3px solid #f59e0b;
+  padding: 24px 22px;
+  text-align: center;
+  box-shadow: 0 20px 44px rgba(15, 23, 42, 0.3);
+}
+
+.fish-win-icon { font-size: 3.2rem; line-height: 1; }
+.fish-win-card h2 { margin: 8px 0 6px; font-size: 1.65rem; color: #92400e; }
+.fish-win-card p { margin: 0 0 12px; color: #475569; font-weight: 700; }
+
+.fish-win-catch {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 10px 0 14px;
+}
+
+.catch-chip {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 2px solid #fde68a;
+  font-weight: 800;
+  color: #1e293b;
+  font-size: 0.92rem;
+}
+
+.fish-win-reward { color: #b45309 !important; font-weight: 900 !important; }
+
+.fish-win-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.fish-primary-btn,
+.fish-secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 20px;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 900;
+  text-decoration: none;
+  cursor: pointer;
+  border: 0;
+}
+
+.fish-primary-btn {
+  background: linear-gradient(180deg, #0ea5e9, #0284c7);
+  color: #ffffff;
+  box-shadow: 0 5px 0 #0369a1;
+}
+
+.fish-secondary-btn {
+  background: #fef3c7;
+  color: #92400e;
+  border: 2px solid #f59e0b;
+}
+
+@media (max-width: 600px) {
+  .fish-sky { flex-direction: column; padding: 10px 10px 12px; min-height: auto; }
+  .bucket-box { flex-direction: row; width: 100%; justify-content: center; padding: 6px 10px; }
+  .fish-pond { min-height: 270px; padding: 10px 10px 14px; }
+  .swim-fish { height: 86px; }
+  .swim-fish .fish-word { font-size: 1.5rem; padding-right: 16px; }
+}

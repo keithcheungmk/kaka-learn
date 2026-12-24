@@ -1994,7 +1994,20 @@ a.english-hub-card {
   --pin-ink: #b45309;
 }
 
+.phonics-town-pin--fishing {
+  left: 50%;
+  top: 64%;
+  --pin-border: #06b6d4;
+  --pin-shadow: rgba(14, 116, 144, 0.34);
+  --pin-bg: #cffafe;
+  --pin-ink: #0e7490;
+}
+
 @media (max-width: 600px) {
+  .phonics-town-pin--fishing {
+    grid-column: 1 / -1;
+    justify-content: center;
+  }
   .phonics-town-map {
     aspect-ratio: auto;
     padding: 14px 10px;
