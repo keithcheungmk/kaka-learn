@@ -588,27 +588,47 @@
       </header>
       <main class="listen-find-wrap">
         <div class="listen-find-picker" id="listen-find-picker">
-          <p class="listen-find-picker-lead">揀一個場景</p>
+          <div class="listen-find-picker-hero">
+            <span class="lf-world-pill">✨ ENGLISH MISSION WORLD</span>
+            <p class="listen-find-picker-lead">揀一個場景，開始卡卡嘅英文角色任務！</p>
+            <p class="lf-picker-sub">每關都有專屬玩法：小店長接單・小農夫餵食・動物園影相・工地派車起樓！</p>
+          </div>
           <div class="listen-find-chapters">
-            <button type="button" class="listen-find-chapter" data-listen-find-chapter="fruit-shop">
-              <img src="assets/english-listen-find/fruit-shop-scene.webp" alt="" width="1672" height="941" decoding="async">
+            <button type="button" class="listen-find-chapter lf-card--fruit" data-listen-find-chapter="fruit-shop">
+              <div class="lf-chapter-thumb">
+                <img src="assets/english-listen-find/fruit-shop-scene.webp" alt="" width="1672" height="941" decoding="async">
+                <span class="lf-role-tag">🧺 小店長接單</span>
+              </div>
               <span class="listen-find-chapter-title">水果店</span>
               <span class="listen-find-chapter-en">Fruit shop</span>
+              <span class="lf-chapter-stamp" data-chapter-stamp="fruit-shop">🎯 未通關</span>
             </button>
-            <button type="button" class="listen-find-chapter" data-listen-find-chapter="farm">
-              <img src="assets/english-listen-find/farm-scene.webp" alt="" width="1280" height="720" decoding="async">
+            <button type="button" class="listen-find-chapter lf-card--farm" data-listen-find-chapter="farm">
+              <div class="lf-chapter-thumb">
+                <img src="assets/english-listen-find/farm-scene.webp" alt="" width="1280" height="720" decoding="async">
+                <span class="lf-role-tag">🚜 小農夫餵食</span>
+              </div>
               <span class="listen-find-chapter-title">農場</span>
               <span class="listen-find-chapter-en">Farm</span>
+              <span class="lf-chapter-stamp" data-chapter-stamp="farm">🎯 未通關</span>
             </button>
-            <button type="button" class="listen-find-chapter" data-listen-find-chapter="zoo">
-              <img src="assets/english-listen-find/zoo-scene.webp" alt="" width="1280" height="720" decoding="async">
+            <button type="button" class="listen-find-chapter lf-card--zoo" data-listen-find-chapter="zoo">
+              <div class="lf-chapter-thumb">
+                <img src="assets/english-listen-find/zoo-scene.webp" alt="" width="1280" height="720" decoding="async">
+                <span class="lf-role-tag">📸 動物攝影師</span>
+              </div>
               <span class="listen-find-chapter-title">動物園</span>
               <span class="listen-find-chapter-en">Zoo</span>
+              <span class="lf-chapter-stamp" data-chapter-stamp="zoo">🎯 未通關</span>
             </button>
-            <button type="button" class="listen-find-chapter" data-listen-find-chapter="construction-site">
-              <img src="assets/english-listen-find/construction-site-scene.webp" alt="" width="1672" height="941" decoding="async">
+            <button type="button" class="listen-find-chapter lf-card--site" data-listen-find-chapter="construction-site">
+              <div class="lf-chapter-thumb">
+                <img src="assets/english-listen-find/construction-site-scene.webp" alt="" width="1672" height="941" decoding="async">
+                <span class="lf-role-tag">🏗️ 工地總指揮</span>
+              </div>
               <span class="listen-find-chapter-title">工程車工地</span>
               <span class="listen-find-chapter-en">Construction site</span>
+              <span class="lf-chapter-stamp" data-chapter-stamp="construction-site">🎯 未通關</span>
             </button>
           </div>
         </div>
@@ -631,27 +651,47 @@
                 <div class="listen-find-target" data-target="pineapple" aria-label="fruit" role="button" tabindex="0"></div>
                 <div class="listen-find-target" data-target="watermelon" aria-label="fruit" role="button" tabindex="0"></div>
               </div>
+              <div class="lf-fx-layer" id="lf-fx-layer" aria-hidden="true"></div>
+              <div class="lf-camera-flash" id="lf-camera-flash" aria-hidden="true"></div>
             </div>
           </section>
           <aside class="listen-find-side">
             <div class="listen-find-mascot" id="listen-find-mascot" aria-hidden="true">
               <img src="assets/english-listen-find/kaka-celebrate.png" alt="" width="235" height="305" decoding="async">
+              <span class="lf-customer-bubble" id="lf-customer-bubble" hidden>🐻</span>
             </div>
-            <span class="listen-find-side-label">YOUR MISSION</span>
+            <div class="lf-mode-bar" role="group" aria-label="難度與玩法切換">
+              <button type="button" class="lf-mode-chip" data-lf-mode="word" aria-pressed="true">⭐ 單字</button>
+              <button type="button" class="lf-mode-chip" data-lf-mode="riddle" aria-pressed="false">⭐⭐ 謎語</button>
+              <button type="button" class="lf-mode-chip" data-lf-mode="combo" aria-pressed="false">⭐⭐⭐ 雙指令</button>
+              <button type="button" class="lf-mode-chip" data-lf-mode="explore" aria-pressed="false">👀 探索</button>
+            </div>
+            <span class="listen-find-side-label" id="listen-find-role-label">YOUR MISSION</span>
             <h2 id="listen-find-heading">Listen carefully...</h2>
-            <p class="listen-find-help">Circle or tap.</p>
+            <p class="listen-find-help" id="lf-combo-badge" hidden></p>
             <button class="listen-find-listen" id="btn-listen-find-listen" type="button">🔊 Listen again</button>
             <div class="listen-find-message" id="listen-find-message" aria-live="polite">Get ready to play!</div>
+            <div class="lf-mission-tray" id="lf-mission-tray" aria-label="任務收集進度">
+              <span class="lf-tray-title" id="lf-tray-title">🧺 購物籃</span>
+              <div class="lf-tray-items" id="lf-tray-items"></div>
+            </div>
             <p class="listen-find-recap" id="listen-find-recap" hidden></p>
             <button class="listen-find-again" id="btn-listen-find-again" type="button" hidden>Play again ↻</button>
-            <p class="listen-find-tip">Big circles are okay!</p>
+            <p class="listen-find-tip">點圖或畫圈都得！</p>
           </aside>
         </div>
         <div class="listen-find-start-overlay" id="listen-find-overlay">
           <div class="listen-find-start-card">
             <div class="listen-find-basket" id="listen-find-start-emoji" aria-hidden="true">🧺</div>
-            <h2>Ready to play?</h2>
+            <span class="lf-start-badge" id="lf-start-badge">🧺 小店長接單</span>
+            <h2 id="lf-start-title">Ready to play?</h2>
             <p id="listen-find-start-body">Listen to the fruit name.<br>Circle or tap the fruit.</p>
+            <div class="lf-start-modes" role="group" aria-label="揀任務難度">
+              <button type="button" class="lf-start-mode-btn" data-lf-start-mode="word" aria-pressed="true">⭐ 聽單字</button>
+              <button type="button" class="lf-start-mode-btn" data-lf-start-mode="riddle" aria-pressed="false">⭐⭐ 聽謎語</button>
+              <button type="button" class="lf-start-mode-btn" data-lf-start-mode="combo" aria-pressed="false">⭐⭐⭐ 雙指令</button>
+              <button type="button" class="lf-start-mode-btn" data-lf-start-mode="explore" aria-pressed="false">👀 自由探索</button>
+            </div>
             <button class="listen-find-start" id="btn-listen-find-start" type="button">Let's play! →</button>
           </div>
         </div>

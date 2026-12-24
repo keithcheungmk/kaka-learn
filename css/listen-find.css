@@ -422,3 +422,344 @@
   .listen-find-target.is-found, .listen-find-target.is-found::after, .listen-find-target.is-wrong, .listen-find-target.is-hint, .listen-find-mascot img { animation: none !important; }
 }
 
+
+
+/* ── Plan A: 卡卡英文任務世界 (4 Roleplay Missions + 3 Modes + Live FX) ── */
+#screen-listen-find.is-picking {
+  background:
+    radial-gradient(circle at 14% 12%, rgba(254, 240, 138, 0.55) 0%, transparent 40%),
+    radial-gradient(circle at 86% 18%, rgba(186, 230, 253, 0.55) 0%, transparent 42%),
+    linear-gradient(180deg, #fffdf4 0%, #f0f9ff 100%);
+}
+
+.listen-find-picker-hero {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.lf-world-pill {
+  display: inline-flex;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: #fef3c7;
+  border: 1.5px solid #f59e0b;
+  color: #92400e;
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+}
+
+.lf-picker-sub {
+  margin: 0;
+  color: #475569;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.lf-chapter-thumb {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 14px;
+}
+
+.lf-role-tag {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  color: #0f172a;
+  font-size: 0.76rem;
+  font-weight: 900;
+  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.2);
+}
+
+.lf-chapter-stamp {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+
+.lf-chapter-stamp.is-done {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.lf-card--fruit { border-color: #fb923c !important; box-shadow: 0 6px 0 rgba(234, 88, 12, 0.2), 0 12px 24px rgba(15, 23, 42, 0.08) !important; }
+.lf-card--farm { border-color: #4ade80 !important; box-shadow: 0 6px 0 rgba(22, 163, 74, 0.2), 0 12px 24px rgba(15, 23, 42, 0.08) !important; }
+.lf-card--zoo { border-color: #a78bfa !important; box-shadow: 0 6px 0 rgba(124, 58, 237, 0.2), 0 12px 24px rgba(15, 23, 42, 0.08) !important; }
+.lf-card--site { border-color: #facc15 !important; box-shadow: 0 6px 0 rgba(202, 138, 4, 0.22), 0 12px 24px rgba(15, 23, 42, 0.08) !important; }
+
+/* 開始卡片難度選擇 */
+.lf-start-badge {
+  display: inline-flex;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #fef3c7;
+  color: #92400e;
+  font-size: 0.82rem;
+  font-weight: 900;
+  margin-bottom: 4px;
+}
+
+.lf-start-modes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 10px 0 14px;
+}
+
+.lf-start-mode-btn {
+  appearance: none;
+  border: 2px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  border-radius: 14px;
+  padding: 8px 10px;
+  font-size: 0.84rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.lf-start-mode-btn[aria-pressed="true"] {
+  background: #0284c7;
+  border-color: #0369a1;
+  color: #ffffff;
+}
+
+/* 側欄 4 模式迷你切換＋角色氣泡＋收集托盤 */
+.listen-find-mascot {
+  position: relative;
+}
+
+.lf-customer-bubble {
+  position: absolute;
+  top: -4px;
+  right: -6px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid #f59e0b;
+  display: grid;
+  place-items: center;
+  font-size: 1.35rem;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.16);
+  animation: lfPop 0.35s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+.lf-mode-bar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  width: 100%;
+  margin-bottom: 4px;
+}
+
+.lf-mode-chip {
+  appearance: none;
+  border: 1.5px solid #cbd5e1;
+  background: #f8fafc;
+  color: #334155;
+  border-radius: 999px;
+  padding: 4px 6px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.lf-mode-chip[aria-pressed="true"] {
+  background: #0284c7;
+  border-color: #0369a1;
+  color: #ffffff;
+}
+
+.lf-mission-tray {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 16px;
+  background: #fffbeb;
+  border: 1.5px solid #fde68a;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lf-tray-title {
+  font-size: 0.76rem;
+  font-weight: 900;
+  color: #92400e;
+}
+
+.lf-tray-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  min-height: 26px;
+  align-items: center;
+}
+
+.lf-tray-empty {
+  font-size: 0.74rem;
+  color: #94a3b8;
+  font-weight: 700;
+}
+
+.lf-tray-chip {
+  font-size: 1.25rem;
+  line-height: 1;
+  animation: lfPop 0.32s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+.lf-tray-polaroids {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.lf-polaroid-mini {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 2px 2px 3px;
+  font-size: 1rem;
+  box-shadow: 0 2px 4px rgba(15, 23, 42, 0.12);
+  animation: lfPop 0.32s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+.lf-polaroid-mini small {
+  font-size: 0.56rem;
+  font-weight: 800;
+  color: #334155;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lf-tray-tower {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.lf-tower-floor {
+  height: 20px;
+  border-radius: 5px;
+  background: #e2e8f0;
+  display: grid;
+  place-items: center;
+  font-size: 0.66rem;
+  font-weight: 900;
+  color: #ffffff;
+}
+
+.lf-tower-floor.is-built {
+  background: linear-gradient(180deg, #f59e0b, #d97706);
+  animation: lfPop 0.3s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+/* 場景內即時特效層（購物籃飛入／餵食愛心／拍立得閃光／工程車起樓） */
+.lf-fx-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 12;
+  overflow: hidden;
+}
+
+.lf-fx-burst {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 14px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 2.5px solid #f59e0b;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.24);
+  animation: lfFloatUp 1.05s cubic-bezier(.22, 1, .36, 1) forwards;
+}
+
+.lf-fx-burst .fx-main { font-size: 1.5rem; font-weight: 900; line-height: 1.1; }
+.lf-fx-burst .fx-sub { font-size: 0.84rem; font-weight: 900; color: #0f172a; }
+
+.lf-fx--photographer {
+  border-color: #0f172a;
+  padding: 6px 8px 10px;
+  border-radius: 8px;
+}
+
+.lf-fx-burst .fx-polaroid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 2rem;
+}
+
+.lf-fx-burst .fx-polaroid small {
+  font-size: 0.8rem;
+  font-weight: 900;
+  color: #0f172a;
+}
+
+.lf-camera-flash {
+  position: absolute;
+  inset: 0;
+  background: #ffffff;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 15;
+}
+
+.lf-camera-flash.is-flashing {
+  animation: lfFlash 380ms ease-out;
+}
+
+#screen-listen-find[data-role="photographer"] .listen-find-wall {
+  cursor: crosshair;
+}
+
+@keyframes lfPop {
+  0% { transform: scale(0.5); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes lfFloatUp {
+  0% { transform: translate(-50%, -30%) scale(0.6); opacity: 0; }
+  20% { transform: translate(-50%, -55%) scale(1.08); opacity: 1; }
+  80% { transform: translate(-50%, -85%) scale(1); opacity: 1; }
+  100% { transform: translate(-50%, -115%) scale(0.92); opacity: 0; }
+}
+
+@keyframes lfFlash {
+  0% { opacity: 0.85; }
+  100% { opacity: 0; }
+}
+
+@media (orientation: portrait), (max-height: 620px) {
+  .lf-mode-bar {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .lf-mission-tray {
+    padding: 5px 8px;
+  }
+}
