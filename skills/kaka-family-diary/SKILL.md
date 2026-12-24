@@ -29,5 +29,6 @@ Check the affected story's data, images, playback/fallback, word selection and p
 | `20261212-tuen-mun-kiki-christmas-party` | 屯門兆康琪琪契媽家：熱鬧溫馨的聖誕派對 | **2026-12-12（星期六）** | 屯門兆康琪琪契媽家聖誕派對：丟彩虹、扭蛋、夾公仔、爆旋陀螺、聖誕大餐與聖誕襪 |
 | `20261213-tseung-kwan-o-cycling` | 將軍澳單車公園與避風塘：小小男子漢的單車之旅 | **2026-12-13（星期日）** | 海之戀出發、將軍澳香港單車館公園、避風塘看漁船合照寫生 |
 | `20261214-panda-place-birthday-beyblade` | 悅來坊生日聚餐與陀螺大激戰 | **2026-12-14（星期一）** | 悅來坊川菜館慶祝綺雯姨姨生日、商場底層陀螺對戰、Tesla 送馬叔叔回海濱花園 |
+| `20261218-xiamen-family-trip-part1` | 廈門探親之旅（上）：坐高鐵、吃冰糖葫蘆與理想大汽車 | **2026-12-18（星期五）** | 坐高鐵去廈門鄉下探親、綠葉牆合照、吃冰糖葫蘆、表舅父理想電動車晚飯後抱卡卡回家 |
 
-首兩個日期由 Keith 於 2026-12-01 確認（「聖誕睇燈飾就係啱啱過去嘅星期日、小白兔農莊就係今日發生嘅事情」）。`ocean-pride-tsuen-wan-day` 嘅真實日期由 Keith 於 2026-12-05 提供當日日記素材包時確認；`20261211-west-kowloon-christmas-market` 嘅真實日期由 2026-12-11 交接包確認；`20261212-tuen-mun-kiki-christmas-party` 嘅真實日期由 2026-12-12 交接包確認；`20261214-panda-place-birthday-beyblade` 嘅真實日期由 2026-12-14 交接包確認；唔好改寫成創作、上傳或部署日期。
+首兩個日期由 Keith 於 2026-12-01 確認（「聖誕睇燈飾就係啱啱過去嘅星期日、小白兔農莊就係今日發生嘅事情」）。`ocean-pride-tsuen-wan-day` 嘅真實日期由 Keith 於 2026-12-05 提供當日日記素材包時確認；`20261211-west-kowloon-christmas-market` 嘅真實日期由 2026-12-11 交接包確認；`20261212-tuen-mun-kiki-christmas-party` 嘅真實日期由 2026-12-12 交接包確認；`20261214-panda-place-birthday-beyblade` 嘅真實日期由 2026-12-14 交接包確認；`20261218-xiamen-family-trip-part1` 嘅真實日期由 2026-12-18 交接包確認；唔好改寫成創作、上傳或部署日期。

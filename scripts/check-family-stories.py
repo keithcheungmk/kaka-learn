@@ -56,17 +56,18 @@ if oral_hits('我們的雨停了。'):
 if oral_hits('這是系統關係。'):
     errors.append('oral-scanner: must not flag 係 inside 關係／系統')
 HIDDEN_IDS={'park-kite','red-balloon','zhuhai-aquarium','chimelong-safari','paper-bridge','bus-visit','power-outage','hongkong-disney'}
-if len(stories)!=35: errors.append(f'Expected 35 stories in catalog, found {len(stories)}')
+if len(stories)!=36: errors.append(f'Expected 36 stories in catalog, found {len(stories)}')
 playable=[story for story in stories if not story.get('hidden') and not story.get('retired')]
-if len(playable)!=27: errors.append(f'Expected 27 playable stories, found {len(playable)}')
-if stories[-1].get('id')!='20261214-panda-place-birthday-beyblade': errors.append('Latest catalog story must be 20261214-panda-place-birthday-beyblade')
-if stories[-1].get('date')!='2026-12-14': errors.append('2026-12-14 diary must record its real event date')
-if stories[-2].get('id')!='20261213-tseung-kwan-o-cycling' or stories[-2].get('date')!='2026-12-13': errors.append('2026-12-13 diary order and real date must be preserved')
-if stories[-3].get('id')!='20261212-tuen-mun-kiki-christmas-party' or stories[-3].get('date')!='2026-12-12': errors.append('2026-12-12 diary order and real date must be preserved')
-if stories[-4].get('id')!='20261211-west-kowloon-christmas-market' or stories[-4].get('date')!='2026-12-11': errors.append('2026-12-11 diary order and real date must be preserved')
-if stories[-5].get('id')!='ocean-pride-tsuen-wan-day' or stories[-5].get('date')!='2026-12-05': errors.append('2026-12-05 diary order and real date must be preserved')
-if stories[-6].get('id')!='bunny-wonderland-trip' or stories[-6].get('date')!='2026-12-01': errors.append('Bunny farm diary order and real date must be preserved')
-if stories[-7].get('id')!='central-christmas-family' or stories[-7].get('date')!='2026-11-29': errors.append('Christmas diary order and real date must be preserved')
+if len(playable)!=28: errors.append(f'Expected 28 playable stories, found {len(playable)}')
+if stories[-1].get('id')!='20261218-xiamen-family-trip-part1': errors.append('Latest catalog story must be 20261218-xiamen-family-trip-part1')
+if stories[-1].get('date')!='2026-12-18': errors.append('2026-12-18 diary must record its real event date')
+if stories[-2].get('id')!='20261214-panda-place-birthday-beyblade' or stories[-2].get('date')!='2026-12-14': errors.append('2026-12-14 diary order and real date must be preserved')
+if stories[-3].get('id')!='20261213-tseung-kwan-o-cycling' or stories[-3].get('date')!='2026-12-13': errors.append('2026-12-13 diary order and real date must be preserved')
+if stories[-4].get('id')!='20261212-tuen-mun-kiki-christmas-party' or stories[-4].get('date')!='2026-12-12': errors.append('2026-12-12 diary order and real date must be preserved')
+if stories[-5].get('id')!='20261211-west-kowloon-christmas-market' or stories[-5].get('date')!='2026-12-11': errors.append('2026-12-11 diary order and real date must be preserved')
+if stories[-6].get('id')!='ocean-pride-tsuen-wan-day' or stories[-6].get('date')!='2026-12-05': errors.append('2026-12-05 diary order and real date must be preserved')
+if stories[-7].get('id')!='bunny-wonderland-trip' or stories[-7].get('date')!='2026-12-01': errors.append('Bunny farm diary order and real date must be preserved')
+if stories[-8].get('id')!='central-christmas-family' or stories[-8].get('date')!='2026-11-29': errors.append('Christmas diary order and real date must be preserved')
 for hid in sorted(HIDDEN_IDS):
     story=next((item for item in stories if item.get('id')==hid), None)
     if not story: errors.append(f'missing retired story {hid}')
@@ -128,7 +129,7 @@ for story in stories:
             start=page.get('sentence','').find(word)
             if start<0: errors.append(f'{page_label}: focus word {word} is absent from sentence')
             elif page.get('sentence','').count(word)!=1:
-                if label=='20261214-panda-place-birthday-beyblade':
+                if label in ('20261214-panda-place-birthday-beyblade', '20261218-xiamen-family-trip-part1'):
                     positions.append((start,start+len(word),word))
                 else:
                     errors.append(f'{page_label}: focus word {word} must occur once for an unambiguous blank')
@@ -143,7 +144,7 @@ for story in stories:
         if not page.get('sentence'): errors.append(f'{page_label}: missing sentence')
         elif not re.search(r'[。！？]$',page['sentence']):
             errors.append(f'{page_label}: story text must end with a complete sentence')
-        elif label in ('20261212-tuen-mun-kiki-christmas-party', '20261213-tseung-kwan-o-cycling', '20261214-panda-place-birthday-beyblade'):
+        elif label in ('20261212-tuen-mun-kiki-christmas-party', '20261213-tseung-kwan-o-cycling', '20261214-panda-place-birthday-beyblade', '20261218-xiamen-family-trip-part1'):
             if len(re.findall(r'[。！？]', page['sentence']))!=2:
                 errors.append(f'{page_label}: diary pages keep the handover two-sentence original')
         elif re.search(r'[。！？].+[。！？]',page['sentence']):
@@ -173,6 +174,8 @@ for story in stories:
         if not warmup or len(warmup)!=3: errors.append(f'{label}: 2026-12-13 diary must have exactly 3 warmupPairs')
     if label=='20261214-panda-place-birthday-beyblade':
         if not warmup or len(warmup)!=3: errors.append(f'{label}: 2026-12-14 diary must have exactly 3 warmupPairs')
+    if label=='20261218-xiamen-family-trip-part1':
+        if not warmup or len(warmup)!=3: errors.append(f'{label}: 2026-12-18 diary must have exactly 3 warmupPairs')
     if warmup:
         seen=set()
         for pair in warmup:
