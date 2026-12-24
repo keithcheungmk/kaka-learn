@@ -553,8 +553,9 @@
   border-radius: 50%;
   background: #ffffff;
   border: 2px solid #f59e0b;
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   font-size: 1.35rem;
   box-shadow: 0 4px 10px rgba(15, 23, 42, 0.16);
   animation: lfPop 0.35s cubic-bezier(.34, 1.56, .64, 1);
@@ -663,8 +664,9 @@
   height: 20px;
   border-radius: 5px;
   background: #e2e8f0;
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   font-size: 0.66rem;
   font-weight: 900;
   color: #ffffff;
