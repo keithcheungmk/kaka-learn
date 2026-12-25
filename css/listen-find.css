@@ -758,10 +758,79 @@
 }
 
 @media (orientation: portrait), (max-height: 620px) {
+  .listen-find-side {
+    gap: 4px !important;
+    padding: 6px 10px !important;
+  }
   .lf-mode-bar {
+    grid-column: 1 / -1;
     grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-bottom: 0;
+  }
+  .lf-mode-chip {
+    padding: 3px 4px;
+    font-size: 0.68rem;
   }
   .lf-mission-tray {
-    padding: 5px 8px;
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    padding: 3px 8px;
+    gap: 6px;
+  }
+  .lf-tray-title {
+    font-size: 0.7rem;
+    white-space: nowrap;
+  }
+  .lf-tray-items {
+    min-height: 20px;
+  }
+  .lf-tray-chip {
+    font-size: 1rem;
+  }
+  .lf-tower-floor {
+    height: 16px;
+    font-size: 0.6rem;
+  }
+}
+
+@media (max-height: 520px) {
+  .listen-find-start-card {
+    padding: 10px 14px !important;
+    gap: 4px !important;
+  }
+  .listen-find-start-card .listen-find-basket,
+  .listen-find-start-card .lf-start-badge {
+    display: none;
+  }
+  .listen-find-start-card h2 {
+    margin: 0 !important;
+    font-size: 1.05rem !important;
+  }
+  .listen-find-start-card p {
+    margin: 2px 0 !important;
+    font-size: 0.78rem !important;
+    line-height: 1.25 !important;
+  }
+  .lf-start-modes {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+    margin: 4px 0 6px;
+  }
+  .lf-start-mode-btn {
+    padding: 4px 6px;
+    font-size: 0.72rem;
+    border-radius: 10px;
+  }
+  .listen-find-start {
+    min-height: 46px !important;
+    padding: 8px 18px !important;
+    font-size: 0.95rem !important;
+  }
+}
+
+@media (max-height: 380px) {
+  .listen-find-start-card p {
+    display: none;
   }
 }
