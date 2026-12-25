@@ -80,8 +80,13 @@ def plan_commands(files: list[str], *, skip_browser: bool = False) -> list[list[
             scopes.add("english")
         elif f.startswith(("js/math-", "css/math", "js/additionGame")):
             scopes.add("math")
-        elif f.startswith(("data/words.js", "data/family-stories", "family-storybook.html", "hanzi-write-", "fire-rescue", "js/fire-rescue", "js/hanzi-write")):
+        elif f.startswith(("data/words.js", "data/family-stories", "family-storybook.html", "css/family-storybook", "js/family-storybook", "js/family-story-write", "hanzi-write-", "fire-rescue", "js/fire-rescue", "js/hanzi-write")) or f == "scripts/test-xiamen-story-missions.py":
             scopes.add("chinese")
+            if not skip_browser and (
+                f.startswith(("data/family-stories", "family-storybook.html", "js/family-storybook", "js/family-story-write"))
+                or f == "scripts/test-xiamen-story-missions.py"
+            ):
+                add([sys.executable, "scripts/test-xiamen-story-missions.py"])
 
     if "all" in scopes:
         add([sys.executable, "scripts/check-invariants.py"])

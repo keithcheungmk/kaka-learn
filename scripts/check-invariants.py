@@ -1249,7 +1249,9 @@ def check_family_storybook_entry() -> None:
         "family-storybook.html",
         "css/family-storybook.css",
         "js/family-storybook.js",
+        "js/family-story-write.js",
         "data/family-stories/manifest.js",
+        "data/family-stories/xiamen-write-chars.js",
         "scripts/check-family-stories.py",
     ):
         if not Path(path).is_file():
@@ -1286,9 +1288,20 @@ def check_family_storybook_entry() -> None:
     if "chinese-mandarin" in story_js or "assets/chinese-mandarin" in story_html:
         fail("family-storybook", "故事朗讀唔好用認字牆普通話 m4a")
     if "zh-HK" not in story_js or "speakStory(" not in story_js or "unlockSpeech" not in story_js:
-        fail("family-storybook", "故事朗讀只用粵語 speechSynthesis 讀當頁文字，並要解鎖 iOS 語音")
-    if any(marker in story_js for marker in ("pickMandarinVoice", "voiceMode === 'cmn'", "zh-CN")):
-        fail("family-storybook", "故事頁唔好再留普通話朗讀路徑")
+        fail("family-storybook", "故事朗讀要用粵語 speechSynthesis 讀當頁文字，並要解鎖 iOS 語音")
+    if "voiceMode === 'cmn'" in story_js:
+        fail("family-storybook", "故事頁唔好再留全域普通話 voiceMode")
+    if "zh-CN" in story_js or "pickMandarinVoice" in story_js:
+        if "usesMandarinReadAloud" not in story_js or "readAloudDefault" not in story_js:
+            fail("family-storybook", "普通話朗讀只可以喺指定故事用 readAloudDefault 閘住")
+        if "不會改用廣東話聲線" not in story_js:
+            fail("family-storybook", "冇普通話聲線時要家長朗讀，唔好用廣東話頂替")
+    if "id=\"story-write\"" not in story_html or "enterWriting" not in story_js:
+        fail("family-storybook", "廈門日記要接入故事書寫字頁，唔好另開示範站")
+    if "跳過寫字" in story_html or "跳過寫字" in story_js or "略過寫字" in story_js:
+        fail("family-storybook", "寫字任務唔可以有跳過掣")
+    if "繼續看故事" not in read("js/family-story-write.js") or "disabled" not in read("js/family-story-write.js"):
+        fail("family-storybook", "寫字完成前「繼續看故事」必須停用")
     if "guardian-unlock" not in story_html or "guardian-unlock" not in story_js:
         fail("family-storybook", "播唔到語音時要保留家長朗讀後備")
     after = re.search(r"function afterPageHeard\([\s\S]*?\n  \}", story_js)
