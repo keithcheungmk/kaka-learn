@@ -22,6 +22,8 @@ def mock_speech(page, voices):
     page.add_init_script(
         """
         window.mockUtters = [];
+        window.__heldUtters = [];
+        window.__holdSpeech = false;
         window.__voiceList = %s;
         window.SpeechSynthesisUtterance = class {
           constructor(text) { this.text = text; this.voice = null; this.lang = ''; this.rate = 1; }
@@ -34,12 +36,22 @@ def mock_speech(page, voices):
             pending: false,
             paused: false,
             getVoices() { return window.__voiceList; },
-            cancel() { this.speaking = false; this.pending = false; },
+            cancel() {
+              this.speaking = false;
+              this.pending = false;
+              const held = window.__heldUtters.splice(0);
+              held.forEach(u => u.onerror?.({ error: 'canceled' }));
+            },
             resume() {},
             addEventListener() {},
             speak(u) {
               window.mockUtters.push(u);
               this.speaking = true;
+              if (window.__holdSpeech) {
+                window.__heldUtters.push(u);
+                queueMicrotask(() => u.onstart?.());
+                return;
+              }
               queueMicrotask(() => {
                 u.onstart?.();
                 u.onend?.();
@@ -49,6 +61,24 @@ def mock_speech(page, voices):
           }
         });
         """ % voices
+    )
+
+
+def reach_part1_write(page, base, *, hold=False):
+    page.goto(
+        f'{base}/family-storybook.html?story=20261218-xiamen-family-trip-part1',
+        wait_until='domcontentloaded',
+    )
+    finish_warmup(page)
+    fill_page(page, '20261218-xiamen-family-trip-part1', 0)
+    page.locator('#next-page').click()
+    fill_page(page, '20261218-xiamen-family-trip-part1', 1)
+    if hold:
+        page.evaluate('() => { window.__holdSpeech = true; }')
+    page.locator('#next-page').click()
+    page.wait_for_selector('#story-write:not(.hidden)')
+    page.wait_for_function(
+        '() => document.getElementById("story-write-say")?.textContent.includes("我們現在一起學寫")'
     )
 
 
@@ -304,6 +334,55 @@ def run(base):
         )
         assert praise, page.evaluate('() => mockUtters.slice(-8).map(u => ({t:u.text,l:u.lang}))')
         assert 'zh-CN' in (praise['lang'] or praise['voice'] or ''), praise
+
+        held = browser.new_page(viewport={'width': 430, 'height': 932})
+        mock_speech(held, mandarin_voices)
+        reach_part1_write(held, base, hold=True)
+        assert held.locator('#story-replay-guide').is_disabled()
+        assert '先看筆順：「方」' not in held.locator('#story-write-status').inner_text()
+        held.evaluate(
+            '''() => {
+              Object.defineProperty(document, 'hidden', { configurable: true, get: () => true });
+              document.dispatchEvent(new Event('visibilitychange'));
+            }'''
+        )
+        held.wait_for_function('() => document.getElementById("story-write-status").textContent.includes("先看筆順：「方」")')
+        assert held.locator('#story-continue-write').is_disabled()
+        langs = held.evaluate('() => mockUtters.filter(u => String(u.text).includes("我們現在一起學寫")).map(u => u.lang || "")')
+        assert langs and all(not str(lang).lower().startswith('zh-hk') for lang in langs)
+        held.close()
+
+        replay = browser.new_page(viewport={'width': 430, 'height': 932})
+        mock_speech(replay, mandarin_voices)
+        reach_part1_write(replay, base, hold=True)
+        assert replay.locator('#story-replay-guide').is_disabled()
+        replay.locator('#story-replay-guide').click(force=True)
+        replay.wait_for_timeout(120)
+        assert '先看筆順：「方」' not in replay.locator('#story-write-status').inner_text()
+        replay.evaluate(
+            '''() => {
+              window.__holdSpeech = false;
+              const u = window.__heldUtters.shift();
+              if (u) { u.onend?.(); window.speechSynthesis.speaking = false; }
+            }'''
+        )
+        replay.wait_for_function('() => document.getElementById("story-write-status").textContent.includes("先看筆順：「方」")')
+        replay.evaluate('() => { window.__holdSpeech = true; }')
+        replay.evaluate('() => window.KakaFamilyStoryWrite.completeCharForTest()')
+        replay.wait_for_function('() => document.getElementById("story-write-say").textContent.includes("現在寫『便』")')
+        assert replay.locator('#story-replay-guide').is_disabled()
+        replay.locator('#story-replay-guide').click(force=True)
+        replay.wait_for_timeout(120)
+        assert '先看筆順：「便」' not in replay.locator('#story-write-status').inner_text()
+        replay.evaluate(
+            '''() => {
+              window.__holdSpeech = false;
+              const u = window.__heldUtters.shift();
+              if (u) { u.onend?.(); window.speechSynthesis.speaking = false; }
+            }'''
+        )
+        replay.wait_for_function('() => document.getElementById("story-write-status").textContent.includes("先看筆順：「便」")')
+        replay.close()
 
         overlay = browser.new_page(viewport={'width': 1180, 'height': 820})
         mock_speech(overlay, mandarin_voices)

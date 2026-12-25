@@ -108,7 +108,7 @@
           '<div id="story-hanzi-target" class="story-hanzi-target"></div>' +
         '</div>' +
         '<p class="story-write-status" id="story-write-status">先看筆順，再自己寫。</p>' +
-        '<div class="story-write-actions"><button class="story-write-replay" id="story-replay-guide" type="button">看筆順</button></div>' +
+        '<div class="story-write-actions"><button class="story-write-replay" id="story-replay-guide" type="button" disabled>看筆順</button></div>' +
         '<p class="story-write-msg" id="story-write-msg"></p>' +
         '<button class="primary-button" id="story-continue-write" type="button" disabled>繼續看故事</button>' +
       '</div>';
@@ -152,8 +152,11 @@
     }
     function afterSpeak(text, then) {
       setSay(text);
+      if (local.phase !== 'done') local.phase = 'speak';
+      if (replay) replay.disabled = true;
+      const token = ++local.token;
       const done = () => {
-        if (!alive()) return;
+        if (!alive() || token !== local.token) return;
         if (typeof then === 'function') then();
       };
       if (typeof local.speakLine === 'function') {
@@ -288,9 +291,10 @@
       });
     }
     local.demoThenWrite = demoThenWrite;
+    local.afterSpeak = afterSpeak;
 
     function replayCurrent() {
-      if (local.phase === 'done') return;
+      if (local.phase === 'done' || local.phase === 'speak') return;
       const index = local.phase === 'demo' ? local.demoChar : local.charIndex;
       const keep = progress[index] || 0;
       local.token += 1;
@@ -369,7 +373,9 @@
           session.demoThenWrite(session.charIndex);
         }
       };
-      if (typeof session.speakLine === 'function') {
+      if (typeof session.afterSpeak === 'function') {
+        session.afterSpeak(line, go);
+      } else if (typeof session.speakLine === 'function') {
         try { session.speakLine(line, go); }
         catch { go(); }
       } else {

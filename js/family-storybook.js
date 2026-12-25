@@ -22,7 +22,7 @@
   const speech = window.KakaSpeech || {};
   const libraryTitle = '卡卡和禧禧一齊玩';
   const heldUtters = [];
-  let current = null, pageIndex = 0, pageStates = [], activeUtterance = null, activeSpeechFallback = null, activeSpeechRetry = null, activeSlots = [], activeSlot = 0, warmupState = null, warmupMissTimer = null, parentMode = false, storyLang = 'cantonese', writingActive = false, finishedMandarin = {}, pendingMandarinSpeak = false;
+  let current = null, pageIndex = 0, pageStates = [], activeUtterance = null, activeSpeechFallback = null, activeSpeechRetry = null, activeSpeechCancel = null, activeSlots = [], activeSlot = 0, warmupState = null, warmupMissTimer = null, parentMode = false, storyLang = 'cantonese', writingActive = false, finishedMandarin = {}, pendingMandarinSpeak = false;
   const cantoUnlockKey = 'kaka-family-story-canto-unlock-v1';
   const storyLangKey = 'kaka-family-story-lang-v1';
   const safeRead = key => { try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch { return []; } };
@@ -437,8 +437,13 @@
     activeSpeechRetry = null;
     speech.cancelAllSpeech?.();
     if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    const cancel = activeSpeechCancel;
+    activeSpeechCancel = null;
     activeUtterance = null;
     pendingMandarinSpeak = false;
+    if (typeof cancel === 'function') {
+      try { cancel(); } catch { /* ignore */ }
+    }
   }
   window.addEventListener('pagehide', stopSpeech);
   document.addEventListener('visibilitychange', () => {
@@ -630,12 +635,18 @@
       progress: state.trace,
       alreadyDone: Boolean(state.wrote),
       speakLine(text, onEnd) {
-        const finish = () => { if (typeof onEnd === 'function') onEnd(); };
+        let settled = false;
+        const finish = () => {
+          if (settled) return;
+          settled = true;
+          if (typeof onEnd === 'function') onEnd();
+        };
         const ok = speakStory(text, {
           forceMandarin: true,
           continueSolved: true,
           onEnd: finish,
-          onError: finish
+          onError: finish,
+          onCancel: finish
         });
         if (!ok) finish();
       },
@@ -717,7 +728,7 @@
     renderWordTask(unlockedPage, unlockedState);
   }
 
-  function speakStory(text, { unlockPage = false, trackSentence = false, onEnd = null, onError = null, continueSolved = false, forceMandarin = false } = {}) {
+  function speakStory(text, { unlockPage = false, trackSentence = false, onEnd = null, onError = null, onCancel = null, continueSolved = false, forceMandarin = false } = {}) {
     const interruptingSolved = Boolean(pageStates[pageIndex]?.speechSequenceActive) && !continueSolved;
     speech.unlockSpeech?.();
     speech.warmAudio?.();
@@ -774,24 +785,33 @@
       : Math.max(10000, Math.min(60000, text.length * 600 + 5000));
     const isActive = () => activeUtterance === currentUtter;
     const finish = (ok, event) => {
-      if (finished || !isActive()) return;
+      if (finished) return;
+      if (ok !== 'canceled' && !isActive()) return;
       finished = true;
-      activeUtterance = null;
+      if (activeSpeechCancel === notifyCancel) activeSpeechCancel = null;
+      if (activeUtterance === currentUtter) activeUtterance = null;
       clearReadingHighlight();
       if (activeSpeechFallback) window.clearTimeout(activeSpeechFallback);
       if (activeSpeechRetry) window.clearTimeout(activeSpeechRetry);
       activeSpeechFallback = null;
       activeSpeechRetry = null;
-      if (ok) {
+      if (ok === true) {
         $('audio-feedback').textContent = '播放完畢。';
         if (unlockPage && current) afterPageHeard(pageIndex);
         if (typeof onEnd === 'function') onEnd();
+      } else if (ok === 'canceled') {
+        if (typeof onCancel === 'function') onCancel();
       } else {
         $('audio-feedback').textContent = `語音播放失敗${event && event.error ? `（${event.error}）` : ''}。可以再撳喇叭，或由家長朗讀。`;
         if (current && !pageStates[pageIndex]?.unlocked) $('guardian-unlock').classList.remove('hidden');
         if (typeof onError === 'function') onError(event || { error: 'failed' });
       }
     };
+    const notifyCancel = () => {
+      if (finished) return;
+      finish('canceled', { error: 'canceled' });
+    };
+    if (typeof onCancel === 'function') activeSpeechCancel = notifyCancel;
     const bindUtter = utter => {
       utter.onstart = () => { if (activeUtterance === utter) started = true; };
       utter.onboundary = event => {
@@ -800,7 +820,10 @@
       utter.onend = () => { if (activeUtterance === utter) finish(true); };
       utter.onerror = event => {
         if (activeUtterance !== utter) return;
-        if (event && (event.error === 'interrupted' || event.error === 'canceled')) return;
+        if (event && (event.error === 'interrupted' || event.error === 'canceled')) {
+          if (typeof onCancel === 'function') finish('canceled', event);
+          return;
+        }
         finish(false, event);
       };
     };

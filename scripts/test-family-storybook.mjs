@@ -106,6 +106,11 @@ assert.match(writeJs, /你真棒！寫完這個詞了。現在回去繼續看故
 assert.match(writeJs, /你真棒！寫完這個字了。現在回去繼續看故事吧。/);
 assert.match(writeJs, /id="story-write-say"/);
 assert.match(writeJs, /afterSpeak\(openingLine/);
+assert.match(writeJs, /local\.phase = 'speak'/);
+assert.match(writeJs, /local\.phase === 'done' \|\| local\.phase === 'speak'/);
+assert.match(writeJs, /story-replay-guide" type="button" disabled/);
+assert.match(js, /onCancel: finish/);
+assert.match(js, /ok === 'canceled'/);
 assert.doesNotMatch(writeJs, /跳過|關閉/);
 const celebrateJs = read('js/celebrate-finish.js');
 assert.match(celebrateJs, /requireMandarinVoice/);
