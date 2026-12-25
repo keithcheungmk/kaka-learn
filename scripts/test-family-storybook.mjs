@@ -40,7 +40,26 @@ assert.doesNotMatch(js, /addEventListener\('click'[\s\S]{0,500}shuffle\(/);
 assert.match(js, /imageOrder: shuffle\(/);
 assert.match(js, /wordOrder: shuffle\(/);
 assert.match(js, /function speakPlacedChip/);
-assert.match(js, /speakThen\(word, \{ muted, lang: 'zh-HK' \}/);
+assert.match(js, /speakThen\(word, \{ muted, lang \}/);
+assert.match(js, /const lang = mandarin \? 'zh-CN' : 'zh-HK'/);
+assert.match(js, /usesMandarinReadAloud/);
+assert.match(js, /不會改用廣東話聲線/);
+assert.match(js, /enterWriting/);
+assert.match(html, /id="story-write"/);
+assert.match(html, /id="unlock-canto"/);
+assert.match(html, /family-story-write\.js/);
+assert.doesNotMatch(html, /普通話/);
+assert.doesNotMatch(html, /跳過寫字|略過寫字/);
+assert.doesNotMatch(js, /跳過寫字|略過寫字/);
+const writeJs = read('js/family-story-write.js');
+assert.match(writeJs, /繼續看故事/);
+assert.match(writeJs, /story-continue-write/);
+assert.match(writeJs, /disabled/);
+assert.doesNotMatch(writeJs, /跳過/);
+const writeChars = read('data/family-stories/xiamen-write-chars.js');
+for (const ch of Array.from('方便街道美食自拍院子草地')) {
+  assert.match(writeChars, new RegExp(`"${ch}"`));
+}
 assert.match(js, /playCorrectCue\(\{ muted \}\)/);
 assert.match(js, /speakPlacedChip\(word, word === activeSlots\[index\]\)/);
 assert.match(html, /id="activity"[\s\S]*id="next-page"[\s\S]*id="completion"/);
@@ -438,6 +457,8 @@ assert.ok(xiamenTrip.extensionWords.includes('列車'));
 assert.ok(!xiamenTrip.extensionWords.includes('抵達'));
 assert.match(xiamenTrip.pages[5].sentence, /吃廈門美食/);
 assert.doesNotMatch(xiamenTrip.pages[5].sentence, /品嚐/);
+assert.equal(xiamenTrip.readAloudDefault, 'mandarin');
+assert.deepStrictEqual(JSON.parse(JSON.stringify(xiamenTrip.writeWords)), { 2: '方便', 4: '街道', 6: '美食' });
 assert.equal(playable.at(-2), xiamenTrip);
 assert.equal(playable.indexOf(xiamenTrip) + 1, 28);
 
@@ -459,8 +480,12 @@ assert.equal(JSON.stringify(xiamenTripPart2.pages[1].focusWords), JSON.stringify
 assert.equal(JSON.stringify(xiamenTripPart2.pages[5].focusWords), JSON.stringify(['草地', '大鵝']));
 assert.equal(JSON.stringify(xiamenTripPart2.pages[6].focusWords), JSON.stringify(['煙花', '夜空']));
 assert.equal(xiamenTripPart2.pages[0].sentence, '第二天，我們回到廈門鄉下，那裡有很大的五層大屋、大花園，還有紅磚小巷。莉莉姨媽帶著卡卡和表哥們在紅磚巷子裡走來走去，看見很多新東西！');
+assert.equal(xiamenTripPart2.readAloudDefault, 'mandarin');
+assert.deepStrictEqual(JSON.parse(JSON.stringify(xiamenTripPart2.writeWords)), { 2: '自拍', 4: '院子', 6: '草地' });
 assert.equal(playable.at(-1), xiamenTripPart2);
 assert.equal(playable.indexOf(xiamenTripPart2) + 1, 29);
+const flagged = context.window.FAMILY_STORIES.filter((item) => item.readAloudDefault || item.writeWords);
+assert.equal(flagged.map((item) => item.id).join(','), '20261218-xiamen-family-trip-part1,20261219-xiamen-family-trip-part2');
 
 assert.match(js, /第 \$\{pageIndex\+1\} \/ \$\{current\.pages\.length\} 頁/);
 assert.match(js, /你完成了《\$\{current\.title\}》的 \$\{current\.pages\.length\} 頁/);

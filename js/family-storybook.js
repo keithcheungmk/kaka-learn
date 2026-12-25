@@ -22,8 +22,51 @@
   const speech = window.KakaSpeech || {};
   const libraryTitle = '卡卡和禧禧一齊玩';
   const heldUtters = [];
-  let current = null, pageIndex = 0, pageStates = [], activeUtterance = null, activeSpeechFallback = null, activeSpeechRetry = null, activeSlots = [], activeSlot = 0, warmupState = null, warmupMissTimer = null, parentMode = false;
+  let current = null, pageIndex = 0, pageStates = [], activeUtterance = null, activeSpeechFallback = null, activeSpeechRetry = null, activeSlots = [], activeSlot = 0, warmupState = null, warmupMissTimer = null, parentMode = false, storyLang = 'cantonese', writingActive = false, finishedMandarin = {};
+  const cantoUnlockKey = 'kaka-family-story-canto-unlock-v1';
+  const storyLangKey = 'kaka-family-story-lang-v1';
   const safeRead = key => { try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch { return []; } };
+  const safeReadMap = key => { try { const v = JSON.parse(localStorage.getItem(key) || '{}'); return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; } catch { return {}; } };
+  const usesMandarinReadAloud = (story = current) => story?.readAloudDefault === 'mandarin';
+  const writeWordForPage = (story, index) => {
+    const map = story?.writeWords;
+    if (!map) return '';
+    return map[index + 1] || map[String(index + 1)] || '';
+  };
+  const needsWrite = (story = current, index = pageIndex) => Boolean(writeWordForPage(story, index));
+  const writeDone = (index = pageIndex) => Boolean(pageStates[index]?.wrote);
+  const isCantoUnlocked = id => Boolean(safeReadMap(cantoUnlockKey)[id]);
+  const setCantoUnlocked = id => {
+    const data = safeReadMap(cantoUnlockKey);
+    data[id] = true;
+    try { localStorage.setItem(cantoUnlockKey, JSON.stringify(data)); } catch { /* ignore */ }
+  };
+  const savedStoryLang = id => safeReadMap(storyLangKey)[id] || '';
+  const persistStoryLang = (id, lang) => {
+    const data = safeReadMap(storyLangKey);
+    data[id] = lang;
+    try { localStorage.setItem(storyLangKey, JSON.stringify(data)); } catch { /* ignore */ }
+  };
+  const isCantoneseNamed = voice => {
+    const lang = String(voice.lang || '').replaceAll('_', '-').toLowerCase();
+    const name = String(voice.name || '');
+    return /zh-hk|zh-mo/.test(lang) || /^yue\b/.test(lang) || /cantonese|粵語|粤语|廣東話|广东话|sinji|思睿|曉佳|曉曼/i.test(name);
+  };
+  const isMandarinNamed = voice => {
+    const lang = String(voice.lang || '').replaceAll('_', '-').toLowerCase();
+    const name = String(voice.name || '').toLowerCase();
+    if (isCantoneseNamed(voice)) return false;
+    return /^(cmn)(-|$)/.test(lang) || /^zh-(hans-)?(cn|sg)(-|$)/.test(lang) || /^zh-(hant-)?tw(-|$)/.test(lang) || /普通话|普通話|mandarin|putonghua|國語|国语/.test(name);
+  };
+  const pickMandarinVoice = () => {
+    const voices = canAttemptSpeech() ? window.speechSynthesis.getVoices() : [];
+    return voices.find(isMandarinNamed) || null;
+  };
+  const initialStoryLang = story => {
+    if (!usesMandarinReadAloud(story)) return 'cantonese';
+    if (!isCantoUnlocked(story.id)) return 'mandarin';
+    return savedStoryLang(story.id) === 'cantonese' ? 'cantonese' : 'mandarin';
+  };
   const migrateLegacyFinished = () => {
     const finished = safeRead(finishedKey);
     if (!finished.length) return;
@@ -91,12 +134,18 @@
     speech.unlockSpeech?.();
     speech.warmAudio?.();
     const muted = isMuted();
+    const mandarin = usesMandarinReadAloud() && storyLang === 'mandarin';
+    if (mandarin && !pickMandarinVoice()) {
+      if (correct) speech.playCorrectCue?.({ muted });
+      return;
+    }
+    const lang = mandarin ? 'zh-CN' : 'zh-HK';
     if (correct && speech.speakThen && speech.playCorrectCue) {
-      speech.speakThen(word, { muted, lang: 'zh-HK' }, () => speech.playCorrectCue({ muted }));
+      speech.speakThen(word, { muted, lang }, () => speech.playCorrectCue({ muted }));
       return;
     }
     if (speech.speakTerm) {
-      speech.speakTerm(word, { muted, lang: 'zh-HK' });
+      speech.speakTerm(word, { muted, lang });
       return;
     }
     speakStory(word);
@@ -166,12 +215,14 @@
   function openStory(id) {
     current = allStories.find(story => story.id === id);
     if (!current || !isPlayable(current)) return;
+    storyLang = initialStoryLang(current);
+    hideWriteOverlay();
     if (parentMode) {
       showParentPreview();
       return;
     }
     pageIndex = 0;
-    pageStates = current.pages.map(page => ({ unlocked: false, solved: false, answers: Array(page.focusWords.length).fill('') }));
+    pageStates = current.pages.map(page => ({ unlocked: false, solved: false, answers: Array(page.focusWords.length).fill(''), wrote: false, trace: null }));
     library.classList.add('hidden');
     $('parent-preview')?.classList.add('hidden');
     $('completion').classList.add('hidden');
@@ -382,10 +433,15 @@
     return /zh-hk/.test(lang) || /^yue\b/.test(lang) || /cantonese|粵語|粤语|廣東話|广东话|sinji|思睿|曉佳|曉曼/i.test(name);
   }
   function pickStoryVoice() {
+    if (usesMandarinReadAloud() && storyLang === 'mandarin') {
+      return pickMandarinVoice();
+    }
     const voices = canAttemptSpeech() ? window.speechSynthesis.getVoices() : [];
     const fromSpeech = speech.currentVoice?.();
     if (fromSpeech && isCantoneseVoice(fromSpeech)) return fromSpeech;
-    return voices.find(isCantoneseVoice) || fromSpeech || null;
+    const canto = voices.find(isCantoneseVoice);
+    if (usesMandarinReadAloud() && storyLang === 'cantonese') return canto || null;
+    return canto || fromSpeech || null;
   }
   function pageReadingText(page) {
     const sentence = String(page.sentence || '').replace(/[。！？]$/, '');
@@ -431,6 +487,7 @@
   }
   function leaveReader() {
     stopSpeech();
+    hideWriteOverlay();
     window.KakaCelebrate?.hide?.();
     $('completion').classList.add('hidden');
     if (current && storyWarmupPairs(current)) {
@@ -456,6 +513,10 @@
   $('replay-story').addEventListener('click', replayCurrentStory);
   $('back-chinese').addEventListener('click', event => {
     event.preventDefault();
+    if (writingActive) {
+      hideWriteOverlay();
+      return;
+    }
     if ($('story-topbar').classList.contains('is-parent-preview')) {
       leaveParentPreview();
       return;
@@ -470,8 +531,109 @@
     }
     (window.KakaNav || { goBackOr: (href) => { location.assign(href); } }).goBackOr('index.html#screen-topics');
   });
+  function hideWriteOverlay() {
+    window.KakaFamilyStoryWrite?.unmount();
+    writingActive = false;
+    $('story-write')?.classList.add('hidden');
+    $('lesson-spread')?.classList.remove('hidden');
+    $('story-topbar')?.classList.remove('is-writing');
+    document.querySelector('.storybook-shell')?.classList.remove('is-writing');
+    if (current) {
+      const back = $('back-chinese');
+      if (back && $('story-topbar')?.classList.contains('is-reading')) {
+        const toWarmup = storyWarmupPairs(current);
+        back.textContent = toWarmup ? '← 熱身' : '← 中文';
+        back.setAttribute('aria-label', toWarmup ? '返回圖字配對熱身' : '返回故事書目');
+      }
+    }
+    updateNextButtonLabel();
+  }
+  function updateNextButtonLabel() {
+    const next = $('next-page');
+    if (!next || !current) return;
+    const word = writeWordForPage(current, pageIndex);
+    if (word && !writeDone()) {
+      next.textContent = pageStates[pageIndex]?.solved ? `寫「${word}」→` : (pageIndex === current.pages.length - 1 ? '完成故事 →' : '下一頁 →');
+      return;
+    }
+    next.textContent = pageIndex === current.pages.length - 1 ? '完成故事 →' : '下一頁 →';
+  }
+  function renderLangRow() {
+    const row = $('story-lang-row');
+    if (!row) return;
+    if (!usesMandarinReadAloud()) {
+      row.classList.add('hidden');
+      return;
+    }
+    row.classList.remove('hidden');
+    const unlocked = isCantoUnlocked(current.id);
+    const badge = $('story-lang-badge');
+    if (badge) {
+      badge.textContent = storyLang === 'cantonese' ? '目前：廣東話朗讀' : '目前：普通話朗讀';
+      badge.classList.toggle('is-canto', storyLang === 'cantonese');
+    }
+    const mandarinBtn = $('lang-mandarin');
+    const cantoBtn = $('lang-cantonese');
+    if (mandarinBtn) {
+      mandarinBtn.textContent = '普通話朗讀';
+      mandarinBtn.disabled = false;
+      mandarinBtn.setAttribute('aria-pressed', String(storyLang === 'mandarin'));
+    }
+    if (cantoBtn) {
+      cantoBtn.textContent = unlocked ? '廣東話朗讀' : '廣東話朗讀（讀完普通話並到最後才解鎖）';
+      cantoBtn.disabled = !unlocked;
+      cantoBtn.setAttribute('aria-pressed', String(storyLang === 'cantonese' && unlocked));
+    }
+  }
+  function updateSpeakButton() {
+    const btn = $('speak-sentence');
+    if (!btn) return;
+    if (!usesMandarinReadAloud()) {
+      btn.textContent = '聽本頁';
+      return;
+    }
+    if (storyLang === 'mandarin') {
+      btn.textContent = pickMandarinVoice() ? '聽普通話' : '由家長朗讀';
+      return;
+    }
+    const cantoVoice = pickStoryVoice();
+    btn.textContent = cantoVoice ? '聽廣東話' : '由家長朗讀';
+  }
+  function enterWriting() {
+    const word = writeWordForPage(current, pageIndex);
+    if (!current || !word) return;
+    stopSpeech();
+    writingActive = true;
+    const state = pageStates[pageIndex];
+    if (!state.trace) state.trace = Array.from(word).map(() => 0);
+    $('lesson-spread')?.classList.add('hidden');
+    $('completion')?.classList.add('hidden');
+    const host = $('story-write');
+    host.classList.remove('hidden');
+    $('story-topbar')?.classList.add('is-writing');
+    document.querySelector('.storybook-shell')?.classList.add('is-writing');
+    const back = $('back-chinese');
+    if (back) {
+      back.textContent = '← 填詞';
+      back.setAttribute('aria-label', '返回本頁填詞');
+    }
+    window.KakaFamilyStoryWrite?.mount({
+      host,
+      word,
+      progress: state.trace,
+      alreadyDone: Boolean(state.wrote),
+      onComplete() { state.wrote = true; updateNextButtonLabel(); },
+      onContinue() {
+        state.wrote = true;
+        hideWriteOverlay();
+        if (pageIndex < current.pages.length - 1) { pageIndex += 1; renderPage(); }
+        else completeStory();
+      }
+    });
+  }
   function renderPage() {
     const page = current.pages[pageIndex], state = pageStates[pageIndex];
+    hideWriteOverlay();
     stopSpeech();
     $('page-count').textContent = `第 ${pageIndex+1} / ${current.pages.length} 頁`;
     $('page-progress').style.width = `${((pageIndex+1)/current.pages.length)*100}%`;
@@ -483,22 +645,45 @@
     $('audio-feedback').textContent = '';
     $('prev-page').disabled = pageIndex === 0;
     $('next-page').disabled = !state.solved;
-    $('next-page').textContent = pageIndex === current.pages.length-1 ? '完成故事 →' : '下一頁 →';
+    updateNextButtonLabel();
+    renderLangRow();
+    updateSpeakButton();
     $('activity').classList.remove('hidden'); $('completion').classList.add('hidden');
     $('answer-celebration').classList.add('hidden');
     $('answer-celebration').classList.remove('play');
-    $('task-feedback').textContent = state.solved ? '本頁完成！可以繼續下一頁。' : '';
+    $('task-feedback').textContent = state.solved ? (needsWrite() && !writeDone() ? '本頁填詞完成，請寫這個詞。' : '本頁完成！可以繼續下一頁。') : '';
     $('task-feedback').classList.toggle('success', state.solved);
     $('guardian-unlock').classList.toggle('hidden', state.unlocked || canAttemptSpeech());
     activeSlot = 0;
     renderWordTask(page, state);
     speakStory(pageReadingText(page), { unlockPage: true });
   }
-  $('prev-page').addEventListener('click', () => { if (pageIndex > 0) { pageIndex--; renderPage(); } });
+  $('prev-page').addEventListener('click', () => { if (writingActive) return; if (pageIndex > 0) { pageIndex--; renderPage(); } });
   $('next-page').addEventListener('click', () => {
+    if (writingActive) return;
     if (!pageStates[pageIndex]?.solved) return;
+    if (needsWrite() && !writeDone()) {
+      enterWriting();
+      return;
+    }
     if (pageIndex < current.pages.length-1) { pageIndex++; renderPage(); }
     else completeStory();
+  });
+  $('lang-mandarin')?.addEventListener('click', () => {
+    if (!usesMandarinReadAloud() || !current) return;
+    storyLang = 'mandarin';
+    persistStoryLang(current.id, 'mandarin');
+    renderLangRow();
+    updateSpeakButton();
+    speakStory(pageReadingText(current.pages[pageIndex]), { unlockPage: true });
+  });
+  $('lang-cantonese')?.addEventListener('click', () => {
+    if (!usesMandarinReadAloud() || !current || !isCantoUnlocked(current.id)) return;
+    storyLang = 'cantonese';
+    persistStoryLang(current.id, 'cantonese');
+    renderLangRow();
+    updateSpeakButton();
+    speakStory(pageReadingText(current.pages[pageIndex]), { unlockPage: true });
   });
 
   function afterPageHeard(unlockedPageIndex) {
@@ -522,10 +707,20 @@
       $('guardian-unlock').classList.remove('hidden');
       return false;
     }
-    const lang = 'zh-HK';
+    const wantMandarin = usesMandarinReadAloud() && storyLang === 'mandarin';
+    if (wantMandarin && !pickMandarinVoice()) {
+      $('audio-feedback').textContent = '這部裝置找不到普通話聲線，可由家長朗讀。不會改用廣東話聲線。';
+      if (current && !pageStates[pageIndex]?.unlocked) $('guardian-unlock').classList.remove('hidden');
+      updateSpeakButton();
+      return false;
+    }
+    const lang = wantMandarin ? 'zh-CN' : 'zh-HK';
     const startUtterance = (utteranceText) => {
       const utterance = new SpeechSynthesisUtterance(utteranceText);
       const voice = pickStoryVoice();
+      if (wantMandarin && !voice) {
+        return null;
+      }
       if (voice) {
         utterance.voice = voice;
         utterance.lang = voice.lang || lang;
@@ -537,6 +732,11 @@
       return utterance;
     };
     let currentUtter = startUtterance(text);
+    if (!currentUtter) {
+      $('audio-feedback').textContent = '這部裝置找不到普通話聲線，可由家長朗讀。不會改用廣東話聲線。';
+      if (current && !pageStates[pageIndex]?.unlocked) $('guardian-unlock').classList.remove('hidden');
+      return false;
+    }
     activeUtterance = currentUtter;
     let started = false;
     let finished = false;
@@ -586,7 +786,7 @@
       }
       finish(false, { error: 'silent' });
     }, estimatedMs);
-    $('audio-feedback').textContent = '正在用粵語讀本頁……';
+    $('audio-feedback').textContent = wantMandarin ? '正在用普通話讀本頁……' : '正在用粵語讀本頁……';
     try {
       if (window.speechSynthesis.paused) window.speechSynthesis.resume();
     } catch { /* ignore */ }
@@ -609,7 +809,7 @@
       window.setTimeout(() => {
         if (finished || started) return;
         if (current && !pageStates[pageIndex]?.unlocked) $('guardian-unlock').classList.remove('hidden');
-        $('audio-feedback').textContent = '未聽到粵語。可以再撳喇叭，或由家長朗讀。';
+        $('audio-feedback').textContent = wantMandarin ? '未聽到普通話。可以再撳喇叭，或由家長朗讀。' : '未聽到粵語。可以再撳喇叭，或由家長朗讀。';
       }, 1100);
     }, 700);
     return true;
@@ -734,6 +934,7 @@
         setSolvedSpeechControls(false);
         renderWordTask(page, state);
         $('next-page').disabled = false;
+        updateNextButtonLabel();
       };
       const sentenceRead = speakStory(page.sentence, {
         trackSentence: true,
@@ -755,6 +956,8 @@
   });
   function completeStory() {
     if (parentMode) return;
+    hideWriteOverlay();
+    if (usesMandarinReadAloud() && storyLang === 'mandarin') finishedMandarin[current.id] = true;
     markLegacyFinished(current.id);
     const coin = storage.earnStoryCoin
       ? storage.earnStoryCoin(current.id, current.title)
@@ -779,6 +982,36 @@
       $('story-finish-actions')?.classList.remove('hidden');
       $('story-finish-actions')?.removeAttribute('aria-hidden');
     }
+    renderCantoUnlockPanel();
+  }
+  function renderCantoUnlockPanel() {
+    const panel = $('canto-unlock-panel');
+    const copy = $('canto-unlock-copy');
+    const unlockBtn = $('unlock-canto');
+    const listenBtn = $('listen-canto-now');
+    if (!panel) return;
+    if (!usesMandarinReadAloud()) {
+      panel.classList.add('hidden');
+      return;
+    }
+    const unlocked = isCantoUnlocked(current.id);
+    const canUnlock = Boolean(finishedMandarin[current.id]) || unlocked;
+    panel.classList.remove('hidden');
+    if (unlocked) {
+      if (copy) copy.textContent = '已解鎖廣東話朗讀。下次打開這一篇，可以直接聽廣東話。正文仍然是書面語。';
+      if (unlockBtn) unlockBtn.classList.add('hidden');
+      if (listenBtn) listenBtn.classList.remove('hidden');
+      return;
+    }
+    if (canUnlock) {
+      if (copy) copy.textContent = '這一篇已經用普通話讀完。到故事最後，才可以解鎖這一篇的廣東話朗讀。解鎖後會保留。';
+      if (unlockBtn) unlockBtn.classList.remove('hidden');
+      if (listenBtn) listenBtn.classList.add('hidden');
+      return;
+    }
+    if (copy) copy.textContent = '請先用普通話讀完這一篇，到最後才解鎖廣東話。';
+    if (unlockBtn) unlockBtn.classList.add('hidden');
+    if (listenBtn) listenBtn.classList.add('hidden');
   }
   function storyIdFromLocation() {
     try {
@@ -906,6 +1139,23 @@
     if (event.target === $('parent-confirm')) hideParentConfirm();
   });
   $('exit-parent-review')?.addEventListener('click', exitParentMode);
+  $('unlock-canto')?.addEventListener('click', () => {
+    if (!current || !usesMandarinReadAloud()) return;
+    setCantoUnlocked(current.id);
+    renderCantoUnlockPanel();
+    renderLangRow();
+  });
+  $('listen-canto-now')?.addEventListener('click', () => {
+    if (!current || !isCantoUnlocked(current.id)) return;
+    storyLang = 'cantonese';
+    persistStoryLang(current.id, 'cantonese');
+    replayCurrentStory();
+  });
+  if (window.speechSynthesis?.addEventListener) {
+    window.speechSynthesis.addEventListener('voiceschanged', () => {
+      if (current && !writingActive) updateSpeakButton();
+    });
+  }
   speech.warmVoices?.();
   setReadingChrome(false);
   renderLibrary();

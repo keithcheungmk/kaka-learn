@@ -3288,6 +3288,12 @@ window.FAMILY_STORIES = [
     "表舅父"
   ],
   "hidden": false,
+  "readAloudDefault": "mandarin",
+  "writeWords": {
+    "2": "方便",
+    "4": "街道",
+    "6": "美食"
+  },
   "sourceBooks": [],
   "bookWords": [],
   "extensionWords": [
@@ -3758,6 +3764,12 @@ window.FAMILY_STORIES = [
     "表舅父"
   ],
   "hidden": false,
+  "readAloudDefault": "mandarin",
+  "writeWords": {
+    "2": "自拍",
+    "4": "院子",
+    "6": "草地"
+  },
   "sourceBooks": [],
   "bookWords": [],
   "extensionWords": [
