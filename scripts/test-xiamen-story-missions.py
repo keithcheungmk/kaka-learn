@@ -89,6 +89,26 @@ def fill_page(page, story_id, page_index):
     page.wait_for_function('() => !document.getElementById("next-page").disabled')
 
 
+def write_card_metrics(page):
+    return page.evaluate(
+        """() => {
+          const img = document.getElementById('scene-image');
+          const card = document.querySelector('.story-write-card');
+          const grid = document.getElementById('story-write-board');
+          const ir = img.getBoundingClientRect();
+          const cr = card.getBoundingClientRect();
+          const visible = Math.max(0, Math.min(cr.top, ir.bottom) - Math.max(ir.top, 0));
+          return {
+            visible: Math.round(visible),
+            imageHeight: Math.round(ir.height),
+            cardTop: Math.round(cr.top),
+            cardHeight: Math.round(cr.height),
+            grid: Math.round(grid.getBoundingClientRect().width)
+          };
+        }"""
+    )
+
+
 def shot(page, name, full_page=True):
     if not SHOT_DIR:
         return
@@ -241,16 +261,47 @@ def run(base):
         overlay.evaluate('() => document.getElementById("back-chinese").click()')
         assert overlay.locator('#story-write').evaluate('el => !el.classList.contains("hidden")')
         assert overlay.locator('#story-continue-write').is_disabled()
-        shot(overlay, '12-write-overlay-ipad-landscape.png', full_page=False)
-        shot(overlay, '15-write-overlay-outside-tap.png', full_page=False)
+        shot(overlay, '16-write-overlay-ipad-landscape.png', full_page=False)
         overlay.set_viewport_size({'width': 768, 'height': 1024})
         overlay.wait_for_timeout(400)
-        shot(overlay, '13-write-overlay-ipad-portrait.png', full_page=False)
-        overlay.set_viewport_size({'width': 390, 'height': 844})
-        overlay.wait_for_timeout(400)
-        shot(overlay, '14-write-overlay-phone.png', full_page=False)
+        shot(overlay, '17-write-overlay-ipad-portrait.png', full_page=False)
         overlay.close()
+
+        phone = browser.new_page(viewport={'width': 390, 'height': 844})
+        mock_speech(phone, mandarin_voices)
+        phone.goto(f'{base}/family-storybook.html?story=20261218-xiamen-family-trip-part1', wait_until='domcontentloaded')
+        finish_warmup(phone)
+        fill_page(phone, '20261218-xiamen-family-trip-part1', 0)
+        phone.locator('#next-page').click()
+        fill_page(phone, '20261218-xiamen-family-trip-part1', 1)
+        phone.locator('#next-page').click()
+        phone.wait_for_selector('#story-write:not(.hidden)')
+        phone.wait_for_timeout(700)
+        p1 = write_card_metrics(phone)
+        assert p1['grid'] >= 220, p1
+        assert p1['visible'] >= 90, p1
+        assert p1['visible'] >= p1['imageHeight'] * 0.45, p1
+        shot(phone, '18-write-card-p1-phone.png', full_page=False)
+        phone.close()
+
+        phone2 = browser.new_page(viewport={'width': 390, 'height': 844})
+        mock_speech(phone2, mandarin_voices)
+        phone2.goto(f'{base}/family-storybook.html?story=20261219-xiamen-family-trip-part2', wait_until='domcontentloaded')
+        finish_warmup(phone2)
+        fill_page(phone2, '20261219-xiamen-family-trip-part2', 0)
+        phone2.locator('#next-page').click()
+        fill_page(phone2, '20261219-xiamen-family-trip-part2', 1)
+        phone2.locator('#next-page').click()
+        phone2.wait_for_selector('#story-write:not(.hidden)')
+        phone2.wait_for_timeout(700)
+        p2 = write_card_metrics(phone2)
+        assert p2['grid'] >= 220, p2
+        assert p2['visible'] >= 90, p2
+        assert p2['visible'] >= p2['imageHeight'] * 0.45, p2
+        shot(phone2, '19-write-card-p2-phone.png', full_page=False)
+        phone2.close()
         browser.close()
+        print(f'write-card peek px part1={p1} part2={p2}')
     print('test-xiamen-story-missions: ok')
 
 

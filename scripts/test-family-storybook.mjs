@@ -70,6 +70,8 @@ assert.match(html, /id="story-write"/);
 assert.match(html, /story-write-overlay/);
 assert.match(css, /#story-write\.story-write-overlay[\s\S]*position:\s*fixed/);
 assert.match(css, /\.story-write-card[\s\S]*background:\s*#fffdf8/);
+assert.match(css, /@media \(max-width: 500px\) and \(orientation: portrait\)/);
+assert.match(css, /@media \(max-width: 500px\) and \(orientation: portrait\)[\s\S]*\.story-jiugong[\s\S]*min-width:\s*220px/);
 assert.doesNotMatch(css, /\.storybook-shell\.is-writing \.lesson-spread \{ display: none/);
 assert.doesNotMatch(js, /lesson-spread[\s\S]{0,40}classList\.add\('hidden'\)/);
 assert.match(js, /if \(writingActive\) return;/);

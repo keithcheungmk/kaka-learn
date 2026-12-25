@@ -601,6 +601,32 @@ button:focus-visible,a:focus-visible,select:focus-visible { outline: 3px solid v
   #story-write.story-write-overlay { align-items: center; }
   .story-write-card { width: min(760px, 66vw); }
 }
+@media (max-width: 500px) and (orientation: portrait) {
+  #story-write.story-write-overlay {
+    align-items: flex-end;
+    padding: 8px 10px max(10px, env(safe-area-inset-bottom));
+  }
+  .story-write-card {
+    width: min(520px, 94vw);
+    padding: 8px 12px 10px;
+    border-radius: 18px;
+  }
+  .story-write-card h2 { font-size: 1.15rem; margin: 0 0 2px; }
+  .story-write-lead { margin: 2px 0; font-size: .92rem; }
+  .story-write-status { margin: 2px 0; font-size: .95rem; min-height: 0; }
+  .story-write-msg { margin: 0; min-height: 0; }
+  .story-char-tabs { margin: 4px 0 2px; gap: 8px; }
+  .story-char-tab { min-width: 60px; padding: 2px 8px 4px; }
+  .story-char-tab b { font-size: 1.35rem; }
+  .story-jiugong {
+    width: min(248px, 64vw);
+    min-width: 220px;
+    margin: 4px auto;
+  }
+  .story-write-actions { margin: 4px 0; }
+  .story-write-replay { min-height: 36px; padding: 4px 14px; }
+  .story-write-card .primary-button { min-height: 42px; }
+}
 
 @media(prefers-reduced-motion: reduce) {
   *,*::before,*::after { scroll-behavior: auto!important; animation-duration: .01ms!important; animation-iteration-count: 1!important; transition-duration: .01ms!important; }
