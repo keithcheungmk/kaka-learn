@@ -22,7 +22,7 @@
   const speech = window.KakaSpeech || {};
   const libraryTitle = '卡卡和禧禧一齊玩';
   const heldUtters = [];
-  let current = null, pageIndex = 0, pageStates = [], activeUtterance = null, activeSpeechFallback = null, activeSpeechRetry = null, activeSlots = [], activeSlot = 0, warmupState = null, warmupMissTimer = null, parentMode = false, storyLang = 'cantonese', writingActive = false, finishedMandarin = {};
+  let current = null, pageIndex = 0, pageStates = [], activeUtterance = null, activeSpeechFallback = null, activeSpeechRetry = null, activeSlots = [], activeSlot = 0, warmupState = null, warmupMissTimer = null, parentMode = false, storyLang = 'cantonese', writingActive = false, finishedMandarin = {}, pendingMandarinSpeak = false;
   const cantoUnlockKey = 'kaka-family-story-canto-unlock-v1';
   const storyLangKey = 'kaka-family-story-lang-v1';
   const safeRead = key => { try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch { return []; } };
@@ -141,11 +141,11 @@
     }
     const lang = mandarin ? 'zh-CN' : 'zh-HK';
     if (correct && speech.speakThen && speech.playCorrectCue) {
-      speech.speakThen(word, { muted, lang }, () => speech.playCorrectCue({ muted }));
+      speech.speakThen(word, { muted, lang, requireMandarinVoice: mandarin }, () => speech.playCorrectCue({ muted }));
       return;
     }
     if (speech.speakTerm) {
-      speech.speakTerm(word, { muted, lang });
+      speech.speakTerm(word, { muted, lang, requireMandarinVoice: mandarin });
       return;
     }
     speakStory(word);
@@ -398,6 +398,17 @@
     renderLibrary();
     window.scrollTo({top:0,behavior:'smooth'});
   }
+  function releaseSolvedSpeech() {
+    const state = pageStates[pageIndex];
+    if (!state?.speechSequenceActive) return;
+    state.speechSequenceActive = false;
+    setSolvedSpeechControls(false);
+    if (current) renderWordTask(current.pages[pageIndex], state);
+    if ($('next-page')) {
+      $('next-page').disabled = !state.solved;
+      updateNextButtonLabel();
+    }
+  }
   function stopSpeech() {
     clearReadingHighlight();
     if (activeSpeechFallback) window.clearTimeout(activeSpeechFallback);
@@ -407,6 +418,7 @@
     speech.cancelAllSpeech?.();
     if ('speechSynthesis' in window) window.speechSynthesis.cancel();
     activeUtterance = null;
+    pendingMandarinSpeak = false;
   }
   window.addEventListener('pagehide', stopSpeech);
   document.addEventListener('visibilitychange', () => {
@@ -698,10 +710,12 @@
     renderWordTask(unlockedPage, unlockedState);
   }
 
-  function speakStory(text, { unlockPage = false, trackSentence = false, onEnd = null, onError = null } = {}) {
+  function speakStory(text, { unlockPage = false, trackSentence = false, onEnd = null, onError = null, continueSolved = false } = {}) {
+    const interruptingSolved = Boolean(pageStates[pageIndex]?.speechSequenceActive) && !continueSolved;
     speech.unlockSpeech?.();
     speech.warmAudio?.();
     stopSpeech();
+    if (interruptingSolved) releaseSolvedSpeech();
     if (!canAttemptSpeech()) {
       $('audio-feedback').textContent = '此瀏覽器不支援語音合成；可由家長朗讀。';
       $('guardian-unlock').classList.remove('hidden');
@@ -709,11 +723,19 @@
     }
     const wantMandarin = usesMandarinReadAloud() && storyLang === 'mandarin';
     if (wantMandarin && !pickMandarinVoice()) {
-      $('audio-feedback').textContent = '這部裝置找不到普通話聲線，可由家長朗讀。不會改用廣東話聲線。';
+      const voicesPending = canAttemptSpeech() && window.speechSynthesis.getVoices().length === 0;
+      if (voicesPending) {
+        pendingMandarinSpeak = true;
+        $('audio-feedback').textContent = '正在準備普通話聲線……可由家長朗讀。';
+      } else {
+        pendingMandarinSpeak = false;
+        $('audio-feedback').textContent = '這部裝置找不到普通話聲線，可由家長朗讀。不會改用廣東話聲線。';
+      }
       if (current && !pageStates[pageIndex]?.unlocked) $('guardian-unlock').classList.remove('hidden');
       updateSpeakButton();
       return false;
     }
+    pendingMandarinSpeak = false;
     const lang = wantMandarin ? 'zh-CN' : 'zh-HK';
     const startUtterance = (utteranceText) => {
       const utterance = new SpeechSynthesisUtterance(utteranceText);
@@ -930,17 +952,15 @@
       void celebration.offsetWidth;
       celebration.classList.add('play');
       const finishSolvedSpeech = () => {
-        state.speechSequenceActive = false;
-        setSolvedSpeechControls(false);
-        renderWordTask(page, state);
-        $('next-page').disabled = false;
-        updateNextButtonLabel();
+        $('task-feedback').textContent = '你好叻！你已把本頁句子補完整。';
+        releaseSolvedSpeech();
       };
       const sentenceRead = speakStory(page.sentence, {
         trackSentence: true,
+        continueSolved: true,
         onEnd: () => {
           $('task-feedback').textContent = '你好叻！你已把本頁句子補完整。';
-          const praiseRead = speakStory('你好叻！', { onEnd: finishSolvedSpeech, onError: finishSolvedSpeech });
+          const praiseRead = speakStory('你好叻！', { onEnd: finishSolvedSpeech, onError: finishSolvedSpeech, continueSolved: true });
           if (!praiseRead) finishSolvedSpeech();
         },
         onError: finishSolvedSpeech
@@ -1153,7 +1173,18 @@
   });
   if (window.speechSynthesis?.addEventListener) {
     window.speechSynthesis.addEventListener('voiceschanged', () => {
-      if (current && !writingActive) updateSpeakButton();
+      if (!current || writingActive) return;
+      updateSpeakButton();
+      if (!pendingMandarinSpeak || storyLang !== 'mandarin') return;
+      if (pickMandarinVoice()) {
+        speakStory(pageReadingText(current.pages[pageIndex]), { unlockPage: !pageStates[pageIndex]?.unlocked });
+        return;
+      }
+      if (window.speechSynthesis.getVoices().length) {
+        pendingMandarinSpeak = false;
+        $('audio-feedback').textContent = '這部裝置找不到普通話聲線，可由家長朗讀。不會改用廣東話聲線。';
+        if (!pageStates[pageIndex]?.unlocked) $('guardian-unlock').classList.remove('hidden');
+      }
     });
   }
   speech.warmVoices?.();
