@@ -131,21 +131,30 @@
   const isMuted = () => Boolean(window.KakaStorage?.loadState?.()?.muted);
   function speakPlacedChip(word, correct) {
     if (activeUtterance) stopSpeech();
+    pendingMandarinSpeak = false;
     speech.unlockSpeech?.();
     speech.warmAudio?.();
     const muted = isMuted();
     const mandarin = usesMandarinReadAloud() && storyLang === 'mandarin';
-    if (mandarin && !pickMandarinVoice()) {
-      if (correct) speech.playCorrectCue?.({ muted });
+    if (mandarin) {
+      if (!pickMandarinVoice()) {
+        if (correct) speech.playCorrectCue?.({ muted });
+        return;
+      }
+      if (correct && speech.playCorrectCue) {
+        speakStory(word, { onEnd: () => speech.playCorrectCue({ muted }) });
+        return;
+      }
+      speakStory(word);
       return;
     }
-    const lang = mandarin ? 'zh-CN' : 'zh-HK';
+    const lang = 'zh-HK';
     if (correct && speech.speakThen && speech.playCorrectCue) {
-      speech.speakThen(word, { muted, lang, requireMandarinVoice: mandarin }, () => speech.playCorrectCue({ muted }));
+      speech.speakThen(word, { muted, lang }, () => speech.playCorrectCue({ muted }));
       return;
     }
     if (speech.speakTerm) {
-      speech.speakTerm(word, { muted, lang, requireMandarinVoice: mandarin });
+      speech.speakTerm(word, { muted, lang });
       return;
     }
     speakStory(word);
@@ -704,6 +713,7 @@
     const unlockedState = pageStates[unlockedPageIndex];
     unlockedState.unlocked = true;
     unlockedState.audioLocked = false;
+    pendingMandarinSpeak = false;
     $('guardian-unlock').classList.add('hidden');
     $('task-feedback').textContent = '聽完了，請把兩個重點詞放回句子。';
     $('speak-sentence').disabled = false;
@@ -842,6 +852,7 @@
   });
   $('guardian-unlock').addEventListener('click', () => {
     if (!current) return;
+    pendingMandarinSpeak = false;
     pageStates[pageIndex].unlocked = true;
     $('guardian-unlock').classList.add('hidden');
     $('audio-feedback').textContent = '家長已代為朗讀本頁句子。';
@@ -1173,18 +1184,19 @@
   });
   if (window.speechSynthesis?.addEventListener) {
     window.speechSynthesis.addEventListener('voiceschanged', () => {
-      if (!current || writingActive) return;
+      if (!current || writingActive || parentMode) return;
       updateSpeakButton();
       if (!pendingMandarinSpeak || storyLang !== 'mandarin') return;
-      if (pickMandarinVoice()) {
-        speakStory(pageReadingText(current.pages[pageIndex]), { unlockPage: !pageStates[pageIndex]?.unlocked });
+      if ($('reader')?.classList.contains('hidden')) return;
+      if (!$('completion')?.classList.contains('hidden')) return;
+      if (!$('warmup')?.classList.contains('hidden')) return;
+      if ($('story-topbar')?.classList.contains('is-parent-preview')) return;
+      if (pageStates[pageIndex]?.unlocked) {
+        pendingMandarinSpeak = false;
         return;
       }
-      if (window.speechSynthesis.getVoices().length) {
-        pendingMandarinSpeak = false;
-        $('audio-feedback').textContent = '這部裝置找不到普通話聲線，可由家長朗讀。不會改用廣東話聲線。';
-        if (!pageStates[pageIndex]?.unlocked) $('guardian-unlock').classList.remove('hidden');
-      }
+      if (!pickMandarinVoice()) return;
+      speakStory(pageReadingText(current.pages[pageIndex]), { unlockPage: !pageStates[pageIndex].unlocked });
     });
   }
   speech.warmVoices?.();
