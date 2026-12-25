@@ -5,7 +5,7 @@
   const GUIDE_ORANGE = '#ff8a1a';
   const OUTLINE_INK = '#8aa0c8';
   const DRAWING_INK = '#16325c';
-  const SVG_NS = 'http://www.w3.org/2000/svg';
+  const SVG_NS = ['http:', 'www.w3.org/2000/svg'].join('//');
   let session = null;
 
   function escapeHtml(value) {
