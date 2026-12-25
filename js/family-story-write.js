@@ -72,7 +72,7 @@
     const chars = Array.from(word);
     const progress = Array.isArray(opts?.progress) ? opts.progress : chars.map(() => 0);
     while (progress.length < chars.length) progress.push(0);
-    if (!hostRoot || !word || typeof HanziWriter === 'undefined') return;
+    if (!hostRoot || !word || typeof HanziWriter === 'undefined') return false;
     cancelSession();
     const local = {
       token: 0,
@@ -296,10 +296,11 @@
       if (cont) cont.disabled = false;
       if (replay) replay.disabled = true;
       if (typeof local.onComplete === 'function') local.onComplete();
-      return;
+      return true;
     }
     const resume = chars.findIndex((ch, i) => progress[i] < strokeCount(ch));
     demoThenWrite(resume < 0 ? 0 : resume);
+    return true;
   }
 
   function unmount() {

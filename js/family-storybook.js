@@ -615,13 +615,14 @@
     if (!state.trace) state.trace = Array.from(word).map(() => 0);
     $('completion')?.classList.add('hidden');
     const host = $('story-write');
+    if (!host) return;
     host.classList.remove('hidden');
     $('story-topbar')?.classList.add('is-writing');
     $('story-topbar')?.setAttribute('inert', '');
     $('lesson-spread')?.setAttribute('inert', '');
     document.querySelector('.storybook-shell')?.classList.add('is-writing');
     window.scrollTo({ top: 0 });
-    window.KakaFamilyStoryWrite?.mount({
+    const mounted = window.KakaFamilyStoryWrite?.mount({
       host,
       word,
       progress: state.trace,
@@ -634,6 +635,7 @@
         else completeStory();
       }
     });
+    if (!mounted) hideWriteOverlay();
   }
   function renderPage() {
     const page = current.pages[pageIndex], state = pageStates[pageIndex];

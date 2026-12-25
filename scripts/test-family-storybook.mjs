@@ -84,6 +84,9 @@ const writeJs = read('js/family-story-write.js');
 assert.match(writeJs, /繼續看故事/);
 assert.match(writeJs, /story-continue-write/);
 assert.match(writeJs, /disabled/);
+assert.match(writeJs, /typeof HanziWriter === 'undefined'\) return false/);
+assert.match(js, /const mounted = window\.KakaFamilyStoryWrite\?\.mount/);
+assert.match(js, /if \(!mounted\) hideWriteOverlay\(\)/);
 assert.doesNotMatch(writeJs, /跳過|關閉/);
 const writeChars = read('data/family-stories/xiamen-write-chars.js');
 for (const ch of Array.from('方便街道美食自拍院子草地')) {
