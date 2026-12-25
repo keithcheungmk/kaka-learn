@@ -97,9 +97,11 @@
     $('story-topbar').classList.toggle('is-reading', view === 'reading');
     $('story-topbar').classList.toggle('is-warmup', view === 'warmup');
     $('story-topbar').classList.toggle('is-parent-preview', view === 'parent');
-    document.querySelector('.storybook-shell')?.classList.toggle('is-reading', view === 'reading');
-    document.querySelector('.storybook-shell')?.classList.toggle('is-warmup', view === 'warmup');
-    document.querySelector('.storybook-shell')?.classList.toggle('is-parent-preview', view === 'parent');
+    const shell = document.querySelector('.storybook-shell');
+    shell?.classList.toggle('is-reading', view === 'reading');
+    shell?.classList.toggle('is-warmup', view === 'warmup');
+    shell?.classList.toggle('is-parent-preview', view === 'parent');
+    shell?.classList.toggle('is-xiamen-write', Boolean(current && usesMandarinReadAloud(current) && view === 'reading'));
     $('brand-title').textContent = view !== 'library' && current ? storyHeading(current) : libraryTitle;
     const back = $('back-chinese');
     if (back) {
@@ -627,6 +629,16 @@
       word,
       progress: state.trace,
       alreadyDone: Boolean(state.wrote),
+      speakLine(text, onEnd) {
+        const finish = () => { if (typeof onEnd === 'function') onEnd(); };
+        const ok = speakStory(text, {
+          forceMandarin: true,
+          continueSolved: true,
+          onEnd: finish,
+          onError: finish
+        });
+        if (!ok) finish();
+      },
       onComplete() { state.wrote = true; updateNextButtonLabel(); },
       onContinue() {
         state.wrote = true;
@@ -705,7 +717,7 @@
     renderWordTask(unlockedPage, unlockedState);
   }
 
-  function speakStory(text, { unlockPage = false, trackSentence = false, onEnd = null, onError = null, continueSolved = false } = {}) {
+  function speakStory(text, { unlockPage = false, trackSentence = false, onEnd = null, onError = null, continueSolved = false, forceMandarin = false } = {}) {
     const interruptingSolved = Boolean(pageStates[pageIndex]?.speechSequenceActive) && !continueSolved;
     speech.unlockSpeech?.();
     speech.warmAudio?.();
@@ -716,7 +728,7 @@
       $('guardian-unlock').classList.remove('hidden');
       return false;
     }
-    const wantMandarin = usesMandarinReadAloud() && storyLang === 'mandarin';
+    const wantMandarin = Boolean(forceMandarin) || (usesMandarinReadAloud() && storyLang === 'mandarin');
     if (wantMandarin && !pickMandarinVoice()) {
       const voicesPending = canAttemptSpeech() && window.speechSynthesis.getVoices().length === 0;
       if (voicesPending) {
@@ -734,7 +746,7 @@
     const lang = wantMandarin ? 'zh-CN' : 'zh-HK';
     const startUtterance = (utteranceText) => {
       const utterance = new SpeechSynthesisUtterance(utteranceText);
-      const voice = pickStoryVoice();
+      const voice = wantMandarin ? pickMandarinVoice() : pickStoryVoice();
       if (wantMandarin && !voice) {
         return null;
       }
@@ -947,22 +959,29 @@
       celebration.classList.remove('play');
       void celebration.offsetWidth;
       celebration.classList.add('play');
+      const praiseWord = usesMandarinReadAloud() ? '你真棒！' : '你好叻！';
+      const praiseLine = `${praiseWord}你已把本頁句子補完整。`;
       const finishSolvedSpeech = () => {
-        $('task-feedback').textContent = '你好叻！你已把本頁句子補完整。';
+        $('task-feedback').textContent = praiseLine;
         releaseSolvedSpeech();
       };
       const sentenceRead = speakStory(page.sentence, {
         trackSentence: true,
         continueSolved: true,
         onEnd: () => {
-          $('task-feedback').textContent = '你好叻！你已把本頁句子補完整。';
-          const praiseRead = speakStory('你好叻！', { onEnd: finishSolvedSpeech, onError: finishSolvedSpeech, continueSolved: true });
+          $('task-feedback').textContent = praiseLine;
+          const praiseRead = speakStory(praiseWord, {
+            onEnd: finishSolvedSpeech,
+            onError: finishSolvedSpeech,
+            continueSolved: true,
+            forceMandarin: usesMandarinReadAloud()
+          });
           if (!praiseRead) finishSolvedSpeech();
         },
         onError: finishSolvedSpeech
       });
       if (!sentenceRead) {
-        $('task-feedback').textContent = '答對了！你好叻！你已把本頁句子補完整。';
+        $('task-feedback').textContent = `答對了！${praiseLine}`;
         finishSolvedSpeech();
       }
     } else {
@@ -984,17 +1003,28 @@
     completion.classList.remove('hidden');
     const line = $('completion-line');
     const summary = $('completion-summary');
+    const xiamenPraise = usesMandarinReadAloud();
     if (coin.gained) {
-      if (line) line.textContent = '你好叻啊，完成咗啦，獎勵你一個金幣！';
-      if (summary) summary.textContent = `你完成了《${current.title}》的 ${current.pages.length} 頁，今日已攞 1 個幣。`;
+      if (line) line.textContent = xiamenPraise ? '你真棒！完成了，獎勵你一個金幣！' : '你好叻啊，完成咗啦，獎勵你一個金幣！';
+      if (summary) summary.textContent = xiamenPraise
+        ? `你完成了《${current.title}》的 ${current.pages.length} 頁，今天已領 1 個金幣。`
+        : `你完成了《${current.title}》的 ${current.pages.length} 頁，今日已攞 1 個幣。`;
       window.KakaCelebrate?.play?.({
         root: completion,
         actions: $('story-finish-actions'),
         muted: Boolean(storage.loadState?.()?.muted),
+        ...(xiamenPraise ? {
+          line: '你真棒！完成了，獎勵你一個金幣！',
+          requireMandarinVoice: true
+        } : {})
       });
     } else {
-      if (line) line.textContent = '呢本今日幣攞咗喇，聽日再嚟或者試第二本！';
-      if (summary) summary.textContent = `你又完成了《${current.title}》。溫習好叻，聽日再攞幣。`;
+      if (line) line.textContent = xiamenPraise
+        ? '這本今天的金幣已經領過了，明天再來，或者試試另一本吧！'
+        : '呢本今日幣攞咗喇，聽日再嚟或者試第二本！';
+      if (summary) summary.textContent = xiamenPraise
+        ? `你又完成了《${current.title}》。溫習真棒，明天再領金幣。`
+        : `你又完成了《${current.title}》。溫習好叻，聽日再攞幣。`;
       $('story-finish-actions')?.classList.remove('hidden');
       $('story-finish-actions')?.removeAttribute('aria-hidden');
     }

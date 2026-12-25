@@ -256,6 +256,20 @@ button:focus-visible,a:focus-visible,select:focus-visible { outline: 3px solid v
   .section-heading { display: block; }
   .section-heading>span { display: block; text-align: left; }
 }
+@media (orientation: portrait) and (max-width: 850px) {
+  .storybook-shell.is-xiamen-write.is-reading .lesson-spread {
+    min-height: 0;
+  }
+  .storybook-shell.is-xiamen-write.is-reading .book-page,
+  .storybook-shell.is-xiamen-write.is-reading .activity {
+    height: auto;
+    min-height: 0;
+    align-self: start;
+  }
+  .storybook-shell.is-xiamen-write.is-reading .activity .word-bank-wrap {
+    flex: 0 0 auto;
+  }
+}
 @media(max-width:520px) {
   .warmup-word { min-height: 64px; font-size: 1.35rem; }
   .story-card { grid-template-columns: 92px 1fr; gap: 12px; }
