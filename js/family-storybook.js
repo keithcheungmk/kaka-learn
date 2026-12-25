@@ -591,43 +591,30 @@
   function renderLangRow() {
     const row = $('story-lang-row');
     if (!row) return;
-    if (!usesMandarinReadAloud()) {
+    const badge = $('story-lang-badge');
+    const mandarinBtn = $('lang-mandarin');
+    const cantoBtn = $('lang-cantonese');
+    badge?.classList.add('hidden');
+    mandarinBtn?.classList.add('hidden');
+    const unlocked = Boolean(current && usesMandarinReadAloud() && isCantoUnlocked(current.id));
+    if (!unlocked) {
       row.classList.add('hidden');
       return;
     }
     row.classList.remove('hidden');
-    const unlocked = isCantoUnlocked(current.id);
-    const badge = $('story-lang-badge');
-    if (badge) {
-      badge.textContent = storyLang === 'cantonese' ? '目前：廣東話朗讀' : '目前：普通話朗讀';
-      badge.classList.toggle('is-canto', storyLang === 'cantonese');
-    }
-    const mandarinBtn = $('lang-mandarin');
-    const cantoBtn = $('lang-cantonese');
-    if (mandarinBtn) {
-      mandarinBtn.textContent = '普通話朗讀';
-      mandarinBtn.disabled = false;
-      mandarinBtn.setAttribute('aria-pressed', String(storyLang === 'mandarin'));
-    }
     if (cantoBtn) {
-      cantoBtn.textContent = unlocked ? '廣東話朗讀' : '廣東話朗讀（讀完普通話並到最後才解鎖）';
-      cantoBtn.disabled = !unlocked;
-      cantoBtn.setAttribute('aria-pressed', String(storyLang === 'cantonese' && unlocked));
+      cantoBtn.classList.remove('hidden');
+      cantoBtn.textContent = '聽廣東話';
+      cantoBtn.disabled = false;
+      cantoBtn.setAttribute('aria-pressed', String(storyLang === 'cantonese'));
     }
   }
   function updateSpeakButton() {
     const btn = $('speak-sentence');
     if (!btn) return;
-    if (!usesMandarinReadAloud()) {
-      btn.textContent = '聽本頁';
-      return;
-    }
-    if (storyLang === 'mandarin') {
-      btn.textContent = pickMandarinVoice() ? '聽普通話' : '由家長朗讀';
-      return;
-    }
-    const cantoVoice = pickStoryVoice();
-    btn.textContent = cantoVoice ? '聽廣東話' : '由家長朗讀';
+    const mandarinMissing = usesMandarinReadAloud() && storyLang === 'mandarin' && !pickMandarinVoice();
+    const cantoMissing = usesMandarinReadAloud() && storyLang === 'cantonese' && !pickStoryVoice();
+    btn.textContent = mandarinMissing || cantoMissing ? '由家長朗讀' : '聽本頁';
   }
   function enterWriting() {
     const word = writeWordForPage(current, pageIndex);
@@ -709,8 +696,8 @@
   });
   $('lang-cantonese')?.addEventListener('click', () => {
     if (!usesMandarinReadAloud() || !current || !isCantoUnlocked(current.id)) return;
-    storyLang = 'cantonese';
-    persistStoryLang(current.id, 'cantonese');
+    storyLang = storyLang === 'cantonese' ? 'mandarin' : 'cantonese';
+    persistStoryLang(current.id, storyLang);
     renderLangRow();
     updateSpeakButton();
     speakStory(pageReadingText(current.pages[pageIndex]), { unlockPage: true });
@@ -827,7 +814,7 @@
       }
       finish(false, { error: 'silent' });
     }, estimatedMs);
-    $('audio-feedback').textContent = wantMandarin ? '正在用普通話讀本頁……' : '正在用粵語讀本頁……';
+    $('audio-feedback').textContent = usesMandarinReadAloud() ? '' : '正在用粵語讀本頁……';
     try {
       if (window.speechSynthesis.paused) window.speechSynthesis.resume();
     } catch { /* ignore */ }
@@ -1038,18 +1025,24 @@
     const canUnlock = Boolean(finishedMandarin[current.id]) || unlocked;
     panel.classList.remove('hidden');
     if (unlocked) {
-      if (copy) copy.textContent = '已解鎖廣東話朗讀。下次打開這一篇，可以直接聽廣東話。正文仍然是書面語。';
+      if (copy) {
+        copy.textContent = '';
+        copy.classList.add('hidden');
+      }
       if (unlockBtn) unlockBtn.classList.add('hidden');
       if (listenBtn) listenBtn.classList.remove('hidden');
       return;
     }
     if (canUnlock) {
-      if (copy) copy.textContent = '這一篇已經用普通話讀完。到故事最後，才可以解鎖這一篇的廣東話朗讀。解鎖後會保留。';
+      if (copy) {
+        copy.textContent = '';
+        copy.classList.add('hidden');
+      }
       if (unlockBtn) unlockBtn.classList.remove('hidden');
       if (listenBtn) listenBtn.classList.add('hidden');
       return;
     }
-    if (copy) copy.textContent = '請先用普通話讀完這一篇，到最後才解鎖廣東話。';
+    panel.classList.add('hidden');
     if (unlockBtn) unlockBtn.classList.add('hidden');
     if (listenBtn) listenBtn.classList.add('hidden');
   }

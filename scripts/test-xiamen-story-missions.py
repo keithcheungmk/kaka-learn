@@ -109,8 +109,10 @@ def run(base):
         page.wait_for_function('window.mockUtters && window.mockUtters.length > 0')
         last = page.evaluate('() => { const u = mockUtters.at(-1); return {text:u.text, lang:u.lang, voice:u.voice && u.voice.lang}; }')
         assert 'zh-CN' in (last['lang'] or '') or (last['voice'] or '').lower().startswith('zh-cn'), last
-        assert page.locator('#story-lang-badge').inner_text() == '目前：普通話朗讀'
-        assert page.locator('#lang-cantonese').is_disabled()
+        assert page.locator('#story-lang-row').evaluate('el => el.classList.contains("hidden")')
+        assert page.locator('#speak-sentence').inner_text() == '聽本頁'
+        assert '普通話' not in page.locator('#audio-feedback').inner_text()
+        assert '目前：' not in page.locator('#reader').inner_text()
         shot(page, '01-xiamen-mandarin-read.png')
 
         fill_page(page, '20261218-xiamen-family-trip-part1', 0)
@@ -209,7 +211,12 @@ def run(base):
         page.wait_for_selector('#warmup:not(.hidden), #reader:not(.hidden)')
         if page.locator('#warmup:not(.hidden)').count():
             finish_warmup(page)
-        page.wait_for_function("() => document.getElementById('story-lang-badge') && document.getElementById('story-lang-badge').textContent.includes('廣東話')")
+        page.wait_for_selector('#story-lang-row:not(.hidden)')
+        assert page.locator('#lang-cantonese').inner_text() == '聽廣東話'
+        assert page.locator('#lang-cantonese').get_attribute('aria-pressed') == 'true'
+        assert page.locator('#lang-mandarin').evaluate('el => el.classList.contains("hidden")')
+        assert page.locator('#story-lang-badge').evaluate('el => el.classList.contains("hidden")')
+        assert page.locator('#speak-sentence').inner_text() == '聽本頁'
         last = page.evaluate('() => { const u = mockUtters.at(-1); return {lang:u.lang, voice:u.voice && u.voice.lang}; }')
         assert 'zh-HK' in (last['lang'] or last['voice'] or ''), last
         browser.close()

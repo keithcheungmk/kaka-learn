@@ -56,6 +56,13 @@ assert.doesNotMatch(js, /getVoices\(\)\.length\) \{\s*pendingMandarinSpeak = fal
 assert.match(js, /const lang = wantMandarin \? 'zh-CN' : 'zh-HK'/);
 assert.match(js, /usesMandarinReadAloud/);
 assert.match(js, /不會改用廣東話聲線/);
+assert.match(js, /btn\.textContent = mandarinMissing \|\| cantoMissing \? '由家長朗讀' : '聽本頁'/);
+assert.doesNotMatch(js, /目前：普通話朗讀|目前：廣東話朗讀/);
+assert.doesNotMatch(js, /聽普通話/);
+assert.doesNotMatch(js, /正在用普通話讀本頁/);
+assert.doesNotMatch(js, /廣東話朗讀（讀完普通話並到最後才解鎖）/);
+assert.match(html, />聽本頁</);
+assert.match(html, />聽廣東話</);
 assert.match(js, /enterWriting/);
 assert.match(html, /id="story-write"/);
 assert.match(html, /id="unlock-canto"/);
