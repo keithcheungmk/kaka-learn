@@ -89,11 +89,11 @@ def fill_page(page, story_id, page_index):
     page.wait_for_function('() => !document.getElementById("next-page").disabled')
 
 
-def shot(page, name):
+def shot(page, name, full_page=True):
     if not SHOT_DIR:
         return
     os.makedirs(SHOT_DIR, exist_ok=True)
-    page.screenshot(path=os.path.join(SHOT_DIR, name), full_page=True)
+    page.screenshot(path=os.path.join(SHOT_DIR, name), full_page=full_page)
 
 
 def run(base):
@@ -123,6 +123,8 @@ def run(base):
         page.wait_for_selector('#story-write:not(.hidden)')
         assert page.locator('#story-continue-write').is_disabled()
         assert page.locator('#story-write-status').inner_text().startswith('先看筆順：「方」')
+        assert page.locator('#lesson-spread').is_visible()
+        assert page.locator('#scene-image').is_visible()
         page.wait_for_timeout(900)
         shot(page, '02-xiamen-write-demo.png')
         page.evaluate('() => window.KakaFamilyStoryWrite.completeCharForTest()')
@@ -130,12 +132,12 @@ def run(base):
         assert page.locator('#story-continue-write').is_disabled()
         page.wait_for_timeout(700)
         shot(page, '03-xiamen-write-blocked.png')
-        page.locator('#back-chinese').click()
-        page.wait_for_selector('#lesson-spread:not(.hidden)')
-        assert page.locator('#story-write').evaluate('el => el.classList.contains("hidden")')
-        assert '寫「方便」' in page.locator('#next-page').inner_text()
-        page.locator('#next-page').click()
-        page.wait_for_selector('#story-write:not(.hidden)')
+        page.locator('#story-write').click(position={'x': 12, 'y': 12}, force=True)
+        assert page.locator('#story-write').evaluate('el => !el.classList.contains("hidden")')
+        assert page.locator('#story-continue-write').is_disabled()
+        page.evaluate('() => document.getElementById("back-chinese").click()')
+        assert page.locator('#story-write').evaluate('el => !el.classList.contains("hidden")')
+        assert page.locator('#story-continue-write').is_disabled()
         page.evaluate('() => window.KakaFamilyStoryWrite.completeWordForTest()')
         assert not page.locator('#story-continue-write').is_disabled()
         page.locator('#story-continue-write').click()
@@ -221,6 +223,33 @@ def run(base):
         assert page.locator('#speak-sentence').inner_text() == '聽本頁'
         last = page.evaluate('() => { const u = mockUtters.at(-1); return {lang:u.lang, voice:u.voice && u.voice.lang}; }')
         assert 'zh-HK' in (last['lang'] or last['voice'] or ''), last
+
+        overlay = browser.new_page(viewport={'width': 1180, 'height': 820})
+        mock_speech(overlay, mandarin_voices)
+        overlay.goto(f'{base}/family-storybook.html?story=20261218-xiamen-family-trip-part1', wait_until='domcontentloaded')
+        finish_warmup(overlay)
+        fill_page(overlay, '20261218-xiamen-family-trip-part1', 0)
+        overlay.locator('#next-page').click()
+        fill_page(overlay, '20261218-xiamen-family-trip-part1', 1)
+        overlay.locator('#next-page').click()
+        overlay.wait_for_selector('#story-write:not(.hidden)')
+        overlay.wait_for_timeout(900)
+        assert overlay.locator('#story-continue-write').is_disabled()
+        assert overlay.locator('#lesson-spread').is_visible()
+        assert overlay.locator('#scene-image').is_visible()
+        overlay.locator('#story-write').click(position={'x': 12, 'y': 12}, force=True)
+        overlay.evaluate('() => document.getElementById("back-chinese").click()')
+        assert overlay.locator('#story-write').evaluate('el => !el.classList.contains("hidden")')
+        assert overlay.locator('#story-continue-write').is_disabled()
+        shot(overlay, '12-write-overlay-ipad-landscape.png', full_page=False)
+        shot(overlay, '15-write-overlay-outside-tap.png', full_page=False)
+        overlay.set_viewport_size({'width': 768, 'height': 1024})
+        overlay.wait_for_timeout(400)
+        shot(overlay, '13-write-overlay-ipad-portrait.png', full_page=False)
+        overlay.set_viewport_size({'width': 390, 'height': 844})
+        overlay.wait_for_timeout(400)
+        shot(overlay, '14-write-overlay-phone.png', full_page=False)
+        overlay.close()
         browser.close()
     print('test-xiamen-story-missions: ok')
 

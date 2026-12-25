@@ -543,10 +543,7 @@
   $('replay-story').addEventListener('click', replayCurrentStory);
   $('back-chinese').addEventListener('click', event => {
     event.preventDefault();
-    if (writingActive) {
-      hideWriteOverlay();
-      return;
-    }
+    if (writingActive) return;
     if ($('story-topbar').classList.contains('is-parent-preview')) {
       leaveParentPreview();
       return;
@@ -565,17 +562,10 @@
     window.KakaFamilyStoryWrite?.unmount();
     writingActive = false;
     $('story-write')?.classList.add('hidden');
-    $('lesson-spread')?.classList.remove('hidden');
     $('story-topbar')?.classList.remove('is-writing');
+    $('story-topbar')?.removeAttribute('inert');
+    $('lesson-spread')?.removeAttribute('inert');
     document.querySelector('.storybook-shell')?.classList.remove('is-writing');
-    if (current) {
-      const back = $('back-chinese');
-      if (back && $('story-topbar')?.classList.contains('is-reading')) {
-        const toWarmup = storyWarmupPairs(current);
-        back.textContent = toWarmup ? '← 熱身' : '← 中文';
-        back.setAttribute('aria-label', toWarmup ? '返回圖字配對熱身' : '返回故事書目');
-      }
-    }
     updateNextButtonLabel();
   }
   function updateNextButtonLabel() {
@@ -623,17 +613,14 @@
     writingActive = true;
     const state = pageStates[pageIndex];
     if (!state.trace) state.trace = Array.from(word).map(() => 0);
-    $('lesson-spread')?.classList.add('hidden');
     $('completion')?.classList.add('hidden');
     const host = $('story-write');
     host.classList.remove('hidden');
     $('story-topbar')?.classList.add('is-writing');
+    $('story-topbar')?.setAttribute('inert', '');
+    $('lesson-spread')?.setAttribute('inert', '');
     document.querySelector('.storybook-shell')?.classList.add('is-writing');
-    const back = $('back-chinese');
-    if (back) {
-      back.textContent = '← 填詞';
-      back.setAttribute('aria-label', '返回本頁填詞');
-    }
+    window.scrollTo({ top: 0 });
     window.KakaFamilyStoryWrite?.mount({
       host,
       word,

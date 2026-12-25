@@ -280,6 +280,9 @@
       if (cont.disabled) return;
       if (typeof local.onContinue === 'function') local.onContinue();
     });
+    hostRoot.onclick = event => {
+      if (event.target === hostRoot) event.preventDefault();
+    };
 
     const already = chars.every((ch, i) => progress[i] >= strokeCount(ch)) || opts.alreadyDone;
     if (already) {
