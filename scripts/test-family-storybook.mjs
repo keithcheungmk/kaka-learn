@@ -63,6 +63,8 @@ assert.doesNotMatch(js, /正在用普通話讀本頁/);
 assert.doesNotMatch(js, /廣東話朗讀（讀完普通話並到最後才解鎖）/);
 assert.match(html, />聽本頁</);
 assert.match(html, />聽廣東話</);
+assert.doesNotMatch(js, /storyLang === 'cantonese' \? 'mandarin'/);
+assert.match(js, /\$\('lang-cantonese'\)\?\.addEventListener\('click'[\s\S]{0,280}storyLang = 'cantonese'/);
 assert.match(js, /enterWriting/);
 assert.match(html, /id="story-write"/);
 assert.match(html, /id="unlock-canto"/);

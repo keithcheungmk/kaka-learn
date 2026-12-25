@@ -214,6 +214,8 @@ def run(base):
         page.wait_for_selector('#story-lang-row:not(.hidden)')
         assert page.locator('#lang-cantonese').inner_text() == '聽廣東話'
         assert page.locator('#lang-cantonese').get_attribute('aria-pressed') == 'true'
+        page.locator('#lang-cantonese').click()
+        assert page.locator('#lang-cantonese').get_attribute('aria-pressed') == 'true'
         assert page.locator('#lang-mandarin').evaluate('el => el.classList.contains("hidden")')
         assert page.locator('#story-lang-badge').evaluate('el => el.classList.contains("hidden")')
         assert page.locator('#speak-sentence').inner_text() == '聽本頁'

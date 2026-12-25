@@ -696,8 +696,8 @@
   });
   $('lang-cantonese')?.addEventListener('click', () => {
     if (!usesMandarinReadAloud() || !current || !isCantoUnlocked(current.id)) return;
-    storyLang = storyLang === 'cantonese' ? 'mandarin' : 'cantonese';
-    persistStoryLang(current.id, storyLang);
+    storyLang = 'cantonese';
+    persistStoryLang(current.id, 'cantonese');
     renderLangRow();
     updateSpeakButton();
     speakStory(pageReadingText(current.pages[pageIndex]), { unlockPage: true });
