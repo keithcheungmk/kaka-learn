@@ -129,76 +129,34 @@
     if (view === 'parent' && current) $('page-count').textContent = `全書 ${current.pages.length} 頁`;
   };
   const isMuted = () => Boolean(window.KakaStorage?.loadState?.()?.muted);
-  function speakWordWithStoryVoice(word, { onDone } = {}) {
-    const finish = () => {
-      if (typeof onDone === 'function') onDone();
-    };
-    const wantMandarin = usesMandarinReadAloud() && storyLang === 'mandarin';
-    if (isMuted() || !String(word || '').trim()) {
-      finish();
-      return;
-    }
-    if (!canAttemptSpeech() || (wantMandarin && !pickMandarinVoice())) {
-      finish();
-      return;
-    }
-    if (activeUtterance) stopSpeech();
-    speech.unlockSpeech?.();
-    speech.warmAudio?.();
-    const lang = wantMandarin ? 'zh-CN' : 'zh-HK';
-    const utterance = new SpeechSynthesisUtterance(word);
-    const voice = pickStoryVoice();
-    if (wantMandarin && !voice) {
-      finish();
-      return;
-    }
-    if (voice) {
-      utterance.voice = voice;
-      utterance.lang = voice.lang || lang;
-    } else {
-      utterance.lang = lang;
-    }
-    utterance.rate = 0.95;
-    holdUtter(utterance);
-    let finished = false;
-    const done = () => {
-      if (finished) return;
-      finished = true;
-      if (activeSpeechFallback) {
-        window.clearTimeout(activeSpeechFallback);
-        activeSpeechFallback = null;
-      }
-      if (activeUtterance === utterance) activeUtterance = null;
-      finish();
-    };
-    utterance.onend = done;
-    utterance.onerror = done;
-    activeUtterance = utterance;
-    const estimatedMs = speech.estimateSpeakMs
-      ? speech.estimateSpeakMs(word, { rate: 0.95, delayMs: 80 })
-      : Math.max(1500, Math.min(8000, String(word).length * 600 + 800));
-    activeSpeechFallback = window.setTimeout(done, estimatedMs);
-    try {
-      if (window.speechSynthesis.paused) window.speechSynthesis.resume();
-      window.speechSynthesis.speak(utterance);
-    } catch {
-      done();
-    }
-  }
   function speakPlacedChip(word, correct) {
     pendingMandarinSpeak = false;
     speech.unlockSpeech?.();
     speech.warmAudio?.();
     const muted = isMuted();
-    const ding = () => {
-      if (correct) speech.playCorrectCue?.({ muted });
-    };
     const mandarin = usesMandarinReadAloud() && storyLang === 'mandarin';
+    if (activeUtterance) stopSpeech();
     if (mandarin) {
-      speakWordWithStoryVoice(word, { onDone: ding });
+      const voice = pickMandarinVoice();
+      const ding = () => {
+        if (correct) speech.playCorrectCue?.({ muted });
+      };
+      if (!voice) {
+        ding();
+        return;
+      }
+      const opts = { muted, lang: voice.lang || 'zh-CN', requireMandarinVoice: true, voice };
+      if (correct && speech.speakThen && speech.playCorrectCue) {
+        speech.speakThen(word, opts, ding);
+        return;
+      }
+      if (speech.speakTerm) {
+        speech.speakTerm(word, opts);
+        return;
+      }
+      ding();
       return;
     }
-    if (activeUtterance) stopSpeech();
     const lang = 'zh-HK';
     if (correct && speech.speakThen && speech.playCorrectCue) {
       speech.speakThen(word, { muted, lang }, () => speech.playCorrectCue({ muted }));

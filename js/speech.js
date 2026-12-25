@@ -222,7 +222,7 @@ function cancelAllSpeech() {
  * iOS Safari：cancel 之後要稍延遲再 speak，否則會靜音失敗；
  * 而且 onend 經常唔 fire——會用時長後備確保 onEnd 一定會跑。
  * @param {string} text
- * @param {{ muted?: boolean, rate?: number, pitch?: number, delayMs?: number, onEnd?: function, lang?: string }} options
+ * @param {{ muted?: boolean, rate?: number, pitch?: number, delayMs?: number, onEnd?: function, lang?: string, voice?: SpeechSynthesisVoice, requireMandarinVoice?: boolean }} options
  */
 function speakTerm(text, {
   muted = false,
@@ -234,6 +234,7 @@ function speakTerm(text, {
   onUnavailable = null,
   requireMandarinVoice = false,
   lang = 'zh-HK',
+  voice = null,
 } = {}) {
   let completed = false;
   const runEnd = (() => {
@@ -281,7 +282,7 @@ function speakTerm(text, {
     }
 
     const utter = new SpeechSynthesisUtterance(text);
-    const picked = resolveVoiceForLang(lang);
+    const picked = voice ? { voice, lang: voice.lang || lang } : resolveVoiceForLang(lang);
     if (requireMandarinVoice && !picked.voice) {
       if (typeof onUnavailable === 'function') onUnavailable();
       runEnd();
@@ -324,7 +325,7 @@ function speakTerm(text, {
       try {
         if (speechSynthesis.speaking || speechSynthesis.pending) return;
         const retry = new SpeechSynthesisUtterance(text);
-        const retryPick = resolveVoiceForLang(lang);
+        const retryPick = voice ? { voice, lang: voice.lang || lang } : resolveVoiceForLang(lang);
         if (requireMandarinVoice && !retryPick.voice) {
           if (typeof onUnavailable === 'function') onUnavailable();
           runEnd();
