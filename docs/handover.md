@@ -7,12 +7,11 @@
 
 | 功能／範圍 | 認領人 | 分支／worktree | 撞車高危檔案 | 狀態 |
 |---|---|---|---|---|
-| （目前無活認領） | — | — | — | — |
+| 日記故事改革（寫字／普通話預設／鼓勵句／直向間距）推廣 | WorkBuddy | 待開分支 | `data/family-stories/manifest.js`、`js/family-storybook.js`、`js/family-story-write.js`、`css/family-storybook.css` | 已完成廈門兩篇試點並上線；下一批故事待 Keith 指定，**未指定前不得改舊故事** |
 
 ## 待 Keith 話事
 
-- **中文日記《西九文化區：聖誕市集與維港燈飾》（PR #261）**：待 Keith 確認是否正式上架。
-- **中文日記《屯門兆康琪琪契媽家：熱鬧溫馨的聖誕派對》**：待 Keith 確認是否正式上架；第 6 頁學詞已按 Keith 決定改為「洗澡」。
+- **日記故事改革下一批範圍**：廈門兩篇已試點上線；待 Keith 指定下一批要改的故事。規格見 `kaka-diary-story-reform` 技能（WorkBuddy 已存檔於 `~/.codebuddy/skills/kaka-diary-story-reform/`）。寫字只限兩字詞、每字寫 1 次、第 2／4／6 頁；只改點名故事，驗收結論須為「通過」才可合併。
 - **Phase 2 Landing Page 與各遊戲版面重設計**：已確認沿用「卡卡學習樂園」品牌名與現有繪本畫風、保留「禧禧遊戲樂園」、將「書本掃描」移入家長／進度頁；待實作。
 
 ## Agent backlog
@@ -23,25 +22,20 @@
 
 ## 最近改動（精簡摘要）
 
-- **2026-12-20 WorkBuddy（Keith 指派）— K2 分級讀本 #16–#25（10 本）全部上線：** #16 踩水坑 `9931c008`、#17 種豆芽 `79b2289e`、#18 說晚安 `8fee484`、#19 坐地鐵 `138e392`、#20 逛超市 `79bf42a`、#21 去海灘 `c35b2bd`、#22 去飲茶 `cd9b4dc`、#23 看醫生 `5b6012a`、#24 圖書館 `962fcbc`、#25 坐渡輪 `b809364`。每本 8 頁、864×1152 WebP、12 段普通話 MP3、catalog 條目；逐本 invariants＋Playwright 靜音走查後 push main 並確認 live。註：#20 原定核心詞「購物車」不在鎖定正文內（違反 skill「focusWord 必須出現於正文」），已改用正文 P3 的「蘋果」。
-- **2026-12-20 WorkBuddy（Keith 指派）— 分級讀本 #25《坐渡輪》（`ferry`）上線：** 8 頁插圖（ImageGen＋角色參考圖，864×1152 WebP）、`book.json`（K2、8 頁、4 核心詞）、普通話 MP3 12 段（edge-tts XiaoxiaoNeural -15%）、`catalog.json` 條目。驗證：chars==text、focusWords 在文中、資產齊、Playwright 靜音走查乾淨、invariants exit 0。
-- **2026-12-20 WorkBuddy（Keith 指派）— 分級讀本 #24《圖書館》（`library`）上線：** 8 頁插圖（ImageGen＋角色參考圖，864×1152 WebP）、`book.json`（K2、8 頁、4 核心詞）、普通話 MP3 12 段（edge-tts XiaoxiaoNeural -15%）、`catalog.json` 條目。驗證：chars==text、focusWords 在文中、資產齊、Playwright 靜音走查乾淨、invariants exit 0。
-- **2026-12-20 WorkBuddy（Keith 指派）— 分級讀本 #23《看醫生》（`doctor`）上線：** 8 頁插圖（ImageGen＋角色參考圖，864×1152 WebP）、`book.json`（K2、8 頁、4 核心詞）、普通話 MP3 12 段（edge-tts XiaoxiaoNeural -15%）、`catalog.json` 條目。驗證：chars==text、focusWords 在文中、資產齊、Playwright 靜音走查乾淨、invariants exit 0。
-- **2026-12-20 WorkBuddy（Keith 指派）— 分級讀本 #22《去飲茶》（`dim-sum`）上線：** 8 頁插圖（ImageGen＋角色參考圖，864×1152 WebP）、`book.json`（K2、8 頁、4 核心詞）、普通話 MP3 12 段（edge-tts XiaoxiaoNeural -15%）、`catalog.json` 條目。驗證：chars==text、focusWords 在文中、資產齊、Playwright 靜音走查乾淨、invariants exit 0。
-- **2026-12-20 WorkBuddy（Keith 指派）— 分級讀本 #21《去海灘》（`beach`）上線：** 8 頁插圖（ImageGen＋角色參考圖，864×1152 WebP）、`book.json`（K2、8 頁、4 核心詞）、普通話 MP3 12 段（edge-tts XiaoxiaoNeural -15%）、`catalog.json` 條目。驗證：chars==text、focusWords 在文中、資產齊、Playwright 靜音走查乾淨、invariants exit 0。
-- **2026-12-20 WorkBuddy（Keith 指派）— 分級讀本 #20《逛超市》（`supermarket`）上線：** 8 頁插圖（ImageGen＋角色參考圖，864×1152 WebP）、`book.json`（K2、8 頁、4 核心詞）、普通話 MP3 12 段（edge-tts XiaoxiaoNeural -15%）、`catalog.json` 條目。驗證：chars==text、focusWords 在文中、資產齊、Playwright 靜音走查乾淨、invariants exit 0。
-- **2026-12-20 WorkBuddy（Keith 指派）— 分級讀本 #19《坐地鐵》（`mtr`）上線：** 8 頁插圖（ImageGen＋角色參考圖，864×1152 WebP）、`book.json`（K2、8 頁、4 核心詞）、普通話 MP3 12 段（edge-tts XiaoxiaoNeural -15%）、`catalog.json` 條目。驗證：chars==text、focusWords 在文中、資產齊、Playwright 靜音走查乾淨、invariants exit 0。
-- **2026-12-20 WorkBuddy（Keith 指派）— 分級讀本 #18《說晚安》（`bedtime`）上線：** 8 頁插圖（ImageGen＋角色參考圖，864×1152 WebP）、`book.json`（K2、8 頁、4 核心詞）、普通話 MP3 12 段（edge-tts XiaoxiaoNeural -15%）、`catalog.json` 條目。驗證：chars==text、focusWords 在文中、資產齊、Playwright 靜音走查乾淨、invariants exit 0。
-- **2026-12-20 WorkBuddy（Keith 指派）— 分級讀本 #17《種豆芽》（`seed`）上線：** 8 頁插圖（ImageGen＋角色參考圖，864×1152 WebP）、`book.json`（K2、8 頁、4 核心詞）、普通話 MP3 12 段（edge-tts XiaoxiaoNeural -15%）、`catalog.json` 條目。驗證：chars==text、focusWords 在文中、資產齊、Playwright 靜音走查乾淨、invariants exit 0。
-- **2026-12-20 WorkBuddy（Keith 指派）— 分級讀本 #16《踩水坑》（`rain-puddle`）上線：** 8 頁插圖（ImageGen＋角色參考圖，864×1152 WebP）、`book.json`（K2、8 頁、4 核心詞）、普通話 MP3 12 段（edge-tts XiaoxiaoNeural -15%）、`catalog.json` 條目。驗證：chars==text、focusWords 在文中、資產齊、Playwright 靜音走查乾淨、invariants exit 0。
+- **2026-12-26 WorkBuddy（Keith 同意）— 關閉重複 PR #271：** #271「新增中文日記《廈門探親之旅（上）》」與已合併的 #272 內容重複且有衝突（mergeable_state: dirty），已留說明後關閉存檔，不合併。
+- **2026-12-24 至 12-26 Cursor — 廈門兩篇日記上線並完成改革試點：** #272 新增上集、#273 輕改用詞並新增下集、#274 加普通話朗讀與必寫輕量寫字、#275 收緊直向詞語池間距並改寫字卡語音與鼓勵句為普通話。兩篇各 8 頁，`readAloudDefault: 'mandarin'`、`writeWords` 分別為 2／4／6 頁「方便／街道／美食」與「自拍／院子／草地」。寫字筆順資料在 `data/family-stories/xiamen-write-chars.js`，實作在 `js/family-story-write.js`。**舊故事一律未套用**。
+- **2026-12-14 Cursor — 《悅來坊生日聚餐與陀螺大激戰》上線：** #268 新增 9 頁日記，#269 將第 5 頁「好多好玩」改為「很多好玩」。
+- **2026-12-13 Cursor — 《屯門兆康琪琪契媽家聖誕派對》上線（#262）：** 10 頁，第 6 頁學詞按 Keith 決定用「洗澡」。
+- **2026-12-12 Cursor — 《聖誕市集與維港燈飾》上線（#261）：** 8 頁。
+- **2026-12-19 WorkBuddy — 分級讀本 #11《放風箏》（`e427130`）與 #12《滑梯》（`f292f33`）上線：** 各 8 頁、864×1152 WebP、12 段普通話 MP3、catalog 條目。《放風箏》重點詞為風箏／爸爸／公園／樹葉。 WorkBuddy（Keith 指派）— K2 分級讀本 #16–#25（10 本）全部上線：** #16 踩水坑 `9931c008`、#17 種豆芽 `79b2289e`、#18 說晚安 `8fee484`、#19 坐地鐵 `138e392`、#20 逛超市 `79bf42a`、#21 去海灘 `c35b2bd`、#22 去飲茶 `cd9b4dc`、#23 看醫生 `5b6012a`、#24 圖書館 `962fcbc`、#25 坐渡輪 `b809364`。每本 8 頁、864×1152 WebP、12 段普通話 MP3、catalog 條目；逐本 invariants＋Playwright 靜音走查後 push main 並確認 live。註：#20 原定核心詞「購物車」不在鎖定正文內（違反 skill「focusWord 必須出現於正文」），已改用正文 P3 的「蘋果」。
 - **2026-12-19 WorkBuddy（Keith 指派）— 《分蛋糕》弟弟改為妹妹（`98eda181`）：** `book.json` p03／p06／p08 文字與 chars、focusWords（弟弟 `dì di` → 妹妹 `mèi mei`）、characterBible（toddler sister，兩條小辮＋黃色髮圈）與 `catalog.json` blurb 全部更新；8 頁圖以 ImageGen edit 模式由原圖重出（1728×2368 → WebP 876×1200，原稿 `source-materials/graded-readers/share-cake/share-cake-sis-p0Xv.png`）；重出普通話 MP3 4 條（p03／p06／p08／w02）。驗證：chars==text、focusWords 在文中、資產齊、invariants exit 0、CI 綠、live `version.json` 對 SHA、資源 HTTP 200。
 - **2026-12-19 WorkBuddy（Keith 指派）— 分級讀本 #15《分蛋糕》（share-cake）上線：** 8 張插圖用 ImageGen＋`ref_boy_mom.png` 生成（p04 首次出圖變成戶外場景，已重出並改用 `share-cake-p04b.png`），原稿存 `source-materials/graded-readers/share-cake/`。入庫：WebP 8 張（876×1200，84–117KB）、`data/graded-readers/share-cake/book.json`（K2、8 頁、核心詞 蛋糕／弟弟／媽媽／分享）、普通話 MP3（8 頁＋4 詞，edge-tts XiaoxiaoNeural -15%）、`catalog.json` 條目（情緒社交）。驗證：chars==text、資產齊、focusWords 在文中、Playwright 靜音載入無錯、invariants exit 0。
 - **2026-12-19 WorkBuddy（Keith 指派）— 分級讀本 #14《收玩具》（tidy）上線：** 8 張插圖由 Anti-Gravity 交付（已存 `source-materials/graded-readers/tidy/`，864×1152），本 agent 完成入庫：WebP 8 張（94–108KB）、`data/graded-readers/tidy/book.json`（K2、8 頁、核心詞 玩具／媽媽／收拾／小車）、普通話 MP3（8 頁＋4 詞，edge-tts XiaoxiaoNeural -15%）、`catalog.json` 條目（生活習慣）。驗證：chars==text、資產齊、focusWords 在文中、Playwright 靜音載入無錯、invariants exit 0。
 - **2026-12-19 WorkBuddy（Keith 指派）— 分級讀本 #13《搭積木》（lego）上線：** 8 張插圖由 Anti-Gravity 交付（已存 `source-materials/graded-readers/lego/`，864×1152），本 agent 完成入庫：WebP 8 張（864×1152，94–105KB）、`data/graded-readers/lego/book.json`（K2、8 頁、核心詞 積木／爸爸／深呼吸／城堡）、普通話 MP3（8 頁＋4 詞，edge-tts XiaoxiaoNeural -15%）、`catalog.json` 條目（情緒社交）。驗證：chars==text、資產齊、focusWords 在文中、Playwright 靜音載入無錯、invariants exit 0。
 - **2026-12-13 Anti-Gravity（Keith 批准 Phase 2）— 「卡卡學習樂園」Landing Page 重設計：** 按 `.agents/skills/kaka-ui-design/SKILL.md` 完成主頁簡化與互動升級：①品牌名定為「卡卡學習樂園」，6 張科目世界卡拎走重覆「卡卡」前綴與冗長 kicker（中文樂園／英文樂園／普通話／數學樂園／常識與科學／面試特訓），並為「面試特訓」補齊同畫風透明 3D 繪本插圖 `assets/home-subjects/interview-prep.webp` 構成統一 3×2 滿格；②Hero 新增「🚀 今日一鍵出發」與「👋 聽卡卡打氣」（點海報或掣播粵語打氣＋輕跳動畫）；③底欄保留「禧禧遊戲樂園」並將「書本掃描」移入「我的進度與家長設定（`#screen-progress`）」。已過全套 invariants 及 Playwright iPad 直／橫＋iPhone 畫面實測。
 - **2026-12-13 Anti-Gravity（Keith 批准 Phase 1）— Ruleset 瘦身與 Token 優化：** 移除 `CLAUDE.md`（保留 `CODEX.md`）；`AGENTS.md` 由 52 KB 瘦身至 ~3.8 KB（舊細則封存至 `docs/subject-specs-reference.md`）；`docs/handover.md` 由 204 KB 歸檔至 `docs/handover-archive/2026-Q4-handover.md`；確立 L1/L2/L3 分層驗證與禁止多輪輪詢 CI/Pages；`scripts/check-invariants.py` 新增 `--scope` 支援分科快跑；建立 `.agents/skills/kaka-ui-design/SKILL.md`（同步 `skills/`）。
-- **2026-12-13 Cursor Chief — 中文日記《屯門兆康琪琪契媽家：熱鬧溫馨的聖誕派對》PR：** 新增 `20261212-tuen-mun-kiki-christmas-party`（2026-12-12，10 頁、熱身詞扭蛋／大餐／聖誕襪）。正文按交接包原文（每頁兩句），第 6 頁「沖涼」已按 Keith 決定改為「洗澡」，唔加對白。10 張場景圖已轉 WebP。**唔 merge、唔部署 Pages**，等 Keith 批准。
-- **2026-12-12 Cursor Chief — 中文日記《聖誕市集與維港燈飾》（PR #261）：** 新增 `20261211-west-kowloon-christmas-market`（8 頁＋WebP），待 Keith 批准上架。
+- **2026-12-13 Cursor Chief — 中文日記《屯門兆康琪琪契媽家：熱鬧溫馨的聖誕派對》（#262，已合併上線）：** `20261212-tuen-mun-kiki-christmas-party`（2026-12-12，10 頁、熱身詞扭蛋／大餐／聖誕襪）。第 6 頁「沖涼」已按 Keith 決定改為「洗澡」，唔加對白。
+- **2026-12-12 Cursor Chief — 中文日記《聖誕市集與維港燈飾》（#261，已合併上線）：** `20261211-west-kowloon-christmas-market`（8 頁＋WebP）。
 - **2026-12-10 Anti-Gravity — Story Reading 右欄朗讀提速 30%（`82d45f0`）：** `js/story-demo.js` `readSentenceWithHighlight` 升至 `rate: 1.28, delayMs: 20`，`speakPraise` 升至 `1.06`，四個系列共用。
 - **2026-12-10 Anti-Gravity — Little Fox《Cinderella》CL001–CL012 上線（`eecf781`）：** 12 集 132 頁 WebP（4.46 MB）＋ Whisper 對齊切分 MP3（8.80 MB）＋ `wordTimings` 黃線跟讀＋內容詞填空，接入 Story Reading 第 4 張 Little Fox 卡。
 - **2026-12-09 Anti-Gravity — 常識樂園「☁️ 雲朵點解會落雨？」水循環實驗（`afafd5d`）：** 整合 `water-cycle.html` 至常識皇牌 2×2 基地，修直向貼底、改禧禧男仔短黑髮、接入 `speech.js`/`nav-back.js`/`storage.js`（16 幣）並建立 `docs/science-lab-prompt-template.md`。
