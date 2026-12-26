@@ -56,6 +56,33 @@ if oral_hits('我們的雨停了。'):
 if oral_hits('這是系統關係。'):
     errors.append('oral-scanner: must not flag 係 inside 關係／系統')
 HIDDEN_IDS={'park-kite','red-balloon','zhuhai-aquarium','chimelong-safari','paper-bridge','bus-visit','power-outage','hongkong-disney'}
+# 卡卡日記改革（普通話朗讀＋輕量寫字）只可以喺 Keith 點名嘅故事出現。
+REFORM_IDS={
+    '20261211-west-kowloon-christmas-market',
+    '20261212-tuen-mun-kiki-christmas-party',
+    '20261213-tseung-kwan-o-cycling',
+    '20261214-panda-place-birthday-beyblade',
+    '20261218-xiamen-family-trip-part1',
+    '20261219-xiamen-family-trip-part2',
+}
+WRITE_PAGES={2,4,6}
+write_chars={}
+chars_path=ROOT/'data'/'family-stories'/'xiamen-write-chars.js'
+if not chars_path.exists():
+    errors.append('missing data/family-stories/xiamen-write-chars.js')
+else:
+    chars_raw=chars_path.read_text(encoding='utf-8')
+    marker='window.KAKA_XIAMEN_WRITE_CHARS = '
+    if marker not in chars_raw:
+        errors.append('xiamen-write-chars.js must assign window.KAKA_XIAMEN_WRITE_CHARS')
+    else:
+        try:
+            write_chars=json.loads(chars_raw.split(marker,1)[1].strip().rstrip(';'))
+        except json.JSONDecodeError as exc:
+            errors.append(f'xiamen-write-chars.js must contain valid JSON: {exc}')
+story_html_path=ROOT/'family-storybook.html'
+if story_html_path.exists() and 'data/family-stories/xiamen-write-chars.js' not in story_html_path.read_text(encoding='utf-8'):
+    errors.append('family-storybook.html must load data/family-stories/xiamen-write-chars.js for the writing cards')
 if len(stories)!=37: errors.append(f'Expected 37 stories in catalog, found {len(stories)}')
 playable=[story for story in stories if not story.get('hidden') and not story.get('retired')]
 if len(playable)!=29: errors.append(f'Expected 29 playable stories, found {len(playable)}')
@@ -189,7 +216,49 @@ for story in stories:
             seen.add(word)
             if not image.startswith(f'assets/family-stories/scenes/{label}-') or not (ROOT/image).exists():
                 errors.append(f'{label}: warmup image for {word} must be an existing story scene')
+    # 改革欄位：只喺點名故事、普通話預設、第 2／4／6 頁、每頁 1 至 2 個字、字庫要有筆畫、詞要喺該頁。
+    reform_fields=[field for field in ('readAloudDefault','writeWords') if field in story]
+    if reform_fields and label not in REFORM_IDS:
+        errors.append(f'{label}: 未點名的故事唔可以有改革欄位（{"、".join(reform_fields)}）')
+    if label in REFORM_IDS:
+        missing=[field for field in ('readAloudDefault','writeWords') if field not in story]
+        if missing: errors.append(f'{label}: 點名改革故事缺少欄位（{"、".join(missing)}）')
+    if 'readAloudDefault' in story and story.get('readAloudDefault')!='mandarin':
+        errors.append(f'{label}: readAloudDefault 只可以係 mandarin')
+    write_words=story.get('writeWords')
+    if write_words is not None:
+        pages=story.get('pages',[])
+        if story.get('readAloudDefault')!='mandarin':
+            errors.append(f'{label}: 有 writeWords 就必須有 readAloudDefault: mandarin')
+        if not isinstance(write_words,dict) or not write_words:
+            errors.append(f'{label}: writeWords 必須係非空物件')
+        else:
+            for key,word in write_words.items():
+                try: page_no=int(key)
+                except (TypeError,ValueError):
+                    errors.append(f'{label}: writeWords 頁碼 {key!r} 必須係數字'); continue
+                if page_no not in WRITE_PAGES:
+                    errors.append(f'{label}: 寫字只可以喺第 2、4、6 頁（而家第 {page_no} 頁）')
+                if page_no<1 or page_no>len(pages):
+                    errors.append(f'{label}: 寫字頁 {page_no} 超出故事頁數'); continue
+                if not isinstance(word,str) or not word.strip():
+                    errors.append(f'{label} 第 {page_no} 頁: writeWords 必須係非空字串'); continue
+                chars=list(word)
+                if len(chars)>2:
+                    errors.append(f'{label} 第 {page_no} 頁: 寫字詞「{word}」只可以寫 1 至 2 個字')
+                for ch in chars:
+                    data=write_chars.get(ch) if isinstance(write_chars,dict) else None
+                    if not data or not data.get('strokes') or not data.get('medians'):
+                        errors.append(f'{label} 第 {page_no} 頁: 字庫缺少「{ch}」的筆畫資料')
+                page=pages[page_no-1]
+                if word not in str(page.get('sentence','')):
+                    errors.append(f'{label} 第 {page_no} 頁: 寫字詞「{word}」沒有出現在該頁句子')
+                if len(chars)==1 and not any(word in str(item) for item in page.get('learn',[])):
+                    errors.append(f'{label} 第 {page_no} 頁: 單字「{word}」必須出自該頁學詞')
+            if set(int(key) for key in write_words if str(key).lstrip('-').isdigit())!=WRITE_PAGES:
+                errors.append(f'{label}: 改革故事的寫字頁必須剛好係第 2、4、6 頁')
 if errors:
     print('\n'.join('FAIL: '+e for e in errors));sys.exit(1)
 total_pages=sum(len(story.get('pages',[])) for story in stories)
-print(f'PASS: {len(stories)} stories in catalog ({len(playable)} playable, {len(stories)-len(playable)} hidden); {total_pages} pages total (6-10 each); source words, classified learning words, answer tiles, written Chinese and art paths validated.')
+reform_count=sum(1 for story in stories if story.get('writeWords'))
+print(f'PASS: {len(stories)} stories in catalog ({len(playable)} playable, {len(stories)-len(playable)} hidden); {total_pages} pages total (6-10 each); source words, classified learning words, answer tiles, written Chinese, art paths and {reform_count} reform stories (Mandarin default, pages 2/4/6 writing, stroke data) validated.')

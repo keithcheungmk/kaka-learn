@@ -1570,6 +1570,12 @@ window.FAMILY_STORIES = [
     "莉莉姨媽"
   ],
   "hidden": false,
+  "readAloudDefault": "mandarin",
+  "writeWords": {
+    "2": "足",
+    "4": "海風",
+    "6": "小船"
+  },
   "sourceBooks": [],
   "bookWords": [],
   "extensionWords": [
@@ -1707,6 +1713,12 @@ window.FAMILY_STORIES = [
     "Hermes"
   ],
   "hidden": false,
+  "readAloudDefault": "mandarin",
+  "writeWords": {
+    "2": "玩具",
+    "4": "打氣",
+    "6": "泡泡"
+  },
   "sourceBooks": [],
   "bookWords": [],
   "extensionWords": [
@@ -2297,6 +2309,12 @@ window.FAMILY_STORIES = [
     "浠榆妹妹"
   ],
   "hidden": false,
+  "readAloudDefault": "mandarin",
+  "writeWords": {
+    "2": "追",
+    "4": "森林",
+    "6": "夕陽"
+  },
   "sourceBooks": [],
   "bookWords": [],
   "extensionWords": [
@@ -2754,6 +2772,12 @@ window.FAMILY_STORIES = [
     "綺雯姨姨"
   ],
   "hidden": false,
+  "readAloudDefault": "mandarin",
+  "writeWords": {
+    "2": "祝",
+    "4": "聊天",
+    "6": "回合"
+  },
   "sourceBooks": [],
   "bookWords": [],
   "extensionWords": [
