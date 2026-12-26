@@ -1,0 +1,167 @@
+{
+  "bookId": "dim-sum",
+  "level": "K2",
+  "title": "去飲茶",
+  "author": "卡卡學習樂園",
+  "defaultLang": "cmn",
+  "characterBible": "Characters (keep identical on every page): a cheerful 4-year-old East Asian boy with short neat black hair, light blue short-sleeve T-shirt, khaki shorts and white sneakers; his kind East Asian mother with black hair tied in a low bun and a soft lavender long-sleeve top; and his kind East Asian father with short neat black hair, a light grey-green polo shirt, dark grey trousers and dark brown shoes. Fixed props: a round table in a warm Chinese tea house with bamboo steamers, a small teapot and small teacups. Keep the same character design, outfit, and colors on every page; only change pose, expression, and action.",
+  "focusWords": [
+    {
+      "word": "飲茶",
+      "pinyin": "yǐn chá",
+      "audio_cmn": "assets/graded-readers/dim-sum/audio/cmn/w01.mp3"
+    },
+    {
+      "word": "點心",
+      "pinyin": "diǎn xin",
+      "audio_cmn": "assets/graded-readers/dim-sum/audio/cmn/w02.mp3"
+    },
+    {
+      "word": "倒茶",
+      "pinyin": "dào chá",
+      "audio_cmn": "assets/graded-readers/dim-sum/audio/cmn/w03.mp3"
+    },
+    {
+      "word": "謝謝",
+      "pinyin": "xiè xie",
+      "audio_cmn": "assets/graded-readers/dim-sum/audio/cmn/w04.mp3"
+    }
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "type": "cover",
+      "text": "去飲茶",
+      "chars": [
+        { "c": "去", "p": "qù" },
+        { "c": "飲", "p": "yǐn" },
+        { "c": "茶", "p": "chá" }
+      ],
+      "image": "assets/graded-readers/dim-sum/images/p01_cover.webp",
+      "audio_cmn": "assets/graded-readers/dim-sum/audio/cmn/p01.mp3",
+      "credit": "作者：卡卡學習樂園"
+    },
+    {
+      "page": 2,
+      "type": "story",
+      "text": "早起一家去飲茶，",
+      "chars": [
+        { "c": "早", "p": "zǎo" },
+        { "c": "起", "p": "qǐ" },
+        { "c": "一", "p": "yì" },
+        { "c": "家", "p": "jiā" },
+        { "c": "去", "p": "qù" },
+        { "c": "飲", "p": "yǐn" },
+        { "c": "茶", "p": "chá" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/dim-sum/images/p02.webp",
+      "audio_cmn": "assets/graded-readers/dim-sum/audio/cmn/p02.mp3"
+    },
+    {
+      "page": 3,
+      "type": "story",
+      "text": "熱騰騰點心來了，",
+      "chars": [
+        { "c": "熱", "p": "rè" },
+        { "c": "騰", "p": "téng" },
+        { "c": "騰", "p": "téng" },
+        { "c": "點", "p": "diǎn" },
+        { "c": "心", "p": "xin" },
+        { "c": "來", "p": "lái" },
+        { "c": "了", "p": "le" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/dim-sum/images/p03.webp",
+      "audio_cmn": "assets/graded-readers/dim-sum/audio/cmn/p03.mp3"
+    },
+    {
+      "page": 4,
+      "type": "story",
+      "text": "我雙手幫爸爸倒茶，",
+      "chars": [
+        { "c": "我", "p": "wǒ" },
+        { "c": "雙", "p": "shuāng" },
+        { "c": "手", "p": "shǒu" },
+        { "c": "幫", "p": "bāng" },
+        { "c": "爸", "p": "bà" },
+        { "c": "爸", "p": "ba" },
+        { "c": "倒", "p": "dào" },
+        { "c": "茶", "p": "chá" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/dim-sum/images/p04.webp",
+      "audio_cmn": "assets/graded-readers/dim-sum/audio/cmn/p04.mp3"
+    },
+    {
+      "page": 5,
+      "type": "story",
+      "text": "爸爸笑着說謝謝！",
+      "chars": [
+        { "c": "爸", "p": "bà" },
+        { "c": "爸", "p": "ba" },
+        { "c": "笑", "p": "xiào" },
+        { "c": "着", "p": "zhe" },
+        { "c": "說", "p": "shuō" },
+        { "c": "謝", "p": "xiè" },
+        { "c": "謝", "p": "xie" },
+        { "c": "！", "p": "" }
+      ],
+      "image": "assets/graded-readers/dim-sum/images/p05.webp",
+      "audio_cmn": "assets/graded-readers/dim-sum/audio/cmn/p05.mp3"
+    },
+    {
+      "page": 6,
+      "type": "story",
+      "text": "吹一吹，咬叉燒包，",
+      "chars": [
+        { "c": "吹", "p": "chuī" },
+        { "c": "一", "p": "yì" },
+        { "c": "吹", "p": "chuī" },
+        { "c": "，", "p": "" },
+        { "c": "咬", "p": "yǎo" },
+        { "c": "叉", "p": "chā" },
+        { "c": "燒", "p": "shāo" },
+        { "c": "包", "p": "bāo" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/dim-sum/images/p06.webp",
+      "audio_cmn": "assets/graded-readers/dim-sum/audio/cmn/p06.mp3"
+    },
+    {
+      "page": 7,
+      "type": "story",
+      "text": "和媽媽分享小蝦餃，",
+      "chars": [
+        { "c": "和", "p": "hé" },
+        { "c": "媽", "p": "mā" },
+        { "c": "媽", "p": "ma" },
+        { "c": "分", "p": "fēn" },
+        { "c": "享", "p": "xiǎng" },
+        { "c": "小", "p": "xiǎo" },
+        { "c": "蝦", "p": "xiā" },
+        { "c": "餃", "p": "jiǎo" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/dim-sum/images/p07.webp",
+      "audio_cmn": "assets/graded-readers/dim-sum/audio/cmn/p07.mp3"
+    },
+    {
+      "page": 8,
+      "type": "story",
+      "text": "一家飲茶真開心！",
+      "chars": [
+        { "c": "一", "p": "yì" },
+        { "c": "家", "p": "jiā" },
+        { "c": "飲", "p": "yǐn" },
+        { "c": "茶", "p": "chá" },
+        { "c": "真", "p": "zhēn" },
+        { "c": "開", "p": "kāi" },
+        { "c": "心", "p": "xīn" },
+        { "c": "！", "p": "" }
+      ],
+      "image": "assets/graded-readers/dim-sum/images/p08.webp",
+      "audio_cmn": "assets/graded-readers/dim-sum/audio/cmn/p08.mp3"
+    }
+  ]
+}

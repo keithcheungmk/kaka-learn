@@ -1,0 +1,166 @@
+{
+  "bookId": "seed",
+  "level": "K2",
+  "title": "種豆芽",
+  "author": "卡卡學習樂園",
+  "defaultLang": "cmn",
+  "characterBible": "Characters (keep identical on every page): a cheerful 4-year-old East Asian boy with short neat black hair, light blue short-sleeve T-shirt, khaki shorts and white sneakers; and his kind East Asian mother with black hair tied in a low bun and a soft lavender long-sleeve top. Fixed props: a small flower pot with damp white cotton and mung beans on a sunny windowsill, and a small pastel green watering can. Keep the same character design, outfit, and colors on every page; only change pose, expression, and action.",
+  "focusWords": [
+    {
+      "word": "豆子",
+      "pinyin": "dòu zi",
+      "audio_cmn": "assets/graded-readers/seed/audio/cmn/w01.mp3"
+    },
+    {
+      "word": "澆水",
+      "pinyin": "jiāo shuǐ",
+      "audio_cmn": "assets/graded-readers/seed/audio/cmn/w02.mp3"
+    },
+    {
+      "word": "發芽",
+      "pinyin": "fā yá",
+      "audio_cmn": "assets/graded-readers/seed/audio/cmn/w03.mp3"
+    },
+    {
+      "word": "長高",
+      "pinyin": "zhǎng gāo",
+      "audio_cmn": "assets/graded-readers/seed/audio/cmn/w04.mp3"
+    }
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "type": "cover",
+      "text": "種豆芽",
+      "chars": [
+        { "c": "種", "p": "zhòng" },
+        { "c": "豆", "p": "dòu" },
+        { "c": "芽", "p": "yá" }
+      ],
+      "image": "assets/graded-readers/seed/images/p01_cover.webp",
+      "audio_cmn": "assets/graded-readers/seed/audio/cmn/p01.mp3",
+      "credit": "作者：卡卡學習樂園"
+    },
+    {
+      "page": 2,
+      "type": "story",
+      "text": "把小豆子放進盆，",
+      "chars": [
+        { "c": "把", "p": "bǎ" },
+        { "c": "小", "p": "xiǎo" },
+        { "c": "豆", "p": "dòu" },
+        { "c": "子", "p": "zi" },
+        { "c": "放", "p": "fàng" },
+        { "c": "進", "p": "jìn" },
+        { "c": "盆", "p": "pén" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/seed/images/p02.webp",
+      "audio_cmn": "assets/graded-readers/seed/audio/cmn/p02.mp3"
+    },
+    {
+      "page": 3,
+      "type": "story",
+      "text": "提小壺輕輕澆水，",
+      "chars": [
+        { "c": "提", "p": "tí" },
+        { "c": "小", "p": "xiǎo" },
+        { "c": "壺", "p": "hú" },
+        { "c": "輕", "p": "qīng" },
+        { "c": "輕", "p": "qīng" },
+        { "c": "澆", "p": "jiāo" },
+        { "c": "水", "p": "shuǐ" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/seed/images/p03.webp",
+      "audio_cmn": "assets/graded-readers/seed/audio/cmn/p03.mp3"
+    },
+    {
+      "page": 4,
+      "type": "story",
+      "text": "每天看，還沒發芽，",
+      "chars": [
+        { "c": "每", "p": "měi" },
+        { "c": "天", "p": "tiān" },
+        { "c": "看", "p": "kàn" },
+        { "c": "，", "p": "" },
+        { "c": "還", "p": "hái" },
+        { "c": "沒", "p": "méi" },
+        { "c": "發", "p": "fā" },
+        { "c": "芽", "p": "yá" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/seed/images/p04.webp",
+      "audio_cmn": "assets/graded-readers/seed/audio/cmn/p04.mp3"
+    },
+    {
+      "page": 5,
+      "type": "story",
+      "text": "哇！冒出小綠芽了！",
+      "chars": [
+        { "c": "哇", "p": "wā" },
+        { "c": "！", "p": "" },
+        { "c": "冒", "p": "mào" },
+        { "c": "出", "p": "chū" },
+        { "c": "小", "p": "xiǎo" },
+        { "c": "綠", "p": "lǜ" },
+        { "c": "芽", "p": "yá" },
+        { "c": "了", "p": "le" },
+        { "c": "！", "p": "" }
+      ],
+      "image": "assets/graded-readers/seed/images/p05.webp",
+      "audio_cmn": "assets/graded-readers/seed/audio/cmn/p05.mp3"
+    },
+    {
+      "page": 6,
+      "type": "story",
+      "text": "再給豆芽多澆水，",
+      "chars": [
+        { "c": "再", "p": "zài" },
+        { "c": "給", "p": "gěi" },
+        { "c": "豆", "p": "dòu" },
+        { "c": "芽", "p": "yá" },
+        { "c": "多", "p": "duō" },
+        { "c": "澆", "p": "jiāo" },
+        { "c": "水", "p": "shuǐ" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/seed/images/p06.webp",
+      "audio_cmn": "assets/graded-readers/seed/audio/cmn/p06.mp3"
+    },
+    {
+      "page": 7,
+      "type": "story",
+      "text": "豆芽慢慢長高了，",
+      "chars": [
+        { "c": "豆", "p": "dòu" },
+        { "c": "芽", "p": "yá" },
+        { "c": "慢", "p": "màn" },
+        { "c": "慢", "p": "màn" },
+        { "c": "長", "p": "zhǎng" },
+        { "c": "高", "p": "gāo" },
+        { "c": "了", "p": "le" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/seed/images/p07.webp",
+      "audio_cmn": "assets/graded-readers/seed/audio/cmn/p07.mp3"
+    },
+    {
+      "page": 8,
+      "type": "story",
+      "text": "我的豆芽真好看！",
+      "chars": [
+        { "c": "我", "p": "wǒ" },
+        { "c": "的", "p": "de" },
+        { "c": "豆", "p": "dòu" },
+        { "c": "芽", "p": "yá" },
+        { "c": "真", "p": "zhēn" },
+        { "c": "好", "p": "hǎo" },
+        { "c": "看", "p": "kàn" },
+        { "c": "！", "p": "" }
+      ],
+      "image": "assets/graded-readers/seed/images/p08.webp",
+      "audio_cmn": "assets/graded-readers/seed/audio/cmn/p08.mp3"
+    }
+  ]
+}

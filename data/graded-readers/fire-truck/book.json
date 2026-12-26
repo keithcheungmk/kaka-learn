@@ -1,0 +1,165 @@
+{
+  "bookId": "fire-truck",
+  "level": "K2",
+  "title": "消防車",
+  "author": "卡卡學習樂園",
+  "defaultLang": "cmn",
+  "characterBible": "Characters (keep identical on every page): a cheerful preschool East Asian boy about 4 years old with short neat black hair, light blue T-shirt, khaki shorts, white sneakers; his kind East Asian father with short neat black hair, sage green polo shirt, dark grey trousers, dark brown shoes; and a bright red fire truck with silver ladder, red and blue siren lights, and a friendly smiling firefighter driver. Keep the same character design, outfit, and colors on every page; only change pose, expression, and action.",
+  "focusWords": [
+    {
+      "word": "消防車",
+      "pinyin": "xiāo fáng chē",
+      "audio_cmn": "assets/graded-readers/fire-truck/audio/cmn/w01.mp3"
+    },
+    {
+      "word": "讓路",
+      "pinyin": "ràng lù",
+      "audio_cmn": "assets/graded-readers/fire-truck/audio/cmn/w02.mp3"
+    },
+    {
+      "word": "揮手",
+      "pinyin": "huī shǒu",
+      "audio_cmn": "assets/graded-readers/fire-truck/audio/cmn/w03.mp3"
+    },
+    {
+      "word": "勇敢",
+      "pinyin": "yǒng gǎn",
+      "audio_cmn": "assets/graded-readers/fire-truck/audio/cmn/w04.mp3"
+    }
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "type": "cover",
+      "text": "消防車",
+      "chars": [
+        { "c": "消", "p": "xiāo" },
+        { "c": "防", "p": "fáng" },
+        { "c": "車", "p": "chē" }
+      ],
+      "image": "assets/graded-readers/fire-truck/images/p01_cover.webp",
+      "audio_cmn": "assets/graded-readers/fire-truck/audio/cmn/p01.mp3",
+      "credit": "作者：卡卡學習樂園"
+    },
+    {
+      "page": 2,
+      "type": "story",
+      "text": "聽！遠處有警笛聲，",
+      "chars": [
+        { "c": "聽", "p": "tīng" },
+        { "c": "！", "p": "" },
+        { "c": "遠", "p": "yuǎn" },
+        { "c": "處", "p": "chù" },
+        { "c": "有", "p": "yǒu" },
+        { "c": "警", "p": "jǐng" },
+        { "c": "笛", "p": "dí" },
+        { "c": "聲", "p": "shēng" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/fire-truck/images/p02.webp",
+      "audio_cmn": "assets/graded-readers/fire-truck/audio/cmn/p02.mp3"
+    },
+    {
+      "page": 3,
+      "type": "story",
+      "text": "紅紅消防車來了！",
+      "chars": [
+        { "c": "紅", "p": "hóng" },
+        { "c": "紅", "p": "hóng" },
+        { "c": "消", "p": "xiāo" },
+        { "c": "防", "p": "fáng" },
+        { "c": "車", "p": "chē" },
+        { "c": "來", "p": "lái" },
+        { "c": "了", "p": "le" },
+        { "c": "！", "p": "" }
+      ],
+      "image": "assets/graded-readers/fire-truck/images/p03.webp",
+      "audio_cmn": "assets/graded-readers/fire-truck/audio/cmn/p03.mp3"
+    },
+    {
+      "page": 4,
+      "type": "story",
+      "text": "小車靠邊快讓路，",
+      "chars": [
+        { "c": "小", "p": "xiǎo" },
+        { "c": "車", "p": "chē" },
+        { "c": "靠", "p": "kào" },
+        { "c": "邊", "p": "biān" },
+        { "c": "快", "p": "kuài" },
+        { "c": "讓", "p": "ràng" },
+        { "c": "路", "p": "lù" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/fire-truck/images/p04.webp",
+      "audio_cmn": "assets/graded-readers/fire-truck/audio/cmn/p04.mp3"
+    },
+    {
+      "page": 5,
+      "type": "story",
+      "text": "消防員笑着揮手，",
+      "chars": [
+        { "c": "消", "p": "xiāo" },
+        { "c": "防", "p": "fáng" },
+        { "c": "員", "p": "yuán" },
+        { "c": "笑", "p": "xiào" },
+        { "c": "着", "p": "zhe" },
+        { "c": "揮", "p": "huī" },
+        { "c": "手", "p": "shǒu" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/fire-truck/images/p05.webp",
+      "audio_cmn": "assets/graded-readers/fire-truck/audio/cmn/p05.mp3"
+    },
+    {
+      "page": 6,
+      "type": "story",
+      "text": "我們也揮手再見！",
+      "chars": [
+        { "c": "我", "p": "wǒ" },
+        { "c": "們", "p": "men" },
+        { "c": "也", "p": "yě" },
+        { "c": "揮", "p": "huī" },
+        { "c": "手", "p": "shǒu" },
+        { "c": "再", "p": "zài" },
+        { "c": "見", "p": "jiàn" },
+        { "c": "！", "p": "" }
+      ],
+      "image": "assets/graded-readers/fire-truck/images/p06.webp",
+      "audio_cmn": "assets/graded-readers/fire-truck/audio/cmn/p06.mp3"
+    },
+    {
+      "page": 7,
+      "type": "story",
+      "text": "消防車慢慢開遠了，",
+      "chars": [
+        { "c": "消", "p": "xiāo" },
+        { "c": "防", "p": "fáng" },
+        { "c": "車", "p": "chē" },
+        { "c": "慢", "p": "màn" },
+        { "c": "慢", "p": "màn" },
+        { "c": "開", "p": "kāi" },
+        { "c": "遠", "p": "yuǎn" },
+        { "c": "了", "p": "le" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/fire-truck/images/p07.webp",
+      "audio_cmn": "assets/graded-readers/fire-truck/audio/cmn/p07.mp3"
+    },
+    {
+      "page": 8,
+      "type": "story",
+      "text": "消防員真勇敢！",
+      "chars": [
+        { "c": "消", "p": "xiāo" },
+        { "c": "防", "p": "fáng" },
+        { "c": "員", "p": "yuán" },
+        { "c": "真", "p": "zhēn" },
+        { "c": "勇", "p": "yǒng" },
+        { "c": "敢", "p": "gǎn" },
+        { "c": "！", "p": "" }
+      ],
+      "image": "assets/graded-readers/fire-truck/images/p08.webp",
+      "audio_cmn": "assets/graded-readers/fire-truck/audio/cmn/p08.mp3"
+    }
+  ]
+}

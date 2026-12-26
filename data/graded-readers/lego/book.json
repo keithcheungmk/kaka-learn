@@ -1,0 +1,165 @@
+{
+  "bookId": "lego",
+  "level": "K2",
+  "title": "搭積木",
+  "author": "卡卡學習樂園",
+  "defaultLang": "cmn",
+  "characterBible": "Characters (keep identical on every page): a cheerful preschool East Asian boy about 4 years old with short neat black hair, light blue T-shirt, khaki shorts, white sneakers; his kind East Asian father with short neat black hair, sage green polo shirt, dark grey trousers, dark sneakers; and colorful pastel wooden building blocks (blue, yellow, coral, mint) on a cozy living room play mat. Keep the same character design, outfit, and colors on every page; only change pose, expression, and action.",
+  "focusWords": [
+    {
+      "word": "積木",
+      "pinyin": "jī mù",
+      "audio_cmn": "assets/graded-readers/lego/audio/cmn/w01.mp3"
+    },
+    {
+      "word": "爸爸",
+      "pinyin": "bà ba",
+      "audio_cmn": "assets/graded-readers/lego/audio/cmn/w02.mp3"
+    },
+    {
+      "word": "深呼吸",
+      "pinyin": "shēn hū xī",
+      "audio_cmn": "assets/graded-readers/lego/audio/cmn/w03.mp3"
+    },
+    {
+      "word": "城堡",
+      "pinyin": "chéng bǎo",
+      "audio_cmn": "assets/graded-readers/lego/audio/cmn/w04.mp3"
+    }
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "type": "cover",
+      "text": "搭積木",
+      "chars": [
+        { "c": "搭", "p": "dā" },
+        { "c": "積", "p": "jī" },
+        { "c": "木", "p": "mù" }
+      ],
+      "image": "assets/graded-readers/lego/images/p01_cover.webp",
+      "audio_cmn": "assets/graded-readers/lego/audio/cmn/p01.mp3",
+      "credit": "作者：卡卡學習樂園"
+    },
+    {
+      "page": 2,
+      "type": "story",
+      "text": "我把積木倒出來，",
+      "chars": [
+        { "c": "我", "p": "wǒ" },
+        { "c": "把", "p": "bǎ" },
+        { "c": "積", "p": "jī" },
+        { "c": "木", "p": "mù" },
+        { "c": "倒", "p": "dào" },
+        { "c": "出", "p": "chū" },
+        { "c": "來", "p": "lái" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/lego/images/p02.webp",
+      "audio_cmn": "assets/graded-readers/lego/audio/cmn/p02.mp3"
+    },
+    {
+      "page": 3,
+      "type": "story",
+      "text": "我把積木疊高高，",
+      "chars": [
+        { "c": "我", "p": "wǒ" },
+        { "c": "把", "p": "bǎ" },
+        { "c": "積", "p": "jī" },
+        { "c": "木", "p": "mù" },
+        { "c": "疊", "p": "dié" },
+        { "c": "高", "p": "gāo" },
+        { "c": "高", "p": "gāo" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/lego/images/p03.webp",
+      "audio_cmn": "assets/graded-readers/lego/audio/cmn/p03.mp3"
+    },
+    {
+      "page": 4,
+      "type": "story",
+      "text": "積木疊得好高！",
+      "chars": [
+        { "c": "積", "p": "jī" },
+        { "c": "木", "p": "mù" },
+        { "c": "疊", "p": "dié" },
+        { "c": "得", "p": "de" },
+        { "c": "好", "p": "hǎo" },
+        { "c": "高", "p": "gāo" },
+        { "c": "！", "p": "" }
+      ],
+      "image": "assets/graded-readers/lego/images/p04.webp",
+      "audio_cmn": "assets/graded-readers/lego/audio/cmn/p04.mp3"
+    },
+    {
+      "page": 5,
+      "type": "story",
+      "text": "糟糕，積木倒下了，",
+      "chars": [
+        { "c": "糟", "p": "zāo" },
+        { "c": "糕", "p": "gāo" },
+        { "c": "，", "p": "" },
+        { "c": "積", "p": "jī" },
+        { "c": "木", "p": "mù" },
+        { "c": "倒", "p": "dǎo" },
+        { "c": "下", "p": "xià" },
+        { "c": "了", "p": "le" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/lego/images/p05.webp",
+      "audio_cmn": "assets/graded-readers/lego/audio/cmn/p05.mp3"
+    },
+    {
+      "page": 6,
+      "type": "story",
+      "text": "我深呼吸，不生氣，",
+      "chars": [
+        { "c": "我", "p": "wǒ" },
+        { "c": "深", "p": "shēn" },
+        { "c": "呼", "p": "hū" },
+        { "c": "吸", "p": "xī" },
+        { "c": "，", "p": "" },
+        { "c": "不", "p": "bù" },
+        { "c": "生", "p": "shēng" },
+        { "c": "氣", "p": "qì" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/lego/images/p06.webp",
+      "audio_cmn": "assets/graded-readers/lego/audio/cmn/p06.mp3"
+    },
+    {
+      "page": 7,
+      "type": "story",
+      "text": "爸爸陪我重新搭，",
+      "chars": [
+        { "c": "爸", "p": "bà" },
+        { "c": "爸", "p": "ba" },
+        { "c": "陪", "p": "péi" },
+        { "c": "我", "p": "wǒ" },
+        { "c": "重", "p": "chóng" },
+        { "c": "新", "p": "xīn" },
+        { "c": "搭", "p": "dā" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/lego/images/p07.webp",
+      "audio_cmn": "assets/graded-readers/lego/audio/cmn/p07.mp3"
+    },
+    {
+      "page": 8,
+      "type": "story",
+      "text": "我們搭好城堡了！",
+      "chars": [
+        { "c": "我", "p": "wǒ" },
+        { "c": "們", "p": "men" },
+        { "c": "搭", "p": "dā" },
+        { "c": "好", "p": "hǎo" },
+        { "c": "城", "p": "chéng" },
+        { "c": "堡", "p": "bǎo" },
+        { "c": "了", "p": "le" },
+        { "c": "！", "p": "" }
+      ],
+      "image": "assets/graded-readers/lego/images/p08.webp",
+      "audio_cmn": "assets/graded-readers/lego/audio/cmn/p08.mp3"
+    }
+  ]
+}

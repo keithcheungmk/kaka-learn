@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#bae6fd" />
+  <meta name="description" content="卡卡 Phonics 魔法釣魚池：睇中文釣英文魚、聽英文釣魚、釣開頭字母魚，5 條魚滿桶贏大獎！" />
+  <title>Phonics 魔法釣魚池｜卡卡學習樂園</title>
+  <link rel="stylesheet" href="css/phonics-fishing.css?v=a11b2dd" />
+</head>
+<body>
+  <main class="fish-app" id="fish-app">
+    <header class="fish-topbar">
+      <a class="fish-back" id="fish-back" href="index.html#screen-phonics-topics">← 積木小鎮</a>
+      <div class="fish-brand">
+        <span class="fish-brand-icon" aria-hidden="true">🎣</span>
+        <div>
+          <h1>Phonics 魔法釣魚池</h1>
+          <small id="fish-subtitle">睇魚鉤提示，撳啱小魚釣上嚟！</small>
+        </div>
+      </div>
+      <div class="fish-bucket-pill" id="fish-bucket-pill" aria-live="polite">
+        <span aria-hidden="true">🪣</span>
+        <strong id="fish-progress">0 / 5</strong>
+      </div>
+    </header>
+
+    <!-- 三種釣魚模式切換 -->
+    <div class="fish-controls">
+      <div class="fish-mode-tabs" role="tablist" aria-label="選擇釣魚玩法">
+        <button type="button" class="fish-mode-btn" data-mode="zh-en" role="tab" aria-selected="true">🐟 睇中文釣英文</button>
+        <button type="button" class="fish-mode-btn" data-mode="listen" role="tab" aria-selected="false">🔊 聽英文釣魚</button>
+        <button type="button" class="fish-mode-btn" data-mode="onset" role="tab" aria-selected="false">🫧 釣字母魚</button>
+      </div>
+      <button type="button" class="fish-toggle-btn" id="btn-auto-voice" aria-pressed="true" title="關閉後純靠睇字挑戰">
+        🔊 自動讀音：開
+      </button>
+    </div>
+
+    <!-- 陽光池塘主舞台 -->
+    <section class="fish-stage" id="fish-stage" aria-label="釣魚池塘">
+      <!-- 天空＋雲朵＋釣竿魚鉤區 -->
+      <div class="fish-sky">
+        <div class="fish-cloud fish-cloud--1" aria-hidden="true"></div>
+        <div class="fish-cloud fish-cloud--2" aria-hidden="true"></div>
+
+        <!-- 魚鉤目標牌 -->
+        <div class="hook-rig" id="hook-rig">
+          <div class="hook-rod" aria-hidden="true"></div>
+          <div class="hook-string" id="hook-string" aria-hidden="true"></div>
+          <div class="hook-card" id="hook-card">
+            <span class="hook-metal" aria-hidden="true">🪝</span>
+            <div class="hook-visual" id="hook-visual" aria-hidden="true">🐱</div>
+            <div class="hook-text">
+              <strong id="hook-main">貓</strong>
+              <small id="hook-sub">搵出對應嘅英文魚！</small>
+            </div>
+            <button type="button" class="hook-speak-btn" id="btn-hook-speak" aria-label="再聽一次發音">🔊</button>
+          </div>
+        </div>
+
+        <!-- 小水桶（顯示已釣到嘅魚） -->
+        <div class="bucket-box" id="bucket-box" aria-label="已釣到嘅魚">
+          <div class="bucket-fishes" id="bucket-fishes"></div>
+          <div class="bucket-rim">🪣 小水桶</div>
+        </div>
+      </div>
+
+      <!-- 動態釣魚線（放線落水動畫層） -->
+      <svg class="cast-svg" id="cast-svg" viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true">
+        <line id="cast-line" x1="500" y1="60" x2="500" y2="60" />
+        <circle id="cast-splash" cx="500" cy="300" r="0" />
+      </svg>
+
+      <!-- 水面＋4 條游動彩色小魚 -->
+      <div class="fish-pond" id="fish-pond">
+        <div class="pond-wave pond-wave--1" aria-hidden="true"></div>
+        <div class="pond-wave pond-wave--2" aria-hidden="true"></div>
+        <div class="pond-status" id="fish-status" role="status" aria-live="polite">撳一條游緊嘅小魚，落鉤釣佢上嚟！</div>
+        <div class="fish-swim-layer" id="fish-swim-layer"></div>
+      </div>
+    </section>
+
+    <!-- 5 條魚滿桶慶祝 -->
+    <div class="fish-win-overlay" id="fish-win" hidden>
+      <section class="fish-win-card" role="dialog" aria-modal="true" aria-labelledby="fish-win-title">
+        <div class="fish-win-icon" aria-hidden="true">🏆</div>
+        <h2 id="fish-win-title">滿桶大豐收！</h2>
+        <p id="fish-win-summary">你成功釣齊 5 條 Phonics 小魚！</p>
+        <div class="fish-win-catch" id="fish-win-catch"></div>
+        <p class="fish-win-reward" id="fish-win-reward"></p>
+        <div class="fish-win-actions">
+          <button type="button" class="fish-primary-btn" id="btn-fish-again">再釣一桶！ 🎣</button>
+          <a class="fish-secondary-btn" href="phonics-rescue.html?mode=toybox">睇魔法玩具盒 🎁</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/storage.js?v=a11b2dd"></script>
+  <script src="js/speech.js?v=a11b2dd"></script>
+  <script src="js/nav-back.js?v=a11b2dd"></script>
+  <script src="data/phonics-rescue-words.js?v=a11b2dd"></script>
+  <script src="js/phonics-fishing.js?v=a11b2dd"></script>
+</body>
+</html>

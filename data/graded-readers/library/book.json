@@ -1,0 +1,167 @@
+{
+  "bookId": "library",
+  "level": "K2",
+  "title": "圖書館",
+  "author": "卡卡學習樂園",
+  "defaultLang": "cmn",
+  "characterBible": "Characters (keep identical on every page): a cheerful 4-year-old East Asian boy with short neat black hair, light blue short-sleeve T-shirt, khaki shorts and white sneakers; his kind East Asian mother with black hair tied in a low bun and a soft lavender long-sleeve top; and a kind East Asian female librarian with shoulder-length black hair and a soft mint-green cardigan. Fixed setting: a warm sunny children's library with low wooden shelves of colourful picture books and soft round floor cushions. Keep the same character design, outfit, and colors on every page; only change pose, expression, and action.",
+  "focusWords": [
+    {
+      "word": "圖書館",
+      "pinyin": "tú shū guǎn",
+      "audio_cmn": "assets/graded-readers/library/audio/cmn/w01.mp3"
+    },
+    {
+      "word": "安靜",
+      "pinyin": "ān jìng",
+      "audio_cmn": "assets/graded-readers/library/audio/cmn/w02.mp3"
+    },
+    {
+      "word": "繪本",
+      "pinyin": "huì běn",
+      "audio_cmn": "assets/graded-readers/library/audio/cmn/w03.mp3"
+    },
+    {
+      "word": "放回",
+      "pinyin": "fàng huí",
+      "audio_cmn": "assets/graded-readers/library/audio/cmn/w04.mp3"
+    }
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "type": "cover",
+      "text": "圖書館",
+      "chars": [
+        { "c": "圖", "p": "tú" },
+        { "c": "書", "p": "shū" },
+        { "c": "館", "p": "guǎn" }
+      ],
+      "image": "assets/graded-readers/library/images/p01_cover.webp",
+      "audio_cmn": "assets/graded-readers/library/audio/cmn/p01.mp3",
+      "credit": "作者：卡卡學習樂園"
+    },
+    {
+      "page": 2,
+      "type": "story",
+      "text": "走進大大的圖書館，",
+      "chars": [
+        { "c": "走", "p": "zǒu" },
+        { "c": "進", "p": "jìn" },
+        { "c": "大", "p": "dà" },
+        { "c": "大", "p": "dà" },
+        { "c": "的", "p": "de" },
+        { "c": "圖", "p": "tú" },
+        { "c": "書", "p": "shū" },
+        { "c": "館", "p": "guǎn" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/library/images/p02.webp",
+      "audio_cmn": "assets/graded-readers/library/audio/cmn/p02.mp3"
+    },
+    {
+      "page": 3,
+      "type": "story",
+      "text": "輕輕走，保持安靜，",
+      "chars": [
+        { "c": "輕", "p": "qīng" },
+        { "c": "輕", "p": "qīng" },
+        { "c": "走", "p": "zǒu" },
+        { "c": "，", "p": "" },
+        { "c": "保", "p": "bǎo" },
+        { "c": "持", "p": "chí" },
+        { "c": "安", "p": "ān" },
+        { "c": "靜", "p": "jìng" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/library/images/p03.webp",
+      "audio_cmn": "assets/graded-readers/library/audio/cmn/p03.mp3"
+    },
+    {
+      "page": 4,
+      "type": "story",
+      "text": "書架上挑本繪本，",
+      "chars": [
+        { "c": "書", "p": "shū" },
+        { "c": "架", "p": "jià" },
+        { "c": "上", "p": "shàng" },
+        { "c": "挑", "p": "tiāo" },
+        { "c": "本", "p": "běn" },
+        { "c": "繪", "p": "huì" },
+        { "c": "本", "p": "běn" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/library/images/p04.webp",
+      "audio_cmn": "assets/graded-readers/library/audio/cmn/p04.mp3"
+    },
+    {
+      "page": 5,
+      "type": "story",
+      "text": "坐墊子上靜靜看，",
+      "chars": [
+        { "c": "坐", "p": "zuò" },
+        { "c": "墊", "p": "diàn" },
+        { "c": "子", "p": "zi" },
+        { "c": "上", "p": "shàng" },
+        { "c": "靜", "p": "jìng" },
+        { "c": "靜", "p": "jìng" },
+        { "c": "看", "p": "kàn" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/library/images/p05.webp",
+      "audio_cmn": "assets/graded-readers/library/audio/cmn/p05.mp3"
+    },
+    {
+      "page": 6,
+      "type": "story",
+      "text": "小熊故事真有趣！",
+      "chars": [
+        { "c": "小", "p": "xiǎo" },
+        { "c": "熊", "p": "xióng" },
+        { "c": "故", "p": "gù" },
+        { "c": "事", "p": "shi" },
+        { "c": "真", "p": "zhēn" },
+        { "c": "有", "p": "yǒu" },
+        { "c": "趣", "p": "qù" },
+        { "c": "！", "p": "" }
+      ],
+      "image": "assets/graded-readers/library/images/p06.webp",
+      "audio_cmn": "assets/graded-readers/library/audio/cmn/p06.mp3"
+    },
+    {
+      "page": 7,
+      "type": "story",
+      "text": "看完把書放回原位，",
+      "chars": [
+        { "c": "看", "p": "kàn" },
+        { "c": "完", "p": "wán" },
+        { "c": "把", "p": "bǎ" },
+        { "c": "書", "p": "shū" },
+        { "c": "放", "p": "fàng" },
+        { "c": "回", "p": "huí" },
+        { "c": "原", "p": "yuán" },
+        { "c": "位", "p": "wèi" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/library/images/p07.webp",
+      "audio_cmn": "assets/graded-readers/library/audio/cmn/p07.mp3"
+    },
+    {
+      "page": 8,
+      "type": "story",
+      "text": "我最愛去圖書館！",
+      "chars": [
+        { "c": "我", "p": "wǒ" },
+        { "c": "最", "p": "zuì" },
+        { "c": "愛", "p": "ài" },
+        { "c": "去", "p": "qù" },
+        { "c": "圖", "p": "tú" },
+        { "c": "書", "p": "shū" },
+        { "c": "館", "p": "guǎn" },
+        { "c": "！", "p": "" }
+      ],
+      "image": "assets/graded-readers/library/images/p08.webp",
+      "audio_cmn": "assets/graded-readers/library/audio/cmn/p08.mp3"
+    }
+  ]
+}
