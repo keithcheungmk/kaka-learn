@@ -171,19 +171,23 @@
       };
 
       const muted = isMuted(opts.muted);
+      const spokenLine = typeof opts.line === 'string' && opts.line ? opts.line : LINE;
+      const requireMandarinVoice = Boolean(opts.requireMandarinVoice);
       speechApi().playStarCue?.({ muted });
       speechApi().playCoinHintCue?.({ muted });
 
       const reduced = prefersReducedMotion();
       const animWait = reduced ? 350 : ANIM_MS;
-      const speakWait = muted ? 0 : (speechApi().estimateSpeakMs?.(LINE, { rate: 0.92, delayMs: 160 }) || 4200);
+      const speakWait = muted ? 0 : (speechApi().estimateSpeakMs?.(spokenLine, { rate: 0.92, delayMs: 160 }) || 4200);
       session.timer = setTimeout(reveal, Math.max(animWait, speakWait) + 80);
 
-      speechApi().speakTerm?.(LINE, {
+      speechApi().speakTerm?.(spokenLine, {
         muted,
         rate: 0.92,
         pitch: 1.08,
         delayMs: 160,
+        lang: requireMandarinVoice ? 'zh-CN' : 'zh-HK',
+        requireMandarinVoice,
         onEnd: () => {
           if (gen !== token || muted) return;
           const remain = reduced ? 0 : Math.max(0, ANIM_MS - 200);

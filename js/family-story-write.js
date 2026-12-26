@@ -85,14 +85,15 @@
       word,
       hostRoot,
       onComplete: opts.onComplete,
-      onContinue: opts.onContinue
+      onContinue: opts.onContinue,
+      speakLine: opts.speakLine
     };
     session = local;
 
     hostRoot.innerHTML =
       '<div class="story-write-card">' +
         '<h2>寫「' + escapeHtml(word) + '」</h2>' +
-        '<p class="story-write-lead">先看筆順示範，再跟著橙色虛線寫。</p>' +
+        '<p class="story-write-lead" id="story-write-say">先看筆順示範，再跟著橙色虛線寫。</p>' +
         '<div class="story-char-tabs" id="story-char-tabs">' + chars.map((ch, i) =>
           '<span class="story-char-tab" data-tab="' + i + '"><b>' + escapeHtml(ch) + '</b><small>第 ' + (i + 1) + ' 個字</small></span>'
         ).join('') + '</div>' +
@@ -107,7 +108,7 @@
           '<div id="story-hanzi-target" class="story-hanzi-target"></div>' +
         '</div>' +
         '<p class="story-write-status" id="story-write-status">先看筆順，再自己寫。</p>' +
-        '<div class="story-write-actions"><button class="story-write-replay" id="story-replay-guide" type="button">看筆順</button></div>' +
+        '<div class="story-write-actions"><button class="story-write-replay" id="story-replay-guide" type="button" disabled>看筆順</button></div>' +
         '<p class="story-write-msg" id="story-write-msg"></p>' +
         '<button class="primary-button" id="story-continue-write" type="button" disabled>繼續看故事</button>' +
       '</div>';
@@ -130,6 +131,41 @@
       });
     }
     function setStatus(text) { if (status) status.textContent = text; }
+    function setSay(text) {
+      const say = document.getElementById('story-write-say');
+      if (say) say.textContent = text;
+    }
+    function openingLine(ch) {
+      return '我們現在一起學寫這些字。例如，' + word + '的『' + ch + '』。';
+    }
+    function afterCharLine(doneIndex) {
+      const done = chars[doneIndex];
+      const next = chars[doneIndex + 1];
+      if (next) return '你真棒！寫完『' + done + '』了。現在寫『' + next + '』。';
+      if (chars.length === 1) return '你真棒！寫完這個字了。現在回去繼續看故事吧。';
+      return '你真棒！寫完這個詞了。現在回去繼續看故事吧。';
+    }
+    function doneLine() {
+      return chars.length === 1
+        ? '你真棒！寫完這個字了。現在回去繼續看故事吧。'
+        : '你真棒！寫完這個詞了。現在回去繼續看故事吧。';
+    }
+    function afterSpeak(text, then) {
+      setSay(text);
+      if (local.phase !== 'done') local.phase = 'speak';
+      if (replay) replay.disabled = true;
+      const token = ++local.token;
+      const done = () => {
+        if (!alive() || token !== local.token) return;
+        if (typeof then === 'function') then();
+      };
+      if (typeof local.speakLine === 'function') {
+        try { local.speakLine(text, done); }
+        catch { done(); }
+        return;
+      }
+      done();
+    }
     function boardSize() {
       const w = Math.round(board.getBoundingClientRect().width) || 300;
       return Math.max(220, w);
@@ -168,6 +204,7 @@
       if (cont) cont.disabled = false;
       if (replay) replay.disabled = true;
       if (typeof local.onComplete === 'function') local.onComplete();
+      afterSpeak(doneLine());
     }
 
     function startQuiz(strokeIndex) {
@@ -196,8 +233,11 @@
           progress[local.charIndex] = strokeCount(ch);
           clearGuide(target);
           if (local.charIndex < chars.length - 1) {
+            const doneIndex = local.charIndex;
             local.charIndex += 1;
-            demoThenWrite(local.charIndex);
+            afterSpeak(afterCharLine(doneIndex), () => {
+              demoThenWrite(local.charIndex);
+            });
           } else {
             finishWord();
           }
@@ -251,9 +291,10 @@
       });
     }
     local.demoThenWrite = demoThenWrite;
+    local.afterSpeak = afterSpeak;
 
     function replayCurrent() {
-      if (local.phase === 'done') return;
+      if (local.phase === 'done' || local.phase === 'speak') return;
       const index = local.phase === 'demo' ? local.demoChar : local.charIndex;
       const keep = progress[index] || 0;
       local.token += 1;
@@ -296,10 +337,14 @@
       if (cont) cont.disabled = false;
       if (replay) replay.disabled = true;
       if (typeof local.onComplete === 'function') local.onComplete();
+      afterSpeak(doneLine());
       return true;
     }
     const resume = chars.findIndex((ch, i) => progress[i] < strokeCount(ch));
-    demoThenWrite(resume < 0 ? 0 : resume);
+    const startIndex = resume < 0 ? 0 : resume;
+    afterSpeak(openingLine(chars[startIndex]), () => {
+      demoThenWrite(startIndex);
+    });
     return true;
   }
 
@@ -316,9 +361,25 @@
     }
     clearGuide(document.getElementById('story-hanzi-target'));
     if (session.charIndex < session.chars.length - 1) {
+      const doneIndex = session.charIndex;
       session.charIndex += 1;
-      if (typeof session.demoThenWrite === 'function') {
-        session.demoThenWrite(session.charIndex);
+      const next = session.chars[session.charIndex];
+      const done = session.chars[doneIndex];
+      const line = '你真棒！寫完『' + done + '』了。現在寫『' + next + '』。';
+      const say = document.getElementById('story-write-say');
+      if (say) say.textContent = line;
+      const go = () => {
+        if (session && typeof session.demoThenWrite === 'function') {
+          session.demoThenWrite(session.charIndex);
+        }
+      };
+      if (typeof session.afterSpeak === 'function') {
+        session.afterSpeak(line, go);
+      } else if (typeof session.speakLine === 'function') {
+        try { session.speakLine(line, go); }
+        catch { go(); }
+      } else {
+        go();
       }
       return true;
     }
@@ -338,8 +399,16 @@
     if (status) status.textContent = '兩個字都寫好了。';
     const msg = document.getElementById('story-write-msg');
     if (msg) msg.textContent = '寫完「' + session.word + '」了。';
+    const doneText = session.chars.length === 1
+      ? '你真棒！寫完這個字了。現在回去繼續看故事吧。'
+      : '你真棒！寫完這個詞了。現在回去繼續看故事吧。';
+    const say = document.getElementById('story-write-say');
+    if (say) say.textContent = doneText;
     session.hostRoot?.querySelectorAll('.story-char-tab').forEach(el => el.classList.add('done'));
     if (typeof session.onComplete === 'function') session.onComplete();
+    if (typeof session.speakLine === 'function') {
+      try { session.speakLine(doneText, () => {}); } catch { /* ignore */ }
+    }
     return true;
   }
 
