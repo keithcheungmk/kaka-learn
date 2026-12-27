@@ -7,11 +7,11 @@
 
 | 功能／範圍 | 認領人 | 分支／worktree | 撞車高危檔案 | 狀態 |
 |---|---|---|---|---|
-| 日記故事改革（寫字／普通話預設／鼓勵句／直向間距）推廣 | — | — | 共用檔案已釋放（`data/family-stories/manifest.js`、`data/family-stories/xiamen-write-chars.js`、`js/family-storybook.js`、`js/family-story-write.js`、`css/family-storybook.css`） | 已完成 10 篇（`oli-reunion-day`、`central-christmas-family`、`bunny-wonderland-trip`、`ocean-pride-tsuen-wan-day`、`20261211`、`20261212`、`20261213`、`20261214`、`20261218`、`20261219`）；下一組仍待 Keith 指定，**未指定前不得改舊故事**。兩邊開工前先讀 `.agents/skills/kaka-diary-reform-collab/SKILL.md` |
+| 日記故事改革（寫字／普通話預設／鼓勵句／直向間距）推廣 | — | — | 共用檔案已釋放（`data/family-stories/manifest.js`、`data/family-stories/xiamen-write-chars.js`、`js/family-storybook.js`、`js/family-story-write.js`、`css/family-storybook.css`） | 已完成 14 篇（`zhuhai-grandparents-ep1`、`xiyu-fullmoon-party`、`zhongshan-happy-farm`、`zhuhai-two-day`、`oli-reunion-day`、`central-christmas-family`、`bunny-wonderland-trip`、`ocean-pride-tsuen-wan-day`、`20261211`、`20261212`、`20261213`、`20261214`、`20261218`、`20261219`）；下一組仍待 Keith 指定，**未指定前不得改舊故事**。兩邊開工前先讀 `.agents/skills/kaka-diary-reform-collab/SKILL.md` |
 
 ## 待 Keith 話事
 
-- **日記故事改革下一批範圍**：已完成 10 篇（2026-11-22 至 2026-12-19）；待 Keith 指定下一批要改的故事。產品規格見 `.agents/skills/kaka-diary-story-reform/SKILL.md`；兩邊開工前先讀 `.agents/skills/kaka-diary-reform-collab/SKILL.md`。寫字只限兩字詞、每字寫 1 次、第 2／4／6 頁；寫字詞必須是該頁學詞並出現在該頁句子，詞不在句子裏就改句子，不放寬檢查、不退到單字；只改點名故事，驗收結論須為「通過」才可合併。
+- **日記故事改革下一批範圍**：已完成 14 篇（含第四批 2026-10-08 至 2026-11-06 四篇）；待 Keith 指定下一批要改的故事。產品規格見 `.agents/skills/kaka-diary-story-reform/SKILL.md`；兩邊開工前先讀 `.agents/skills/kaka-diary-reform-collab/SKILL.md`。寫字只限兩字詞、每字寫 1 次、第 2／4／6 頁；寫字詞必須是該頁學詞並出現在該頁句子，詞不在句子裏就改句子，不放寬檢查、不退到單字；只改點名故事，驗收結論須為「通過」才可合併。
 - **Phase 2 Landing Page 與各遊戲版面重設計**：已確認沿用「卡卡學習樂園」品牌名與現有繪本畫風、保留「禧禧遊戲樂園」、將「書本掃描」移入家長／進度頁；待實作。
 
 ## Agent backlog
@@ -22,6 +22,7 @@
 
 ## 最近改動（精簡摘要）
 
+- **2026-12-27 Anti-Gravity（Keith 指示上線）— 日記改革第四批四篇上線（#281）：** 為 `zhuhai-two-day`（洗澡／賽車／頭盔）、`zhongshan-happy-farm`（蝦餃／草地／洗手）、`xiyu-fullmoon-party`（巴士／火鍋／滿月）與 `zhuhai-grandparents-ep1`（夜景／抱抱／餐廳）加 `readAloudDefault: 'mandarin'` 與第 2／4／6 頁兩字 `writeWords`，筆畫字庫 `data/family-stories/xiamen-write-chars.js` 補至 73 字，正文一句未改、舊故事未套用；累計完成 14 篇。
 - **2026-12-27 Anti-Gravity（Keith 指示上線）— 日記改革第三批四篇上線（#279）及 PR 預覽站上線（#280）：** #279 為 `ocean-pride-tsuen-wan-day`（彈床／跑道／巧遇）、`bunny-wonderland-trip`（兒歌／分享／城堡）、`central-christmas-family`（汽車／餐廳／燈飾）與 `oli-reunion-day`（輕輕／疊起／蛋糕）加 `readAloudDefault: 'mandarin'` 與第 2／4／6 頁兩字 `writeWords`，筆畫字庫 `data/family-stories/xiamen-write-chars.js` 補至 57 字，正文一句未改、舊故事未套用；#280 新增 `.github/workflows/pr-preview.yml` 自動部署 GitHub Pages PR 預覽站取代 `raw.githack.com`。
 - **2026-12-27 WorkBuddy（Keith 確認）— 日記改革第二批四篇上線，寫字詞一律改為兩字詞：** #276 為 12-11／12-12／12-13／12-14 四篇加 `readAloudDefault: 'mandarin'` 與 `writeWords`；#277 將三頁寫字詞由單字改為兩字詞（足→滿足、追→追趕、祝→慶祝）、移除寫字卡單字支援、並收緊 `scripts/check-family-stories.py` 為「寫字詞必須剛好兩字、必須是該頁學詞、必須出現在該頁句子」。筆畫字庫 `data/family-stories/xiamen-write-chars.js` 補至 35 字，與寫字所需完全對應（無缺、無多餘）。六篇 18 個寫字頁全部為兩字詞。**故事正文一句未改，舊故事一律未套用。** 體驗驗收 292 項核對全部通過、零失敗資源；合併提交 `b599a4e`，live `version.json` 已對 SHA。
 - **2026-12-26 WorkBuddy（Keith 同意）— 關閉重複 PR #271：** #271「新增中文日記《廈門探親之旅（上）》」與已合併的 #272 內容重複且有衝突（mergeable_state: dirty），已留說明後關閉存檔，不合併。
