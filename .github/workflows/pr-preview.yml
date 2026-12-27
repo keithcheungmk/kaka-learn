@@ -1,0 +1,144 @@
+name: PR Preview (GitHub Pages)
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, closed]
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: '要部署預覽的 PR 編號（例如 279）'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy-preview:
+    name: 部署 PR 預覽站
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.action != 'closed' && github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    steps:
+      - name: 解析 PR 編號與提交 SHA
+        id: meta
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_PR: ${{ inputs.pr_number }}
+          EVT_PR: ${{ github.event.pull_request.number }}
+          EVT_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            PR_NUM="$INPUT_PR"
+            PR_SHA="$(gh pr view "$PR_NUM" --repo "$GITHUB_REPOSITORY" --json headRefOid --jq .headRefOid)"
+          else
+            PR_NUM="$EVT_PR"
+            PR_SHA="$EVT_SHA"
+          fi
+          if [ -z "$PR_NUM" ] || [ -z "$PR_SHA" ]; then
+            echo "無法取得 PR 編號或提交 SHA" >&2
+            exit 1
+          fi
+          echo "pr_number=$PR_NUM" >> "$GITHUB_OUTPUT"
+          echo "pr_sha=$PR_SHA" >> "$GITHUB_OUTPUT"
+          echo "short_sha=${PR_SHA::7}" >> "$GITHUB_OUTPUT"
+
+      - name: 簽出 PR 目標提交
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.meta.outputs.pr_sha }}
+
+      - name: 打包 PR 靜態站點
+        run: |
+          bash scripts/build-site.sh _site "${{ steps.meta.outputs.short_sha }}"
+          test -f _site/family-storybook.html
+
+      - name: 合併現有 gh-pages 正式站並放入單槽 PR 預覽
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUM: ${{ steps.meta.outputs.pr_number }}
+        run: |
+          rm -rf _publish
+          git clone --depth 1 --branch gh-pages "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" _publish
+          rm -rf _publish/.git
+          # 維持單槽 PR 預覽，避免超過 GitHub Pages 1 GB 站點容量上限
+          rm -rf _publish/pr-preview
+          mkdir -p "_publish/pr-preview/pr-${PR_NUM}"
+          cp -a _site/. "_publish/pr-preview/pr-${PR_NUM}/"
+          touch _publish/.nojekyll
+
+      - name: 發佈到 gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./_publish
+          force_orphan: true
+          commit_message: "Deploy PR #${{ steps.meta.outputs.pr_number }} preview (${{ steps.meta.outputs.short_sha }})"
+
+      - name: 在 PR 留下／更新預覽書架連結
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUM: ${{ steps.meta.outputs.pr_number }}
+          SHORT_SHA: ${{ steps.meta.outputs.short_sha }}
+        run: |
+          OWNER="${GITHUB_REPOSITORY%%/*}"
+          REPO="${GITHUB_REPOSITORY#*/}"
+          BASE_URL="https://${OWNER}.github.io/${REPO}/pr-preview/pr-${PR_NUM}"
+          MARKER="<!-- kaka-pr-preview -->"
+          BODY=$(cat <<EOF
+          ${MARKER}
+          ### GitHub Pages PR 預覽站已更新（提交 \`${SHORT_SHA}\`）
+
+          - **家庭故事書預覽書架**（打開後再點故事，不帶故事 hash）：${BASE_URL}/family-storybook.html
+          - **全站首頁預覽**：${BASE_URL}/
+
+          > GitHub Pages 部署一般需時約 1–2 分鐘生效；如剛更新可稍候再重新載入。關閉或合併此 PR 後，預覽資料夾會自動清除。
+          EOF
+          )
+          EXISTING_ID="$(gh api "repos/${GITHUB_REPOSITORY}/issues/${PR_NUM}/comments" --jq ".[] | select(.body | contains(\"${MARKER}\")) | .id" | head -n 1 || true)"
+          if [ -n "$EXISTING_ID" ]; then
+            gh api -X PATCH "repos/${GITHUB_REPOSITORY}/issues/comments/${EXISTING_ID}" -f body="$BODY" >/dev/null
+          else
+            gh api -X POST "repos/${GITHUB_REPOSITORY}/issues/${PR_NUM}/comments" -f body="$BODY" >/dev/null
+          fi
+
+  cleanup-preview:
+    name: 清除已關閉 PR 的預覽目錄
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.event.action == 'closed' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - name: 檢查並移除對應 PR 預覽目錄
+        id: clean
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUM: ${{ github.event.pull_request.number }}
+        run: |
+          rm -rf _publish
+          git clone --depth 1 --branch gh-pages "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" _publish
+          rm -rf _publish/.git
+          if [ -d "_publish/pr-preview/pr-${PR_NUM}" ]; then
+            rm -rf "_publish/pr-preview/pr-${PR_NUM}"
+            rmdir _publish/pr-preview 2>/dev/null || true
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: 更新 gh-pages（移除已關閉 PR 預覽）
+        if: steps.clean.outputs.changed == 'true'
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./_publish
+          force_orphan: true
+          commit_message: "Remove PR #${{ github.event.pull_request.number }} preview"

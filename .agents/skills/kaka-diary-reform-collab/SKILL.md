@@ -74,7 +74,7 @@ Keith 沒有指定下一批故事之前，不要改任何尚未改革的故事�
 - 不要直接推 `main`。舊的開工指令若寫「檢查全綠就推 `main`」，日記改革不要跟那一句。
 - 有可操作預覽或 pull request 時，要體驗驗收結論「通過」，才可以合併或上線。結論是「要改」就先改，再驗。不要只因檢查全綠就合併。
 - 沒有 Keith 要求合併或上線時，不要自行合併。
-- 預覽給書架連結，打開後再點故事。不要給帶故事 hash 的連結，不要用 jsdelivr。
+- 預覽給 GitHub Pages PR 預覽書架（`https://keithcheungmk.github.io/kaka-learn/pr-preview/pr-<PR編號>/family-storybook.html`，由 `.github/workflows/pr-preview.yml` 自動部署並留言），打開後再點故事。不要給帶故事 hash 的連結，不要用 jsdelivr 或 raw.githack。
 - 上線後把正式書架連結交給 Keith。不要重跑大型核對，也不要逐張打開故事圖。
 
 ## 收工
