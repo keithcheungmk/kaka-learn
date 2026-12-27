@@ -14,7 +14,7 @@ window.FAMILY_STORIES = [
     ]
   },
 {
-    id:'fruit-sharing', date: '2026-09-29', title:'超市分水果', place:'超市和家中', characters:['卡卡','禧禧','傑叔叔'], sourceBooks:['rb_fenguo','rb_anan'],
+    id:'fruit-sharing', date: '2026-09-29', readAloudDefault:'mandarin', writeWords:{2:'一個',4:'水果',6:'一份'}, title:'超市分水果', place:'超市和家中', characters:['卡卡','禧禧','傑叔叔'], sourceBooks:['rb_fenguo','rb_anan'],
     bookWords:['分','一個','橙','蘋果','水果','爸爸','香蕉','糖果'], extensionWords:["超市","購物袋","收銀台","一份","走進","選了","袋裏","每個人"],
     summary:'大家買了水果，回家後公平地分給家人。',
     pages:[
@@ -40,7 +40,7 @@ window.FAMILY_STORIES = [
     ]
   },
 {
-    id:'rainbow-umbrella', date: '2026-09-29', title:'雨停了，收起雨傘', place:'回家路上', characters:['禧禧','蛙蛙'], sourceBooks:['rb_yusan','rb_huangye'],
+    id:'rainbow-umbrella', date: '2026-09-29', readAloudDefault:'mandarin', writeWords:{2:'雨傘',4:'一個',6:'回家'}, title:'雨停了，收起雨傘', place:'回家路上', characters:['禧禧','蛙蛙'], sourceBooks:['rb_yusan','rb_huangye'],
     bookWords:['雨傘','橙雨傘','藍雨傘','綠雨傘','太陽出來了','收起小雨傘','黃葉','秋天'], extensionWords:["雨點","水窪","放晴","下雨","一起","太陽","出來了","橙色","走","一個","回家"],
     summary:'禧禧和蛙蛙雨中同行；雨停後收傘，發現陽光出來了。',
     pages:[
@@ -53,14 +53,14 @@ window.FAMILY_STORIES = [
     ]
   },
 {
-    id:'garden-flowers', date: '2026-09-29', title:'公園裏的一束花', place:'香港動植物公園', characters:['卡卡','禧禧','虹姑姑'], sourceBooks:['rb_yishuhua','rb_huangye'],
+    id:'garden-flowers', date: '2026-09-29', readAloudDefault:'mandarin', writeWords:{2:'小花',4:'一束',6:'笑了'}, title:'公園裏的一束花', place:'香港動植物公園', characters:['卡卡','禧禧','虹姑姑'], sourceBooks:['rb_yishuhua','rb_huangye'],
     bookWords:['我','做','花兒','送給','一朵','媽媽','一束','花','黃葉','一片'], extensionWords:["花園","花瓣","照料","小花","一束花","收到","虹姑姑","走進","笑了"],
     summary:'卡卡和禧禧在花園觀察花草，做一束花送給虹姑姑。',
     pages:[
       {"sentence":"卡卡和虹姑姑走進花園。","tiles":["卡卡","和","虹姑姑","走進","花園"],"learn":["走進","花園"],"distractors":["超市","酒店"],"focusWords":["走進","花園"],"dialogue":{"speaker":"禧禧","text":"我們一起去花園看看吧。"}},
       {"sentence":"禧禧看見一朵小花。","tiles":["禧禧","看見","一朵","小花"],"learn":["一朵","小花"],"distractors":["一個橙","一封信"],"focusWords":["一朵","小花"],"dialogue":{"speaker":"卡卡","text":"這裏有一朵小花。"}},
       {"sentence":"地上有一片黃葉。","tiles":["地上","有","一片","黃葉"],"learn":["一片","黃葉"],"distractors":["一把傘","一隻狗"],"focusWords":["一片","黃葉"],"dialogue":{"speaker":"禧禧","text":"地上有一片黃葉。"}},
-      {"sentence":"虹姑姑和孩子做了一束花。","tiles":["虹姑姑","和","孩子","做了","一束花"],"learn":["做","一束花"],"distractors":["飛機","糖果"],"focusWords":["做","一束花"],"dialogue":{"speaker":"卡卡","text":"我們做一束花送給虹姑姑。"}},
+      {"sentence":"虹姑姑和孩子做了一束花。","tiles":["虹姑姑","和","孩子","做了","一束","花"],"learn":["做","一束"],"distractors":["飛機","糖果"],"focusWords":["做","一束"],"dialogue":{"speaker":"卡卡","text":"我們做一束花送給虹姑姑。"}},
       {"sentence":"卡卡把花送給虹姑姑。","tiles":["卡卡","把","花","送給","虹姑姑"],"learn":["花","送給"],"distractors":["飛走","收起"],"focusWords":["花","送給"],"dialogue":{"speaker":"禧禧","text":"虹姑姑，這束花送給你。"}},
       {"sentence":"虹姑姑收到花，笑了。","tiles":["虹姑姑","收到","花","笑了"],"learn":["收到","笑了"],"distractors":["跑了","叫了"],"focusWords":["收到","笑了"],"dialogue":{"speaker":"虹姑姑","text":"謝謝你們，我很喜歡。"}}
     ]
@@ -79,7 +79,7 @@ window.FAMILY_STORIES = [
     ]
   },
 {
-    id:'zhuhai-hotel', date: '2026-09-29', title:'珠海酒店的一天', place:'珠海度假酒店', characters:['卡卡','禧禧','虹姑姑'], sourceBooks:['rb_xiaoming','rb_shuijiao'],
+    id:'zhuhai-hotel', date: '2026-09-29', readAloudDefault:'mandarin', writeWords:{2:'孩子',4:'下樓',6:'睡覺'}, title:'珠海酒店的一天', place:'珠海度假酒店', characters:['卡卡','禧禧','虹姑姑'], sourceBooks:['rb_xiaoming','rb_shuijiao'],
     bookWords:['起牀','天亮了','快','去','爸爸'], extensionWords:["酒店","房間","早餐","電梯","吃","睡覺","媽媽","早上","孩子","下樓","晚上","洗漱後"],
     summary:'一家人住在酒店，從早上出發到晚上休息，安排得井井有條。',
     pages:[
@@ -105,7 +105,7 @@ window.FAMILY_STORIES = [
     ]
   },
 {
-    id:'shenzhen-waterpark', date: '2026-09-29', title:'深圳水上樂園', place:'深圳水上樂園酒店', characters:['卡卡','禧禧','傑叔叔'], sourceBooks:['rb_dongdong','rb_qiqiu','rb_fengwan','rb_xiaoming'],
+    id:'shenzhen-waterpark', date: '2026-09-29', readAloudDefault:'mandarin', writeWords:{2:'泳圈',4:'玩水',6:'毛巾'}, title:'深圳水上樂園', place:'深圳水上樂園酒店', characters:['卡卡','禧禧','傑叔叔'], sourceBooks:['rb_dongdong','rb_qiqiu','rb_fengwan','rb_xiaoming'],
     bookWords:['玩','和','了','快','我','氣球','風'], extensionWords:["泳圈","滑水道","救生員","毛巾","水","水上樂園","玩水","帶","兩個","提醒","淺水區","開心","擦乾","陪着","輪流","回去"],
     summary:'孩子們先穿好救生裝備，在淺水區玩水，之後回酒店休息。',
     pages:[
