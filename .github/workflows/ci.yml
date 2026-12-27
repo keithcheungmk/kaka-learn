@@ -180,6 +180,12 @@ jobs:
           mkdir _site
           tar -xzf "$RUNNER_TEMP/kaka-site/kaka-site.tar.gz" -C _site
           test -f _site/.nojekyll
+          # 保留現有的 PR 預覽目錄，避免 main 部署時把進行中的 PR 預覽清掉
+          if git clone --depth 1 --branch gh-pages "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$RUNNER_TEMP/prev-gh-pages" 2>/dev/null; then
+            if [ -d "$RUNNER_TEMP/prev-gh-pages/pr-preview" ]; then
+              cp -a "$RUNNER_TEMP/prev-gh-pages/pr-preview" _site/pr-preview
+            fi
+          fi
       - name: Deploy to gh-pages
         uses: peaceiris/actions-gh-pages@v4
         with:
