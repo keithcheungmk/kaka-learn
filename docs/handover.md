@@ -7,11 +7,11 @@
 
 | 功能／範圍 | 認領人 | 分支／worktree | 撞車高危檔案 | 狀態 |
 |---|---|---|---|---|
-| 日記故事改革（寫字／普通話預設／鼓勵句／直向間距）推廣 | WorkBuddy | 待開分支 | `data/family-stories/manifest.js`、`js/family-storybook.js`、`js/family-story-write.js`、`css/family-storybook.css` | 已完成廈門兩篇試點及第二批四篇並上線（共六篇）；下一批故事待 Keith 指定，**未指定前不得改舊故事** |
+| 日記故事改革（寫字／普通話預設／鼓勵句／直向間距）推廣 | — | — | `data/family-stories/manifest.js`、`js/family-storybook.js`、`js/family-story-write.js`、`css/family-storybook.css` | 已完成 20261211、20261212、20261213、20261214、20261218、20261219 六篇；下一批待 Keith 指定，**未指定前不得改舊故事**。兩邊開工前先讀 `.agents/skills/kaka-diary-reform-collab/SKILL.md` |
 
 ## 待 Keith 話事
 
-- **日記故事改革下一批範圍**：已上線六篇（廈門兩篇＋12-11 至 12-14 四篇）；待 Keith 指定下一批要改的故事。規格見 `kaka-diary-story-reform` 技能（WorkBuddy 已存檔於 `~/.codebuddy/skills/kaka-diary-story-reform/`）。寫字只限兩字詞、每字寫 1 次、第 2／4／6 頁；寫字詞必須是該頁學詞並出現在該頁句子，詞不在句子裏就改句子，不放寬檢查、不退到單字；只改點名故事，驗收結論須為「通過」才可合併。
+- **日記故事改革下一批範圍**：已完成 20261211、20261212、20261213、20261214、20261218、20261219 六篇；待 Keith 指定下一批要改的故事。產品規格見 `.agents/skills/kaka-diary-story-reform/SKILL.md`；兩邊開工前先讀 `.agents/skills/kaka-diary-reform-collab/SKILL.md`。寫字只限兩字詞、每字寫 1 次、第 2／4／6 頁；寫字詞必須是該頁學詞並出現在該頁句子，詞不在句子裏就改句子，不放寬檢查、不退到單字；只改點名故事，驗收結論須為「通過」才可合併。
 - **Phase 2 Landing Page 與各遊戲版面重設計**：已確認沿用「卡卡學習樂園」品牌名與現有繪本畫風、保留「禧禧遊戲樂園」、將「書本掃描」移入家長／進度頁；待實作。
 
 ## Agent backlog
