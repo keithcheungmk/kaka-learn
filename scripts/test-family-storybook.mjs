@@ -103,7 +103,8 @@ assert.match(css, /is-xiamen-write\.is-reading \.activity \{[\s\S]*height:\s*aut
 assert.match(css, /@media \(orientation: portrait\) and \(max-width: 850px\)/);
 assert.match(writeJs, /我們現在一起學寫這些字/);
 assert.match(writeJs, /你真棒！寫完這個詞了。現在回去繼續看故事吧。/);
-assert.match(writeJs, /你真棒！寫完這個字了。現在回去繼續看故事吧。/);
+assert.doesNotMatch(writeJs, /寫完這個字了/);
+assert.match(writeJs, /chars\.length !== 2/);
 assert.match(writeJs, /id="story-write-say"/);
 assert.match(writeJs, /afterSpeak\(openingLine/);
 assert.match(writeJs, /local\.phase = 'speak'/);
@@ -546,14 +547,14 @@ assert.equal(playable.indexOf(xiamenTripPart2) + 1, 29);
 const flagged = context.window.FAMILY_STORIES.filter((item) => item.readAloudDefault || item.writeWords);
 assert.equal(flagged.map((item) => item.id).join(','), '20261211-west-kowloon-christmas-market,20261212-tuen-mun-kiki-christmas-party,20261213-tseung-kwan-o-cycling,20261214-panda-place-birthday-beyblade,20261218-xiamen-family-trip-part1,20261219-xiamen-family-trip-part2');
 assert.equal(westKowloon.readAloudDefault, 'mandarin');
-assert.deepStrictEqual(JSON.parse(JSON.stringify(westKowloon.writeWords)), { 2: '足', 4: '海風', 6: '小船' });
+assert.deepStrictEqual(JSON.parse(JSON.stringify(westKowloon.writeWords)), { 2: '滿足', 4: '海風', 6: '小船' });
 assert.equal(kikiParty.readAloudDefault, 'mandarin');
 assert.deepStrictEqual(JSON.parse(JSON.stringify(kikiParty.writeWords)), { 2: '玩具', 4: '打氣', 6: '泡泡' });
 assert.equal(tkoCycling.readAloudDefault, 'mandarin');
-assert.deepStrictEqual(JSON.parse(JSON.stringify(tkoCycling.writeWords)), { 2: '追', 4: '森林', 6: '夕陽' });
+assert.deepStrictEqual(JSON.parse(JSON.stringify(tkoCycling.writeWords)), { 2: '追趕', 4: '森林', 6: '夕陽' });
 assert.equal(pandaPlace.readAloudDefault, 'mandarin');
-assert.deepStrictEqual(JSON.parse(JSON.stringify(pandaPlace.writeWords)), { 2: '祝', 4: '聊天', 6: '回合' });
-for (const ch of Array.from('足海風小船玩具打氣泡追森林夕陽祝聊天回合')) {
+assert.deepStrictEqual(JSON.parse(JSON.stringify(pandaPlace.writeWords)), { 2: '慶祝', 4: '聊天', 6: '回合' });
+for (const ch of Array.from('方便街道美食自拍院子草地海風小船玩具打氣泡森林夕陽聊天回合滿足追趕慶祝')) {
   assert.match(writeChars, new RegExp(`"${ch}"`));
 }
 

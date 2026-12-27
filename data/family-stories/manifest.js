@@ -1572,7 +1572,7 @@ window.FAMILY_STORIES = [
   "hidden": false,
   "readAloudDefault": "mandarin",
   "writeWords": {
-    "2": "足",
+    "2": "滿足",
     "4": "海風",
     "6": "小船"
   },
@@ -2311,7 +2311,7 @@ window.FAMILY_STORIES = [
   "hidden": false,
   "readAloudDefault": "mandarin",
   "writeWords": {
-    "2": "追",
+    "2": "追趕",
     "4": "森林",
     "6": "夕陽"
   },
@@ -2774,7 +2774,7 @@ window.FAMILY_STORIES = [
   "hidden": false,
   "readAloudDefault": "mandarin",
   "writeWords": {
-    "2": "祝",
+    "2": "慶祝",
     "4": "聊天",
     "6": "回合"
   },
