@@ -7,7 +7,7 @@
 
 | 功能／範圍 | 認領人 | 分支／worktree | 撞車高危檔案 | 狀態 |
 |---|---|---|---|---|
-| 日記故事改革（寫字／普通話預設／鼓勵句／直向間距）推廣 | — | — | 共用檔案已釋放（`data/family-stories/manifest.js`、`data/family-stories/xiamen-write-chars.js`、`js/family-storybook.js`、`js/family-story-write.js`、`css/family-storybook.css`） | 已完成 14 篇（`zhuhai-grandparents-ep1`、`xiyu-fullmoon-party`、`zhongshan-happy-farm`、`zhuhai-two-day`、`oli-reunion-day`、`central-christmas-family`、`bunny-wonderland-trip`、`ocean-pride-tsuen-wan-day`、`20261211`、`20261212`、`20261213`、`20261214`、`20261218`、`20261219`）；下一組仍待 Keith 指定，**未指定前不得改舊故事**。兩邊開工前先讀 `.agents/skills/kaka-diary-reform-collab/SKILL.md` |
+| 日記故事改革（寫字／普通話預設／鼓勵句／直向間距）推廣 | Anti-Gravity | `antigravity/diary-20261121-20261009` | `data/family-stories/manifest.js`、`data/family-stories/xiamen-write-chars.js`、`scripts/check-family-stories.py`、`scripts/test-family-storybook.mjs` | 待驗收：第五批（三批計劃第一批）五篇（`ma-on-shan-pizza`、`kai-tak-cruise-terminal`、`sam-supermarket-zoo`、`tianye-happy-day`、`zhuhai-yima-bathtub`）；累計 19 篇（連同已完成 14 篇）。另見 WorkBuddy PR #282 亦改及同一批共用檔案，合併次序依 Keith 決定並先併 `origin/main` |
 
 ## 待 Keith 話事
 

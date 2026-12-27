@@ -254,7 +254,7 @@ def run(base):
 
         page = browser.new_page(viewport={'width': 430, 'height': 932})
         mock_speech(page, mandarin_voices)
-        page.goto(f'{base}/family-storybook.html?story=ma-on-shan-pizza', wait_until='domcontentloaded')
+        page.goto(f'{base}/family-storybook.html?story=fruit-sharing', wait_until='domcontentloaded')
         page.wait_for_selector('#reader:not(.hidden)')
         page.wait_for_function('window.mockUtters && window.mockUtters.length > 0')
         last = page.evaluate('() => { const u = mockUtters.at(-1); return {lang:u.lang, voice:u.voice && (u.voice.lang||"")}; }')
@@ -472,7 +472,7 @@ def run(base):
 
         old = browser.new_page(viewport={'width': 744, 'height': 1133})
         mock_speech(old, mandarin_voices)
-        old.goto(f'{base}/family-storybook.html?story=ma-on-shan-pizza', wait_until='domcontentloaded')
+        old.goto(f'{base}/family-storybook.html?story=fruit-sharing', wait_until='domcontentloaded')
         old.wait_for_selector('#reader:not(.hidden)')
         old.wait_for_function('() => { const b = document.querySelector(".word-choice"); return b && !b.disabled; }')
         old.add_style_tag(content=stretch_css)

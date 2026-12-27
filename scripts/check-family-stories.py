@@ -59,9 +59,14 @@ HIDDEN_IDS={'park-kite','red-balloon','zhuhai-aquarium','chimelong-safari','pape
 # 卡卡日記改革（普通話朗讀＋輕量寫字）只可以喺 Keith 點名嘅故事出現。
 REFORM_IDS={
     'zhuhai-grandparents-ep1',
+    'zhuhai-yima-bathtub',
     'xiyu-fullmoon-party',
     'zhongshan-happy-farm',
+    'tianye-happy-day',
+    'sam-supermarket-zoo',
     'zhuhai-two-day',
+    'kai-tak-cruise-terminal',
+    'ma-on-shan-pizza',
     'oli-reunion-day',
     'central-christmas-family',
     'bunny-wonderland-trip',
