@@ -7,6 +7,7 @@
 
 | 功能／範圍 | 認領人 | 分支／worktree | 撞車高危檔案 | 狀態 |
 |---|---|---|---|---|
+| 新增日記《卡卡深圳聖誕之旅》上下兩集（`20261225-shenzhen-christmas-trip-part1`、`20261226-shenzhen-christmas-trip-part2`），按最新普通話格式（`readAloudDefault: 'mandarin'`＋第 2／4／6 頁兩字寫字詞 禮物／飛奔／握緊、皇冠／散步／試玩） | WorkBuddy | `workbuddy/diary-shenzhen-christmas-20261227b` | `data/family-stories/manifest.js`、`data/family-stories/xiamen-write-chars.js`、`scripts/check-family-stories.py`、`scripts/test-family-storybook.mjs`、`assets/family-stories/scenes/2026122[56]-*.webp` | 製作中 |
 | 日記故事改革（寫字／普通話預設／鼓勵句／直向間距）推廣 | — | — | 共用檔案已釋放（`data/family-stories/manifest.js`、`data/family-stories/xiamen-write-chars.js`、`js/family-storybook.js`、`js/family-story-write.js`、`css/family-storybook.css`） | 已完成 14 篇（`zhuhai-grandparents-ep1`、`xiyu-fullmoon-party`、`zhongshan-happy-farm`、`zhuhai-two-day`、`oli-reunion-day`、`central-christmas-family`、`bunny-wonderland-trip`、`ocean-pride-tsuen-wan-day`、`20261211`、`20261212`、`20261213`、`20261214`、`20261218`、`20261219`）；下一組仍待 Keith 指定，**未指定前不得改舊故事**。兩邊開工前先讀 `.agents/skills/kaka-diary-reform-collab/SKILL.md` |
 
 ## 待 Keith 話事
