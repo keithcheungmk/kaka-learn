@@ -4,23 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover, shrink-to-fit=no">
   <meta name="theme-color" content="#fff6e6">
-  <title>小一面試班練習室</title>
+  <title>小一面試班＆小一二進階練習室</title>
   <link rel="icon" href="./assets/icons/favicon.ico" sizes="32x32" />
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/icon-180.png" />
-  <link rel="stylesheet" href="css/interview-prep.css?v=ip-20261205">
+  <link rel="stylesheet" href="css/interview-prep.css?v=ip-20261227-v2">
 </head>
 <body>
   <main class="ip-shell">
     <header class="topbar">
       <a id="back-link" class="back-link" href="index.html#screen-home">← 主頁</a>
       <div class="brand">
-        <span class="brand-kicker">面試班・集中溫習</span>
+        <span class="brand-kicker">面試特訓・小一二進階</span>
         <h1>小一面試班練習室</h1>
       </div>
       <div id="status-pill" class="status-pill" aria-live="polite">揀一關</div>
     </header>
 
-    <!-- 雙模式 + 只溫弱項 -->
+    <!-- 雙模式 + 重點錯題 -->
     <section class="modebar" aria-label="練習模式">
       <div class="mode-switch" role="group" aria-label="揀模式">
         <button type="button" class="mode-btn is-on" id="mode-kid" aria-pressed="true">
@@ -33,7 +33,23 @@
         </button>
       </div>
       <button type="button" class="weak-toggle" id="weak-toggle" aria-pressed="false">
-        <span aria-hidden="true">⭐</span> 只溫老師重點
+        <span aria-hidden="true">⭐</span> <span id="weak-toggle-label">只溫老師重點＋錯題</span>
+      </button>
+    </section>
+
+    <!-- 三級難度階梯（K3 面試基礎 → P1 小一進階 → P2 小二挑戰） -->
+    <section class="levelbar" id="level-switch" role="group" aria-label="難度分級">
+      <button type="button" class="level-btn is-lv1 is-on" id="level-1" data-level="1" aria-pressed="true">
+        <span class="level-dot" aria-hidden="true">🟢</span>
+        <span class="level-copy"><strong>Lv.1 面試基礎</strong><small>K2–K3 認字與分類</small></span>
+      </button>
+      <button type="button" class="level-btn is-lv2" id="level-2" data-level="2" aria-pressed="false">
+        <span class="level-dot" aria-hidden="true">🔵</span>
+        <span class="level-copy"><strong>Lv.2 小一進階</strong><small>P1 詞句・香港常識</small></span>
+      </button>
+      <button type="button" class="level-btn is-lv3" id="level-3" data-level="3" aria-pressed="false">
+        <span class="level-dot" aria-hidden="true">🟣</span>
+        <span class="level-copy"><strong>Lv.3 小二挑戰</strong><small>P2 邏輯・重組・猜謎</small></span>
       </button>
     </section>
 
@@ -41,23 +57,23 @@
     <section id="view-home" class="view" aria-labelledby="home-heading">
       <div class="intro">
         <h2 id="home-heading">揀一關開始操</h2>
-        <p id="home-lead">每一關答啱一輪就有大星星同 AEON 幣。撳「媽媽陪考」就會靜音，唔會自動讀題。</p>
+        <p id="home-lead">每一關答啱一輪就有大星星同 AEON 幣。答錯嘅題目會自動記低，隨時可以開「⭐ 重點＋錯題」集中重溫！</p>
       </div>
       <div id="unit-grid" class="unit-grid"></div>
       <div class="side-links">
         <a class="side-card" href="interview-comics.html">
           <span class="side-emoji" aria-hidden="true">📖</span>
-          <span><strong>面試四格講故事</strong><small>落大雨冇遮・車廂讓座・公園波</small></span>
+          <span><strong>面試四格講故事</strong><small>落大雨冇遮・車廂讓座・公園波（6 套）</small></span>
         </a>
         <button type="button" class="side-card" id="btn-open-list">
           <span class="side-emoji" aria-hidden="true">📋</span>
-          <span><strong>詞彙表</strong><small>家長睇晒全部字詞同讀音</small></span>
+          <span><strong>詞彙與常識總表</strong><small>家長睇晒全部字詞、國旗同讀音</small></span>
         </button>
       </div>
-      <p class="footnote">國旗、區旗及插圖全部係自製示意圖，唔係官方圖像。</p>
+      <p class="footnote">國旗、區旗及插圖全部係自製向量示意圖，唔係官方圖像。</p>
     </section>
 
-    <!-- 子選單：相反詞兩種考法／英文主題 -->
+    <!-- 子選單：考法／主題 -->
     <section id="view-sub" class="view hidden" aria-labelledby="sub-heading">
       <div class="intro">
         <h2 id="sub-heading">揀考法</h2>
@@ -74,13 +90,17 @@
       <h2 id="quiz-heading" class="visually-hidden">練習題</h2>
       <div class="quiz-top">
         <button type="button" class="ghost-btn" id="btn-quiz-back">← 返去</button>
-        <div class="quiz-progress" id="quiz-progress" aria-live="polite">1 / 10</div>
+        <div class="quiz-meta">
+          <span class="quiz-level-tag" id="quiz-level-tag">Lv.1</span>
+          <div class="quiz-progress" id="quiz-progress" aria-live="polite">1 / 10</div>
+        </div>
       </div>
 
       <div class="quiz-body">
         <div class="quiz-prompt">
           <p class="quiz-q" id="quiz-q"></p>
           <div class="quiz-stimulus" id="quiz-stimulus"></div>
+          <p class="quiz-subprompt hidden" id="quiz-subprompt"></p>
           <button type="button" class="listen-btn" id="btn-speak">🔊 讀一次</button>
         </div>
         <div class="quiz-answer">
@@ -97,14 +117,14 @@
       </div>
     </section>
 
-    <!-- 連線配對（相反詞） -->
+    <!-- 連線配對（相反詞／近義詞） -->
     <section id="view-match" class="view hidden" aria-labelledby="match-heading">
-      <h2 id="match-heading" class="visually-hidden">相反詞配對</h2>
+      <h2 id="match-heading" class="visually-hidden">詞語配對</h2>
       <div class="quiz-top">
         <button type="button" class="ghost-btn" id="btn-match-back">← 返去</button>
         <div class="quiz-progress" id="match-progress" aria-live="polite">已配對 0 / 6</div>
       </div>
-      <p class="match-lead">先撳左邊一個字，再撳右邊相反嘅字。</p>
+      <p class="match-lead" id="match-lead">先撳左邊一個字，再撳右邊相反嘅字。</p>
       <div class="match-board">
         <div class="match-col" id="match-left" role="group" aria-label="左欄"></div>
         <div class="match-col" id="match-right" role="group" aria-label="右欄"></div>
@@ -113,6 +133,33 @@
       <div class="parent-tip hidden" id="match-tip">
         <span class="parent-tip-tag">家長引導小貼士</span>
         <p id="match-tip-text"></p>
+      </div>
+    </section>
+
+    <!-- 點擊式重組句子（Topic 8 Lv.3，無拖曳） -->
+    <section id="view-reorder" class="view hidden" aria-labelledby="reorder-heading">
+      <h2 id="reorder-heading" class="visually-hidden">點擊重組句子</h2>
+      <div class="quiz-top">
+        <button type="button" class="ghost-btn" id="btn-reorder-back">← 返去</button>
+        <div class="quiz-progress" id="reorder-progress" aria-live="polite">1 / 8</div>
+      </div>
+      <div class="reorder-card">
+        <p class="quiz-q" id="reorder-q">按次序點擊詞磚，砌出完整通順嘅句子</p>
+        <div class="reorder-tray" id="reorder-tray" aria-label="已選詞磚"></div>
+        <div class="reorder-bank" id="reorder-bank" role="group" aria-label="待選詞磚"></div>
+        <div class="reorder-actions">
+          <button type="button" class="ghost-btn" id="btn-reorder-undo">↩️ 退回一個</button>
+          <button type="button" class="ghost-btn" id="btn-reorder-clear">🔄 全部重選</button>
+          <button type="button" class="cta-big" id="btn-reorder-check">檢查句子</button>
+        </div>
+        <p class="feedback" id="reorder-feedback" aria-live="polite"></p>
+        <div class="parent-tip hidden" id="reorder-tip">
+          <span class="parent-tip-tag">家長引導小貼士</span>
+          <p id="reorder-tip-text"></p>
+        </div>
+        <div class="quiz-next hidden" id="reorder-next-wrap">
+          <button type="button" class="cta-big" id="btn-reorder-next">下一題</button>
+        </div>
       </div>
     </section>
 
@@ -133,18 +180,18 @@
     <section id="view-list" class="view hidden" aria-labelledby="list-heading">
       <div class="quiz-top">
         <button type="button" class="ghost-btn" id="btn-list-back">← 返關卡牆</button>
-        <div class="quiz-progress">詞彙表</div>
+        <div class="quiz-progress">詞彙與常識總表</div>
       </div>
       <h2 id="list-heading" class="visually-hidden">詞彙表</h2>
       <div id="list-body" class="list-body"></div>
     </section>
   </main>
 
-  <script src="js/no-zoom.js?v=ip-20261205"></script>
-  <script src="js/nav-back.js?v=ip-20261205"></script>
-  <script src="js/storage.js?v=ip-20261205"></script>
-  <script src="js/speech.js?v=ip-20261205"></script>
-  <script src="data/interview-prep-data.js?v=ip-20261205"></script>
-  <script src="js/interview-prep.js?v=ip-20261205"></script>
+  <script src="js/no-zoom.js?v=ip-20261227-v2"></script>
+  <script src="js/nav-back.js?v=ip-20261227-v2"></script>
+  <script src="js/storage.js?v=ip-20261227-v2"></script>
+  <script src="js/speech.js?v=ip-20261227-v2"></script>
+  <script src="data/interview-prep-data.js?v=ip-20261227-v2"></script>
+  <script src="js/interview-prep.js?v=ip-20261227-v2"></script>
 </body>
 </html>

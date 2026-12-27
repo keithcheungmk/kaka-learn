@@ -112,6 +112,9 @@ const COIN_MODE_LABELS = {
   'interview-prep-colors': '面試練習室・顏色',
   'interview-prep-animals': '面試練習室・動物昆蟲',
   'interview-prep-english': '面試練習室・英文睇字認圖',
+  'interview-prep-logic': '面試練習室・思維邏輯王牌',
+  'interview-prep-zh-grammar': '面試練習室・小一二中文語文',
+  'interview-prep-en-grammar': '面試練習室・P1–P2 英文句式',
   xiaopu: '普通話・熊貓小普',
 };
 
@@ -170,6 +173,9 @@ const EXTRA_COIN_MODES = [
   'interview-prep-colors',
   'interview-prep-animals',
   'interview-prep-english',
+  'interview-prep-logic',
+  'interview-prep-zh-grammar',
+  'interview-prep-en-grammar',
   'xiaopu',
 ];
 const ALL_COIN_MODES = COIN_MODES.concat(EXTRA_COIN_MODES);
