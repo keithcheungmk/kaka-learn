@@ -131,10 +131,32 @@
       } catch { /* ignore audio errors */ }
     }
 
+    function playClockChime() {
+      try {
+        const ctx = getToyAudio();
+        if (!ctx) return;
+        const notes = [659.25, 523.25, 783.99];
+        notes.forEach((freq, idx) => {
+          const t = ctx.currentTime + idx * 0.14;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, t);
+          gain.gain.setValueAtTime(0.18, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.42);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(t); osc.stop(t + 0.44);
+        });
+      } catch { /* ignore audio errors */ }
+    }
+
     /** 時間資料：先以整點與半點（00／30）練習，與「先學」對齊。 */
     const ZH_HOUR = ['十二', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十', '十一'];
     function clockItem(h, halfOrMinute) {
       const minute = typeof halfOrMinute === 'number' ? halfOrMinute : (halfOrMinute ? 30 : 0);
+      if (window.KakaMathClockData?.makeClockItem) {
+        return window.KakaMathClockData.makeClockItem(h, minute);
+      }
       const zh = ZH_HOUR[h % 12];
       return {
         id: `${h}-${String(minute).padStart(2, '0')}`,
@@ -149,14 +171,14 @@
       CLOCK_ITEMS.push(clockItem(h, 0), clockItem(h, 30));
     }
 
-    /** 先學：模擬鐘 + 電子鐘（整點／半點） */
+    /** 先學：模擬鐘 + 電子鐘（整點／半點／五分鐘概念） */
     const VENUS_TIME_LEARN_CARDS = [
       { ...clockItem(3, false), learnSay: '三點鐘。模擬鐘短針指住 3，長針指住 12。電子鐘寫住 3:00。' },
       { ...clockItem(3, true), learnSay: '三點半。長針指住 6，就係半點。電子鐘寫住 3:30。' },
+      { ...clockItem(9, 15), learnSay: '九點十五分，廣東話叫三個字。長針指住 3，三乘五係十五分！' },
+      { ...clockItem(4, 45), learnSay: '四點四十五分，長針指住 9，九乘五係四十五分！' },
       { ...clockItem(12, false), learnSay: '十二點鐘。兩支針都指住 12。電子鐘寫住 12:00。' },
-      { ...clockItem(6, true), learnSay: '六點半。長針指住 6。電子鐘寫住 6:30。' },
-      { ...clockItem(9, false), learnSay: '電子鐘寫住 9:00，就係九點鐘。' },
-      { ...clockItem(2, true), learnSay: '電子鐘寫住 2:30，就係兩點半。' },
+      { ...clockItem(8, 20), learnSay: '八點二十分。長針指住 4，四乘五係二十分！電子鐘寫住 8:20。' },
     ];
 
     const $ = (sel, root = document) => root.querySelector(sel);
@@ -176,6 +198,8 @@
       lifeSkill: '#screen-math-life-skill',
       strategy: '#screen-math-strategy',
       multiply: '#screen-math-multiply',
+      ladder: '#screen-math-ladder',
+      placevalue: '#screen-math-placevalue',
     };
 
     let vLearnIndex = 0;
@@ -207,7 +231,7 @@
       const el = $(sel);
       el?.classList.add('active');
       window.KakaStarFx?.hideRanger?.();
-      if (['relationsPlay', 'additionPlay', 'subtractionPlay', 'time', 'lifeSkill', 'strategy', 'multiply'].includes(name)) {
+      if (['relationsPlay', 'additionPlay', 'subtractionPlay', 'time', 'lifeSkill', 'strategy', 'multiply', 'ladder', 'placevalue'].includes(name)) {
         window.KakaStarFx?.ensureMathStarTarget?.(el, `${loadState().starsToday}/10`);
       }
     }
@@ -227,45 +251,70 @@
       return a;
     }
 
-    /** 原創幼齡鐘面：純 CSS 畫（全部 1–12 數字＋兩支針），唔用外部圖 */
-    function clockFaceHtml(item, { small = false } = {}) {
+    function applyClockSky(hour) {
+      const info = window.KakaMathClockData?.skyThemeForHour?.(hour) || { theme: 'noon', icon: '☀️', label: '陽光中午', event: '' };
+      ['#screen-math-venus-learn', '#screen-math-time'].forEach((sel) => {
+        const el = $(sel);
+        if (el) el.dataset.clockSky = info.theme;
+      });
+      const badge = $('#math-clock-sky-badge');
+      if (badge) badge.textContent = `${info.icon} ${info.label}・${info.event}`;
+      const learnBadge = $('#math-learn-sky-badge');
+      if (learnBadge) learnBadge.textContent = `${info.icon} ${info.label}・${info.event}`;
+    }
+
+    /** 原創幼齡鐘面：純 CSS 畫（全部 1–12 數字＋可選 5 分鐘外圈輔助刻度＋兩支針），唔用外部圖 */
+    function clockFaceHtml(item, { small = false, showFiveMin = false } = {}) {
       const minute = Number.isFinite(item.minute) ? item.minute : (item.half ? 30 : 0);
       const hourAng = ((item.h % 12) + minute / 60) * 30;
       const minAng = minute * 6;
       const hourLabels = [
-        { h: 12, ang: 0 },
-        { h: 1, ang: 30 },
-        { h: 2, ang: 60 },
-        { h: 3, ang: 90 },
-        { h: 4, ang: 120 },
-        { h: 5, ang: 150 },
-        { h: 6, ang: 180 },
-        { h: 7, ang: 210 },
-        { h: 8, ang: 240 },
-        { h: 9, ang: 270 },
-        { h: 10, ang: 300 },
-        { h: 11, ang: 330 },
+        { h: 12, ang: 0, min: '00' },
+        { h: 1, ang: 30, min: '05' },
+        { h: 2, ang: 60, min: '10' },
+        { h: 3, ang: 90, min: '15' },
+        { h: 4, ang: 120, min: '20' },
+        { h: 5, ang: 150, min: '25' },
+        { h: 6, ang: 180, min: '30' },
+        { h: 7, ang: 210, min: '35' },
+        { h: 8, ang: 240, min: '40' },
+        { h: 9, ang: 270, min: '45' },
+        { h: 10, ang: 300, min: '50' },
+        { h: 11, ang: 330, min: '55' },
       ];
       const markers = hourLabels
         .map((m) => {
           const rad = (m.ang * Math.PI) / 180;
-          const r = 38;
+          const r = showFiveMin ? 33 : 38;
           const x = 50 + r * Math.sin(rad);
           const y = 50 - r * Math.cos(rad);
           return `<span class="math-clock-marker math-clock-marker--num" style="left:${x}%;top:${y}%">${m.h}</span>`;
         })
         .join('');
+      const fiveMarks = showFiveMin
+        ? hourLabels
+          .map((m) => {
+            const rad = (m.ang * Math.PI) / 180;
+            const r = 45;
+            const x = 50 + r * Math.sin(rad);
+            const y = 50 - r * Math.cos(rad);
+            return `<span class="math-clock-min-hint" style="left:${x}%;top:${y}%">${m.min}</span>`;
+          })
+          .join('')
+        : '';
       // 最外圈細刻度：每個鐘點一條，跟住角度轉
-      const ticks = hourLabels
-        .map((m) => {
-          const rad = (m.ang * Math.PI) / 180;
-          const r = 46;
-          const x = 50 + r * Math.sin(rad);
-          const y = 50 - r * Math.cos(rad);
-          return `<span class="math-clock-tick" style="left:${x}%;top:${y}%;transform: translate(-50%, -50%) rotate(${m.ang}deg)"></span>`;
-        })
-        .join('');
-      return `<div class="math-clock-face math-clock-face--drawn${small ? ' math-clock-face--small' : ''}" role="img" aria-label="${item.say}">${ticks}${markers}<span class="math-clock-hand math-clock-hand--hour" style="transform: translateX(-50%) rotate(${hourAng}deg)"></span><span class="math-clock-hand math-clock-hand--min" style="transform: translateX(-50%) rotate(${minAng}deg)"></span><span class="math-clock-center"></span></div>`;
+      const ticks = showFiveMin
+        ? ''
+        : hourLabels
+          .map((m) => {
+            const rad = (m.ang * Math.PI) / 180;
+            const r = 46;
+            const x = 50 + r * Math.sin(rad);
+            const y = 50 - r * Math.cos(rad);
+            return `<span class="math-clock-tick" style="left:${x}%;top:${y}%;transform: translate(-50%, -50%) rotate(${m.ang}deg)"></span>`;
+          })
+          .join('');
+      return `<div class="math-clock-face math-clock-face--drawn${small ? ' math-clock-face--small' : ''}${showFiveMin ? ' math-clock-face--5min' : ''}" role="img" aria-label="${item.say}">${ticks}${fiveMarks}${markers}<span class="math-clock-hand math-clock-hand--hour" style="transform: translateX(-50%) rotate(${hourAng}deg)"></span><span class="math-clock-hand math-clock-hand--min" style="transform: translateX(-50%) rotate(${minAng}deg)"></span><span class="math-clock-center"></span></div>`;
     }
 
     function digitalText(item) {
@@ -439,25 +488,27 @@
 
     /* ---------- 加法果園 ---------- */
 
-    /* ---------- 時鐘遊樂屋 ---------- */
+    /* ---------- 小鎮鐘樓 2.0（整點半點＋5 分鐘刻度＋經過時間＋日夜天色） ---------- */
     function openVenusLearn() {
       vLearnIndex = 0;
       const title = $('#math-venus-learn-title');
-      if (title) title.textContent = '時鐘遊樂屋・先學';
+      if (title) title.textContent = '小鎮鐘樓・先學';
       renderVenusLearnCard(true);
       showMathScreen('vlearn');
     }
 
     function renderVenusLearnCard(autoSpeak) {
       const card = VENUS_TIME_LEARN_CARDS[vLearnIndex];
+      const show5 = card.minute !== 0 && card.minute !== 30;
       const face = $('#math-venus-learn-face');
-      if (face) face.innerHTML = clockFaceHtml(card);
+      if (face) face.innerHTML = clockFaceHtml(card, { showFiveMin: show5 });
       const dig = $('#math-venus-learn-digital');
       if (dig) dig.innerHTML = `<span class="math-digital-digits">${digitalText(card)}</span>`;
       const say = $('#math-venus-learn-say');
       if (say) say.textContent = `${card.say} · ${digitalText(card)}`;
       const progress = $('#math-venus-learn-progress');
       if (progress) progress.textContent = `${vLearnIndex + 1}/${VENUS_TIME_LEARN_CARDS.length}`;
+      applyClockSky(card.h);
 
       const prev = $('#btn-math-venus-learn-prev');
       const next = $('#btn-math-venus-learn-next');
@@ -479,16 +530,29 @@
       const state = loadState();
       if (stars) stars.textContent = `${state.starsToday}/10`;
       const title = $('#math-venus-play-title');
-      if (title) title.textContent = '時鐘遊樂屋・去玩玩';
+      if (title) title.textContent = '小鎮鐘樓・揀挑戰';
       showMathScreen('vplay');
     }
 
+    function isSetClockMode(mode) {
+      return mode === 'set' || mode === 'set-5min';
+    }
+
     function openTimeQuiz(mode) {
-      timeMode = mode === 'digital' ? 'digital' : mode === 'set' ? 'set' : 'analog';
+      const valid = ['analog', 'digital', 'set', 'five-min', 'set-5min', 'elapsed'];
+      timeMode = valid.includes(mode) ? mode : 'analog';
       timeBusy = false;
       timeCorrect = 0;
+      const titleMap = {
+        analog: '揀鐘面（整點／半點）',
+        digital: '揀電子鐘（整點／半點）',
+        set: '轉圓鐘（整點／半點）',
+        'five-min': '⏰ 5 分鐘精準鐘面',
+        'set-5min': '🎯 5 分鐘轉圓鐘',
+        elapsed: '🚀 小鎮經過時間任務',
+      };
       const title = $('#math-time-title');
-      if (title) title.textContent = timeMode === 'digital' ? '揀電子鐘' : timeMode === 'set' ? '轉圓鐘' : '揀鐘面';
+      if (title) title.textContent = titleMap[timeMode] || '小鎮鐘樓';
       updateTimeProgress();
       nextTimeRound(true);
       showMathScreen('time');
@@ -500,52 +564,119 @@
     }
 
     function nextTimeRound(autoSpeak) {
-      const target = CLOCK_ITEMS[Math.floor(Math.random() * CLOCK_ITEMS.length)];
-      const others = shuffle(CLOCK_ITEMS.filter((c) => c.id !== target.id)).slice(0, 2);
-      const options = shuffle([target, ...others]);
-      timeRound = { target, options };
+      const clockData = window.KakaMathClockData;
+      let promptText = '';
+      let speakLine = '';
+
+      if (timeMode === 'five-min' && clockData?.makeFiveMinQuestion) {
+        const q = clockData.makeFiveMinQuestion();
+        timeRound = q;
+        promptText = q.prompt;
+        speakLine = q.speak;
+      } else if (timeMode === 'elapsed' && clockData?.makeElapsedQuestion) {
+        const q = clockData.makeElapsedQuestion();
+        timeRound = q;
+        promptText = q.prompt;
+        speakLine = q.speak;
+      } else if (timeMode === 'set-5min' && clockData?.makeFiveMinQuestion) {
+        const q = clockData.makeFiveMinQuestion();
+        timeRound = q;
+        promptText = `睇電子鐘 ${digitalText(q.target)}，轉動長短針校對時間！（每格 5 分鐘）`;
+        speakLine = `請將圓鐘轉去${q.target.say}，電子鐘係${digitalText(q.target)}。`;
+      } else {
+        const target = CLOCK_ITEMS[Math.floor(Math.random() * CLOCK_ITEMS.length)];
+        const others = shuffle(CLOCK_ITEMS.filter((c) => c.id !== target.id)).slice(0, 2);
+        const options = shuffle([target, ...others]);
+        timeRound = { target, options, speak: `幾點？${target.say}` };
+        promptText = timeMode === 'set' ? '睇電子鐘，再轉圓鐘揀返相同時間' : timeMode === 'digital' ? '聽完揀正確嘅電子鐘' : '聽完揀正確嘅鐘面';
+        speakLine = `幾點？${target.say}`;
+      }
 
       const prompt = $('#math-time-prompt');
-      if (prompt) {
-        prompt.textContent = timeMode === 'set' ? '睇電子鐘，再轉圓鐘揀返相同時間' : timeMode === 'digital' ? '聽完揀正確嘅電子鐘' : '聽完揀正確嘅鐘面';
-      }
+      if (prompt) prompt.textContent = promptText;
       const fb = $('#math-time-feedback');
       if (fb) fb.textContent = '';
 
+      const skyHour = timeMode === 'elapsed' && timeRound.start ? timeRound.start.h : timeRound.target.h;
+      applyClockSky(skyHour);
+
+      const elapsedCard = $('#math-time-elapsed-card');
+      if (elapsedCard) {
+        if (timeMode === 'elapsed' && timeRound.start) {
+          elapsedCard.hidden = false;
+          elapsedCard.innerHTML = `
+            <div class="math-elapsed-start">
+              <span class="math-elapsed-kicker">開始時間</span>
+              ${clockFaceHtml(timeRound.start, { small: true, showFiveMin: true })}
+              <strong>${digitalText(timeRound.start)}</strong>
+            </div>
+            <div class="math-elapsed-delta">
+              <span class="math-elapsed-story-icon">${timeRound.story?.icon || '⏰'}</span>
+              <strong>＋ ${timeRound.durationLabel}</strong>
+              <span>之後係幾點？</span>
+            </div>
+          `;
+        } else {
+          elapsedCard.hidden = true;
+          elapsedCard.innerHTML = '';
+        }
+      }
+
       const box = $('#math-time-options');
       const setPanel = $('#math-time-set');
-      if (setPanel) setPanel.hidden = timeMode !== 'set';
-      if (timeMode === 'set') {
+      const inSetMode = isSetClockMode(timeMode);
+      if (setPanel) setPanel.hidden = !inSetMode;
+      const nudgeRow = $('#math-time-5min-nudges');
+      if (nudgeRow) nudgeRow.hidden = timeMode !== 'set-5min';
+      const setHint = $('#math-time-set-hint');
+      if (setHint) {
+        setHint.textContent = timeMode === 'set-5min'
+          ? '先揀短針或長針，拖動鐘面或者撳下方「−5分／＋5分」精準校準！'
+          : '先揀短針或長針，再拖動／點擊鐘面；長針指向 12（整點）或 6（半點）';
+      }
+
+      if (inSetMode) {
         timeSetSelection = { h: 12, minute: 0 };
         timeSetActiveHand = 'hour';
         const targetDig = $('#math-time-target-digital');
-        if (targetDig) targetDig.innerHTML = `<span class="math-digital-digits">${digitalText(target)}</span>`;
+        if (targetDig) targetDig.innerHTML = `<span class="math-digital-digits">${digitalText(timeRound.target)}</span>`;
         renderTimeSetFace();
         if (box) box.innerHTML = '';
       }
-      if (box && timeMode !== 'set') {
+
+      if (box && !inSetMode) {
         box.innerHTML = '';
-        options.forEach((c) => {
+        const show5 = timeMode === 'five-min' || timeMode === 'elapsed';
+        timeRound.options.forEach((c) => {
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = timeMode === 'digital' ? 'math-clock-pick math-clock-pick--digital' : 'math-clock-pick';
           btn.setAttribute('aria-label', `${c.say} ${digitalText(c)}`);
-          btn.innerHTML =
-            timeMode === 'digital'
-              ? `${digitalClockHtml(c, { small: true })}<span class="math-clock-label">${c.say}</span>`
-              : `${clockFaceHtml(c, { small: true })}<span class="math-clock-label">${c.say}</span>`;
+          if (timeMode === 'digital') {
+            btn.innerHTML = `${digitalClockHtml(c, { small: true })}<span class="math-clock-label">${c.say}</span>`;
+          } else if (timeMode === 'five-min') {
+            btn.innerHTML = `${clockFaceHtml(c, { small: true, showFiveMin: true })}`;
+          } else if (timeMode === 'elapsed') {
+            btn.innerHTML = `${clockFaceHtml(c, { small: true, showFiveMin: true })}<span class="math-clock-label math-clock-label--digital">${digitalText(c)}</span>`;
+          } else {
+            btn.innerHTML = `${clockFaceHtml(c, { small: true })}<span class="math-clock-label">${c.say}</span>`;
+          }
           btn.addEventListener('click', () => onTimePick(c.id, btn));
           box.appendChild(btn);
         });
       }
-      if (autoSpeak) speak(`幾點？${target.say}`);
+      if (autoSpeak) speak(speakLine);
     }
 
     function renderTimeSetFace() {
       const face = $('#math-time-set-face');
       if (!face) return;
+      const isFiveMin = timeMode === 'set-5min';
       const item = clockItem(timeSetSelection.h, timeSetSelection.minute);
-      face.innerHTML = clockFaceHtml(item);
+      face.innerHTML = clockFaceHtml(item, { showFiveMin: isFiveMin });
+      applyClockSky(timeSetSelection.h);
+      const liveRead = $('#math-time-set-live');
+      if (liveRead) liveRead.textContent = `目前撥到：${digitalText(item)}（${item.say}）`;
       face.setAttribute('aria-label', `${item.say}，先揀短針或長針，再按鐘面調校；完成後按「回答」`);
       const updateFromPoint = (clientX, clientY) => {
         const rect = face.getBoundingClientRect();
@@ -553,7 +684,9 @@
         const cy = rect.top + rect.height / 2;
         const angle = (Math.atan2(clientY - cy, clientX - cx) * 180 / Math.PI + 90 + 360) % 360;
         if (timeSetActiveHand === 'minute') {
-          timeSetSelection.minute = (Math.round(angle / 180) * 30) % 60;
+          timeSetSelection.minute = isFiveMin
+            ? (Math.round(angle / 30) * 5) % 60
+            : (Math.round(angle / 180) * 30) % 60;
         } else {
           const h = Math.max(1, Math.min(12, Math.round(angle / 30) || 12));
           timeSetSelection.h = h;
@@ -562,7 +695,10 @@
         const minute = face.querySelector('.math-clock-hand--min');
         if (hour) hour.style.transform = `translateX(-50%) rotate(${((timeSetSelection.h % 12) + timeSetSelection.minute / 60) * 30}deg)`;
         if (minute) minute.style.transform = `translateX(-50%) rotate(${timeSetSelection.minute * 6}deg)`;
-        face.setAttribute('aria-label', `${clockItem(timeSetSelection.h, timeSetSelection.minute).say}，先揀短針或長針，再按鐘面調校；完成後按「回答」`);
+        applyClockSky(timeSetSelection.h);
+        const nowItem = clockItem(timeSetSelection.h, timeSetSelection.minute);
+        if (liveRead) liveRead.textContent = `目前撥到：${digitalText(nowItem)}（${nowItem.say}）`;
+        face.setAttribute('aria-label', `${nowItem.say}，先揀短針或長針，再按鐘面調校；完成後按「回答」`);
       };
       let dragging = false;
       face.onpointerdown = (event) => { dragging = true; face.setPointerCapture?.(event.pointerId); event.preventDefault(); updateFromPoint(event.clientX, event.clientY); };
@@ -574,8 +710,18 @@
       $('#btn-math-time-hand-minute')?.classList.toggle('is-active', timeSetActiveHand === 'minute');
     }
 
+    function nudgeSetClock(deltaHours, deltaMins) {
+      if (timeBusy || !isSetClockMode(timeMode)) return;
+      const total = (timeSetSelection.h % 12) * 60 + timeSetSelection.minute + deltaHours * 60 + deltaMins;
+      const wrapped = ((total % 720) + 720) % 720;
+      timeSetSelection.h = Math.floor(wrapped / 60) || 12;
+      timeSetSelection.minute = wrapped % 60;
+      playToyPop(2);
+      renderTimeSetFace();
+    }
+
     function onTimeSetAnswer() {
-      if (timeBusy || !timeRound || timeMode !== 'set') return;
+      if (timeBusy || !timeRound || !isSetClockMode(timeMode)) return;
       const chosen = clockItem(timeSetSelection.h, timeSetSelection.minute);
       onTimePick(chosen.id, $('#btn-math-time-set-answer'));
     }
@@ -589,21 +735,26 @@
 
       if (ok) {
         btn.classList.add('is-ok');
+        playClockChime();
         speech?.playCorrectCue?.({ muted });
         celebrateMathCorrect(btn);
+        applyClockSky(timeRound.target.h);
         timeCorrect += 1;
         updateTimeProgress();
-        const praise =
-          speech?.speakCorrectFeedback?.({ muted }) || '你好叻呀，答啱咗！';
+        const extraExplain = timeRound.explain ? ` ${timeRound.explain}` : '';
+        const praise = timeRound.explain
+          ? `噹噹！答啱喇！${timeRound.explain}`
+          : (speech?.speakCorrectFeedback?.({ muted }) || '你好叻呀，答啱咗！');
         if (fb) fb.textContent = praise;
+        if (extraExplain) speak(praise);
 
         if (timeCorrect >= LIT_TARGET) {
           tryEarnStar();
           if (fb) fb.textContent = `${praise} 五題完成，攞到一粒星星！`;
           setTimeout(() => {
             timeBusy = false;
-            showMathRoundReward('時鐘遊樂屋 5 題完成！攞到一粒星星，你好叻呀！', () => openTimeQuiz(timeMode));
-          }, 900);
+            showMathRoundReward('小鎮鐘樓 5 題完成！攞到一粒星星，你好叻呀！', () => openTimeQuiz(timeMode));
+          }, extraExplain ? 1800 : 900);
           return;
         }
 
@@ -614,12 +765,17 @@
         setTimeout(() => {
           timeBusy = false;
           nextTimeRound(true);
-        }, 1100);
+        }, extraExplain ? 2400 : 1100);
       } else {
         btn.classList.add('is-bad');
         speech?.playTryAgainCue?.({ muted });
-        const line = speech?.speakRetryFeedback?.({ muted }) || '唔緊要，試多次！';
+        const line = timeMode === 'five-min' || timeMode === 'set-5min'
+          ? `差少少！記住長針每行一大格係 5 分鐘，再睇清楚 ${digitalText(timeRound.target)} 試吓！`
+          : timeMode === 'elapsed'
+            ? `差少少！由 ${digitalText(timeRound.start)} 加 ${timeRound.durationLabel}，再數吓長針行幾多格！`
+            : (speech?.speakRetryFeedback?.({ muted }) || '唔緊要，試多次！');
         if (fb) fb.textContent = line;
+        if (timeMode === 'five-min' || timeMode === 'set-5min' || timeMode === 'elapsed') speak(line);
         setTimeout(() => {
           btn.classList.remove('is-bad');
           timeBusy = false;
@@ -659,12 +815,14 @@
 
       const townActions = {
         numbers: () => window.KakaMathMercuryCountGame.openMission(),
+        placevalue: () => window.KakaMathPlaceValueGame?.openHub(),
         'quantity-compare': () => window.KakaMathLifeSkillsGame.start('quantity-compare'),
         addition: () => window.KakaAdditionGame.openEarthAddition(),
+        ladder: () => window.KakaMathLadderGame?.openHub(),
         'number-bonds': () => window.KakaMathLifeSkillsGame.start('number-bonds'),
         subtraction: () => window.KakaSubtractionGame?.openMoonSubtraction(),
         multiply: () => window.KakaMathMultiplyGame?.openHub(),
-        clock: () => openVenusLearn(),
+        clock: () => openVenusPlay(),
         'little-shop': () => window.KakaMathLifeSkillsGame.start('little-shop'),
         'shape-patterns': () => window.KakaMathLifeSkillsGame.start('shape-patterns'),
         'measure-compare': () => window.KakaMathLifeSkillsGame.start('measure-compare'),
@@ -675,6 +833,15 @@
           const fn = townActions[btn.dataset.townAction];
           fn?.();
         });
+      });
+
+      $('#btn-open-ladder-from-add')?.addEventListener('click', () => {
+        playToyPop(4);
+        window.KakaMathLadderGame?.startMode('add-2digit');
+      });
+      $('#btn-open-ladder-from-sub')?.addEventListener('click', () => {
+        playToyPop(4);
+        window.KakaMathLadderGame?.startMode('sub-2digit');
       });
 
       $('#btn-open-math-garage')?.addEventListener('click', () => {
@@ -693,7 +860,7 @@
 
       $('#btn-back-math-galaxy')?.addEventListener('click', () => goHome());
 
-      $('#btn-back-math-venus-learn')?.addEventListener('click', () => openGalaxy());
+      $('#btn-back-math-venus-learn')?.addEventListener('click', () => openVenusPlay());
       $('#math-venus-learn-tap')?.addEventListener('click', () => speakVenusLearn());
       $('#btn-math-venus-learn-prev')?.addEventListener('click', () => {
         if (vLearnIndex <= 0) return;
@@ -707,18 +874,25 @@
       });
       $('#btn-math-venus-learn-play')?.addEventListener('click', () => openVenusPlay());
 
-      $('#btn-back-math-venus-play')?.addEventListener('click', () => openVenusLearn());
+      $('#btn-back-math-venus-play')?.addEventListener('click', () => openGalaxy());
+      $('#btn-math-mode-time-learn')?.addEventListener('click', () => openVenusLearn());
       $('#btn-math-mode-time-analog')?.addEventListener('click', () => openTimeQuiz('analog'));
       $('#btn-math-mode-time-digital')?.addEventListener('click', () => openTimeQuiz('digital'));
       $('#btn-math-mode-time-set')?.addEventListener('click', () => openTimeQuiz('set'));
+      $('#btn-math-mode-time-5min')?.addEventListener('click', () => openTimeQuiz('five-min'));
+      $('#btn-math-mode-time-set5')?.addEventListener('click', () => openTimeQuiz('set-5min'));
+      $('#btn-math-mode-time-elapsed')?.addEventListener('click', () => openTimeQuiz('elapsed'));
 
       $('#btn-back-math-time')?.addEventListener('click', () => openVenusPlay());
       $('#btn-math-time-speak')?.addEventListener('click', () => {
-        if (timeRound) speak(`幾點？${timeRound.target.say}`);
+        if (timeRound) speak(timeRound.speak || `幾點？${timeRound.target.say}`);
       });
       $('#btn-math-time-set-answer')?.addEventListener('click', onTimeSetAnswer);
-      $('#btn-math-time-hand-hour')?.addEventListener('click', () => { if (timeMode === 'set' && !timeBusy) { timeSetActiveHand = 'hour'; renderTimeSetFace(); } });
-      $('#btn-math-time-hand-minute')?.addEventListener('click', () => { if (timeMode === 'set' && !timeBusy) { timeSetActiveHand = 'minute'; renderTimeSetFace(); } });
+      $('#btn-math-time-hand-hour')?.addEventListener('click', () => { if (isSetClockMode(timeMode) && !timeBusy) { timeSetActiveHand = 'hour'; renderTimeSetFace(); } });
+      $('#btn-math-time-hand-minute')?.addEventListener('click', () => { if (isSetClockMode(timeMode) && !timeBusy) { timeSetActiveHand = 'minute'; renderTimeSetFace(); } });
+      $('#btn-math-time-minus-5')?.addEventListener('click', () => nudgeSetClock(0, -5));
+      $('#btn-math-time-plus-5')?.addEventListener('click', () => nudgeSetClock(0, 5));
+      $('#btn-math-time-plus-hour')?.addEventListener('click', () => nudgeSetClock(1, 0));
 
     }
 
@@ -815,6 +989,36 @@
       isMuted,
     });
 
+    window.KakaMathLadderGame?.init({
+      openGalaxy,
+      showMathScreen,
+      showMathRoundReward,
+      celebrateMathCorrect,
+      playToyPop,
+      playTruckHorn,
+      playFleetDispatch,
+      tryEarnStar,
+      playMathStarReward,
+      speak,
+      speech,
+      isMuted,
+    });
+
+    window.KakaMathPlaceValueGame?.init({
+      openGalaxy,
+      showMathScreen,
+      showMathRoundReward,
+      celebrateMathCorrect,
+      playToyPop,
+      playTruckHorn,
+      playFleetDispatch,
+      tryEarnStar,
+      playMathStarReward,
+      speak,
+      speech,
+      isMuted,
+    });
+
     window.KakaMath = {
       goHome,
       openRelationsLearn: () => window.KakaMathMercuryCountGame.openLearn(),
@@ -822,7 +1026,10 @@
       openEarthAddition: () => window.KakaAdditionGame.openEarthAddition(),
       openMoonSubtraction: () => window.KakaSubtractionGame?.openMoonSubtraction(),
       openMultiply: (modeId) => (modeId ? window.KakaMathMultiplyGame?.startMode(modeId) : window.KakaMathMultiplyGame?.openHub()),
+      openLadder: (modeId) => (modeId ? window.KakaMathLadderGame?.startMode(modeId) : window.KakaMathLadderGame?.openHub()),
+      openPlaceValue: (modeId) => (modeId ? window.KakaMathPlaceValueGame?.startMode(modeId) : window.KakaMathPlaceValueGame?.openHub()),
       openVenusLearn,
+      openVenusPlay,
       openTimeQuiz,
       openLifeSkill: (activityId) => window.KakaMathLifeSkillsGame.start(activityId),
       openStrategyGame: (methodId) => window.KakaMathStrategiesGame.open(methodId),

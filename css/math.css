@@ -4383,3 +4383,858 @@ html.math-canvas-mode #screen-math-multiply.math-screen.active {
     height: clamp(68px, 10vh, 96px);
   }
 }
+
+/* ===== 路線 A（第二擊）：消防雲梯加減 2.0、百格積木工地、小鎮鐘樓 2.0 ===== */
+html.math-canvas-mode #screen-math-ladder.math-screen.active::before {
+  background: linear-gradient(180deg, rgba(255, 250, 235, .36), rgba(254, 243, 199, .5)), url("../assets/math-trucks/stage-fire.webp") center / cover no-repeat !important;
+}
+
+html.math-canvas-mode #screen-math-placevalue.math-screen.active::before {
+  background: linear-gradient(180deg, rgba(255, 250, 235, .36), rgba(254, 249, 195, .5)), url("../assets/math-trucks/stage-site.webp") center / cover no-repeat !important;
+}
+
+html.math-canvas-mode #screen-math-ladder.math-screen.active,
+html.math-canvas-mode #screen-math-placevalue.math-screen.active,
+html.math-canvas-mode #screen-math-venus-play.math-screen.active,
+html.math-canvas-mode #screen-math-time.math-screen.active {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 1.1vh, 14px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  padding-bottom: 18px;
+}
+
+/* 消防雲梯兩位數舞台 */
+.math-ladder-arena {
+  display: grid;
+  grid-template-columns: minmax(210px, .72fr) minmax(0, 1.45fr);
+  gap: 14px;
+  align-items: stretch;
+}
+
+.math-ladder-tower {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 270px;
+  padding: 12px;
+  border: 3px solid #fca5a5;
+  border-radius: 24px;
+  background: linear-gradient(180deg, #fff1f2 0%, #ffedd5 68%, #e2e8f0 100%);
+  box-shadow: 0 6px 0 rgba(220, 38, 38, .22), 0 12px 24px rgba(15, 23, 42, .1);
+  overflow: hidden;
+}
+
+.math-tower-balcony {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .92);
+  border: 2px solid #fb923c;
+  z-index: 2;
+}
+
+.math-tower-floor-tag {
+  font-size: .88rem;
+  font-weight: 1000;
+  color: #9a3412;
+}
+
+.math-tower-pet {
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+  transition: transform .5s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+.math-ladder-tower.is-rescued .math-tower-pet {
+  transform: translateY(10px) scale(1.16) rotate(-6deg);
+}
+
+.math-tower-ladder-track {
+  position: relative;
+  flex: 1;
+  width: 28px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  margin: 4px 0;
+}
+
+.math-tower-ladder-beam {
+  width: 18px;
+  height: 28%;
+  border-inline: 4px solid #64748b;
+  background: repeating-linear-gradient(0deg, #94a3b8 0 4px, transparent 4px 14px);
+  border-radius: 4px;
+  transition: height .65s cubic-bezier(.34, 1.56, .64, 1), border-color .3s ease;
+}
+
+.math-ladder-tower.is-rescued .math-tower-ladder-beam {
+  height: 100%;
+  border-color: #f59e0b;
+  background: repeating-linear-gradient(0deg, #fbbf24 0 4px, transparent 4px 14px);
+}
+
+.math-tower-base {
+  z-index: 2;
+}
+
+.math-tower-truck {
+  width: 82px;
+  height: 82px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 6px rgba(15, 23, 42, .24));
+}
+
+.math-ladder-visual {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border: 3px solid #fcd34d;
+  border-radius: 24px;
+  background: rgba(255, 253, 245, .92);
+  box-shadow: 0 6px 0 rgba(217, 119, 6, .18), 0 12px 24px rgba(15, 23, 42, .1);
+  backdrop-filter: blur(8px);
+}
+
+.math-b10-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: #7c2d12;
+  font-size: 1rem;
+}
+
+.math-b10-action-btn {
+  min-height: 44px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: .9rem;
+  font-weight: 900;
+}
+
+.math-b10-row {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .9);
+  border: 2px solid #e2e8f0;
+}
+
+.math-b10-row--merged {
+  border-color: #4ade80;
+  background: #f0fdf4;
+}
+
+.math-b10-row-label {
+  font-size: .9rem;
+  font-weight: 900;
+  color: #334155;
+}
+
+.math-b10-tens,
+.math-b10-ones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+
+.math-b10-rod {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 46px;
+  border-radius: 7px;
+  background: linear-gradient(180deg, #60a5fa, #2563eb);
+  border: 2px solid #1d4ed8;
+  color: #ffffff;
+  font-size: .72rem;
+  font-weight: 1000;
+  box-shadow: 0 3px 0 #1e40af;
+}
+
+.math-b10-rod.is-tall {
+  width: 28px;
+  height: 58px;
+  font-size: .78rem;
+}
+
+.math-b10-cube {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #fde047, #f59e0b);
+  border: 2px solid #d97706;
+  color: #7c2d12;
+  font-size: .72rem;
+  font-weight: 1000;
+  box-shadow: 0 2px 0 #b45309;
+}
+
+.math-b10-cube.is-lg {
+  width: 30px;
+  height: 30px;
+  font-size: .82rem;
+}
+
+.math-b10-empty {
+  font-size: .82rem;
+  color: #94a3b8;
+  font-weight: 800;
+}
+
+.math-b10-sub-note {
+  padding: 8px 12px;
+  border-radius: 14px;
+  background: #eff6ff;
+  border: 2px dashed #60a5fa;
+  color: #1e40af;
+  font-weight: 800;
+  font-size: .95rem;
+}
+
+.math-split-tree {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.math-split-badge-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.math-split-pill {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  color: #475569;
+  font-weight: 900;
+  font-size: .9rem;
+}
+
+.math-split-pill.is-current {
+  background: #f59e0b;
+  color: #ffffff;
+  box-shadow: 0 3px 0 #b45309;
+}
+
+.math-split-pill.is-done {
+  background: #22c55e;
+  color: #ffffff;
+}
+
+.math-split-diagram {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.math-split-main-eq {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.6vw, 2.5rem);
+  font-weight: 1000;
+  color: #9a3412;
+}
+
+.math-split-step-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: min(100%, 520px);
+  padding: 10px 16px;
+  border-radius: 16px;
+  border: 2px solid #fcd34d;
+  background: #fffbeb;
+  color: #7c2d12;
+  font-size: 1.05rem;
+  font-weight: 900;
+}
+
+.math-split-step-card.is-done {
+  border-color: #4ade80;
+  background: #f0fdf4;
+  color: #166534;
+}
+
+.math-split-step-card.is-next {
+  border-color: #8b5cf6;
+  background: #f5f3ff;
+  color: #5b21b6;
+}
+
+.math-multiply-choices[data-cols="3"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.math-multiply-choices[data-cols="1"] {
+  grid-template-columns: minmax(0, 320px);
+  justify-content: center;
+}
+
+.math-ladder-split-text {
+  font-size: clamp(1.1rem, 2.2vw, 1.45rem);
+  font-weight: 1000;
+}
+
+/* 百格積木工地 */
+.math-pv-target-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 8px 16px;
+  border-radius: 18px;
+  background: #fef3c7;
+  border: 2px solid #f59e0b;
+  font-weight: 1000;
+  color: #7c2d12;
+  font-size: 1.15rem;
+}
+
+.math-pv-target-banner img {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+}
+
+.math-pv-target-banner strong {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  color: #b45309;
+}
+
+.math-pv-blocks-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: stretch;
+}
+
+.math-pv-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, .94);
+  border: 2px solid #cbd5e1;
+  min-height: 112px;
+}
+
+.math-pv-col-title {
+  display: flex;
+  justify-content: space-between;
+  font-size: .92rem;
+  font-weight: 900;
+  color: #334155;
+}
+
+.math-pv-col-items {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.math-pv-live-total {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 112px;
+  padding: 10px 14px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #eff6ff, #dbeafe);
+  border: 3px solid #3b82f6;
+  color: #1e3a8a;
+}
+
+.math-pv-live-total span {
+  font-size: .82rem;
+  font-weight: 900;
+}
+
+.math-pv-live-total strong {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 1000;
+}
+
+.math-pv-builder-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.math-pv-ctrl-btn {
+  min-height: 50px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-weight: 1000;
+  font-size: 1.02rem;
+}
+
+.math-pv-ctrl-btn.is-ten {
+  background: linear-gradient(180deg, #60a5fa, #2563eb);
+  color: #ffffff;
+  box-shadow: 0 4px 0 #1d4ed8;
+}
+
+.math-pv-ctrl-btn.is-one {
+  background: linear-gradient(180deg, #fde047, #f59e0b);
+  color: #7c2d12;
+  box-shadow: 0 4px 0 #b45309;
+}
+
+.math-pv-submit-btn {
+  min-height: 60px;
+  font-size: 1.2rem;
+  font-weight: 1000;
+  border-radius: 999px;
+}
+
+.math-track-scene {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 8px;
+}
+
+.math-track-runner {
+  width: 100%;
+  display: flex;
+  justify-content: flex-start;
+  padding-left: 14px;
+}
+
+.math-track-runner img {
+  width: 78px;
+  height: 78px;
+  object-fit: contain;
+  transition: transform .85s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+.math-track-scene.is-driving .math-track-runner img {
+  transform: translateX(min(540px, 55vw));
+}
+
+.math-track-rail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.math-track-tile {
+  display: inline-grid;
+  place-items: center;
+  min-width: clamp(72px, 11vw, 112px);
+  min-height: clamp(72px, 11vw, 96px);
+  padding: 8px 12px;
+  border-radius: 20px;
+  border: 3px solid #94a3b8;
+  background: linear-gradient(180deg, #ffffff, #f1f5f9);
+  color: #1e293b;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: 1000;
+  box-shadow: 0 5px 0 #64748b;
+}
+
+.math-track-tile.is-gap {
+  border-style: dashed;
+  border-color: #f59e0b;
+  background: #fffbeb;
+  color: #d97706;
+  box-shadow: 0 5px 0 #d97706;
+}
+
+.math-track-tile.is-filled {
+  border-style: solid;
+  border-color: #22c55e;
+  background: #dcfce7;
+  color: #166534;
+  box-shadow: 0 5px 0 #15803d;
+}
+
+.math-track-link {
+  font-size: 1.35rem;
+  font-weight: 1000;
+  color: #64748b;
+}
+
+.math-compare-gate-scene {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  padding: 10px 8px;
+}
+
+.math-gate-truck {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 14px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, .94);
+  border: 3px solid #fde68a;
+  box-shadow: 0 5px 0 rgba(217, 119, 6, .2);
+}
+
+.math-gate-truck img {
+  width: 82px;
+  height: 82px;
+  object-fit: contain;
+}
+
+.math-gate-cargo {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3.2vw, 2.3rem);
+  font-weight: 1000;
+  color: #1e293b;
+}
+
+.math-gate-eval {
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: #dcfce7;
+  color: #166534;
+  font-weight: 900;
+  font-size: .95rem;
+}
+
+.math-gate-center {
+  display: inline-grid;
+  place-items: center;
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  border: 4px solid #f59e0b;
+  background: #fffbeb;
+  color: #b45309;
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  font-weight: 1000;
+  box-shadow: 0 6px 0 rgba(180, 83, 9, .26);
+}
+
+.math-compare-gate-scene.is-open .math-gate-center {
+  border-color: #22c55e;
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.math-gate-choice {
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.math-gate-choice-sub {
+  font-size: .86rem;
+  font-weight: 900;
+  color: #9a3412;
+}
+
+/* 小鎮鐘樓 2.0：進階模式選單、實時日夜天色、5 分鐘刻度、經過時間卡 */
+.math-clock-hub {
+  width: min(100%, 1020px);
+  margin: 4px auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.math-clock-hub-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 18px 18px;
+  border: 3px solid #fcd34d;
+  border-radius: 26px;
+  background: rgba(255, 253, 245, .92);
+  box-shadow: 0 6px 0 rgba(217, 119, 6, .18), 0 12px 24px rgba(15, 23, 42, .1);
+  backdrop-filter: blur(8px);
+}
+
+.math-clock-hub-kicker {
+  font-size: .96rem;
+  font-weight: 1000;
+  color: #475569;
+}
+
+.math-clock-hub-kicker.is-p2 {
+  color: #5b21b6;
+}
+
+.math-clock-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.math-clock-mode-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  padding: 16px 14px;
+  border: 3px solid #ffffff;
+  border-radius: 22px;
+  color: #ffffff;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform .14s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+.math-clock-mode-card:active {
+  transform: translateY(3px) scale(.97);
+}
+
+.math-clock-mode-card.is-accent-indigo {
+  background: linear-gradient(180deg, #818cf8, #4f46e5);
+  box-shadow: 0 6px 0 #3730a3;
+}
+
+.math-clock-mode-card.is-accent-amber {
+  background: linear-gradient(180deg, #fbbf24, #d97706);
+  box-shadow: 0 6px 0 #92400e;
+}
+
+.math-clock-mode-card.is-accent-teal {
+  background: linear-gradient(180deg, #2dd4bf, #0d9488);
+  box-shadow: 0 6px 0 #115e59;
+}
+
+.math-clock-mode-icon {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.math-clock-mode-card strong {
+  font-size: 1.15rem;
+  font-weight: 1000;
+}
+
+.math-clock-mode-card small {
+  font-size: .86rem;
+  font-weight: 700;
+  opacity: .95;
+}
+
+.math-clock-classic-row {
+  margin-top: 0 !important;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.math-clock-classic-row .btn {
+  min-height: 52px !important;
+}
+
+/* 實時日夜天色（朝早／中午／黃昏／夜晚） */
+html.math-canvas-mode .math-clock-sky-screen[data-clock-sky="morning"].active::before {
+  background: linear-gradient(180deg, rgba(254, 215, 170, .62), rgba(253, 186, 116, .48) 45%, rgba(254, 249, 195, .58)), url("../assets/math-trucks/town-map.webp") center / cover no-repeat !important;
+}
+
+html.math-canvas-mode .math-clock-sky-screen[data-clock-sky="noon"].active::before {
+  background: linear-gradient(180deg, rgba(186, 230, 253, .56), rgba(240, 249, 255, .44) 50%, rgba(254, 249, 195, .52)), url("../assets/math-trucks/town-map.webp") center / cover no-repeat !important;
+}
+
+html.math-canvas-mode .math-clock-sky-screen[data-clock-sky="evening"].active::before {
+  background: linear-gradient(180deg, rgba(251, 146, 60, .58), rgba(244, 114, 182, .38) 52%, rgba(254, 215, 170, .54)), url("../assets/math-trucks/town-map.webp") center / cover no-repeat !important;
+}
+
+html.math-canvas-mode .math-clock-sky-screen[data-clock-sky="night"].active::before {
+  background: linear-gradient(180deg, rgba(30, 41, 99, .78), rgba(49, 46, 129, .62) 55%, rgba(30, 58, 138, .58)), url("../assets/math-trucks/town-map.webp") center / cover no-repeat !important;
+}
+
+.math-clock-sky-badge {
+  align-self: center;
+  padding: 6px 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .92);
+  border: 2px solid #fbbf24;
+  color: #1e293b;
+  font-size: .95rem;
+  font-weight: 900;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, .12);
+}
+
+.math-clock-sky-screen[data-clock-sky="night"] .math-clock-sky-badge {
+  background: rgba(30, 41, 99, .92);
+  color: #fef08a;
+  border-color: #fde047;
+}
+
+.math-clock-min-hint {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-size: clamp(.56rem, 1.3vw, .7rem);
+  font-weight: 900;
+  color: #0284c7;
+  pointer-events: none;
+}
+
+.math-clock-label--digital {
+  font-family: var(--font-display);
+  font-size: 1.2rem !important;
+  font-weight: 1000;
+  color: #1e3a8a !important;
+}
+
+.math-time-elapsed-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  width: min(100%, 600px);
+  margin: 0 auto;
+  padding: 8px 18px;
+  border-radius: 22px;
+  border: 3px solid #38bdf8;
+  background: rgba(255, 255, 255, .92);
+  box-shadow: 0 5px 0 rgba(2, 132, 199, .2);
+}
+
+#screen-math-time .prompt-box {
+  padding: 8px 16px;
+}
+
+#screen-math-time .math-clock-grid {
+  margin: 6px auto 12px;
+}
+
+.math-time-elapsed-card[hidden] {
+  display: none;
+}
+
+.math-elapsed-start {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  width: 122px;
+}
+
+.math-elapsed-kicker {
+  font-size: .82rem;
+  font-weight: 900;
+  color: #0369a1;
+}
+
+.math-elapsed-start strong {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: #1e293b;
+}
+
+.math-elapsed-delta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 16px;
+  border-radius: 18px;
+  background: #fef3c7;
+  border: 2px dashed #f59e0b;
+  color: #9a3412;
+  font-weight: 900;
+}
+
+.math-elapsed-story-icon {
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+.math-elapsed-delta strong {
+  font-size: 1.3rem;
+  color: #b45309;
+}
+
+.math-time-set-live {
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .92);
+  color: #1e3a8a;
+  font-weight: 900;
+  font-size: 1rem;
+}
+
+.math-time-5min-nudges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.math-time-5min-nudges[hidden] {
+  display: none;
+}
+
+.math-time-nudge-btn {
+  min-height: 44px;
+  padding: 6px 14px;
+  white-space: nowrap;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .94) !important;
+  border: 2px solid #38bdf8 !important;
+  color: #0369a1 !important;
+  font-size: .95rem;
+  font-weight: 1000;
+}
+
+@media (max-width: 760px) {
+  .math-ladder-arena {
+    grid-template-columns: 1fr;
+  }
+  .math-ladder-tower {
+    min-height: 190px;
+  }
+  .math-b10-row {
+    grid-template-columns: 1fr;
+  }
+  .math-pv-blocks-stage {
+    grid-template-columns: 1fr;
+  }
+  .math-compare-gate-scene {
+    grid-template-columns: 1fr;
+  }
+  .math-clock-hub-grid {
+    grid-template-columns: 1fr;
+  }
+}

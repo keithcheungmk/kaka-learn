@@ -29,7 +29,7 @@
   <link rel="stylesheet" href="./css/listen-find.css?v=20261121-zoo" />
   <link rel="stylesheet" href="./css/emoji-spelling.css?v=20261108-unified" />
   <link rel="stylesheet" href="./css/story-demo.css?v=20260911b" />
-  <link rel="stylesheet" href="./css/math.css?v=20261227a" />
+  <link rel="stylesheet" href="./css/math.css?v=20261227b" />
   <link rel="stylesheet" href="./css/additionGame.css?v=4751bde" />
   <link rel="stylesheet" href="./css/playground-theme.css?v=20261006-career-photos" />
   <link rel="stylesheet" href="./css/celebrate-finish.css?v=20261014-celebrate" />
@@ -1193,17 +1193,18 @@
     </section>
 
     <!-- 時鐘路線・先看示範 -->
-    <section id="screen-math-venus-learn" class="screen math-screen" aria-label="時鐘遊樂屋・先看示範">
+    <section id="screen-math-venus-learn" class="screen math-screen math-clock-sky-screen" data-clock-sky="noon" aria-label="時鐘遊樂屋・先看示範">
       <div class="game-header earth-game-header">
         <div class="earth-nav">
-          <button type="button" class="btn btn-ghost" id="btn-back-math-venus-learn">← 遊戲樂園</button>
+          <button type="button" class="btn btn-ghost" id="btn-back-math-venus-learn">← 鐘樓挑戰</button>
         </div>
-        <h1 id="math-venus-learn-title">時鐘遊樂屋・先看示範</h1>
+        <h1 id="math-venus-learn-title">小鎮鐘樓・先學</h1>
         <div class="progress-pill" aria-label="學習進度">
           <strong id="math-venus-learn-progress">1/6</strong>
         </div>
       </div>
-      <p class="section-lead" id="math-venus-learn-lead">睇吓模擬鐘同電子鐘：整點／半點</p>
+      <div class="math-clock-sky-badge" id="math-learn-sky-badge" aria-live="polite">☀️ 陽光中午・小鎮中午好曬太陽！</div>
+      <p class="section-lead" id="math-venus-learn-lead">睇吓模擬鐘同電子鐘：整點、半點同 5 分鐘刻度</p>
       <button type="button" class="math-learn-stage math-venus-stage" id="math-venus-learn-tap" aria-label="再聽一次">
         <div class="math-clock-pair" id="math-venus-learn-pair">
           <div class="math-clock-face" id="math-venus-learn-face"></div>
@@ -1217,15 +1218,15 @@
         <button type="button" class="btn btn-secondary" id="btn-math-venus-learn-next">下一張 →</button>
       </div>
       <div class="btn-row" id="math-venus-learn-finish-row">
-        <button type="button" class="btn" id="btn-math-venus-learn-play">直接開始玩 →</button>
+        <button type="button" class="btn" id="btn-math-venus-learn-play">返去揀挑戰 →</button>
       </div>
     </section>
 
-    <!-- 時鐘路線・揀玩法 -->
+    <!-- 時鐘路線・揀玩法（小鎮鐘樓 2.0：含小一／小二 5 分鐘與經過時間） -->
     <section id="screen-math-venus-play" class="screen math-screen" aria-label="時鐘遊樂屋・去玩玩">
       <div class="game-header">
-        <button type="button" class="btn btn-ghost" id="btn-back-math-venus-play">← 再學</button>
-        <h1 id="math-venus-play-title">時鐘遊樂屋</h1>
+        <button type="button" class="btn btn-ghost" id="btn-back-math-venus-play">← 小鎮地圖</button>
+        <h1 id="math-venus-play-title">⏰ 小鎮鐘樓・揀挑戰</h1>
         <div class="star-panel" style="min-height:56px;padding:8px 12px">
           <span class="star-icon">★</span>
           <span class="star-meta">
@@ -1233,35 +1234,68 @@
           </span>
         </div>
       </div>
-      <p class="section-lead">揀一種玩法</p>
-      <div class="btn-stack">
-        <button type="button" class="btn" id="btn-math-mode-time-analog">聽一聽・揀鐘面</button>
-        <button type="button" class="btn btn-secondary" id="btn-math-mode-time-digital">聽一聽・揀電子鐘</button>
-        <button type="button" class="btn btn-secondary" id="btn-math-mode-time-set">睇電子鐘・轉圓鐘</button>
+      <div class="math-clock-hub">
+        <div class="math-clock-hub-group">
+          <span class="math-clock-hub-kicker is-p2">⭐ 小一／小二進階挑戰（5 分鐘・經過時間・日夜天色）</span>
+          <div class="math-clock-hub-grid">
+            <button type="button" class="math-clock-mode-card is-accent-indigo" id="btn-math-mode-time-5min">
+              <span class="math-clock-mode-icon">⏰</span>
+              <strong>5 分鐘精準鐘面</strong>
+              <small>認清 :05、:15、:45，用 ×5 口訣讀分鐘</small>
+            </button>
+            <button type="button" class="math-clock-mode-card is-accent-amber" id="btn-math-mode-time-set5">
+              <span class="math-clock-mode-icon">🎯</span>
+              <strong>5 分鐘轉圓鐘</strong>
+              <small>動手轉指針睇天色由早到晚變化</small>
+            </button>
+            <button type="button" class="math-clock-mode-card is-accent-teal" id="btn-math-mode-time-elapsed">
+              <span class="math-clock-mode-icon">🚀</span>
+              <strong>小鎮經過時間</strong>
+              <small>「2:15 出發，過 30 分鐘幾點？」</small>
+            </button>
+          </div>
+        </div>
+        <div class="math-clock-hub-group">
+          <span class="math-clock-hub-kicker">🌱 熱身重溫（整點／半點）</span>
+          <div class="btn-stack math-clock-classic-row">
+            <button type="button" class="btn" id="btn-math-mode-time-analog">聽一聽・揀鐘面</button>
+            <button type="button" class="btn btn-secondary" id="btn-math-mode-time-digital">聽一聽・揀電子鐘</button>
+            <button type="button" class="btn btn-secondary" id="btn-math-mode-time-set">睇電子鐘・轉圓鐘</button>
+            <button type="button" class="btn btn-ghost" id="btn-math-mode-time-learn">📖 先睇示範</button>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- 時鐘路線・玩時鐘 -->
-    <section id="screen-math-time" class="screen math-screen" aria-label="時鐘遊樂屋">
+    <section id="screen-math-time" class="screen math-screen math-clock-sky-screen" data-clock-sky="noon" aria-label="時鐘遊樂屋">
       <div class="game-header">
-        <button type="button" class="btn btn-ghost" id="btn-back-math-time">← 時鐘關卡</button>
+        <button type="button" class="btn btn-ghost" id="btn-back-math-time">← 鐘樓挑戰</button>
         <h1 id="math-time-title">揀一揀鐘</h1>
         <div class="progress-pill" aria-label="答啱進度">
           <strong id="math-time-progress">0/5</strong>
         </div>
       </div>
+      <div class="math-clock-sky-badge" id="math-clock-sky-badge" aria-live="polite">☀️ 陽光中午・小鎮中午好曬太陽！</div>
       <div class="prompt-box">
         <p id="math-time-prompt">揀出正確嘅時間</p>
         <button type="button" class="speak-btn" id="btn-math-time-speak" aria-label="再聽一次">🔊 再聽一次</button>
       </div>
+      <div class="math-time-elapsed-card" id="math-time-elapsed-card" hidden></div>
       <div class="math-time-set" id="math-time-set" hidden>
-        <p class="math-time-set-label">電子鐘時間</p>
+        <p class="math-time-set-label">目標電子鐘時間</p>
         <div class="math-digital-clock" id="math-time-target-digital" aria-label="目標電子時間"></div>
-        <p class="math-time-set-hint">先揀短針或長針，再拖動／點擊鐘面；長針指向 12（整點）或 6（半點）</p>
+        <p class="math-time-set-hint" id="math-time-set-hint">先揀短針或長針，再拖動／點擊鐘面；長針指向 12（整點）或 6（半點）</p>
         <div class="math-time-set-face" id="math-time-set-face" role="application" aria-label="選擇鐘面時間"></div>
+        <div class="math-time-set-live" id="math-time-set-live" aria-live="polite">目前撥到：12:00</div>
         <div class="math-time-hand-controls" role="group" aria-label="選擇要調校嘅指針">
           <button type="button" class="btn btn-secondary is-active" id="btn-math-time-hand-hour">轉短針</button>
           <button type="button" class="btn btn-secondary" id="btn-math-time-hand-minute">轉長針</button>
+        </div>
+        <div class="math-time-5min-nudges" id="math-time-5min-nudges" hidden>
+          <button type="button" class="btn btn-ghost math-time-nudge-btn" id="btn-math-time-minus-5">−5 分</button>
+          <button type="button" class="btn btn-ghost math-time-nudge-btn" id="btn-math-time-plus-5">＋5 分</button>
+          <button type="button" class="btn btn-ghost math-time-nudge-btn" id="btn-math-time-plus-hour">＋1 時</button>
         </div>
         <button type="button" class="btn" id="btn-math-time-set-answer">回答</button>
       </div>
@@ -1282,19 +1316,27 @@
 
         <div class="math-town-landmarks" aria-label="小鎮遊戲地點">
           <div class="math-landmark math-landmark--fire" style="--lx:20%;--ly:38%">
-            <button type="button" class="math-landmark-btn math-landmark-btn--red" data-town-action="numbers">
+            <button type="button" class="math-landmark-btn math-landmark-btn--red" data-town-action="placevalue">
               <img class="math-landmark-sprite" src="./assets/math-trucks/fire-truck.webp" alt="" />
-              <span class="math-landmark-label">消防數數隊</span>
+              <span class="math-landmark-label">百格積木工地</span>
+              <span class="math-landmark-new-tag">小一二</span>
             </button>
-            <button type="button" class="math-landmark-sub" data-town-action="quantity-compare">🔎 比多少</button>
+            <div class="math-landmark-sub-row">
+              <button type="button" class="math-landmark-sub" data-town-action="numbers">🚒 數數熱身</button>
+              <button type="button" class="math-landmark-sub" data-town-action="quantity-compare">🔎 比多少</button>
+            </div>
           </div>
 
-          <div class="math-landmark math-landmark--add" style="--lx:49%;--ly:33%">
-            <button type="button" class="math-landmark-btn math-landmark-btn--orange" data-town-action="addition">
+          <div class="math-landmark math-landmark--add" style="--lx:50%;--ly:33%">
+            <button type="button" class="math-landmark-btn math-landmark-btn--orange" data-town-action="ladder">
               <img class="math-landmark-sprite" src="./assets/math-trucks/crane-truck.webp" alt="" />
-              <span class="math-landmark-label">消防加法・湊十</span>
+              <span class="math-landmark-label">消防雲梯加減</span>
+              <span class="math-landmark-new-tag">兩位數</span>
             </button>
-            <button type="button" class="math-landmark-sub" data-town-action="number-bonds">🧩 數字好朋友</button>
+            <div class="math-landmark-sub-row">
+              <button type="button" class="math-landmark-sub" data-town-action="addition">➕ 湊十法</button>
+              <button type="button" class="math-landmark-sub" data-town-action="number-bonds">🧩 好朋友</button>
+            </div>
           </div>
 
           <div class="math-landmark math-landmark--sub" style="--lx:80%;--ly:36%">
@@ -1316,6 +1358,7 @@
             <button type="button" class="math-landmark-btn math-landmark-btn--teal" data-town-action="clock">
               <img class="math-landmark-sprite" src="./assets/math-trucks/icon-clock.svg" alt="" />
               <span class="math-landmark-label">小鎮鐘樓</span>
+              <span class="math-landmark-new-tag">5分・經過</span>
             </button>
           </div>
 
@@ -1508,6 +1551,92 @@
         </div>
       </section>
     </section>
+
+    <!-- 路線 A・消防雲梯加減隊 2.0（兩位數進退位＋真拆數救援） -->
+    <section id="screen-math-ladder" class="screen math-screen math-ladder-screen" aria-label="消防雲梯兩位數加減">
+      <div class="game-header">
+        <button type="button" class="btn btn-ghost" id="btn-back-math-ladder">← 小鎮地圖</button>
+        <h1 id="math-ladder-title">🪜 消防雲梯・兩位數加減</h1>
+        <div class="progress-pill" aria-label="任務進度"><strong id="math-ladder-progress">揀模式</strong></div>
+      </div>
+
+      <section class="math-multiply-hub" id="math-ladder-hub" aria-label="揀選雲梯加減模式">
+        <div class="math-multiply-hub-hero">
+          <img src="./assets/fire-rescue/kaka-firefighter.webp" alt="消防隊長卡卡" width="88" height="88" />
+          <div>
+            <h2>消防雲梯出動！挑戰兩位數進退位同真・拆數！</h2>
+            <p>用十位水箱同個位方塊計啱樓層，升起雲梯救出小動物！</p>
+          </div>
+        </div>
+        <div class="math-multiply-mode-grid" id="math-ladder-mode-grid"></div>
+      </section>
+
+      <section class="math-multiply-play math-ladder-play" id="math-ladder-play" aria-label="消防雲梯救援舞台" hidden>
+        <div class="math-multiply-top-strip">
+          <div class="math-multiply-prompt-box">
+            <span class="math-multiply-mode-badge" id="math-ladder-mode-badge">兩位數進位加法</span>
+            <p class="math-multiply-prompt" id="math-ladder-prompt" aria-live="polite"></p>
+            <button type="button" class="speak-btn math-mini-speak" id="btn-math-ladder-speak" aria-label="再聽一次">🔊 再聽一次</button>
+          </div>
+          <div class="math-multiply-equation-pill" id="math-ladder-equation" aria-live="polite">28 ＋ 15 ＝ ?</div>
+          <div class="math-multiply-combo" id="math-ladder-combo" hidden>⚡ 連對 ×2</div>
+        </div>
+
+        <div class="math-ladder-arena">
+          <div class="math-ladder-tower" id="math-ladder-tower" aria-label="消防雲梯救援大樓"></div>
+          <div class="math-ladder-visual" id="math-ladder-visual" aria-label="十位個位示範板"></div>
+        </div>
+
+        <div class="math-multiply-bottom-dock">
+          <div class="math-multiply-choices" id="math-ladder-choices" aria-label="答案選項"></div>
+          <div class="math-multiply-feedback-bar">
+            <p class="feedback math-multiply-feedback" id="math-ladder-feedback" aria-live="polite"></p>
+            <button type="button" class="btn math-multiply-next-btn" id="btn-math-ladder-next" hidden>下一題 →</button>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- 路線 A・百格積木工地（100 以內位值・跳數補路軌・貨車比大小） -->
+    <section id="screen-math-placevalue" class="screen math-screen math-pv-screen" aria-label="百格積木工地">
+      <div class="game-header">
+        <button type="button" class="btn btn-ghost" id="btn-back-math-pv">← 小鎮地圖</button>
+        <h1 id="math-pv-title">🧱 百格積木工地</h1>
+        <div class="progress-pill" aria-label="任務進度"><strong id="math-pv-progress">揀模式</strong></div>
+      </div>
+
+      <section class="math-multiply-hub" id="math-pv-hub" aria-label="揀選工地挑戰">
+        <div class="math-multiply-hub-hero">
+          <img src="./assets/math-trucks/crane-truck.webp" alt="紅黃大吊車" width="88" height="88" />
+          <div>
+            <h2>百格積木工地開工！動手砌十位個位、修路軌同開閘！</h2>
+            <p>打好小一、小二數感根基：100 以內位值、2/5/10 跳數與算式比大小！</p>
+          </div>
+        </div>
+        <div class="math-multiply-mode-grid" id="math-pv-mode-grid"></div>
+      </section>
+
+      <section class="math-multiply-play math-pv-play" id="math-pv-play" aria-label="百格積木工地舞台" hidden>
+        <div class="math-multiply-top-strip">
+          <div class="math-multiply-prompt-box">
+            <span class="math-multiply-mode-badge" id="math-pv-mode-badge">百格位值</span>
+            <p class="math-multiply-prompt" id="math-pv-prompt" aria-live="polite"></p>
+            <button type="button" class="speak-btn math-mini-speak" id="btn-math-pv-speak" aria-label="再聽一次">🔊 再聽一次</button>
+          </div>
+          <div class="math-multiply-combo" id="math-pv-combo" hidden>⚡ 連對 ×2</div>
+        </div>
+
+        <div class="math-multiply-stage-wrap math-pv-stage-wrap" id="math-pv-stage"></div>
+
+        <div class="math-multiply-bottom-dock">
+          <div class="math-multiply-choices" id="math-pv-choices" aria-label="答案選項"></div>
+          <div class="math-multiply-feedback-bar">
+            <p class="feedback math-multiply-feedback" id="math-pv-feedback" aria-live="polite"></p>
+            <button type="button" class="btn math-multiply-next-btn" id="btn-math-pv-next" hidden>下一題 →</button>
+          </div>
+        </div>
+      </section>
+    </section>
   </div>
 
   <div class="star-burst" id="star-burst" aria-hidden="true">★</div>
@@ -1600,7 +1729,12 @@
   <script src="./js/math-strategies-game.js?v=1"></script>
   <script src="./js/math-multiply-data.js?v=20261227a"></script>
   <script src="./js/math-multiply-game.js?v=20261227a"></script>
-  <script src="./js/math-app.js?v=20261227a"></script>
+  <script src="./js/math-clock-data.js?v=20261227b"></script>
+  <script src="./js/math-ladder-data.js?v=20261227b"></script>
+  <script src="./js/math-ladder-game.js?v=20261227b"></script>
+  <script src="./js/math-placevalue-data.js?v=20261227b"></script>
+  <script src="./js/math-placevalue-game.js?v=20261227b"></script>
+  <script src="./js/math-app.js?v=20261227b"></script>
   <script src="./js/version-check.js?v=20260903a"></script>
   <script>
     window.addEventListener('load', () => window.KakaLearn?.applyLocationHash?.());
