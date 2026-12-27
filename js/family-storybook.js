@@ -616,10 +616,6 @@
   function enterWriting() {
     const word = writeWordForPage(current, pageIndex);
     if (!current || !word) return;
-    const page = current.pages[pageIndex];
-    const exampleWord = Array.from(word).length === 1
-      ? ([...(page?.learn || []), ...(page?.focusWords || [])].find(item => typeof item === 'string' && item.length > 1 && item.includes(word)) || word)
-      : word;
     stopSpeech();
     writingActive = true;
     const state = pageStates[pageIndex];
@@ -636,7 +632,6 @@
     const mounted = window.KakaFamilyStoryWrite?.mount({
       host,
       word,
-      exampleWord,
       progress: state.trace,
       alreadyDone: Boolean(state.wrote),
       speakLine(text, onEnd) {

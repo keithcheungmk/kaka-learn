@@ -216,7 +216,7 @@ for story in stories:
             seen.add(word)
             if not image.startswith(f'assets/family-stories/scenes/{label}-') or not (ROOT/image).exists():
                 errors.append(f'{label}: warmup image for {word} must be an existing story scene')
-    # 改革欄位：只喺點名故事、普通話預設、第 2／4／6 頁、每頁 1 至 2 個字、字庫要有筆畫、詞要喺該頁。
+    # 改革欄位：只喺點名故事、普通話預設、第 2／4／6 頁、每頁剛好兩字詞、詞要係該頁學詞並出現喺句子、字庫要有筆畫。
     reform_fields=[field for field in ('readAloudDefault','writeWords') if field in story]
     if reform_fields and label not in REFORM_IDS:
         errors.append(f'{label}: 未點名的故事唔可以有改革欄位（{"、".join(reform_fields)}）')
@@ -244,8 +244,8 @@ for story in stories:
                 if not isinstance(word,str) or not word.strip():
                     errors.append(f'{label} 第 {page_no} 頁: writeWords 必須係非空字串'); continue
                 chars=list(word)
-                if len(chars)>2:
-                    errors.append(f'{label} 第 {page_no} 頁: 寫字詞「{word}」只可以寫 1 至 2 個字')
+                if len(chars)!=2:
+                    errors.append(f'{label} 第 {page_no} 頁: 寫字詞「{word}」必須剛好兩個字（唔可以只寫單字）')
                 for ch in chars:
                     data=write_chars.get(ch) if isinstance(write_chars,dict) else None
                     if not data or not data.get('strokes') or not data.get('medians'):
@@ -253,8 +253,12 @@ for story in stories:
                 page=pages[page_no-1]
                 if word not in str(page.get('sentence','')):
                     errors.append(f'{label} 第 {page_no} 頁: 寫字詞「{word}」沒有出現在該頁句子')
-                if len(chars)==1 and not any(word in str(item) for item in page.get('learn',[])):
-                    errors.append(f'{label} 第 {page_no} 頁: 單字「{word}」必須出自該頁學詞')
+                learn_words=[]
+                for item in list(page.get('learn',[]))+list(page.get('focusWords',[])):
+                    text=str(item)
+                    if text not in learn_words: learn_words.append(text)
+                if word not in learn_words:
+                    errors.append(f'{label} 第 {page_no} 頁: 寫字詞「{word}」必須係該頁學詞（該頁學詞：{"、".join(learn_words)}）')
             if set(int(key) for key in write_words if str(key).lstrip('-').isdigit())!=WRITE_PAGES:
                 errors.append(f'{label}: 改革故事的寫字頁必須剛好係第 2、4、6 頁')
 if errors:

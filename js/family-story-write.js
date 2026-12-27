@@ -73,6 +73,8 @@
     const progress = Array.isArray(opts?.progress) ? opts.progress : chars.map(() => 0);
     while (progress.length < chars.length) progress.push(0);
     if (!hostRoot || !word || typeof HanziWriter === 'undefined') return false;
+    // 寫字卡只寫兩字詞，不再支援單字
+    if (chars.length !== 2) return false;
     cancelSession();
     const local = {
       token: 0,
@@ -135,21 +137,17 @@
       const say = document.getElementById('story-write-say');
       if (say) say.textContent = text;
     }
-    const example = String(opts?.exampleWord || word);
     function openingLine(ch) {
-      return '我們現在一起學寫這些字。例如，' + example + '的『' + ch + '』。';
+      return '我們現在一起學寫這些字。例如，' + word + '的『' + ch + '』。';
     }
     function afterCharLine(doneIndex) {
       const done = chars[doneIndex];
       const next = chars[doneIndex + 1];
       if (next) return '你真棒！寫完『' + done + '』了。現在寫『' + next + '』。';
-      if (chars.length === 1) return '你真棒！寫完這個字了。現在回去繼續看故事吧。';
       return '你真棒！寫完這個詞了。現在回去繼續看故事吧。';
     }
     function doneLine() {
-      return chars.length === 1
-        ? '你真棒！寫完這個字了。現在回去繼續看故事吧。'
-        : '你真棒！寫完這個詞了。現在回去繼續看故事吧。';
+      return '你真棒！寫完這個詞了。現在回去繼續看故事吧。';
     }
     function afterSpeak(text, then) {
       setSay(text);
@@ -199,7 +197,7 @@
     function finishWord() {
       local.phase = 'done';
       paintTabs();
-      setStatus(chars.length === 1 ? '這個字寫好了。' : '兩個字都寫好了。');
+      setStatus('兩個字都寫好了。');
       const msg = document.getElementById('story-write-msg');
       if (msg) msg.textContent = '寫完「' + word + '」了。';
       if (cont) cont.disabled = false;
@@ -332,7 +330,7 @@
       local.charIndex = chars.length - 1;
       makeWriter(chars[chars.length - 1]);
       paintTabs();
-      setStatus(chars.length === 1 ? '這個字寫好了。' : '兩個字都寫好了。');
+      setStatus('兩個字都寫好了。');
       const msg = document.getElementById('story-write-msg');
       if (msg) msg.textContent = '寫完「' + word + '」了。';
       if (cont) cont.disabled = false;
@@ -397,12 +395,10 @@
     const replay = document.getElementById('story-replay-guide');
     if (replay) replay.disabled = true;
     const status = document.getElementById('story-write-status');
-    if (status) status.textContent = session.chars.length === 1 ? '這個字寫好了。' : '兩個字都寫好了。';
+    if (status) status.textContent = '兩個字都寫好了。';
     const msg = document.getElementById('story-write-msg');
     if (msg) msg.textContent = '寫完「' + session.word + '」了。';
-    const doneText = session.chars.length === 1
-      ? '你真棒！寫完這個字了。現在回去繼續看故事吧。'
-      : '你真棒！寫完這個詞了。現在回去繼續看故事吧。';
+    const doneText = '你真棒！寫完這個詞了。現在回去繼續看故事吧。';
     const say = document.getElementById('story-write-say');
     if (say) say.textContent = doneText;
     session.hostRoot?.querySelectorAll('.story-char-tab').forEach(el => el.classList.add('done'));
