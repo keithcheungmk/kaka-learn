@@ -7,7 +7,7 @@
 
 | 功能／範圍 | 認領人 | 分支／worktree | 撞車高危檔案 | 狀態 |
 |---|---|---|---|---|
-| 新增日記《卡卡深圳聖誕之旅》上下兩集（`20261225-shenzhen-christmas-trip-part1`、`20261226-shenzhen-christmas-trip-part2`），按最新普通話格式（`readAloudDefault: 'mandarin'`＋第 2／4／6 頁兩字寫字詞 禮物／飛奔／握緊、皇冠／散步／試玩） | WorkBuddy | `workbuddy/diary-shenzhen-christmas-20261227b` | `data/family-stories/manifest.js`、`data/family-stories/xiamen-write-chars.js`、`scripts/check-family-stories.py`、`scripts/test-family-storybook.mjs`、`assets/family-stories/scenes/2026122[56]-*.webp` | 製作中 |
+| 新增日記《卡卡深圳聖誕之旅》上下兩集（`20261225-shenzhen-christmas-trip-part1`、`20261226-shenzhen-christmas-trip-part2`），按最新普通話格式（`readAloudDefault: 'mandarin'`＋第 2／4／6 頁兩字寫字詞 禮物／飛奔／握緊、皇冠／散步／試玩） | WorkBuddy | `workbuddy/diary-shenzhen-christmas-20261227b` | `data/family-stories/manifest.js`、`data/family-stories/xiamen-write-chars.js`、`scripts/check-family-stories.py`、`scripts/test-family-storybook.mjs`、`assets/family-stories/scenes/2026122[56]-*.webp` | 已合併（#282）；共用檔案已釋放 |
 | 日記故事改革（寫字／普通話預設／鼓勵句／直向間距）推廣 | — | — | 共用檔案已釋放（`data/family-stories/manifest.js`、`data/family-stories/xiamen-write-chars.js`、`js/family-storybook.js`、`js/family-story-write.js`、`css/family-storybook.css`） | 已完成 14 篇（`zhuhai-grandparents-ep1`、`xiyu-fullmoon-party`、`zhongshan-happy-farm`、`zhuhai-two-day`、`oli-reunion-day`、`central-christmas-family`、`bunny-wonderland-trip`、`ocean-pride-tsuen-wan-day`、`20261211`、`20261212`、`20261213`、`20261214`、`20261218`、`20261219`）；下一組仍待 Keith 指定，**未指定前不得改舊故事**。兩邊開工前先讀 `.agents/skills/kaka-diary-reform-collab/SKILL.md` |
 
 ## 待 Keith 話事
@@ -23,6 +23,7 @@
 
 ## 最近改動（精簡摘要）
 
+- **2026-12-27 WorkBuddy（Keith 指示部署）— 新增日記《卡卡深圳聖誕之旅》上下兩集（#282）：** 新增 `20261225-shenzhen-christmas-trip-part1`（寫字詞 禮物／飛奔／握緊）與 `20261226-shenzhen-christmas-trip-part2`（皇冠／散步／試玩），各 8 頁、每頁 2 個學詞、無對白，兩篇均為 `readAloudDefault: 'mandarin'`。故事圖 16 張 1200×900 WebP；`data/family-stories/manifest.js` 37 → 39 篇、`data/family-stories/xiamen-write-chars.js` 73 → 84 字；`scripts/check-family-stories.py` 與 `scripts/test-family-storybook.mjs` 更新為 39 篇／31 可玩／16 改革。體驗驗收 112 項核對全部通過、零失敗資源；合併提交 `e3ad116e`。**舊故事正文、朗讀、寫字、直向版面一律未改。**
 - **2026-12-27 Anti-Gravity（Keith 指示上線）— 日記改革第四批四篇上線（#281）：** 為 `zhuhai-two-day`（洗澡／賽車／頭盔）、`zhongshan-happy-farm`（蝦餃／草地／洗手）、`xiyu-fullmoon-party`（巴士／火鍋／滿月）與 `zhuhai-grandparents-ep1`（夜景／抱抱／餐廳）加 `readAloudDefault: 'mandarin'` 與第 2／4／6 頁兩字 `writeWords`，筆畫字庫 `data/family-stories/xiamen-write-chars.js` 補至 73 字，正文一句未改、舊故事未套用；累計完成 14 篇。
 - **2026-12-27 Anti-Gravity（Keith 指示上線）— 日記改革第三批四篇上線（#279）及 PR 預覽站上線（#280）：** #279 為 `ocean-pride-tsuen-wan-day`（彈床／跑道／巧遇）、`bunny-wonderland-trip`（兒歌／分享／城堡）、`central-christmas-family`（汽車／餐廳／燈飾）與 `oli-reunion-day`（輕輕／疊起／蛋糕）加 `readAloudDefault: 'mandarin'` 與第 2／4／6 頁兩字 `writeWords`，筆畫字庫 `data/family-stories/xiamen-write-chars.js` 補至 57 字，正文一句未改、舊故事未套用；#280 新增 `.github/workflows/pr-preview.yml` 自動部署 GitHub Pages PR 預覽站取代 `raw.githack.com`。
 - **2026-12-27 WorkBuddy（Keith 確認）— 日記改革第二批四篇上線，寫字詞一律改為兩字詞：** #276 為 12-11／12-12／12-13／12-14 四篇加 `readAloudDefault: 'mandarin'` 與 `writeWords`；#277 將三頁寫字詞由單字改為兩字詞（足→滿足、追→追趕、祝→慶祝）、移除寫字卡單字支援、並收緊 `scripts/check-family-stories.py` 為「寫字詞必須剛好兩字、必須是該頁學詞、必須出現在該頁句子」。筆畫字庫 `data/family-stories/xiamen-write-chars.js` 補至 35 字，與寫字所需完全對應（無缺、無多餘）。六篇 18 個寫字頁全部為兩字詞。**故事正文一句未改，舊故事一律未套用。** 體驗驗收 292 項核對全部通過、零失敗資源；合併提交 `b599a4e`，live `version.json` 已對 SHA。
