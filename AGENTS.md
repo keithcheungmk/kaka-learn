@@ -48,7 +48,7 @@
 
 - **UI 設計與 Landing Page 規範**：`.agents/skills/kaka-ui-design/SKILL.md`
 - **英文日記翻譯（小一程度＋廣東話人名 `Heiyu`）**：`.agents/skills/kaka-family-diary-en/SKILL.md`
-- **日記改革協同（WorkBuddy／AntiGravity 認領分工）**：`.agents/skills/kaka-diary-reform-collab/SKILL.md`
+- **卡卡日記故事 SOP（新增／寫字／防撞）**：`.agents/skills/kaka-diary-story-reform/SKILL.md`（並發見 `kaka-diary-reform-collab/SKILL.md`）
 - **中文故事朗讀跟讀黃線**：`.agents/skills/kaka-chinese-story-readalong/SKILL.md`
 - **中文故事與認字創作**：`.agents/skills/kaka-story-based-chinese-learning/SKILL.md`
 - **幼稚園普通話分級讀本（K1–K3）**：`.agents/skills/kindergarten-graded-reader/SKILL.md`

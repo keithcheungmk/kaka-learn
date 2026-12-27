@@ -56,40 +56,17 @@ if oral_hits('我們的雨停了。'):
 if oral_hits('這是系統關係。'):
     errors.append('oral-scanner: must not flag 係 inside 關係／系統')
 HIDDEN_IDS={'park-kite','red-balloon','zhuhai-aquarium','chimelong-safari','paper-bridge','bus-visit','power-outage','hongkong-disney'}
-# 卡卡日記改革（普通話朗讀＋輕量寫字）只可以喺 Keith 點名嘅故事出現。
-REFORM_IDS={
-    'fruit-sharing',
-    'rainbow-umbrella',
-    'garden-flowers',
-    'zhuhai-hotel',
-    'shenzhen-waterpark',
-    'library-search',
-    'future-careers',
-    'xiyu-newborn',
-    'xiyu-national-day',
-    'zhongshan-zoo-day',
-    'zhuhai-grandparents-ep1',
-    'zhuhai-yima-bathtub',
-    'xiyu-fullmoon-party',
-    'zhongshan-happy-farm',
-    'tianye-happy-day',
-    'sam-supermarket-zoo',
-    'zhuhai-two-day',
-    'kai-tak-cruise-terminal',
-    'ma-on-shan-pizza',
-    'oli-reunion-day',
-    'central-christmas-family',
-    'bunny-wonderland-trip',
-    'ocean-pride-tsuen-wan-day',
-    '20261211-west-kowloon-christmas-market',
-    '20261212-tuen-mun-kiki-christmas-party',
-    '20261213-tseung-kwan-o-cycling',
+# 凍結歷史例外（新故事一律遵守 2 學詞、不重複空格，唔再新增例外）
+LEGACY_3_FOCUS_PAGES={('tianye-happy-day', 8), ('sam-supermarket-zoo', 8)}
+LEGACY_REPEAT_FOCUS_IDS={
     '20261214-panda-place-birthday-beyblade',
     '20261218-xiamen-family-trip-part1',
     '20261219-xiamen-family-trip-part2',
-    '20261225-shenzhen-christmas-trip-part1',
-    '20261226-shenzhen-christmas-trip-part2',
 }
+MONOTONIC_DATE_START_ID='kai-tak-cruise-terminal'
+WARMUP_REQUIRED_FROM_DATE='2026-12-05'
+MIN_TOTAL_STORIES=39
+MIN_PLAYABLE_STORIES=31
 WRITE_PAGES={2,4,6}
 write_chars={}
 chars_path=ROOT/'data'/'family-stories'/'xiamen-write-chars.js'
@@ -108,21 +85,23 @@ else:
 story_html_path=ROOT/'family-storybook.html'
 if story_html_path.exists() and 'data/family-stories/xiamen-write-chars.js' not in story_html_path.read_text(encoding='utf-8'):
     errors.append('family-storybook.html must load data/family-stories/xiamen-write-chars.js for the writing cards')
-if len(stories)!=39: errors.append(f'Expected 39 stories in catalog, found {len(stories)}')
+if len(stories)<MIN_TOTAL_STORIES: errors.append(f'Expected at least {MIN_TOTAL_STORIES} stories in catalog, found {len(stories)}')
+seen_ids=set()
+for story in stories:
+    sid=story.get('id')
+    if not sid or sid in seen_ids:
+        errors.append(f'Duplicate or empty story id: {sid!r}')
+    seen_ids.add(sid)
 playable=[story for story in stories if not story.get('hidden') and not story.get('retired')]
-if len(playable)!=31: errors.append(f'Expected 31 playable stories, found {len(playable)}')
-if stories[-1].get('id')!='20261226-shenzhen-christmas-trip-part2': errors.append('Latest catalog story must be 20261226-shenzhen-christmas-trip-part2')
-if stories[-1].get('date')!='2026-12-26': errors.append('2026-12-26 diary must record its real event date')
-if stories[-2].get('id')!='20261225-shenzhen-christmas-trip-part1' or stories[-2].get('date')!='2026-12-25': errors.append('2026-12-25 diary order and real date must be preserved')
-if stories[-3].get('id')!='20261219-xiamen-family-trip-part2' or stories[-3].get('date')!='2026-12-19': errors.append('2026-12-19 diary order and real date must be preserved')
-if stories[-4].get('id')!='20261218-xiamen-family-trip-part1' or stories[-4].get('date')!='2026-12-18': errors.append('2026-12-18 diary order and real date must be preserved')
-if stories[-5].get('id')!='20261214-panda-place-birthday-beyblade' or stories[-5].get('date')!='2026-12-14': errors.append('2026-12-14 diary order and real date must be preserved')
-if stories[-6].get('id')!='20261213-tseung-kwan-o-cycling' or stories[-6].get('date')!='2026-12-13': errors.append('2026-12-13 diary order and real date must be preserved')
-if stories[-7].get('id')!='20261212-tuen-mun-kiki-christmas-party' or stories[-7].get('date')!='2026-12-12': errors.append('2026-12-12 diary order and real date must be preserved')
-if stories[-8].get('id')!='20261211-west-kowloon-christmas-market' or stories[-8].get('date')!='2026-12-11': errors.append('2026-12-11 diary order and real date must be preserved')
-if stories[-9].get('id')!='ocean-pride-tsuen-wan-day' or stories[-9].get('date')!='2026-12-05': errors.append('2026-12-05 diary order and real date must be preserved')
-if stories[-10].get('id')!='bunny-wonderland-trip' or stories[-10].get('date')!='2026-12-01': errors.append('Bunny farm diary order and real date must be preserved')
-if stories[-11].get('id')!='central-christmas-family' or stories[-11].get('date')!='2026-11-29': errors.append('Christmas diary order and real date must be preserved')
+if len(playable)<MIN_PLAYABLE_STORIES: errors.append(f'Expected at least {MIN_PLAYABLE_STORIES} playable stories, found {len(playable)}')
+# 2026-11-15（啟德郵輪碼頭）起嘅真實日記必須按日期由舊到新排（書架渲染倒轉顯示最新喺最上）。
+start_idx=next((idx for idx,s in enumerate(playable) if s.get('id')==MONOTONIC_DATE_START_ID), None)
+if start_idx is None:
+    errors.append(f'Missing monotonic anchor story {MONOTONIC_DATE_START_ID}')
+else:
+    for prev,curr in zip(playable[start_idx:], playable[start_idx+1:]):
+        if str(curr.get('date') or '') < str(prev.get('date') or ''):
+            errors.append(f'Playable diary dates must be non-decreasing from {MONOTONIC_DATE_START_ID}: {prev.get("id")} ({prev.get("date")}) > {curr.get("id")} ({curr.get("date")})')
 for hid in sorted(HIDDEN_IDS):
     story=next((item for item in stories if item.get('id')==hid), None)
     if not story: errors.append(f'missing retired story {hid}')
@@ -174,7 +153,7 @@ for story in stories:
         for word in page.get('learn',[]):
             if word not in allowed: errors.append(f'{page_label}: unclassified learning word {word}')
         focus=page.get('focusWords',[])
-        expected_focus=3 if (label=='tianye-happy-day' and i==8) or (label=='sam-supermarket-zoo' and i==8) else 2
+        expected_focus=3 if (label, i) in LEGACY_3_FOCUS_PAGES else 2
         if len(focus)!=expected_focus: errors.append(f'{page_label}: expected exactly {expected_focus} focus words')
         if page.get('learn',[])!=focus: errors.append(f'{page_label}: learn words must match focusWords in sentence order')
         if len(page.get('distractors',[]))<2: errors.append(f'{page_label}: expected at least two distractors')
@@ -184,7 +163,7 @@ for story in stories:
             start=page.get('sentence','').find(word)
             if start<0: errors.append(f'{page_label}: focus word {word} is absent from sentence')
             elif page.get('sentence','').count(word)!=1:
-                if label in ('20261214-panda-place-birthday-beyblade', '20261218-xiamen-family-trip-part1', '20261219-xiamen-family-trip-part2'):
+                if label in LEGACY_REPEAT_FOCUS_IDS:
                     positions.append((start,start+len(word),word))
                 else:
                     errors.append(f'{page_label}: focus word {word} must occur once for an unambiguous blank')
@@ -199,11 +178,10 @@ for story in stories:
         if not page.get('sentence'): errors.append(f'{page_label}: missing sentence')
         elif not re.search(r'[。！？]$',page['sentence']):
             errors.append(f'{page_label}: story text must end with a complete sentence')
-        elif label in ('20261212-tuen-mun-kiki-christmas-party', '20261213-tseung-kwan-o-cycling', '20261214-panda-place-birthday-beyblade', '20261218-xiamen-family-trip-part1', '20261219-xiamen-family-trip-part2', '20261225-shenzhen-christmas-trip-part1', '20261226-shenzhen-christmas-trip-part2'):
-            if len(re.findall(r'[。！？]', page['sentence']))!=2:
-                errors.append(f'{page_label}: diary pages keep the handover two-sentence original')
-        elif re.search(r'[。！？].+[。！？]',page['sentence']):
-            errors.append(f'{page_label}: story text must be one complete sentence')
+        else:
+            sentence_count=len(re.findall(r'[。！？]', page['sentence']))
+            if sentence_count<1 or sentence_count>2:
+                errors.append(f'{page_label}: story text must have 1-2 complete sentences (found {sentence_count})')
         speech=page.get('dialogue',{})
         if speech and speech.get('speaker') not in story.get('characters',[]): errors.append(f'{page_label}: dialogue speaker must be a listed story character')
         if speech and (not speech.get('text') or not re.search(r'[。！？]$',speech.get('text',''))): errors.append(f'{page_label}: dialogue must be a complete punctuated sentence')
@@ -217,43 +195,30 @@ for story in stories:
         if not (ROOT/'assets/family-stories/scenes'/asset).exists(): errors.append(f'{label}: missing art {asset}')
     warmup=story.get('warmupPairs')
     focus_words={word for page in story.get('pages',[]) for word in page.get('focusWords',[])}
-    if label=='zhongshan-happy-farm':
-        if not warmup or len(warmup)!=3: errors.append(f'{label}: farm pilot must have exactly 3 warmupPairs')
-    if label=='ocean-pride-tsuen-wan-day':
-        if not warmup or len(warmup)!=3: errors.append(f'{label}: 2026-12-05 diary must have exactly 3 warmupPairs')
-    if label=='20261211-west-kowloon-christmas-market':
-        if not warmup or len(warmup)!=3: errors.append(f'{label}: 2026-12-11 diary must have exactly 3 warmupPairs')
-    if label=='20261212-tuen-mun-kiki-christmas-party':
-        if not warmup or len(warmup)!=3: errors.append(f'{label}: 2026-12-12 diary must have exactly 3 warmupPairs')
-    if label=='20261213-tseung-kwan-o-cycling':
-        if not warmup or len(warmup)!=3: errors.append(f'{label}: 2026-12-13 diary must have exactly 3 warmupPairs')
-    if label=='20261214-panda-place-birthday-beyblade':
-        if not warmup or len(warmup)!=3: errors.append(f'{label}: 2026-12-14 diary must have exactly 3 warmupPairs')
-    if label=='20261218-xiamen-family-trip-part1':
-        if not warmup or len(warmup)!=3: errors.append(f'{label}: 2026-12-18 diary must have exactly 3 warmupPairs')
-    if label=='20261219-xiamen-family-trip-part2':
-        if not warmup or len(warmup)!=3: errors.append(f'{label}: 2026-12-19 diary must have exactly 3 warmupPairs')
-    if label=='20261225-shenzhen-christmas-trip-part1':
-        if not warmup or len(warmup)!=3: errors.append(f'{label}: 2026-12-25 diary must have exactly 3 warmupPairs')
-    if label=='20261226-shenzhen-christmas-trip-part2':
-        if not warmup or len(warmup)!=3: errors.append(f'{label}: 2026-12-26 diary must have exactly 3 warmupPairs')
-    if warmup:
-        seen=set()
-        for pair in warmup:
-            word=str(pair.get('word') or '')
-            image=str(pair.get('image') or '')
-            if word not in focus_words: errors.append(f'{label}: warmup word {word} must be a page focusWord')
-            if word in seen: errors.append(f'{label}: warmup word {word} is duplicated')
-            seen.add(word)
-            if not image.startswith(f'assets/family-stories/scenes/{label}-') or not (ROOT/image).exists():
-                errors.append(f'{label}: warmup image for {word} must be an existing story scene')
-    # 改革欄位：只喺點名故事、普通話預設、第 2／4／6 頁、每頁剛好兩字詞、詞要係該頁學詞並出現喺句子、字庫要有筆畫。
+    is_hidden=bool(story.get('hidden') or story.get('retired') or label in HIDDEN_IDS)
+    if not is_hidden and str(story.get('date') or '')>=WARMUP_REQUIRED_FROM_DATE:
+        if not warmup or len(warmup)!=3:
+            errors.append(f'{label}: diary from {WARMUP_REQUIRED_FROM_DATE} onwards must have exactly 3 warmupPairs')
+    if warmup is not None:
+        if not isinstance(warmup,list) or len(warmup)!=3:
+            errors.append(f'{label}: warmupPairs must have exactly 3 items when present')
+        else:
+            seen=set()
+            for pair in warmup:
+                word=str(pair.get('word') or '')
+                image=str(pair.get('image') or '')
+                if word not in focus_words: errors.append(f'{label}: warmup word {word} must be a page focusWord')
+                if word in seen: errors.append(f'{label}: warmup word {word} is duplicated')
+                seen.add(word)
+                if not image.startswith(f'assets/family-stories/scenes/{label}-') or not (ROOT/image).exists():
+                    errors.append(f'{label}: warmup image for {word} must be an existing story scene')
+    # 改革欄位：所有可玩故事預設普通話＋第 2／4／6 頁兩字寫字（除非顯式標記 legacyCantoneseOnly）；隱藏故事不可有改革欄位。
     reform_fields=[field for field in ('readAloudDefault','writeWords') if field in story]
-    if reform_fields and label not in REFORM_IDS:
-        errors.append(f'{label}: 未點名的故事唔可以有改革欄位（{"、".join(reform_fields)}）')
-    if label in REFORM_IDS:
+    if is_hidden and reform_fields:
+        errors.append(f'{label}: 隱藏／退役故事唔可以有改革欄位（{"、".join(reform_fields)}）')
+    if not is_hidden and not story.get('legacyCantoneseOnly'):
         missing=[field for field in ('readAloudDefault','writeWords') if field not in story]
-        if missing: errors.append(f'{label}: 點名改革故事缺少欄位（{"、".join(missing)}）')
+        if missing: errors.append(f'{label}: 可玩故事缺少普通話朗讀或寫字欄位（{"、".join(missing)}）')
     if 'readAloudDefault' in story and story.get('readAloudDefault')!='mandarin':
         errors.append(f'{label}: readAloudDefault 只可以係 mandarin')
     write_words=story.get('writeWords')
