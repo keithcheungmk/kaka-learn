@@ -29,7 +29,7 @@
   <link rel="stylesheet" href="./css/listen-find.css?v=20261121-zoo" />
   <link rel="stylesheet" href="./css/emoji-spelling.css?v=20261108-unified" />
   <link rel="stylesheet" href="./css/story-demo.css?v=20260911b" />
-  <link rel="stylesheet" href="./css/math.css?v=20261001-life-skills" />
+  <link rel="stylesheet" href="./css/math.css?v=20261227a" />
   <link rel="stylesheet" href="./css/additionGame.css?v=4751bde" />
   <link rel="stylesheet" href="./css/playground-theme.css?v=20261006-career-photos" />
   <link rel="stylesheet" href="./css/celebrate-finish.css?v=20261014-celebrate" />
@@ -1281,7 +1281,7 @@
         </div>
 
         <div class="math-town-landmarks" aria-label="小鎮遊戲地點">
-          <div class="math-landmark math-landmark--fire" style="--lx:21%;--ly:40%">
+          <div class="math-landmark math-landmark--fire" style="--lx:20%;--ly:38%">
             <button type="button" class="math-landmark-btn math-landmark-btn--red" data-town-action="numbers">
               <img class="math-landmark-sprite" src="./assets/math-trucks/fire-truck.webp" alt="" />
               <span class="math-landmark-label">消防數數隊</span>
@@ -1289,32 +1289,40 @@
             <button type="button" class="math-landmark-sub" data-town-action="quantity-compare">🔎 比多少</button>
           </div>
 
-          <div class="math-landmark math-landmark--add" style="--lx:50%;--ly:38%">
+          <div class="math-landmark math-landmark--add" style="--lx:49%;--ly:33%">
             <button type="button" class="math-landmark-btn math-landmark-btn--orange" data-town-action="addition">
-              <span class="math-landmark-badge" aria-hidden="true">➕</span>
+              <img class="math-landmark-sprite" src="./assets/math-trucks/crane-truck.webp" alt="" />
               <span class="math-landmark-label">消防加法・湊十</span>
             </button>
             <button type="button" class="math-landmark-sub" data-town-action="number-bonds">🧩 數字好朋友</button>
           </div>
 
-          <div class="math-landmark math-landmark--sub" style="--lx:80%;--ly:39%">
+          <div class="math-landmark math-landmark--sub" style="--lx:80%;--ly:36%">
             <button type="button" class="math-landmark-btn math-landmark-btn--amber" data-town-action="subtraction">
               <img class="math-landmark-sprite" src="./assets/math-trucks/excavator.webp" alt="" />
               <span class="math-landmark-label">工程車減法・破十</span>
             </button>
           </div>
 
-          <div class="math-landmark math-landmark--clock" style="--lx:27%;--ly:74%">
+          <div class="math-landmark math-landmark--multiply" style="--lx:51%;--ly:60%">
+            <button type="button" class="math-landmark-btn math-landmark-btn--violet" data-town-action="multiply">
+              <img class="math-landmark-sprite" src="./assets/math-trucks/mixer-truck.webp" alt="" />
+              <span class="math-landmark-label">車隊乘法・平分</span>
+              <span class="math-landmark-new-tag">小二新關</span>
+            </button>
+          </div>
+
+          <div class="math-landmark math-landmark--clock" style="--lx:22%;--ly:73%">
             <button type="button" class="math-landmark-btn math-landmark-btn--teal" data-town-action="clock">
-              <span class="math-landmark-badge" aria-hidden="true">⏰</span>
+              <img class="math-landmark-sprite" src="./assets/math-trucks/icon-clock.svg" alt="" />
               <span class="math-landmark-label">小鎮鐘樓</span>
             </button>
           </div>
 
-          <div class="math-landmark math-landmark--shop" style="--lx:76%;--ly:73%">
+          <div class="math-landmark math-landmark--shop" style="--lx:78%;--ly:73%">
             <button type="button" class="math-landmark-btn math-landmark-btn--green" data-town-action="little-shop">
-              <span class="math-landmark-badge" aria-hidden="true">🛒</span>
-              <span class="math-landmark-label">卡卡小店</span>
+              <img class="math-landmark-sprite" src="./assets/math-trucks/icon-shop.svg" alt="" />
+              <span class="math-landmark-label">卡卡超級市場</span>
             </button>
             <div class="math-landmark-sub-row">
               <button type="button" class="math-landmark-sub" data-town-action="shape-patterns">🔺 形狀</button>
@@ -1328,7 +1336,7 @@
             <img src="./assets/fire-rescue/kaka-firefighter.webp" alt="消防員卡卡" width="72" height="72" />
             <span class="math-fire-guide-text">
               <strong>🚒 揀個地點出發！</strong>
-              <span>完成 5 題解鎖工程車 🔊</span>
+              <span>完成 5 題解鎖 12 款工程車 🔊</span>
             </span>
           </button>
 
@@ -1336,7 +1344,7 @@
             <img src="./assets/math-trucks/fire-truck.webp" alt="" aria-hidden="true" />
             <span class="math-garage-dock-copy">
               <strong>🏠 我的車庫</strong>
-              <span id="math-truck-garage-count">0/8</span>
+              <span id="math-truck-garage-count">0/12</span>
             </span>
           </button>
         </div>
@@ -1377,6 +1385,11 @@
         <div class="progress-pill" aria-label="任務進度"><strong id="math-life-skill-progress">1/10</strong></div>
       </div>
       <p class="math-life-skill-planet" id="math-life-skill-planet">生活挑戰</p>
+      <nav class="math-shop-mode-bar" id="math-shop-mode-bar" aria-label="超級市場難度切換" hidden>
+        <button type="button" class="math-shop-mode-btn is-active" data-shop-mode="single" aria-pressed="true">🍓 買 1 件（熱身）</button>
+        <button type="button" class="math-shop-mode-btn" data-shop-mode="two-items" aria-pressed="false">🛒 買 2 件計總價（小一）</button>
+        <button type="button" class="math-shop-mode-btn" data-shop-mode="make-change" aria-pressed="false">💵 找續收銀員（小二）</button>
+      </nav>
       <div class="math-life-shop-stage">
         <aside class="math-life-shop-poster" aria-hidden="true">
           <img class="math-life-shop-poster-image" src="./assets/math-life/fruit-shop-scene.jpg" alt="" />
@@ -1443,6 +1456,55 @@
         <div class="math-strategy-finish-actions">
           <button type="button" class="btn math-strategy-primary" id="btn-math-strategy-replay">再玩一輪</button>
           <button type="button" class="btn btn-secondary" id="btn-math-strategy-finish-back">返遊戲樂園</button>
+        </div>
+      </section>
+    </section>
+
+    <!-- 小二皇牌：工程車乘法與平分大出動 -->
+    <section id="screen-math-multiply" class="screen math-screen math-multiply-screen" aria-label="工程車乘法・平分大出動">
+      <div class="game-header">
+        <button type="button" class="btn btn-ghost" id="btn-back-math-multiply">← 小鎮地圖</button>
+        <h1 id="math-multiply-title">🚛 車隊乘法・平分</h1>
+        <div class="progress-pill" aria-label="任務進度"><strong id="math-multiply-progress">揀模式</strong></div>
+      </div>
+
+      <section class="math-multiply-hub" id="math-multiply-hub" aria-label="揀選乘法或平分任務">
+        <div class="math-multiply-hub-hero">
+          <img src="./assets/fire-rescue/kaka-firefighter.webp" alt="消防隊長卡卡" width="88" height="88" />
+          <div>
+            <h2>小隊出發！一齊用乘法同平分幫動物上車！</h2>
+            <p>每輪 5 題，答啱全車隊一齊響號出發，解鎖 12 款工程車徽章！</p>
+          </div>
+        </div>
+        <div class="math-multiply-mode-grid" id="math-multiply-mode-grid"></div>
+      </section>
+
+      <section class="math-multiply-play" id="math-multiply-play" aria-label="乘法與平分出動舞台" hidden>
+        <div class="math-multiply-top-strip">
+          <div class="math-multiply-prompt-box">
+            <span class="math-multiply-mode-badge" id="math-multiply-mode-badge">乘法熱身</span>
+            <p class="math-multiply-prompt" id="math-multiply-prompt" aria-live="polite"></p>
+            <button type="button" class="speak-btn math-mini-speak" id="btn-math-multiply-speak" aria-label="再聽一次">🔊 再聽一次</button>
+          </div>
+          <div class="math-multiply-equation-pill" id="math-multiply-equation" aria-live="polite">3 × 4 = ?</div>
+          <div class="math-multiply-combo" id="math-multiply-combo" hidden>⚡ 連對 ×2</div>
+        </div>
+
+        <div class="math-multiply-stage-wrap">
+          <div class="math-multiply-helper-row">
+            <span class="math-multiply-helper-hint" id="math-multiply-helper-hint">撳每架車可以逐組點數連加，或者直接心算揀答案！</span>
+            <button type="button" class="btn btn-secondary math-multiply-helper-btn" id="btn-math-multiply-deal" hidden>🐾 逐輪派上車</button>
+          </div>
+          <div class="math-multiply-waiting" id="math-multiply-waiting" hidden></div>
+          <div class="math-multiply-fleet" id="math-multiply-fleet" aria-label="救援車隊"></div>
+        </div>
+
+        <div class="math-multiply-bottom-dock">
+          <div class="math-multiply-choices" id="math-multiply-choices" aria-label="答案選項"></div>
+          <div class="math-multiply-feedback-bar">
+            <p class="feedback math-multiply-feedback" id="math-multiply-feedback" aria-live="polite"></p>
+            <button type="button" class="btn math-multiply-next-btn" id="btn-math-multiply-next" hidden>下一題 →</button>
+          </div>
         </div>
       </section>
     </section>
@@ -1530,13 +1592,15 @@
   <script src="./js/math-mercury-count-game.js?v=20260928a"></script>
   <script src="./js/additionData.js?v=20260908a"></script>
   <script src="./js/additionGame.js?v=20260908a"></script>
-  <script src="./js/subtractionData.js?v=20260908a"></script>
+  <script src="./js/subtractionData.js?v=20261227a"></script>
   <script src="./js/subtractionGame.js?v=20260908a"></script>
-  <script src="./js/math-life-skills-data.js?v=20261001-life-skills"></script>
-  <script src="./js/math-life-skills-game.js?v=20261001-life-skills"></script>
+  <script src="./js/math-life-skills-data.js?v=20261227a"></script>
+  <script src="./js/math-life-skills-game.js?v=20261227a"></script>
   <script src="./js/math-strategies-data.js?v=1"></script>
   <script src="./js/math-strategies-game.js?v=1"></script>
-  <script src="./js/math-app.js?v=20261001-life-skills"></script>
+  <script src="./js/math-multiply-data.js?v=20261227a"></script>
+  <script src="./js/math-multiply-game.js?v=20261227a"></script>
+  <script src="./js/math-app.js?v=20261227a"></script>
   <script src="./js/version-check.js?v=20260903a"></script>
   <script>
     window.addEventListener('load', () => window.KakaLearn?.applyLocationHash?.());

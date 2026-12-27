@@ -20,9 +20,22 @@
     { id: 'parallelogram', name: '平行四邊形', points: '30,15 95,15 70,85 5,85' }, { id: 'trapezoid', name: '梯形', points: '28,15 72,15 95,85 5,85' },
   ];
   const SHOP_ITEMS = [
-    { emoji: '🍓', name: '士多啤梨', price: 8 }, { emoji: '🫐', name: '藍莓', price: 7 },
-    { emoji: '🍊', name: '橙', price: 5 }, { emoji: '🍉', name: '西瓜', price: 10 },
-    { emoji: '🍎', name: '蘋果', price: 12 },
+    { emoji: '🍓', img: './assets/math-life/item-strawberry.svg', name: '士多啤梨', price: 8 },
+    { emoji: '🫐', img: './assets/math-life/item-blueberry.svg', name: '藍莓', price: 7 },
+    { emoji: '🍊', img: './assets/math-life/item-orange.svg', name: '橙', price: 5 },
+    { emoji: '🍉', img: './assets/math-life/item-watermelon.svg', name: '西瓜', price: 10 },
+    { emoji: '🍎', img: './assets/math-life/item-apple.svg', name: '蘋果', price: 12 },
+  ];
+  const SUPERMARKET_ITEMS = [
+    ...SHOP_ITEMS,
+    { emoji: '🍦', img: './assets/math-life/item-icecream.svg', name: '雪糕', price: 9 },
+    { emoji: '🥐', img: './assets/math-life/item-croissant.svg', name: '牛角包', price: 6 },
+    { emoji: '🚗', img: './assets/math-life/item-toycar.svg', name: '小玩具車', price: 15 },
+  ];
+  const SHOP_MODES = [
+    { id: 'single', label: '買 1 件（熱身）' },
+    { id: 'two-items', label: '買 2 件計總價（小一）' },
+    { id: 'make-change', label: '找續收銀員（小二）' },
   ];
   const MEASURE_LENGTH_ITEMS = [
     { emoji: '🧽', name: '擦膠', min: 4, max: 7 }, { emoji: '🖍️', name: '蠟筆', min: 8, max: 10 },
@@ -30,6 +43,7 @@
     { emoji: '🧸', name: '小熊', min: 15, max: 20 },
   ];
   const HK_COINS = [10, 5, 2, 1].map((value) => ({ value, label: `$${value}` }));
+  const HK_CURRENCY_EXTENDED = [20, 10, 5, 2, 1].map((value) => ({ value, label: `$${value}` }));
   const COLORS = ['#f66d72', '#438de8', '#ffb547', '#37b98f', '#9a77e8', '#e87aa6'];
   const SIDE_CHOICES = [
     { id: 'left', label: '左邊較多' }, { id: 'same', label: '一樣多' }, { id: 'right', label: '右邊較多' },
@@ -79,25 +93,85 @@
       .map((item) => ({ id: item.id, label: item.name }));
     return { kind: 'pattern', stage: 'pattern', sequence, answer: first.id, choices, prompt: '形狀一組一組排隊，問號應該放邊個？', explain: `規律係${first.name}、${second.name}，跟住再${first.name}、${second.name}；所以問號放${first.name}。` };
   }
-  function exactCoinCombinations(price) {
+  function exactCoinCombinations(price, denomList = HK_COINS, maxPieces = 5) {
     const combinations = [];
     function visit(remaining, firstIndex, chosen) {
       if (remaining === 0) { combinations.push(chosen); return; }
-      if (chosen.length >= price) return;
-      for (let i = firstIndex; i < HK_COINS.length; i += 1) {
-        const value = HK_COINS[i].value;
+      if (chosen.length >= maxPieces) return;
+      for (let i = firstIndex; i < denomList.length; i += 1) {
+        const value = denomList[i].value;
         if (value <= remaining) visit(remaining - value, i, [...chosen, value]);
       }
     }
     visit(price, 0, []);
     return combinations;
   }
-  function shopQuestion(random) {
+  function buildCurrencyPurse(targetAmount, denomList, random) {
+    const solutions = exactCoinCombinations(targetAmount, denomList, 5);
+    const shortSolutions = solutions.filter((combination) => combination.length <= 4);
+    const solution = pick(shortSolutions.length ? shortSolutions : solutions, random);
+    const coins = solution.map((value, index) => ({ id: `pay-${index}`, value }));
+    const sparePool = denomList.filter((d) => d.value <= Math.max(10, targetAmount));
+    const spareCount = amount(1, 3, random);
+    for (let i = 0; i < spareCount; i += 1) {
+      const value = pick(sparePool.length ? sparePool : denomList, random).value;
+      coins.push({ id: `spare-${i}`, value });
+    }
+    return shuffle(coins, random);
+  }
+  function shopQuestion(random, shopMode = 'single') {
+    const choices = [{ id: 'pay', label: '付錢啦' }, { id: 'keep-looking', label: '再看看' }];
+    if (shopMode === 'two-items') {
+      const pair = shuffle(SUPERMARKET_ITEMS, random).slice(0, 2);
+      const total = pair[0].price + pair[1].price;
+      const denomList = total >= 20 ? HK_CURRENCY_EXTENDED : HK_COINS;
+      const coins = buildCurrencyPurse(total, denomList, random);
+      return {
+        kind: 'shop-payment',
+        shopMode: 'two-items',
+        item: pair[0],
+        items: pair,
+        price: total,
+        coins,
+        wallet: coins.length,
+        answer: 'pay',
+        choices,
+        prompt: `${pair[0].name} $${pair[0].price} 加 ${pair[1].name} $${pair[1].price}，一共要幾多蚊？揀啱放入付款盤！`,
+        explain: `$${pair[0].price} 加 $${pair[1].price} 等於 $${total}，啱啱好畀到 $${total} 蚊！`,
+      };
+    }
+    if (shopMode === 'make-change') {
+      const useTwo = random() < 0.55;
+      const pickedItems = useTwo
+        ? shuffle(SUPERMARKET_ITEMS, random).slice(0, 2)
+        : [pick(SUPERMARKET_ITEMS, random)];
+      const itemTotal = pickedItems.reduce((sum, it) => sum + it.price, 0);
+      const paid = itemTotal <= 17 && random() < 0.55 ? 20 : 50;
+      const changeDue = paid - itemTotal;
+      const denomList = changeDue >= 20 ? HK_CURRENCY_EXTENDED : HK_COINS;
+      const coins = buildCurrencyPurse(changeDue, denomList, random);
+      const namesText = pickedItems.map((it) => it.name).join('同');
+      return {
+        kind: 'shop-payment',
+        shopMode: 'make-change',
+        item: pickedItems[0],
+        items: pickedItems,
+        itemTotal,
+        paid,
+        price: changeDue,
+        coins,
+        wallet: coins.length,
+        answer: 'pay',
+        choices,
+        prompt: `客人買咗${namesText}（共 $${itemTotal}），畀咗 $${paid} 紙幣。卡卡收銀員，要找返幾多蚊？`,
+        explain: `$${paid} 減 $${itemTotal} 等於 $${changeDue}，找返 $${changeDue} 蚊啱啱好！`,
+      };
+    }
     const item = pick(SHOP_ITEMS, random);
     const price = item.price;
     // The purse always contains one exact solution plus a few spare coins. Children
     // can choose any available set whose face values add up to the fruit's price.
-    const solutions = exactCoinCombinations(price);
+    const solutions = exactCoinCombinations(price, HK_COINS, price);
     const shortSolutions = solutions.filter((combination) => combination.length <= 4);
     const solution = pick(shortSolutions.length ? shortSolutions : solutions, random);
     const coins = solution.map((value, index) => ({ id: `pay-${index}`, value }));
@@ -106,8 +180,7 @@
       const value = pick(HK_COINS, random).value;
       coins.push({ id: `spare-${i}`, value });
     }
-    const choices = [{ id: 'pay', label: '付錢啦' }, { id: 'keep-looking', label: '再看看' }];
-    return { kind: 'shop-payment', item, price, coins: shuffle(coins, random), wallet: coins.length,
+    return { kind: 'shop-payment', shopMode: 'single', item, items: [item], price, coins: shuffle(coins, random), wallet: coins.length,
       answer: 'pay', choices, prompt: `${item.name}要${price}蚊，幫卡卡揀啱硬幣放入付款盤。`,
       explain: `啱啱好畀到${price}蚊。` };
   }
@@ -126,7 +199,7 @@
       prompt: `${item.name}由0厘米開始，先找最近嘅十厘米大刻度，再數小格。佢有幾長？`, explain,
     };
   }
-  function makeMission(activityId, { random = Math.random, length = 10 } = {}) {
+  function makeMission(activityId, { random = Math.random, length = 10, shopMode = 'single' } = {}) {
     const activity = ACTIVITIES.find((item) => item.id === activityId);
     if (!activity) throw new RangeError(`Unknown life skill activity: ${activityId}`);
     return Array.from({ length }, (_, round) => {
@@ -134,10 +207,10 @@
       if (activityId === 'quantity-compare') question = compareQuestion(round, random);
       else if (activityId === 'number-bonds') question = bondQuestion(round, random);
       else if (activityId === 'shape-patterns') question = shapeQuestion(round, random);
-      else if (activityId === 'little-shop') question = shopQuestion(random);
+      else if (activityId === 'little-shop') question = shopQuestion(random, shopMode);
       else question = measureQuestion(round, random);
       return { ...question, round, activityId, skillId: activity.skillId, missionId: `${activityId}-${round + 1}` };
     });
   }
-  window.KakaMathLifeSkillsData = { ACTIVITIES, OBJECTS, SHAPES, COLORS, makeMission };
+  window.KakaMathLifeSkillsData = { ACTIVITIES, OBJECTS, SHAPES, SHOP_ITEMS, SUPERMARKET_ITEMS, SHOP_MODES, COLORS, makeMission };
 })();

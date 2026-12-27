@@ -34,12 +34,18 @@
     const LIT_TARGET = 5;
 
     const MATH_TRUCK_BADGES = [
-      { id: 'fire-ladder', icon: '🚒', img: './assets/math-trucks/fire-truck.webp', name: '雲梯消防車' },
-      { id: 'excavator', icon: '🚜', img: './assets/math-trucks/excavator.webp', name: '黃色挖掘機' },
-      { id: 'dump-truck', icon: '🚚', img: './assets/math-trucks/dump-truck.webp', name: '橙色泥頭車' },
-      { id: 'crane', icon: '🏗️', img: './assets/math-trucks/crane-truck.webp', name: '紅黃大吊車' },
-      { id: 'bulldozer', icon: '🚜', img: './assets/math-trucks/bulldozer.webp', name: '黃色推土機' },
-      { id: 'fire-captain', icon: '🧑‍🚒', img: './assets/fire-rescue/kaka-firefighter.webp', name: '消防隊長卡卡' },
+      { id: 'fire-ladder', icon: '🚒', img: './assets/math-trucks/fire-truck.webp', name: '雲梯消防車', soundLine: '咇咇！雲梯消防車全速出動！' },
+      { id: 'excavator', icon: '🚜', img: './assets/math-trucks/excavator.webp', name: '黃色挖掘機', soundLine: '轟隆隆！挖掘機舉起大鏟挖泥！' },
+      { id: 'dump-truck', icon: '🚚', img: './assets/math-trucks/dump-truck.webp', name: '橙色泥頭車', soundLine: '咇咇！泥頭車載滿大石頭出發！' },
+      { id: 'crane', icon: '🏗️', img: './assets/math-trucks/crane-truck.webp', name: '紅黃大吊車', soundLine: '吊起高高！大吊車幫手起高樓！' },
+      { id: 'bulldozer', icon: '🚜', img: './assets/math-trucks/bulldozer.webp', name: '黃色推土機', soundLine: '推土機開路，前面全部暢通！' },
+      { id: 'mixer-truck', icon: '🚛', img: './assets/math-trucks/mixer-truck.webp', name: '紅黃攪拌車', soundLine: '轉呀轉！水泥攪拌車嚟幫手起橋！' },
+      { id: 'road-roller', icon: '🚜', img: './assets/math-trucks/road-roller.webp', name: '強力壓路機', soundLine: '壓平條馬路，車仔行得好舒服！' },
+      { id: 'forklift', icon: '🏗️', img: './assets/math-trucks/forklift.webp', name: '橙黃叉車', soundLine: '舉起木箱！叉車搬貨最快手！' },
+      { id: 'water-tanker', icon: '🚒', img: './assets/math-trucks/water-tanker.webp', name: '消防運水車', soundLine: '滿滿一車水！運水車去支援救火！' },
+      { id: 'front-loader', icon: '🚜', img: './assets/math-trucks/front-loader.webp', name: '剷泥裝載機', soundLine: '一大鏟！剷泥裝載機好有力！' },
+      { id: 'fire-captain', icon: '🧑‍🚒', img: './assets/fire-rescue/kaka-firefighter.webp', name: '消防隊長卡卡', soundLine: '我係消防隊長卡卡，全體車隊出發！' },
+      { id: 'fire-heihei', icon: '🧑‍🚒', img: './assets/fire-rescue/heihei-firefighter.webp', name: '消防隊員禧禧', soundLine: '禧禧隊員報到，同哥哥一齊出動！' },
     ];
 
     let toyAudioCtx = null;
@@ -83,6 +89,44 @@
           gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + offset + 0.13);
           osc.connect(gain); gain.connect(ctx.destination);
           osc.start(ctx.currentTime + offset); osc.stop(ctx.currentTime + offset + 0.14);
+        });
+      } catch { /* ignore audio errors */ }
+    }
+
+    function playCashRegister() {
+      try {
+        const ctx = getToyAudio();
+        if (!ctx) return;
+        const notes = [1046.5, 1318.5, 1568.0];
+        notes.forEach((freq, idx) => {
+          const t = ctx.currentTime + idx * 0.07;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, t);
+          gain.gain.setValueAtTime(0.16, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.24);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(t); osc.stop(t + 0.26);
+        });
+      } catch { /* ignore audio errors */ }
+    }
+
+    function playFleetDispatch() {
+      try {
+        const ctx = getToyAudio();
+        if (!ctx) return;
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((freq, idx) => {
+          const t = ctx.currentTime + idx * 0.085;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, t);
+          gain.gain.setValueAtTime(0.17, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.19);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(t); osc.stop(t + 0.2);
         });
       } catch { /* ignore audio errors */ }
     }
@@ -131,6 +175,7 @@
       time: '#screen-math-time',
       lifeSkill: '#screen-math-life-skill',
       strategy: '#screen-math-strategy',
+      multiply: '#screen-math-multiply',
     };
 
     let vLearnIndex = 0;
@@ -162,7 +207,7 @@
       const el = $(sel);
       el?.classList.add('active');
       window.KakaStarFx?.hideRanger?.();
-      if (['relationsPlay', 'additionPlay', 'subtractionPlay', 'time', 'lifeSkill', 'strategy'].includes(name)) {
+      if (['relationsPlay', 'additionPlay', 'subtractionPlay', 'time', 'lifeSkill', 'strategy', 'multiply'].includes(name)) {
         window.KakaStarFx?.ensureMathStarTarget?.(el, `${loadState().starsToday}/10`);
       }
     }
@@ -367,7 +412,7 @@
             void bay.offsetWidth;
             bay.classList.add('is-honking');
             playTruckHorn();
-            if (badge) speak(`咇咇！${badge.name}出動！`);
+            if (badge) speak(badge.soundLine || `咇咇！${badge.name}出動！`);
           });
         });
         const countEl = $('#math-truck-garage-count');
@@ -618,6 +663,7 @@
         addition: () => window.KakaAdditionGame.openEarthAddition(),
         'number-bonds': () => window.KakaMathLifeSkillsGame.start('number-bonds'),
         subtraction: () => window.KakaSubtractionGame?.openMoonSubtraction(),
+        multiply: () => window.KakaMathMultiplyGame?.openHub(),
         clock: () => openVenusLearn(),
         'little-shop': () => window.KakaMathLifeSkillsGame.start('little-shop'),
         'shape-patterns': () => window.KakaMathLifeSkillsGame.start('shape-patterns'),
@@ -732,6 +778,8 @@
       showMathScreen,
       showMathRoundReward,
       celebrateMathCorrect,
+      playToyPop,
+      playCashRegister,
       speak,
       speech,
       isMuted,
@@ -752,12 +800,28 @@
       isMuted,
     });
 
+    window.KakaMathMultiplyGame?.init({
+      openGalaxy,
+      showMathScreen,
+      showMathRoundReward,
+      celebrateMathCorrect,
+      playToyPop,
+      playTruckHorn,
+      playFleetDispatch,
+      tryEarnStar,
+      playMathStarReward,
+      speak,
+      speech,
+      isMuted,
+    });
+
     window.KakaMath = {
       goHome,
       openRelationsLearn: () => window.KakaMathMercuryCountGame.openLearn(),
       openRelationsMission: () => window.KakaMathMercuryCountGame.openMission(),
       openEarthAddition: () => window.KakaAdditionGame.openEarthAddition(),
       openMoonSubtraction: () => window.KakaSubtractionGame?.openMoonSubtraction(),
+      openMultiply: (modeId) => (modeId ? window.KakaMathMultiplyGame?.startMode(modeId) : window.KakaMathMultiplyGame?.openHub()),
       openVenusLearn,
       openTimeQuiz,
       openLifeSkill: (activityId) => window.KakaMathLifeSkillsGame.start(activityId),

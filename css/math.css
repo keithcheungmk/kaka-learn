@@ -3652,3 +3652,734 @@ html.math-canvas-mode #screen-math-strategy .math-strategy-answer-area {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* ===== 第一擊升級：小二車隊乘法・平分、12 款車庫、卡卡超級市場 2.0 ===== */
+.math-landmark-btn--violet {
+  background: linear-gradient(180deg, #a78bfa, #7c3aed);
+  box-shadow: 0 6px 0 #5b21b6, 0 12px 24px rgba(91, 33, 182, .36);
+}
+
+.math-landmark-new-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #fef08a;
+  color: #7c2d12;
+  font-size: .74rem;
+  font-weight: 1000;
+  text-shadow: none;
+  box-shadow: 0 2px 0 rgba(180, 83, 9, .28);
+}
+
+.math-garage-card {
+  width: min(100%, 880px);
+}
+
+.math-garage-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 820px) {
+  .math-garage-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .math-garage-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* 小二車隊乘法・平分獨立 3D 場景舞台 */
+html.math-canvas-mode #screen-math-multiply.math-screen.active::before {
+  background: linear-gradient(180deg, rgba(248, 250, 255, .36), rgba(254, 249, 195, .5)), url("../assets/math-trucks/stage-fleet.webp") center / cover no-repeat !important;
+}
+
+html.math-canvas-mode #screen-math-multiply.math-screen.active {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 1.2vh, 14px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  padding-bottom: 18px;
+}
+
+.math-multiply-hub {
+  width: min(100%, 1080px);
+  margin: 4px auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.math-multiply-hub-hero {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 20px;
+  border: 3px solid #fcd34d;
+  border-radius: 26px;
+  background: rgba(255, 253, 245, .92);
+  box-shadow: 0 6px 0 rgba(217, 119, 6, .2), 0 14px 26px rgba(15, 23, 42, .12);
+  backdrop-filter: blur(8px);
+}
+
+.math-multiply-hub-hero img {
+  width: 78px;
+  height: 78px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.math-multiply-hub-hero h2 {
+  margin: 0 0 4px;
+  font-size: clamp(1.1rem, 2.2vw, 1.45rem);
+  color: #7c2d12;
+  font-weight: 1000;
+}
+
+.math-multiply-hub-hero p {
+  margin: 0;
+  color: #475569;
+  font-weight: 700;
+  font-size: .96rem;
+}
+
+.math-multiply-mode-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.math-multiply-mode-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  padding: 18px 16px 20px;
+  border: 4px solid #ffffff;
+  border-radius: 28px;
+  background: rgba(255, 253, 248, .95);
+  box-shadow: 0 8px 0 var(--mode-accent, #7c3aed), 0 16px 28px rgba(15, 23, 42, .16);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform .15s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+.math-multiply-mode-card:hover {
+  transform: translateY(-3px) scale(1.02);
+}
+
+.math-multiply-mode-card:active {
+  transform: translateY(4px) scale(.97);
+}
+
+.math-multiply-mode-tag {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--mode-accent, #7c3aed);
+  color: #ffffff;
+  font-size: .82rem;
+  font-weight: 900;
+}
+
+.math-multiply-mode-art {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 8px rgba(15, 23, 42, .2));
+}
+
+.math-multiply-mode-card strong {
+  font-size: clamp(1.1rem, 2vw, 1.32rem);
+  color: #1e293b;
+  font-weight: 1000;
+}
+
+.math-multiply-mode-card p {
+  margin: 0;
+  font-size: .9rem;
+  line-height: 1.45;
+  color: #475569;
+  font-weight: 700;
+}
+
+.math-multiply-mode-cta {
+  margin-top: auto;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: #fef3c7;
+  color: #9a3412;
+  font-weight: 1000;
+  font-size: .95rem;
+}
+
+.math-multiply-play {
+  width: min(100%, 1180px);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.math-multiply-top-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 16px;
+  border: 3px solid #fcd34d;
+  border-radius: 22px;
+  background: rgba(255, 253, 245, .92);
+  box-shadow: 0 5px 0 rgba(217, 119, 6, .18), 0 10px 22px rgba(15, 23, 42, .1);
+  backdrop-filter: blur(8px);
+}
+
+.math-multiply-prompt-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  flex: 1 1 360px;
+}
+
+.math-multiply-mode-badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #ede9fe;
+  color: #5b21b6;
+  font-size: .82rem;
+  font-weight: 900;
+}
+
+.math-multiply-prompt {
+  margin: 0;
+  font-size: clamp(1rem, 1.9vw, 1.25rem);
+  font-weight: 900;
+  color: #17345c;
+}
+
+.math-multiply-equation-pill {
+  padding: 8px 20px;
+  border-radius: 18px;
+  border: 3px solid #7c3aed;
+  background: linear-gradient(180deg, #faf5ff, #ede9fe);
+  color: #4c1d95;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.8vw, 1.95rem);
+  font-weight: 1000;
+  letter-spacing: .04em;
+  box-shadow: 0 4px 0 rgba(109, 40, 217, .26);
+}
+
+.math-multiply-combo {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #fde047, #f59e0b);
+  color: #7c2d12;
+  font-weight: 1000;
+  font-size: .95rem;
+  box-shadow: 0 3px 0 #b45309;
+  animation: popOk .4s ease;
+}
+
+.math-multiply-stage-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 16px 16px;
+  border: 3px solid #fcd34d;
+  border-radius: 26px;
+  background: rgba(255, 253, 245, .86);
+  box-shadow: 0 6px 0 rgba(217, 119, 6, .16), 0 14px 26px rgba(15, 23, 42, .1);
+  backdrop-filter: blur(6px);
+}
+
+.math-multiply-helper-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.math-multiply-helper-hint {
+  font-size: .9rem;
+  font-weight: 800;
+  color: #64748b;
+}
+
+.math-multiply-helper-btn {
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-weight: 900;
+}
+
+.math-multiply-waiting {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 8px 14px;
+  border: 2px dashed #38bdf8;
+  border-radius: 18px;
+  background: rgba(240, 249, 255, .92);
+}
+
+.math-multiply-wait-label {
+  font-weight: 900;
+  color: #0369a1;
+  font-size: .95rem;
+}
+
+.math-multiply-wait-icons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.math-multiply-wait-pet {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+
+.math-multiply-wait-more {
+  font-weight: 900;
+  color: #0284c7;
+  font-size: .9rem;
+}
+
+.math-multiply-fleet {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.math-multiply-fleet[data-groups="6"],
+.math-multiply-fleet[data-groups="7"],
+.math-multiply-fleet[data-groups="8"],
+.math-multiply-fleet[data-groups="9"] {
+  grid-template-columns: repeat(auto-fit, minmax(126px, 1fr));
+}
+
+.math-multiply-fleet.is-dispatching .math-multiply-truck-card {
+  animation: mathFleetZoom .72s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+@keyframes mathFleetZoom {
+  0% { transform: translateX(0) scale(1); }
+  35% { transform: translateX(18px) scale(1.06) rotate(-2deg); }
+  70% { transform: translateX(-4px) scale(1.02); }
+  100% { transform: translateX(0) scale(1); }
+}
+
+.math-multiply-truck-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 8px;
+  border: 3px solid #fde68a;
+  border-radius: 20px;
+  background: linear-gradient(180deg, #ffffff, #fffbeb);
+  box-shadow: 0 5px 0 rgba(217, 119, 6, .24);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform .14s ease, border-color .14s ease, background .14s ease;
+}
+
+.math-multiply-truck-card:active {
+  transform: scale(.95);
+}
+
+.math-multiply-truck-card.is-inspected,
+.math-multiply-truck-card.is-loaded {
+  border-color: #8b5cf6;
+  background: linear-gradient(180deg, #ffffff, #f5f3ff);
+  box-shadow: 0 5px 0 rgba(124, 58, 237, .28);
+}
+
+.math-multiply-running-badge {
+  position: absolute;
+  top: -10px;
+  right: -6px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #7c3aed;
+  color: #ffffff;
+  font-size: .8rem;
+  font-weight: 1000;
+  box-shadow: 0 3px 6px rgba(109, 40, 217, .35);
+}
+
+.math-multiply-truck-img {
+  width: clamp(56px, 7vw, 76px);
+  height: clamp(56px, 7vw, 76px);
+  object-fit: contain;
+  filter: drop-shadow(0 3px 4px rgba(15, 23, 42, .2));
+  pointer-events: none;
+}
+
+.math-multiply-cargo-pets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 32px;
+}
+
+.math-multiply-pet {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.math-multiply-pet-more {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #fef3c7;
+  color: #9a3412;
+  font-size: .78rem;
+  font-weight: 1000;
+}
+
+.math-multiply-truck-count {
+  font-size: .82rem;
+  font-weight: 900;
+  color: #475569;
+}
+
+.math-multiply-truck-empty {
+  font-size: .82rem;
+  font-weight: 800;
+  color: #94a3b8;
+  padding: 4px 0;
+}
+
+.math-multiply-bottom-dock {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+}
+
+.math-multiply-choices {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  width: min(100%, 760px);
+}
+
+.math-multiply-choice {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4px;
+  min-height: 68px;
+  padding: 10px 14px;
+  border: 3px solid #ffffff;
+  border-radius: 22px;
+  background: linear-gradient(180deg, #fffbeb, #fde68a);
+  color: #7c2d12;
+  font-family: var(--font-display);
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 6px 0 #d97706, 0 10px 20px rgba(180, 83, 9, .22);
+  transition: transform .12s cubic-bezier(.34, 1.56, .64, 1), box-shadow .12s ease;
+}
+
+.math-multiply-choice:active {
+  transform: translateY(4px) scale(.97);
+  box-shadow: 0 2px 0 #d97706;
+}
+
+.math-multiply-choice-num {
+  font-size: clamp(1.7rem, 3.6vw, 2.3rem);
+  font-weight: 1000;
+}
+
+.math-multiply-choice-unit {
+  font-size: .95rem;
+  font-weight: 900;
+  color: #9a3412;
+}
+
+.math-multiply-choice.is-ok {
+  background: linear-gradient(180deg, #86efac, #22c55e);
+  color: #ffffff;
+  box-shadow: 0 6px 0 #15803d;
+}
+
+.math-multiply-choice.is-ok .math-multiply-choice-unit {
+  color: #f0fdf4;
+}
+
+.math-multiply-choice.is-bad {
+  background: linear-gradient(180deg, #fecaca, #f87171);
+  color: #ffffff;
+  box-shadow: 0 6px 0 #b91c1c;
+  animation: softShake .4s ease;
+}
+
+.math-multiply-feedback-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.math-multiply-feedback {
+  margin: 0;
+  padding: 6px 14px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .92);
+  color: #1e293b;
+  font-weight: 900;
+  font-size: 1rem;
+}
+
+.math-multiply-feedback:empty {
+  display: none;
+}
+
+.math-multiply-feedback.is-ok {
+  background: #dcfce7;
+  color: #166534;
+  border: 2px solid #4ade80;
+}
+
+.math-multiply-next-btn {
+  min-height: 54px;
+  padding: 10px 26px;
+  font-size: 1.08rem;
+  font-weight: 1000;
+  border-radius: 999px;
+}
+
+@media (max-width: 760px) {
+  .math-multiply-mode-grid {
+    grid-template-columns: 1fr;
+  }
+  .math-multiply-choices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* 卡卡超級市場 2.0：模式切換列、3D 實物貨品插圖、買 2 件、$20/$50 港幣紙幣與收銀找續 */
+.math-life-skill-screen[data-activity="little-shop"].active {
+  grid-template-rows: auto auto minmax(0, 1fr);
+  grid-template-areas: "header" "modes" "stage";
+}
+
+@media (orientation: landscape) and (min-width: 701px) {
+  .math-life-skill-screen[data-activity="little-shop"] .math-life-shop-stage {
+    min-height: 0;
+    padding: clamp(10px, 1.4vh, 18px) clamp(14px, 2vw, 24px);
+    gap: clamp(6px, 1vh, 12px);
+  }
+  .math-life-skill-screen[data-activity="little-shop"] .math-life-payment-tray {
+    min-height: 110px;
+    padding: 12px 22px;
+  }
+  .math-life-skill-screen[data-activity="little-shop"] .math-life-shop-pay-button {
+    min-height: 54px;
+  }
+}
+
+.math-shop-mode-bar {
+  grid-area: modes;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: min(100%, 880px);
+  margin: 0 auto;
+}
+
+.math-shop-mode-bar[hidden] {
+  display: none;
+}
+
+.math-shop-mode-btn {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 3px solid #ffffff;
+  border-radius: 999px;
+  background: rgba(255, 253, 245, .92);
+  color: #334155;
+  font-size: .92rem;
+  font-weight: 900;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 4px 0 rgba(148, 163, 184, .34);
+  transition: transform .12s ease, background .12s ease;
+}
+
+.math-shop-mode-btn.is-active {
+  background: linear-gradient(180deg, #4ade80, #16a34a);
+  color: #ffffff;
+  box-shadow: 0 4px 0 #166534;
+}
+
+.math-shop-mode-btn:active {
+  transform: translateY(2px) scale(.97);
+}
+
+.math-life-shop-art {
+  width: clamp(82px, 14vh, 128px);
+  height: clamp(82px, 14vh, 128px);
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 8px 8px rgba(26, 55, 80, .18));
+}
+
+.math-life-two-items-row,
+.math-life-cashier-items {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.math-life-mini-product {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 10px;
+  border: 2px solid #fde68a;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, .92);
+  box-shadow: 0 4px 10px rgba(15, 23, 42, .08);
+}
+
+.math-life-mini-product .math-life-shop-art {
+  width: clamp(54px, 8.5vh, 78px);
+  height: clamp(54px, 8.5vh, 78px);
+}
+
+.math-life-mini-name {
+  font-size: .88rem;
+  font-weight: 900;
+  color: #1e293b;
+}
+
+.math-life-mini-price {
+  font-size: 1rem;
+  font-weight: 1000;
+  color: #b45309;
+}
+
+.math-life-shop-plus {
+  font-size: 1.6rem;
+  font-weight: 1000;
+  color: #ea580c;
+}
+
+.math-life-total-question-badge {
+  margin-top: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #fef3c7;
+  border: 2px solid #f59e0b;
+  color: #9a3412;
+  font-size: 1rem;
+  font-weight: 1000;
+}
+
+.math-life-customer-bill {
+  width: clamp(138px, 18vw, 188px);
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 6px 14px rgba(15, 23, 42, .2);
+  margin: 6px 0 2px;
+}
+
+.math-life-cashier-receipt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 8px 14px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .94);
+  border: 2px dashed #64748b;
+  font-weight: 900;
+}
+
+.math-life-receipt-row {
+  font-size: .96rem;
+  color: #334155;
+}
+
+.math-life-receipt-paid {
+  font-size: 1.05rem;
+  color: #0369a1;
+  font-weight: 1000;
+}
+
+/* 港幣 $20 / $50 紙幣按鈕與付款盤顯示 */
+.math-life-coin-button.is-bill {
+  border-radius: 16px !important;
+  min-width: clamp(92px, 12vw, 120px) !important;
+  min-height: clamp(56px, 7.5vh, 72px) !important;
+  padding: 4px 6px !important;
+}
+
+.math-life-hk-bill {
+  display: inline-block;
+  width: clamp(82px, 11vw, 108px) !important;
+  height: clamp(42px, 5.6vh, 56px) !important;
+  aspect-ratio: 220 / 112;
+  border-radius: 9px !important;
+  background-size: contain !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  color: transparent !important;
+  font-size: 0 !important;
+  box-shadow: 0 3px 6px rgba(15, 23, 42, .2);
+}
+
+.math-life-hk-bill--20 {
+  background-color: #3f91d8;
+  background-image: url("../assets/math-life/bill-20.svg");
+}
+
+.math-life-hk-bill--50 {
+  background-color: #35a66e;
+  background-image: url("../assets/math-life/bill-50.svg");
+}
+
+.math-life-payment-coins .math-life-hk-bill {
+  width: clamp(68px, 8.5vw, 88px) !important;
+  height: clamp(35px, 4.4vh, 45px) !important;
+}
+
+@media (orientation: portrait), (max-width: 700px) {
+  .math-life-skill-screen[data-activity="little-shop"].active {
+    grid-template-rows: auto auto auto;
+  }
+  .math-life-skill-screen[data-activity="little-shop"] .math-life-product-card {
+    flex-direction: column;
+  }
+  .math-life-shop-art {
+    width: clamp(68px, 10vh, 96px);
+    height: clamp(68px, 10vh, 96px);
+  }
+}

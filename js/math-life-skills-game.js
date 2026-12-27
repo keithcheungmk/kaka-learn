@@ -2,7 +2,8 @@
 (function () {
   let deps = null, activity = null, mission = [], index = 0, locked = false, wrongAttempts = 0, generation = 0;
   let compareSelection = null, paired = { left: new Set(), right: new Set() }, shopSelected = new Set();
-  const SHOP_STORY = '卡卡嚟到水果店想買水果，幫佢用硬幣付啱價錢啦！';
+  let activeShopMode = 'single';
+  const SHOP_STORY = '卡卡嚟到超級市場，幫手計價錢同找續啦！';
   const $ = (id) => document.getElementById(id);
   const data = () => window.KakaMathLifeSkillsData;
 
@@ -84,8 +85,8 @@
     else {
       const leftIndex = side === 'left' ? itemIndex : compareSelection.index;
       const rightIndex = side === 'right' ? itemIndex : compareSelection.index;
-    paired.left.add(leftIndex); paired.right.add(rightIndex); compareSelection = null;
-    announce(`配好${paired.left.size}對。看看兩邊還有沒有剩下。`);
+      paired.left.add(leftIndex); paired.right.add(rightIndex); compareSelection = null;
+      announce(`配好${paired.left.size}對。看看兩邊還有沒有剩下。`);
     }
     renderQuestionVisual(mission[index]);
     if (paired.left.size === Math.min(mission[index].left, mission[index].right)) {
@@ -107,37 +108,87 @@
     board.append(el('p', 'math-life-board-instruction', `已有${question.part}粒，看看還有幾個空格。`), equation, frame);
   }
   function coinFace(value, extraClass = '') {
+    if (value >= 20) {
+      const bill = el('span', `math-life-hk-coin math-life-hk-bill math-life-hk-bill--${value}${extraClass ? ` ${extraClass}` : ''}`, `$${value}`);
+      bill.setAttribute('aria-hidden', 'true');
+      return bill;
+    }
     const coin = el('span', `math-life-hk-coin math-life-hk-coin--${value}${extraClass ? ` ${extraClass}` : ''}`, `$${value}`);
     coin.setAttribute('aria-hidden', 'true');
     return coin;
   }
+  function productArt(item) {
+    if (item?.img) {
+      const img = document.createElement('img');
+      img.className = 'math-life-shop-art';
+      img.src = item.img;
+      img.alt = item.name;
+      return img;
+    }
+    return el('span', 'math-life-shop-item', item?.emoji || '🍓');
+  }
   function renderShop(board, question) {
-    const shop = el('div', 'math-life-shop-scene');
+    const shop = el('div', `math-life-shop-scene${question.shopMode && question.shopMode !== 'single' ? ` is-mode-${question.shopMode}` : ''}`);
     const product = el('div', 'math-life-product-card');
-    product.append(el('span', 'math-life-shop-item', question.item.emoji), el('strong', '', question.item.name), el('span', 'math-life-price-tag', `$${question.price}`));
+    const items = Array.isArray(question.items) && question.items.length ? question.items : [question.item];
+
+    if (question.shopMode === 'make-change') {
+      const list = el('div', 'math-life-cashier-items');
+      items.forEach((it, idx) => {
+        if (idx > 0) list.append(el('span', 'math-life-shop-plus', '＋'));
+        const chip = el('div', 'math-life-mini-product');
+        chip.append(productArt(it), el('span', 'math-life-mini-name', it.name), el('span', 'math-life-mini-price', `$${it.price}`));
+        list.append(chip);
+      });
+      const receipt = el('div', 'math-life-cashier-receipt');
+      receipt.append(
+        el('div', 'math-life-receipt-row', `貨品總價：$${question.itemTotal}`),
+        el('div', 'math-life-receipt-paid', `客人畀咗：$${question.paid}`),
+      );
+      const billVisual = document.createElement('img');
+      billVisual.className = 'math-life-customer-bill';
+      billVisual.src = `./assets/math-life/bill-${question.paid}.svg`;
+      billVisual.alt = `$${question.paid} 港幣紙幣`;
+      product.append(list, billVisual, receipt);
+    } else if (question.shopMode === 'two-items' && items.length >= 2) {
+      const row = el('div', 'math-life-two-items-row');
+      items.forEach((it, idx) => {
+        if (idx > 0) row.append(el('span', 'math-life-shop-plus', '＋'));
+        const mini = el('div', 'math-life-mini-product');
+        mini.append(productArt(it), el('strong', '', it.name), el('span', 'math-life-price-tag', `$${it.price}`));
+        row.append(mini);
+      });
+      product.append(row, el('span', 'math-life-total-question-badge', '一共幾多蚊？'));
+    } else {
+      product.append(productArt(question.item), el('strong', '', question.item.name), el('span', 'math-life-price-tag', `$${question.price}`));
+    }
+
     const wallet = el('div', 'math-life-wallet');
-    wallet.append(el('strong', '', '👛 卡卡的小錢包'));
+    wallet.append(el('strong', '', question.shopMode === 'make-change' ? '👛 卡卡的小錢包（收銀機錢箱）' : '👛 卡卡的小錢包'));
     const coins = el('div', 'math-life-coins');
-    question.coins.forEach((coin, index) => {
-      const selected = shopSelected.has(index);
-      const button = el('button', `math-life-coin-button math-life-shop-coin${selected ? ' is-selected' : ''}`);
-      button.type = 'button'; button.disabled = locked; button.dataset.coinIndex = String(index);
-      button.setAttribute('aria-label', `${coin.value}蚊硬幣${selected ? '，已放入付款盤，點一下取回' : '，點一下放入付款盤'}`);
+    question.coins.forEach((coin, coinIdx) => {
+      const selected = shopSelected.has(coinIdx);
+      const isBill = coin.value >= 20;
+      const button = el('button', `math-life-coin-button math-life-shop-coin${isBill ? ' is-bill' : ''}${selected ? ' is-selected' : ''}`);
+      button.type = 'button'; button.disabled = locked; button.dataset.coinIndex = String(coinIdx);
+      button.setAttribute('aria-label', `${coin.value}蚊${isBill ? '紙幣' : '硬幣'}${selected ? '，已放入盤中，點一下取回' : '，點一下放入盤中'}`);
       button.setAttribute('aria-pressed', String(selected)); button.append(coinFace(coin.value));
       button.addEventListener('click', () => {
         if (locked) return;
-        const returning = shopSelected.has(index);
-        if (returning) shopSelected.delete(index); else shopSelected.add(index);
-        button.classList.toggle('is-selected', shopSelected.has(index));
-        button.setAttribute('aria-pressed', String(shopSelected.has(index)));
-        button.setAttribute('aria-label', `${coin.value}蚊硬幣${shopSelected.has(index) ? '，已放入付款盤，點一下取回' : '，點一下放入付款盤'}`);
+        const returning = shopSelected.has(coinIdx);
+        if (returning) shopSelected.delete(coinIdx); else shopSelected.add(coinIdx);
+        deps?.playToyPop?.(returning ? 0 : shopSelected.size + 1);
+        button.classList.toggle('is-selected', shopSelected.has(coinIdx));
+        button.setAttribute('aria-pressed', String(shopSelected.has(coinIdx)));
+        button.setAttribute('aria-label', `${coin.value}蚊${isBill ? '紙幣' : '硬幣'}${shopSelected.has(coinIdx) ? '，已放入盤中，點一下取回' : '，點一下放入盤中'}`);
+        const index = coinIdx;
         updateShopPayment(question, returning ? null : index);
       });
       coins.append(button);
     });
     wallet.append(coins);
     const tray = el('div', 'math-life-payment-tray');
-    tray.append(el('strong', '', '付款盤'));
+    tray.append(el('strong', '', question.shopMode === 'make-change' ? '💵 找續盤（找返畀客人）' : '付款盤'));
     const selectedCoins = el('div', 'math-life-payment-coins'); selectedCoins.id = 'math-life-payment-coins';
     const total = el('output', 'math-life-payment-total', '$0'); total.id = 'math-life-payment-total'; total.setAttribute('aria-label', '付款盤總額');
     tray.append(selectedCoins, total);
@@ -154,7 +205,8 @@
     totalNode.setAttribute('aria-label', `付款盤總額${total}蚊`);
   }
   function renderShopPaymentAction(question, choices) {
-    const pay = el('button', 'btn math-life-shop-pay-button', '付錢啦'); pay.type = 'button';
+    const label = question.shopMode === 'make-change' ? '💵 找錢完成！' : '付錢啦';
+    const pay = el('button', 'btn math-life-shop-pay-button', label); pay.type = 'button';
     pay.addEventListener('click', () => answer(question, { id: 'pay' }, pay)); choices.append(pay);
   }
   function renderMeasure(board, question) {
@@ -212,6 +264,13 @@
           : total < question.price
             ? `而家有$${total}，仲差$${question.price - total}。睇吓錢包有冇啱嘅硬幣。`
             : `而家有$${total}，多咗$${total - question.price}。撳付款盤入面嘅硬幣收返，再試吓。`;
+        if (question.shopMode === 'make-change' && wrongAttempts === 1) {
+          hint = total === 0
+            ? `客人畀咗$${question.paid}，買嘢要$${question.itemTotal}，諗吓 $${question.paid} 減 $${question.itemTotal} 要找幾多蚊！`
+            : total < question.price
+              ? `而家找緊$${total}，仲差$${question.price - total}。再由錢箱拎多啲！`
+              : `而家找緊$${total}，找多咗$${total - question.price}！撳一下收返多餘嘅幣再試吓。`;
+        }
         if (wrongAttempts > 1) hint += ` ${exactShopHint(question)}`;
         announce(hint); deps?.speech?.playTryAgainCue?.({ muted: deps.isMuted?.() }); speakThen(hint, () => {});
         setTimeout(() => button.classList.remove('is-bad'), 420); return;
@@ -231,10 +290,16 @@
     const pickedAnswer = question.kind === 'shop-payment'
       ? [...shopSelected].map((coinIndex) => question.coins[coinIndex].value).join('+')
       : choice.id;
-    recordAttempt(question, true, pickedAnswer); deps?.speech?.playCorrectCue?.({ muted: deps.isMuted?.() });
+    recordAttempt(question, true, pickedAnswer);
+    if (question.kind === 'shop-payment') deps?.playCashRegister?.();
+    deps?.speech?.playCorrectCue?.({ muted: deps.isMuted?.() });
     deps?.celebrateMathCorrect?.(button);
     const explanation = question.kind === 'shop-payment'
-      ? `${[...shopSelected].map((coinIndex) => `$${question.coins[coinIndex].value}`).join('＋')}＝$${question.price}，啱啱好！`
+      ? (question.shopMode === 'make-change'
+        ? `叮！$${question.paid} 減 $${question.itemTotal} 等於 $${question.price}，找續啱啱好，多謝卡卡店長！`
+        : question.shopMode === 'two-items'
+          ? `叮！${question.explain}`
+          : `${[...shopSelected].map((coinIndex) => `$${question.coins[coinIndex].value}`).join('＋')}＝$${question.price}，啱啱好！`)
       : question.explain;
     announce(`答啱喇！${explanation}`);
     document.querySelectorAll('.math-life-shop-coin').forEach((coin) => { coin.disabled = true; });
@@ -263,15 +328,35 @@
     if (question.kind === 'shop-payment') renderShopPaymentAction(question, choices);
     else question.choices.forEach((choice) => renderChoice(question, choice, choices));
   }
-  function start(activityId) {
+  function syncShopModeBar(isShop) {
+    const bar = $('math-shop-mode-bar');
+    if (!bar) return;
+    bar.hidden = !isShop;
+    bar.querySelectorAll('[data-shop-mode]').forEach((btn) => {
+      const active = btn.dataset.shopMode === activeShopMode;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+  }
+  function start(activityId, opts = {}) {
     const found = data().ACTIVITIES.find((item) => item.id === activityId); if (!found) return;
-    generation += 1; activity = found; mission = data().makeMission(activityId, { length: 5 }); index = 0;
-    $('math-life-skill-title').textContent = found.title; $('math-life-skill-planet').textContent = `生活挑戰・${found.subtitle}`;
-    const screen = $('screen-math-life-skill'); if (screen) screen.dataset.activity = activityId;
+    if (activityId === 'little-shop' && opts.shopMode) activeShopMode = opts.shopMode;
+    generation += 1; activity = found;
+    mission = data().makeMission(activityId, { length: 5, shopMode: activityId === 'little-shop' ? activeShopMode : 'single' });
+    index = 0;
+    const isShop = activityId === 'little-shop';
+    $('math-life-skill-title').textContent = isShop ? '🛒 卡卡超級市場' : found.title;
+    $('math-life-skill-planet').textContent = `生活挑戰・${found.subtitle}`;
+    const screen = $('screen-math-life-skill');
+    if (screen) {
+      screen.dataset.activity = activityId;
+      screen.dataset.shopMode = isShop ? activeShopMode : '';
+    }
+    syncShopModeBar(isShop);
     $('btn-back-math-life-skill').onclick = () => deps?.openGalaxy?.();
     renderQuestion();
     deps.showMathScreen('lifeSkill');
-    if (activityId === 'little-shop') speakThen(`${SHOP_STORY} ${mission[0].prompt}`, () => {});
+    if (isShop) speakThen(`${SHOP_STORY} ${mission[0].prompt}`, () => {});
     else speakThen(mission[0].prompt || found.title, () => {});
   }
   function next() {
@@ -284,6 +369,10 @@
       const img = new Image();
       img.src = `./assets/math-life/coin-${val}.svg`;
     });
+    [20, 50].forEach((val) => {
+      const img = new Image();
+      img.src = `./assets/math-life/bill-${val}.svg`;
+    });
   }
   function init(dependencies) {
     deps = dependencies; $('btn-math-life-skill-next')?.addEventListener('click', next);
@@ -291,11 +380,19 @@
       const q = mission[index];
       if (q) speakThen(q.prompt || activity?.title || '', () => {});
     });
+    $('math-shop-mode-bar')?.addEventListener('click', (event) => {
+      const btn = event.target.closest('button[data-shop-mode]');
+      if (!btn || activity?.id !== 'little-shop') return;
+      const mode = btn.dataset.shopMode;
+      if (!mode || mode === activeShopMode) return;
+      deps?.playToyPop?.(3);
+      start('little-shop', { shopMode: mode });
+    });
     preloadCoins();
     const grid = $('math-extra-mission-grid'); if (!grid) return; grid.replaceChildren();
-    data().ACTIVITIES.forEach((item, index) => {
-      const button = el('button', `math-extra-mission-card mission-${index + 1}`); button.type = 'button';
-      const icon = ['🔎', '🧩', '🔺', '🛒', '📏'][index];
+    data().ACTIVITIES.forEach((item, idx) => {
+      const button = el('button', `math-extra-mission-card mission-${idx + 1}`); button.type = 'button';
+      const icon = ['🔎', '🧩', '🔺', '🛒', '📏'][idx];
       button.append(el('span', 'math-extra-mission-icon', icon), el('span', 'math-extra-mission-location', '生活挑戰'),
         el('strong', '', item.title), el('span', 'math-extra-mission-description', item.subtitle), el('span', 'math-extra-mission-arrow', '開始 →'));
       button.setAttribute('aria-label', `生活挑戰：${item.title}。${item.subtitle}`);

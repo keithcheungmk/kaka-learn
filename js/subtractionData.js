@@ -8,7 +8,7 @@
     { id: 'fire-truck', emoji: '🚒', img: './assets/math-trucks/fire-truck.webp', measure: '架', label: '消防車' },
   ];
   const levelOnePairs = [[3, 1], [4, 1], [5, 2], [6, 2], [7, 3], [8, 3], [9, 4], [10, 5], [10, 1], [8, 6]];
-  const levelTwoPairs = [[11, 1], [12, 2], [13, 3], [14, 4], [15, 5], [16, 6], [17, 7], [18, 8], [19, 9], [20, 10]];
+  const levelTwoPairs = [[12, 5], [13, 4], [14, 8], [15, 7], [16, 9], [17, 6], [18, 9], [19, 7], [15, 6], [20, 8]];
   function makeLevel(level, pairs, title, blurb, color) {
     return { id: `level-${level}`, level, title, blurb, color, targetRange: level === 1 ? '2–10' : '11–20', questionCount: 10,
       missions: pairs.map(([start, remove], index) => {

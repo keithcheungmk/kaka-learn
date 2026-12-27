@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 112" role="img" aria-labelledby="title">
+  <title id="title">香港二十元紙幣圖案</title>
+  <defs>
+    <linearGradient id="bg20" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#87c8f7"/>
+      <stop offset="52%" stop-color="#3f91d8"/>
+      <stop offset="100%" stop-color="#2268ad"/>
+    </linearGradient>
+    <linearGradient id="band20" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e8f6ff" stop-opacity=".9"/>
+      <stop offset="100%" stop-color="#c0e4fb" stop-opacity=".75"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="212" height="104" rx="14" fill="url(#bg20)" stroke="#174c82" stroke-width="4"/>
+  <rect x="13" y="13" width="194" height="86" rx="9" fill="none" stroke="#e4f3ff" stroke-width="2" stroke-dasharray="6 4"/>
+  <rect x="64" y="18" width="92" height="76" rx="12" fill="url(#band20)"/>
+  <circle cx="110" cy="56" r="24" fill="#d9effe" stroke="#2f7ec4" stroke-width="2.5"/>
+  <text x="110" y="65" text-anchor="middle" font-family="system-ui,sans-serif" font-size="28" font-weight="900" fill="#174c82">$20</text>
+  <text x="26" y="42" font-family="system-ui,sans-serif" font-size="22" font-weight="900" fill="#ffffff">20</text>
+  <text x="194" y="88" text-anchor="end" font-family="system-ui,sans-serif" font-size="20" font-weight="900" fill="#ffffff">20</text>
+  <text x="26" y="84" font-family="system-ui,sans-serif" font-size="13" font-weight="800" fill="#e6f5ff">港幣</text>
+</svg>

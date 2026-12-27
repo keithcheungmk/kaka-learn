@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="蘋果">
+  <defs>
+    <radialGradient id="ap" cx="35%" cy="30%" r="68%"><stop offset="0%" stop-color="#ff857a"/><stop offset="52%" stop-color="#e92935"/><stop offset="100%" stop-color="#a6121f"/></radialGradient>
+    <linearGradient id="alf" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#7ce86b"/><stop offset="100%" stop-color="#248b3c"/></linearGradient>
+  </defs>
+  <ellipse cx="60" cy="107" rx="30" ry="7" fill="#0f172a" opacity=".13"/>
+  <path d="M60 35c-11-9-34-6-36 22-2 26 14 48 28 48 5 0 7-3 8-3s3 3 8 3c14 0 30-22 28-48-2-28-25-31-36-22Z" fill="url(#ap)"/>
+  <ellipse cx="42" cy="54" rx="8" ry="15" transform="rotate(-18 42 54)" fill="#fff" opacity=".32"/>
+  <path d="M60 33c7-13 24-16 30-6-7 10-19 13-30 6Z" fill="url(#alf)"/>
+  <path d="M58 14c3 0 5 9 4 20h-4c0-10-1-20 0-20Z" fill="#6d4320"/>
+</svg>
