@@ -920,7 +920,7 @@ window.FAMILY_STORIES = [
   ]
 },
 {
-    id:'oli-reunion-day', hidden:false, title:'好久不見，Oli！', place:'卡卡的家、荃灣西的商場', date:'2026-11-22', series:'卡卡日記', characters:['卡卡','Oli','輝叔叔','Oli媽媽','浠榆妹妹'], sourceBooks:[], bookWords:[],
+    id:'oli-reunion-day', hidden:false, readAloudDefault:'mandarin', writeWords:{2:'輕輕',4:'疊起',6:'蛋糕'}, title:'好久不見，Oli！', place:'卡卡的家、荃灣西的商場', date:'2026-11-22', series:'卡卡日記', characters:['卡卡','Oli','輝叔叔','Oli媽媽','浠榆妹妹'], sourceBooks:[], bookWords:[],
     extensionWords:["Oli","Oli媽媽","輝叔叔","帶着","來到","家","輕輕","跟","浠榆妹妹","打招呼","他們","比賽","抽","字母咭","鬥快","拼出","很多個","字","用","積木","疊起","一座","高高的","塔","開動","工程車","把","運到","地盤","一起","吃了","蛋糕","和","糕點","傍晚","大家","在","商場","的","餐廳","薄餅","意粉","薯條","門口","長長","直路","開心地","奔跑"],
     summary:'輝叔叔和Oli媽媽帶Oli來探望卡卡，兩個好朋友一起玩字母咭、積木和工程車，又一起吃蛋糕和糕點，再到商場的餐廳吃薄餅、意粉和薯條，在商場門口的直路開心地奔跑，然後說再見。',
     pages:[
@@ -936,7 +936,7 @@ window.FAMILY_STORIES = [
   },
 {
     id:'central-christmas-family', title:'中環的聖誕小聚', place:'海之戀、中環 IFC、皇后像廣場', date:'2026-11-29', series:'卡卡日記',
-    characters:['卡卡','禧禧','喬喬','澄澄','虹姑姑','蛙蛙','耀叔叔'], hidden:false, sourceBooks:[], bookWords:[],
+    characters:['卡卡','禧禧','喬喬','澄澄','虹姑姑','蛙蛙','耀叔叔'], hidden:false, readAloudDefault:'mandarin', writeWords:{2:'汽車',4:'餐廳',6:'燈飾'}, sourceBooks:[], bookWords:[],
     extensionWords:['海之戀','出發','汽車','中環','商場','慢慢走','餐廳','一起','鰻魚飯','開心','聖誕樹','燈飾','廣場','合照','噴水池','拍照'],
     summary:'耀叔叔和蛙蛙接虹姑姑和卡卡出發，到中環與澄澄、喬喬相聚。四個小朋友一起吃飯、欣賞聖誕燈飾，最後和家人在廣場及噴水池前拍照。',
     pages:[
@@ -953,7 +953,7 @@ window.FAMILY_STORIES = [
 {
     id:'bunny-wonderland-trip', title:'小白兔農莊之旅', place:'元朗八鄉小白兔農莊', date:'2026-12-01', series:'卡卡日記',
     coverImage:'assets/family-stories/scenes/bunny-wonderland-trip-map.webp',
-    characters:['卡卡','媽媽'], hidden:false, sourceBooks:[], bookWords:[],
+    characters:['卡卡','媽媽'], hidden:false, readAloudDefault:'mandarin', writeWords:{2:'兒歌',4:'分享',6:'城堡'}, sourceBooks:[], bookWords:[],
     extensionWords:["崇真學校","小白兔農莊","集合","大合照","旅遊巴","兒歌","草地","飛快","分享","豐富","滑草","微風","沙池","城堡","賽車場","出發","彩虹橋","風景","依依不捨","解散","泡泡圈","長枱","松鼠搬屋","追大灰狼"],
     summary:"卡卡和同學去元朗八鄉小白兔農莊旅行，影大合照、玩集體遊戲、滑草、砌城堡、駕車，最後依依不捨地回校。",
     pages:[
@@ -984,6 +984,12 @@ window.FAMILY_STORIES = [
     "雯雯表妹"
   ],
   "hidden": false,
+  "readAloudDefault": "mandarin",
+  "writeWords": {
+    "2": "彈床",
+    "4": "跑道",
+    "6": "巧遇"
+  },
   "sourceBooks": [],
   "bookWords": [],
   "extensionWords": [
