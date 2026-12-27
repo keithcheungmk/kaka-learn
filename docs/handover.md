@@ -7,11 +7,11 @@
 
 | 功能／範圍 | 認領人 | 分支／worktree | 撞車高危檔案 | 狀態 |
 |---|---|---|---|---|
-| 日記故事改革（寫字／普通話預設／鼓勵句／直向間距）推廣 | WorkBuddy | 待開分支 | `data/family-stories/manifest.js`、`js/family-storybook.js`、`js/family-story-write.js`、`css/family-storybook.css` | 已完成廈門兩篇試點並上線；下一批故事待 Keith 指定，**未指定前不得改舊故事** |
+| 日記故事改革（寫字／普通話預設／鼓勵句／直向間距）推廣 | WorkBuddy | 待開分支 | `data/family-stories/manifest.js`、`js/family-storybook.js`、`js/family-story-write.js`、`css/family-storybook.css` | 已完成廈門兩篇試點及第二批四篇並上線（共六篇）；下一批故事待 Keith 指定，**未指定前不得改舊故事** |
 
 ## 待 Keith 話事
 
-- **日記故事改革下一批範圍**：廈門兩篇已試點上線；待 Keith 指定下一批要改的故事。規格見 `kaka-diary-story-reform` 技能（WorkBuddy 已存檔於 `~/.codebuddy/skills/kaka-diary-story-reform/`）。寫字只限兩字詞、每字寫 1 次、第 2／4／6 頁；只改點名故事，驗收結論須為「通過」才可合併。
+- **日記故事改革下一批範圍**：已上線六篇（廈門兩篇＋12-11 至 12-14 四篇）；待 Keith 指定下一批要改的故事。規格見 `kaka-diary-story-reform` 技能（WorkBuddy 已存檔於 `~/.codebuddy/skills/kaka-diary-story-reform/`）。寫字只限兩字詞、每字寫 1 次、第 2／4／6 頁；寫字詞必須是該頁學詞並出現在該頁句子，詞不在句子裏就改句子，不放寬檢查、不退到單字；只改點名故事，驗收結論須為「通過」才可合併。
 - **Phase 2 Landing Page 與各遊戲版面重設計**：已確認沿用「卡卡學習樂園」品牌名與現有繪本畫風、保留「禧禧遊戲樂園」、將「書本掃描」移入家長／進度頁；待實作。
 
 ## Agent backlog
@@ -22,6 +22,7 @@
 
 ## 最近改動（精簡摘要）
 
+- **2026-12-27 WorkBuddy（Keith 確認）— 日記改革第二批四篇上線，寫字詞一律改為兩字詞：** #276 為 12-11／12-12／12-13／12-14 四篇加 `readAloudDefault: 'mandarin'` 與 `writeWords`；#277 將三頁寫字詞由單字改為兩字詞（足→滿足、追→追趕、祝→慶祝）、移除寫字卡單字支援、並收緊 `scripts/check-family-stories.py` 為「寫字詞必須剛好兩字、必須是該頁學詞、必須出現在該頁句子」。筆畫字庫 `data/family-stories/xiamen-write-chars.js` 補至 35 字，與寫字所需完全對應（無缺、無多餘）。六篇 18 個寫字頁全部為兩字詞。**故事正文一句未改，舊故事一律未套用。** 體驗驗收 292 項核對全部通過、零失敗資源；合併提交 `b599a4e`，live `version.json` 已對 SHA。
 - **2026-12-26 WorkBuddy（Keith 同意）— 關閉重複 PR #271：** #271「新增中文日記《廈門探親之旅（上）》」與已合併的 #272 內容重複且有衝突（mergeable_state: dirty），已留說明後關閉存檔，不合併。
 - **2026-12-24 至 12-26 Cursor — 廈門兩篇日記上線並完成改革試點：** #272 新增上集、#273 輕改用詞並新增下集、#274 加普通話朗讀與必寫輕量寫字、#275 收緊直向詞語池間距並改寫字卡語音與鼓勵句為普通話。兩篇各 8 頁，`readAloudDefault: 'mandarin'`、`writeWords` 分別為 2／4／6 頁「方便／街道／美食」與「自拍／院子／草地」。寫字筆順資料在 `data/family-stories/xiamen-write-chars.js`，實作在 `js/family-story-write.js`。**舊故事一律未套用**。
 - **2026-12-14 Cursor — 《悅來坊生日聚餐與陀螺大激戰》上線：** #268 新增 9 頁日記，#269 將第 5 頁「好多好玩」改為「很多好玩」。
