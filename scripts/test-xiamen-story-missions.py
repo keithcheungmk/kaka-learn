@@ -254,7 +254,20 @@ def run(base):
 
         page = browser.new_page(viewport={'width': 430, 'height': 932})
         mock_speech(page, mandarin_voices)
-        page.goto(f'{base}/family-storybook.html?story=fruit-sharing', wait_until='domcontentloaded')
+        page.add_init_script(
+            """
+            let __rawStories;
+            Object.defineProperty(window, 'FAMILY_STORIES', {
+              configurable: true,
+              get() { return __rawStories; },
+              set(val) {
+                if (Array.isArray(val)) val.forEach(s => { if (s && s.id === 'park-kite') s.hidden = false; });
+                __rawStories = val;
+              }
+            });
+            """
+        )
+        page.goto(f'{base}/family-storybook.html?story=park-kite', wait_until='domcontentloaded')
         page.wait_for_selector('#reader:not(.hidden)')
         page.wait_for_function('window.mockUtters && window.mockUtters.length > 0')
         last = page.evaluate('() => { const u = mockUtters.at(-1); return {lang:u.lang, voice:u.voice && (u.voice.lang||"")}; }')
@@ -472,7 +485,20 @@ def run(base):
 
         old = browser.new_page(viewport={'width': 744, 'height': 1133})
         mock_speech(old, mandarin_voices)
-        old.goto(f'{base}/family-storybook.html?story=fruit-sharing', wait_until='domcontentloaded')
+        old.add_init_script(
+            """
+            let __rawStories;
+            Object.defineProperty(window, 'FAMILY_STORIES', {
+              configurable: true,
+              get() { return __rawStories; },
+              set(val) {
+                if (Array.isArray(val)) val.forEach(s => { if (s && s.id === 'park-kite') s.hidden = false; });
+                __rawStories = val;
+              }
+            });
+            """
+        )
+        old.goto(f'{base}/family-storybook.html?story=park-kite', wait_until='domcontentloaded')
         old.wait_for_selector('#reader:not(.hidden)')
         old.wait_for_function('() => { const b = document.querySelector(".word-choice"); return b && !b.disabled; }')
         old.add_style_tag(content=stretch_css)

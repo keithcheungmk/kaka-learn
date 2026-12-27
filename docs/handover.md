@@ -7,11 +7,10 @@
 
 | 功能／範圍 | 認領人 | 分支／worktree | 撞車高危檔案 | 狀態 |
 |---|---|---|---|---|
-| 日記故事改革（寫字／普通話預設／鼓勵句／直向間距）推廣 | — | — | 共用檔案已釋放（`data/family-stories/manifest.js`、`data/family-stories/xiamen-write-chars.js`、`js/family-storybook.js`、`js/family-story-write.js`、`css/family-storybook.css`） | 已完成 26 篇（含第六批五篇：`zhongshan-zoo-day`、`xiyu-national-day`、`xiyu-newborn`、`future-careers`、`library-search`）；三批計劃餘最後第三批 5 篇（2026-09-29 早期五篇）。兩邊開工前先讀 `.agents/skills/kaka-diary-reform-collab/SKILL.md` |
+| 日記故事改革（寫字／普通話預設／鼓勵句／直向間距）推廣 | — | — | 共用檔案已釋放（`data/family-stories/manifest.js`、`data/family-stories/xiamen-write-chars.js`、`js/family-storybook.js`、`js/family-story-write.js`、`css/family-storybook.css`） | **書架全部 31 篇可讀故事已全數完成改革**（含最後第三批／總第七批 2026-09-29 五篇：`shenzhen-waterpark`、`zhuhai-hotel`、`garden-flowers`、`rainbow-umbrella`、`fruit-sharing`；8 篇已隱藏下架舊故事維持不動）。後續新增日記直接套用同一規格，開工前請先讀 `.agents/skills/kaka-diary-reform-collab/SKILL.md` |
 
 ## 待 Keith 話事
 
-- **日記故事改革下一批範圍**：已完成 26 篇（含第六批 2026-10-01 至 2026-10-03 五篇）；三批計劃只餘最後第三批 5 篇（2026-09-29）。產品規格見 `.agents/skills/kaka-diary-story-reform/SKILL.md`；兩邊開工前先讀 `.agents/skills/kaka-diary-reform-collab/SKILL.md`。寫字只限兩字詞、每字寫 1 次、第 2／4／6 頁；寫字詞必須是該頁學詞並出現在該頁句子，詞不在句子裏就改句子，不放寬檢查、不退到單字；只改點名故事，驗收結論須為「通過」才可合併。
 - **Phase 2 Landing Page 與各遊戲版面重設計**：已確認沿用「卡卡學習樂園」品牌名與現有繪本畫風、保留「禧禧遊戲樂園」、將「書本掃描」移入家長／進度頁；待實作。
 
 ## Agent backlog
@@ -22,7 +21,8 @@
 
 ## 最近改動（精簡摘要）
 
-- **2026-12-27 Anti-Gravity（Keith 批准三批計劃第二批上線）— 日記改革第六批五篇上線：** 為 `zhongshan-zoo-day`（準備／小心／水塘）、`xiyu-national-day`（起床／手模／洗車）、`xiyu-newborn`（休息／放心／喝奶）、`future-careers`（積木／街道／小狗）與 `library-search`（故事／請教／借書）加 `readAloudDefault: 'mandarin'` 與第 2／4／6 頁兩字 `writeWords`；正文句子一字未改，僅微調 `zhongshan-zoo-day` P4（`小心地`→`小心`）與 `library-search` P2（`動物故事書`→`故事`）；筆畫字庫 `data/family-stories/xiamen-write-chars.js` 補至 122 字（與 26 篇改革故事完全對應）。`check-family-stories.py`、`test-family-storybook.mjs`、`verify-changed.py` 及三尺寸 Playwright 體驗驗收全部通過，餘下 5 篇舊故事維持不變。
+- **2026-12-27 Anti-Gravity（Keith 批准三批計劃第三批收官上線）— 日記改革第七批五篇上線（全書架 31 篇完成）：** 為 `shenzhen-waterpark`（泳圈／玩水／毛巾）、`zhuhai-hotel`（孩子／下樓／睡覺）、`garden-flowers`（小花／一束／笑了；P4 `一束花`→`一束`）、`rainbow-umbrella`（雨傘／一個／回家）與 `fruit-sharing`（一個／水果／一份）加 `readAloudDefault: 'mandarin'` 與第 2／4／6 頁兩字 `writeWords`；正文句子一字未改，筆畫字庫 `data/family-stories/xiamen-write-chars.js` 補至 139 字（與 31 篇改革故事完全對應，無缺無多餘）；8 篇已隱藏下架舊故事維持不動。`check-family-stories.py`、`test-family-storybook.mjs`、`verify-changed.py` 及三尺寸 Playwright 體驗驗收全部通過。
+- **2026-12-27 Anti-Gravity（Keith 批准三批計劃第二批上線）— 日記改革第六批五篇上線（#285）：** 為 `zhongshan-zoo-day`（準備／小心／水塘）、`xiyu-national-day`（起床／手模／洗車）、`xiyu-newborn`（休息／放心／喝奶）、`future-careers`（積木／街道／小狗）與 `library-search`（故事／請教／借書）加 `readAloudDefault: 'mandarin'` 與第 2／4／6 頁兩字 `writeWords`；正文句子一字未改，僅微調 `zhongshan-zoo-day` P4（`小心地`→`小心`）與 `library-search` P2（`動物故事書`→`故事`）；筆畫字庫 `data/family-stories/xiamen-write-chars.js` 補至 122 字（與 26 篇改革故事完全對應）。`check-family-stories.py`、`test-family-storybook.mjs`、`verify-changed.py` 及三尺寸 Playwright 體驗驗收全部通過，餘下 5 篇舊故事維持不變。
 - **2026-12-27 Anti-Gravity（Keith 批准三批計劃第一批上線）— 日記改革第五批五篇上線（#284）：** 為 `ma-on-shan-pizza`（牛肉／自己／積木）、`kai-tak-cruise-terminal`（花園／水果／回家）、`sam-supermarket-zoo`（水果／羊駝／小鳥）、`tianye-happy-day`（穿衣／小雞／船長）與 `zhuhai-yima-bathtub`（浴缸／玩耍／點心）加 `readAloudDefault: 'mandarin'` 與第 2／4／6 頁兩字 `writeWords`；正文句子一字未改，僅微調個別頁面學詞為句中現有兩字詞；筆畫字庫 `data/family-stories/xiamen-write-chars.js` 補至 106 字（與 21 篇改革故事完全對應）。`check-family-stories.py`、`test-family-storybook.mjs`、`verify-changed.py` 及三尺寸 Playwright 體驗驗收全部通過，未點名舊故事維持不變。
 - **2026-12-27 WorkBuddy（Keith 指示部署）— 新增日記《卡卡深圳聖誕之旅》上下兩集（#282）：** 新增 `20261225-shenzhen-christmas-trip-part1`（寫字詞 禮物／飛奔／握緊）與 `20261226-shenzhen-christmas-trip-part2`（皇冠／散步／試玩），各 8 頁、每頁 2 個學詞、無對白，兩篇均為 `readAloudDefault: 'mandarin'`。故事圖 16 張 1200×900 WebP；`data/family-stories/manifest.js` 37 → 39 篇、`data/family-stories/xiamen-write-chars.js` 73 → 84 字；`scripts/check-family-stories.py` 與 `scripts/test-family-storybook.mjs` 更新為 39 篇／31 可玩／16 改革。體驗驗收 112 項核對全部通過、零失敗資源；合併提交 `e3ad116e`。**舊故事正文、朗讀、寫字、直向版面一律未改。**
 - **2026-12-27 Anti-Gravity（Keith 指示上線）— 日記改革第四批四篇上線（#281）：** 為 `zhuhai-two-day`（洗澡／賽車／頭盔）、`zhongshan-happy-farm`（蝦餃／草地／洗手）、`xiyu-fullmoon-party`（巴士／火鍋／滿月）與 `zhuhai-grandparents-ep1`（夜景／抱抱／餐廳）加 `readAloudDefault: 'mandarin'` 與第 2／4／6 頁兩字 `writeWords`，筆畫字庫 `data/family-stories/xiamen-write-chars.js` 補至 73 字，正文一句未改、舊故事未套用；累計完成 14 篇。

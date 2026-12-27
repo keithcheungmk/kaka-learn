@@ -58,6 +58,11 @@ if oral_hits('這是系統關係。'):
 HIDDEN_IDS={'park-kite','red-balloon','zhuhai-aquarium','chimelong-safari','paper-bridge','bus-visit','power-outage','hongkong-disney'}
 # 卡卡日記改革（普通話朗讀＋輕量寫字）只可以喺 Keith 點名嘅故事出現。
 REFORM_IDS={
+    'fruit-sharing',
+    'rainbow-umbrella',
+    'garden-flowers',
+    'zhuhai-hotel',
+    'shenzhen-waterpark',
     'library-search',
     'future-careers',
     'xiyu-newborn',
