@@ -8,6 +8,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
+RETIRED_EN_IDS = {"rainbow-umbrella", "park-kite"}
+
 CANTONESE_CHAR_MAP = {
     "卡卡": "Karl",
     "禧禧": "HeiHei",
@@ -18,15 +20,25 @@ CANTONESE_CHAR_MAP = {
     "傑叔叔": "Uncle Kit",
     "耀叔叔": "Uncle Yiu",
     "輝叔叔": "Uncle Fai",
+    "馬叔叔": "Uncle Ma",
     "虹姑姑": "Auntie Hung",
     "蛙蛙": "Auntie WaWa",
     "Sandy 姨姨": "Auntie Sandy",
+    "綺雯姨姨": "Auntie Yee-man",
     "公公": "Gunggung",
     "婆婆": "Popo",
     "爺爺": "Grandpa",
+    "太婆": "Great-Grandma",
     "姨媽": "Auntie Yima",
+    "大姨媽": "Big Auntie",
     "莉莉姨媽": "Auntie Lily",
     "琪琪契媽": "Godmother Kiki",
+    "表舅父": "Great-Uncle",
+    "朗朗表哥": "Cousin Longlong",
+    "Mimi表姐": "Cousin Mimi",
+    "咪咪表姐": "Cousin Mimi",
+    "表哥": "Cousin",
+    "表姐": "Cousin",
     "迪迪": "Dikdik",
     "樂樂哥哥": "Loklok",
     "樂樂": "Loklok",
@@ -39,8 +51,6 @@ CANTONESE_CHAR_MAP = {
     "喬喬": "Kiukiu",
     "澄澄": "Chingching",
     "晴晴": "Chingching",
-    "莉莉姨媽": "Auntie Lily",
-    "琪琪契媽": "Godmother Kiki",
     "Hermes": "Hermes",
     "Oli": "Oli",
     "Oli媽媽": "Oli's Mom",
@@ -175,7 +185,7 @@ def main():
     args = parser.parse_args()
 
     zh, en = load_manifests()
-    playable_zh = [s for s in zh if not s.get("hidden") and not s.get("retired")]
+    playable_zh = [s for s in zh if not s.get("hidden") and not s.get("retired") and s.get("id") not in RETIRED_EN_IDS]
     en_ids = {s["id"] for s in en}
 
     if args.list or (not args.story_id and not args.next):

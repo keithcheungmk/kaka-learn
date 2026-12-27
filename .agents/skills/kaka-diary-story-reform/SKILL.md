@@ -12,7 +12,8 @@ description: "新增或維護 kaka-learn 家庭故事書（卡卡日記）時使
 1. **放場景圖**：將 6–10 張 1200×900 故事圖（唔縮放、唔裁切）轉存至 `assets/family-stories/scenes/{id}-p{NN}.webp`。帶圖日記主力由具直接 `git push` 權限嘅環境（如 Anti-Gravity）提交，唔經 base64 繞路。
 2. **寫單篇小 JSON（~3 KB）**：只撰寫呢一篇故事嘅暫存 JSON（**禁止整份讀寫 `data/family-stories/manifest.js` 或 `data/family-stories/xiamen-write-chars.js`**）。
 3. **自動校驗並寫入**：執行 `node scripts/add-family-story.mjs <story.json>`（可先加 `--dry-run` 預演）。腳本會自動校驗全部紅線、附加至 `manifest.js`，並從本機字庫或 `hanzi-writer-data` 自動補齊缺字筆畫至 `xiamen-write-chars.js`。
-4. **精準驗收並上線**：執行 `python3 scripts/verify-changed.py`（自動涵蓋 `check-family-stories.py`、`test-family-storybook.mjs`、`check-invariants.py --scope chinese` 及瀏覽器驗證；**無須人手修改任何測試腳本**）。全綠即按當次授權 commit／PR 預覽／推 `main`，上線後交書架連結，唔重跑全套核對。
+4. **（可選）無縫同步英文版**：按 `.agents/skills/kaka-family-diary-en/SKILL.md` 寫出對應 P1 英文 JSON（唔含寫字），執行 `node scripts/add-family-story-en.mjs <en-story.json>` 自動插進 `manifest-en.js` 並共用同一組 `.webp` 場景圖。
+5. **精準驗收並上線**：執行 `python3 scripts/verify-changed.py`（有改英文加跑 `python3 scripts/check-family-stories-en.py`；**無須人手修改任何測試腳本**）。全綠即按當次授權 commit／PR 預覽／推 `main`，上線後交書架連結，唔重跑全套核對。
 
 ## 不可放寬嘅內容與格式紅線
 

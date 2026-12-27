@@ -7,26 +7,25 @@ description: Translate or update KAKA Learn English diary stories from the appro
 
 Use this skill (shared single source of truth for **Antigravity, Cursor, and WorkBuddy**) to translate or update KAKA Learn's English diary shelf (`data/family-stories/manifest-en.js`) from the approved Chinese diary (`data/family-stories/manifest.js`). The Chinese diary is the factual source of truth — never invent people, actions, dates, or outcomes. Do **not** translate literally word-for-word; rewrite into natural Primary 1 (age 6) native English.
 
-## Fast-track workflow (Anti-Slop)
+## Fast-track workflow (Anti-Slop / Poteto-Mode)
 
-1. Follow the **3-line Change Contract** in `AGENTS.md`: for adding/updating a story, touch **only** `data/family-stories/manifest-en.js` (do **not** edit `docs/handover.md` for single-session finished translations).
+1. Follow the **3-line Change Contract** in `AGENTS.md`: for adding/updating a story, write a small ~2.5 KB story JSON and let `scripts/add-family-story-en.mjs` update `data/family-stories/manifest-en.js` automatically (do **not** hand-edit the full `manifest-en.js` or touch `docs/handover.md` for single-session finished translations).
 2. Inspect untranslated playable stories and scaffold the target story (newest first):
    ```bash
    python3 scripts/scaffold-en-diary.py --list
    python3 scripts/scaffold-en-diary.py --next        # or pass <story_id>
    ```
-3. The scaffold script prints:
-   - Source `date` (`YYYY-MM-DD`), Chinese sentence, dialogue, and scene focus words per page;
-   - Verified Cantonese-romanized `characters` & `speakers`;
-   - Shared art checks (`assets/family-stories/scenes/{id}-pNN.webp`);
-   - The exact insertion point in `window.FAMILY_STORIES_EN` to preserve Chinese **old → new** source order (the shelf reverses display so newest stories appear first).
+3. Write the translated story JSON (single object or array) and insert it in exact Chinese **old → new** order via:
+   ```bash
+   node scripts/add-family-story-en.mjs <story.json> [--dry-run] [--update]
+   ```
 4. Copy `date: "YYYY-MM-DD"` verbatim from the Chinese story (required so the date badge renders cleanly below the cover thumbnail).
 5. `js/story-demo.js` reads `window.FAMILY_STORIES_EN.length` dynamically — never edit hardcoded book counts.
 6. Never restore retired fictional English books (`rainbow-umbrella` or `park-kite` English drafts) to the English shelf.
 
 ## Character & family names (Cantonese romanization required)
 
-All Chinese personal names and nicknames **must** use **Hong Kong Cantonese romanization** (never Mandarin Pinyin like `Xiyu`, `Lele`, `Wenwen`, `Qianqian`, `Yangyang`, `Qiaoqiao`, `Chengcheng`):
+All Chinese personal names and nicknames **must** use **Hong Kong Cantonese romanization** (never Mandarin Pinyin like `Xiyu`, `Lele`, `Wenwen`, `Qianqian`, `Yangyang`, `Qiaoqiao`, `Chengcheng`, `Langlang`):
 
 | Chinese | English / Cantonese Name | Notes |
 |---|---|---|
@@ -38,11 +37,18 @@ All Chinese personal names and nicknames **must** use **Hong Kong Cantonese roma
 | 蛙蛙 | `Auntie WaWa` | Or `Mom` when narrated from HeiHei's perspective |
 | 耀叔叔 | `Uncle Yiu` | Cantonese 耀 = Yiu |
 | 輝叔叔 | `Uncle Fai` | Cantonese 輝 = Fai |
+| 馬叔叔 | `Uncle Ma` | Established family friend |
+| 綺雯姨姨 | `Auntie Yee-man` | Cantonese 綺雯 = Yee-man |
 | 公公 / 婆婆 | `Gunggung` / `Popo` | Cantonese 公公 / 婆婆 |
 | 爺爺 | `Grandpa` | Or `Yeye` when contrasting with `Gunggung` |
+| 太婆 | `Great-Grandma` | Xiamen great-grandmother |
+| 表舅父 | `Great-Uncle` | Keith-approved English title |
+| 大姨媽 | `Big Auntie` | Contrasts with `Auntie Lily` |
 | 姨媽 / 莉莉姨媽 | `Auntie Yima` / `Auntie Lily` | Use `Auntie Lily` when 莉莉姨媽 is named |
 | 琪琪契媽 | `Godmother Kiki` | Established name in Tuen Mun Christmas story |
 | Sandy 姨姨 | `Auntie Sandy` | Keep English name |
+| 朗朗表哥 | `Cousin Longlong` | Cantonese 朗朗 = Longlong (never `Langlang`) |
+| 咪咪表姐 / Mimi表姐 | `Cousin Mimi` | Always include `Cousin` per Keith's preference |
 | 迪迪 | `Dikdik` | Cantonese `dik6 dik6` |
 | 樂樂 / 樂樂哥哥 | `Loklok` | Never `Lele` |
 | 雯雯 / 雯雯表妹 | `Manman` | Never `Wenwen` |
