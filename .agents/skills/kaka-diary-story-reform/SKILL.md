@@ -91,7 +91,8 @@ description: "改革 kaka-learn 家庭故事書的日記故事時使用，包括
 - 不要給 htmlpreview 加上故事 hash 的連結。這種連結不能穩定打開指定故事。
 - 不要給 jsdelivr 預覽連結。
 - 雲端助手的截圖路徑只有那次執行能開，不能當作給 Keith 的預覽。
-- 可用的分支書架是 raw.githack 的 `family-storybook.html`，同樣不要加故事 hash。
+- 可用的 PR 預覽書架是 GitHub Pages 自動部署的 `https://keithcheungmk.github.io/kaka-learn/pr-preview/pr-<PR編號>/family-storybook.html`（由 `.github/workflows/pr-preview.yml` 自動生成並留言於 PR），同樣不要加故事 hash。
+- 不要再用 `raw.githack.com`（含斜線的分支名會 404，且受第三方服務限制）。
 - htmlpreview 書架可能載不到樣式。樣式失敗時，改用同一提交的本機書架，從書架點入故事。不要因此判定功能壞了。
 
 ## 看畫面時對準裝置
