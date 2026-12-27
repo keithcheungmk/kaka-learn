@@ -135,8 +135,9 @@
       const say = document.getElementById('story-write-say');
       if (say) say.textContent = text;
     }
+    const example = String(opts?.exampleWord || word);
     function openingLine(ch) {
-      return '我們現在一起學寫這些字。例如，' + word + '的『' + ch + '』。';
+      return '我們現在一起學寫這些字。例如，' + example + '的『' + ch + '』。';
     }
     function afterCharLine(doneIndex) {
       const done = chars[doneIndex];
@@ -198,7 +199,7 @@
     function finishWord() {
       local.phase = 'done';
       paintTabs();
-      setStatus('兩個字都寫好了。');
+      setStatus(chars.length === 1 ? '這個字寫好了。' : '兩個字都寫好了。');
       const msg = document.getElementById('story-write-msg');
       if (msg) msg.textContent = '寫完「' + word + '」了。';
       if (cont) cont.disabled = false;
@@ -331,7 +332,7 @@
       local.charIndex = chars.length - 1;
       makeWriter(chars[chars.length - 1]);
       paintTabs();
-      setStatus('兩個字都寫好了。');
+      setStatus(chars.length === 1 ? '這個字寫好了。' : '兩個字都寫好了。');
       const msg = document.getElementById('story-write-msg');
       if (msg) msg.textContent = '寫完「' + word + '」了。';
       if (cont) cont.disabled = false;
@@ -396,7 +397,7 @@
     const replay = document.getElementById('story-replay-guide');
     if (replay) replay.disabled = true;
     const status = document.getElementById('story-write-status');
-    if (status) status.textContent = '兩個字都寫好了。';
+    if (status) status.textContent = session.chars.length === 1 ? '這個字寫好了。' : '兩個字都寫好了。';
     const msg = document.getElementById('story-write-msg');
     if (msg) msg.textContent = '寫完「' + session.word + '」了。';
     const doneText = session.chars.length === 1
