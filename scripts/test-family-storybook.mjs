@@ -145,8 +145,8 @@ for (const id of hiddenIds) {
 }
 const playable = context.window.FAMILY_STORIES.filter((item) => !item.hidden && !item.retired);
 const bunny = context.window.FAMILY_STORIES.find(story => story.id === 'bunny-wonderland-trip');
-assert.equal(playable.length, 29);
-assert.equal(context.window.FAMILY_STORIES.length, 37);
+assert.equal(playable.length, 31);
+assert.equal(context.window.FAMILY_STORIES.length, 39);
 const pizza = context.window.FAMILY_STORIES.find((item) => item.id === 'ma-on-shan-pizza');
 assert.ok(pizza, '要有馬鞍山搓薄餅的一天');
 assert.equal(pizza.pages.length, 8);
@@ -187,7 +187,7 @@ for (const pair of farm.warmupPairs) {
   assert.match(pair.image, new RegExp(`scenes/${farm.id}-p0[0-9]\\.webp$`));
 }
 const warmupIds = context.window.FAMILY_STORIES.filter((item) => item.warmupPairs).map((item) => item.id);
-assert.deepStrictEqual(Array.from(warmupIds), ['zhongshan-happy-farm', 'ocean-pride-tsuen-wan-day', '20261211-west-kowloon-christmas-market', '20261212-tuen-mun-kiki-christmas-party', '20261213-tseung-kwan-o-cycling', '20261214-panda-place-birthday-beyblade', '20261218-xiamen-family-trip-part1', '20261219-xiamen-family-trip-part2']);
+assert.deepStrictEqual(Array.from(warmupIds), ['zhongshan-happy-farm', 'ocean-pride-tsuen-wan-day', '20261211-west-kowloon-christmas-market', '20261212-tuen-mun-kiki-christmas-party', '20261213-tseung-kwan-o-cycling', '20261214-panda-place-birthday-beyblade', '20261218-xiamen-family-trip-part1', '20261219-xiamen-family-trip-part2', '20261225-shenzhen-christmas-trip-part1', '20261226-shenzhen-christmas-trip-part2']);
 assert.match(html, /id="warmup"/);
 assert.match(html, /圖字配對熱身/);
 assert.doesNotMatch(html, /图字|配对|热身/);
@@ -287,15 +287,17 @@ assert.equal(kaiTak.pages.length, 6);
 assert.equal(JSON.stringify(kaiTak.characters), JSON.stringify(['卡卡', '禧禧', '謙謙']));
 assert.ok(playable.some((item) => item.id === 'kai-tak-cruise-terminal'), '新日記要出現喺書架');
 // 資料按真實日期由舊到新排；書架渲染時倒轉，最新一本顯示喺最上面。
-assert.equal(playable.at(-1).id, '20261219-xiamen-family-trip-part2');
-assert.equal(context.window.FAMILY_STORIES.at(-2).id, '20261218-xiamen-family-trip-part1');
-assert.equal(context.window.FAMILY_STORIES.at(-3).id, '20261214-panda-place-birthday-beyblade');
-assert.equal(context.window.FAMILY_STORIES.at(-4).id, '20261213-tseung-kwan-o-cycling');
-assert.equal(context.window.FAMILY_STORIES.at(-5).id, '20261212-tuen-mun-kiki-christmas-party');
-assert.equal(context.window.FAMILY_STORIES.at(-6).id, '20261211-west-kowloon-christmas-market');
-assert.equal(context.window.FAMILY_STORIES.at(-7).id, 'ocean-pride-tsuen-wan-day');
-assert.equal(context.window.FAMILY_STORIES.at(-8).id, 'bunny-wonderland-trip');
-assert.equal(context.window.FAMILY_STORIES.at(-9).id, 'central-christmas-family');
+assert.equal(playable.at(-1).id, '20261226-shenzhen-christmas-trip-part2');
+assert.equal(context.window.FAMILY_STORIES.at(-2).id, '20261225-shenzhen-christmas-trip-part1');
+assert.equal(context.window.FAMILY_STORIES.at(-3).id, '20261219-xiamen-family-trip-part2');
+assert.equal(context.window.FAMILY_STORIES.at(-4).id, '20261218-xiamen-family-trip-part1');
+assert.equal(context.window.FAMILY_STORIES.at(-5).id, '20261214-panda-place-birthday-beyblade');
+assert.equal(context.window.FAMILY_STORIES.at(-6).id, '20261213-tseung-kwan-o-cycling');
+assert.equal(context.window.FAMILY_STORIES.at(-7).id, '20261212-tuen-mun-kiki-christmas-party');
+assert.equal(context.window.FAMILY_STORIES.at(-8).id, '20261211-west-kowloon-christmas-market');
+assert.equal(context.window.FAMILY_STORIES.at(-9).id, 'ocean-pride-tsuen-wan-day');
+assert.equal(context.window.FAMILY_STORIES.at(-10).id, 'bunny-wonderland-trip');
+assert.equal(context.window.FAMILY_STORIES.at(-11).id, 'central-christmas-family');
 assert.equal(bunny.date, '2026-12-01');
 assert.equal(christmas.date, '2026-11-29');
 const oli = context.window.FAMILY_STORIES.find((item) => item.id === 'oli-reunion-day');
@@ -409,7 +411,7 @@ assert.match(js, /const shelfStories = stories\.map\([\s\S]*?\.reverse\(\)/);
 assert.match(js, /String\(number\)\.padStart\(2, ?'0'\)/);
 assert.match(js, /current\.pages\.length/);
 assert.match(read('scripts/draft-family-story.mjs'), /pages must contain 6–10 pages/);
-assert.equal(playable.at(-7), ocean);
+assert.equal(playable.at(-9), ocean);
 assert.equal(playable.indexOf(ocean) + 1, 23);
 
 const westKowloon = context.window.FAMILY_STORIES.find((item) => item.id === '20261211-west-kowloon-christmas-market');
@@ -427,7 +429,7 @@ assert.ok(westKowloon.warmupPairs.every((pair) => pair.image.startsWith(`assets/
 assert.equal(JSON.stringify(westKowloon.pages[3].focusWords), JSON.stringify(['海風', '攝影師']));
 assert.match(westKowloon.pages[5].sentence, /小船/);
 assert.doesNotMatch(westKowloon.pages[5].sentence, /小船長/);
-assert.equal(playable.at(-6), westKowloon);
+assert.equal(playable.at(-8), westKowloon);
 assert.equal(playable.indexOf(westKowloon) + 1, 24);
 
 const kikiParty = context.window.FAMILY_STORIES.find((item) => item.id === '20261212-tuen-mun-kiki-christmas-party');
@@ -447,7 +449,7 @@ assert.equal(JSON.stringify(kikiParty.pages[5].focusWords), JSON.stringify(['洗
 assert.match(kikiParty.pages[5].sentence, /洗澡/);
 assert.doesNotMatch(kikiParty.pages[5].sentence, /沖涼/);
 assert.equal(kikiParty.pages[5].sentence, '玩得滿頭大汗後，卡卡和禧禧先在琪琪契媽家一起洗澡，開心地玩水和泡泡。洗得香噴噴換上舒服的衣服，兩人精神飽滿地準備吃大餐！');
-assert.equal(playable.at(-5), kikiParty);
+assert.equal(playable.at(-7), kikiParty);
 assert.equal(playable.indexOf(kikiParty) + 1, 25);
 
 const tkoCycling = context.window.FAMILY_STORIES.find((item) => item.id === '20261213-tseung-kwan-o-cycling');
@@ -462,7 +464,7 @@ assert.ok(tkoCycling.pages.every((page) => page.image && fs.existsSync(path.join
 assert.equal(tkoCycling.warmupPairs.length, 3);
 assert.deepStrictEqual(Array.from(tkoCycling.warmupPairs.map((pair) => pair.word)), ['單車', '挖土機', '漁船']);
 assert.ok(tkoCycling.warmupPairs.every((pair) => pair.image.startsWith(`assets/family-stories/scenes/${tkoCycling.id}-`) && fs.existsSync(path.join(root, pair.image))));
-assert.equal(playable.at(-4), tkoCycling);
+assert.equal(playable.at(-6), tkoCycling);
 assert.equal(playable.indexOf(tkoCycling) + 1, 26);
 
 const pandaPlace = context.window.FAMILY_STORIES.find((item) => item.id === '20261214-panda-place-birthday-beyblade');
@@ -482,7 +484,7 @@ assert.equal(JSON.stringify(pandaPlace.pages[0].focusWords), JSON.stringify(['�
 assert.equal(JSON.stringify(pandaPlace.pages[2].focusWords), JSON.stringify(['餐牌', '奶黃包']));
 assert.equal(JSON.stringify(pandaPlace.pages[4].focusWords), JSON.stringify(['陀螺', '戰士']));
 assert.equal(pandaPlace.pages[0].sentence, '出發前，卡卡在家裡乖乖用鉛筆畫了一張生日卡，準備送給馬叔叔的太太綺雯姨姨。他在卡上寫了英文「Happy Birthday」和「十八歲生日」，還畫了可愛的火柴人姨姨！');
-assert.equal(playable.at(-3), pandaPlace);
+assert.equal(playable.at(-5), pandaPlace);
 assert.equal(playable.indexOf(pandaPlace) + 1, 27);
 
 const xiamenTrip = context.window.FAMILY_STORIES.find((item) => item.id === '20261218-xiamen-family-trip-part1');
@@ -519,7 +521,7 @@ assert.match(xiamenTrip.pages[5].sentence, /吃廈門美食/);
 assert.doesNotMatch(xiamenTrip.pages[5].sentence, /品嚐/);
 assert.equal(xiamenTrip.readAloudDefault, 'mandarin');
 assert.deepStrictEqual(JSON.parse(JSON.stringify(xiamenTrip.writeWords)), { 2: '方便', 4: '街道', 6: '美食' });
-assert.equal(playable.at(-2), xiamenTrip);
+assert.equal(playable.at(-4), xiamenTrip);
 assert.equal(playable.indexOf(xiamenTrip) + 1, 28);
 
 const xiamenTripPart2 = context.window.FAMILY_STORIES.find((item) => item.id === '20261219-xiamen-family-trip-part2');
@@ -542,7 +544,7 @@ assert.equal(JSON.stringify(xiamenTripPart2.pages[6].focusWords), JSON.stringify
 assert.equal(xiamenTripPart2.pages[0].sentence, '第二天，我們回到廈門鄉下，那裡有很大的五層大屋、大花園，還有紅磚小巷。莉莉姨媽帶著卡卡和表哥們在紅磚巷子裡走來走去，看見很多新東西！');
 assert.equal(xiamenTripPart2.readAloudDefault, 'mandarin');
 assert.deepStrictEqual(JSON.parse(JSON.stringify(xiamenTripPart2.writeWords)), { 2: '自拍', 4: '院子', 6: '草地' });
-assert.equal(playable.at(-1), xiamenTripPart2);
+assert.equal(playable.at(-3), xiamenTripPart2);
 assert.equal(playable.indexOf(xiamenTripPart2) + 1, 29);
 const zhuhaiEp1 = context.window.FAMILY_STORIES.find((item) => item.id === 'zhuhai-grandparents-ep1');
 const zhuhaiBathtub = context.window.FAMILY_STORIES.find((item) => item.id === 'zhuhai-yima-bathtub');
@@ -553,8 +555,27 @@ const oliReunion = context.window.FAMILY_STORIES.find((item) => item.id === 'oli
 const centralChristmas = context.window.FAMILY_STORIES.find((item) => item.id === 'central-christmas-family');
 const bunnyWonderland = context.window.FAMILY_STORIES.find((item) => item.id === 'bunny-wonderland-trip');
 const oceanPride = context.window.FAMILY_STORIES.find((item) => item.id === 'ocean-pride-tsuen-wan-day');
+const szTripPart1 = context.window.FAMILY_STORIES.find((item) => item.id === '20261225-shenzhen-christmas-trip-part1');
+const szTripPart2 = context.window.FAMILY_STORIES.find((item) => item.id === '20261226-shenzhen-christmas-trip-part2');
+assert.ok(szTripPart1 && szTripPart2, '要有深圳聖誕之旅上下兩集');
+assert.equal(szTripPart1.date, '2026-12-25');
+assert.equal(szTripPart2.date, '2026-12-26');
+assert.equal(szTripPart1.pages.length, 8);
+assert.equal(szTripPart2.pages.length, 8);
+assert.ok(szTripPart1.pages.every((page) => page.focusWords.length === 2));
+assert.ok(szTripPart2.pages.every((page) => page.focusWords.length === 2));
+assert.ok(szTripPart1.pages.every((page) => !page.dialogue));
+assert.ok(szTripPart2.pages.every((page) => !page.dialogue));
+assert.ok(szTripPart1.pages.every((page) => page.image && fs.existsSync(path.join(root, page.image))));
+assert.ok(szTripPart2.pages.every((page) => page.image && fs.existsSync(path.join(root, page.image))));
+assert.deepStrictEqual(Array.from(szTripPart1.warmupPairs.map((pair) => pair.word)), ['機械人', '碰碰車', '保齡球']);
+assert.deepStrictEqual(Array.from(szTripPart2.warmupPairs.map((pair) => pair.word)), ['陶瓷', '電子狗', '薄餅']);
+assert.equal(szTripPart1.readAloudDefault, 'mandarin');
+assert.deepStrictEqual(JSON.parse(JSON.stringify(szTripPart1.writeWords)), { 2: '禮物', 4: '飛奔', 6: '握緊' });
+assert.equal(szTripPart2.readAloudDefault, 'mandarin');
+assert.deepStrictEqual(JSON.parse(JSON.stringify(szTripPart2.writeWords)), { 2: '皇冠', 4: '散步', 6: '試玩' });
 const flagged = context.window.FAMILY_STORIES.filter((item) => item.readAloudDefault || item.writeWords);
-assert.equal(flagged.map((item) => item.id).join(','), 'zhuhai-grandparents-ep1,zhuhai-yima-bathtub,xiyu-fullmoon-party,zhongshan-happy-farm,tianye-happy-day,sam-supermarket-zoo,zhuhai-two-day,kai-tak-cruise-terminal,ma-on-shan-pizza,oli-reunion-day,central-christmas-family,bunny-wonderland-trip,ocean-pride-tsuen-wan-day,20261211-west-kowloon-christmas-market,20261212-tuen-mun-kiki-christmas-party,20261213-tseung-kwan-o-cycling,20261214-panda-place-birthday-beyblade,20261218-xiamen-family-trip-part1,20261219-xiamen-family-trip-part2');
+assert.equal(flagged.map((item) => item.id).join(','), 'zhuhai-grandparents-ep1,zhuhai-yima-bathtub,xiyu-fullmoon-party,zhongshan-happy-farm,tianye-happy-day,sam-supermarket-zoo,zhuhai-two-day,kai-tak-cruise-terminal,ma-on-shan-pizza,oli-reunion-day,central-christmas-family,bunny-wonderland-trip,ocean-pride-tsuen-wan-day,20261211-west-kowloon-christmas-market,20261212-tuen-mun-kiki-christmas-party,20261213-tseung-kwan-o-cycling,20261214-panda-place-birthday-beyblade,20261218-xiamen-family-trip-part1,20261219-xiamen-family-trip-part2,20261225-shenzhen-christmas-trip-part1,20261226-shenzhen-christmas-trip-part2');
 assert.equal(zhuhaiEp1.readAloudDefault, 'mandarin');
 assert.deepStrictEqual(JSON.parse(JSON.stringify(zhuhaiEp1.writeWords)), { 2: '夜景', 4: '抱抱', 6: '餐廳' });
 assert.equal(zhuhaiBathtub.readAloudDefault, 'mandarin');
@@ -589,7 +610,7 @@ assert.equal(tkoCycling.readAloudDefault, 'mandarin');
 assert.deepStrictEqual(JSON.parse(JSON.stringify(tkoCycling.writeWords)), { 2: '追趕', 4: '森林', 6: '夕陽' });
 assert.equal(pandaPlace.readAloudDefault, 'mandarin');
 assert.deepStrictEqual(JSON.parse(JSON.stringify(pandaPlace.writeWords)), { 2: '慶祝', 4: '聊天', 6: '回合' });
-for (const ch of Array.from('方便街道美食自拍院子草地海風小船玩具打氣泡森林夕陽聊天回合滿足追趕慶祝彈床跑巧遇兒歌分享城堡汽車餐廳燈飾輕疊起蛋糕洗澡賽頭盔蝦餃手巴士火鍋月夜景抱牛肉己積木花園水果家羊駝鳥穿衣雞長浴缸耍點心')) {
+for (const ch of Array.from('方便街道美食自拍院子草地海風小船玩具打氣泡森林夕陽聊天回合滿足追趕慶祝彈床跑巧遇兒歌分享城堡汽車餐廳燈飾輕疊起蛋糕洗澡賽頭盔蝦餃手巴士火鍋月夜景抱禮物飛奔握緊皇冠散步試牛肉己積木花園水果家羊駝鳥穿衣雞長浴缸耍點心')) {
   assert.match(writeChars, new RegExp(`"${ch}"`));
 }
 

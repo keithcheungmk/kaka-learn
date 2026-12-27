@@ -7,7 +7,7 @@
 
 | 功能／範圍 | 認領人 | 分支／worktree | 撞車高危檔案 | 狀態 |
 |---|---|---|---|---|
-| 日記故事改革（寫字／普通話預設／鼓勵句／直向間距）推廣 | Anti-Gravity | `antigravity/diary-20261121-20261009` | `data/family-stories/manifest.js`、`data/family-stories/xiamen-write-chars.js`、`scripts/check-family-stories.py`、`scripts/test-family-storybook.mjs` | 待驗收：第五批（三批計劃第一批）五篇（`ma-on-shan-pizza`、`kai-tak-cruise-terminal`、`sam-supermarket-zoo`、`tianye-happy-day`、`zhuhai-yima-bathtub`）；累計 19 篇（連同已完成 14 篇）。另見 WorkBuddy PR #282 亦改及同一批共用檔案，合併次序依 Keith 決定並先併 `origin/main` |
+| 日記故事改革（寫字／普通話預設／鼓勵句／直向間距）推廣 | Anti-Gravity | `antigravity/diary-20261121-20261009` | `data/family-stories/manifest.js`、`data/family-stories/xiamen-write-chars.js`、`scripts/check-family-stories.py`、`scripts/test-family-storybook.mjs` | 待驗收：第五批（三批計劃第一批）五篇（`ma-on-shan-pizza`、`kai-tak-cruise-terminal`、`sam-supermarket-zoo`、`tianye-happy-day`、`zhuhai-yima-bathtub`）；連同 `main` 已有 16 篇（含 #282 深圳聖誕之旅兩集）累計 21 篇 |
 
 ## 待 Keith 話事
 
