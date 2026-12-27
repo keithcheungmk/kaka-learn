@@ -7,7 +7,7 @@
 
 | 功能／範圍 | 認領人 | 分支／worktree | 撞車高危檔案 | 狀態 |
 |---|---|---|---|---|
-| 日記故事改革（寫字／普通話預設／鼓勵句／直向間距）推廣 | — | — | `data/family-stories/manifest.js`、`js/family-storybook.js`、`js/family-story-write.js`、`css/family-storybook.css` | 已完成 20261211、20261212、20261213、20261214、20261218、20261219 六篇；下一批待 Keith 指定，**未指定前不得改舊故事**。兩邊開工前先讀 `.agents/skills/kaka-diary-reform-collab/SKILL.md` |
+| 日記故事改革（寫字／普通話預設／鼓勵句／直向間距）推廣：`ocean-pride-tsuen-wan-day`、`bunny-wonderland-trip`、`central-christmas-family`、`oli-reunion-day` | Anti-Gravity | `antigravity/diary-20261205-20261122` | `data/family-stories/manifest.js`、`data/family-stories/xiamen-write-chars.js`、`scripts/check-family-stories.py`、`scripts/test-family-storybook.mjs`、`scripts/test-xiamen-story-missions.py` | 待驗收（已完成上述四篇中文日記的普通話預設、第 2／4／6 頁兩字寫字詞及 22 個缺字筆畫補齊；等體驗驗收結論「通過」及 Keith 指示後才合併） |
 
 ## 待 Keith 話事
 

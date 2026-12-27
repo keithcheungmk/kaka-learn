@@ -544,8 +544,20 @@ assert.equal(xiamenTripPart2.readAloudDefault, 'mandarin');
 assert.deepStrictEqual(JSON.parse(JSON.stringify(xiamenTripPart2.writeWords)), { 2: '自拍', 4: '院子', 6: '草地' });
 assert.equal(playable.at(-1), xiamenTripPart2);
 assert.equal(playable.indexOf(xiamenTripPart2) + 1, 29);
+const oliReunion = context.window.FAMILY_STORIES.find((item) => item.id === 'oli-reunion-day');
+const centralChristmas = context.window.FAMILY_STORIES.find((item) => item.id === 'central-christmas-family');
+const bunnyWonderland = context.window.FAMILY_STORIES.find((item) => item.id === 'bunny-wonderland-trip');
+const oceanPride = context.window.FAMILY_STORIES.find((item) => item.id === 'ocean-pride-tsuen-wan-day');
 const flagged = context.window.FAMILY_STORIES.filter((item) => item.readAloudDefault || item.writeWords);
-assert.equal(flagged.map((item) => item.id).join(','), '20261211-west-kowloon-christmas-market,20261212-tuen-mun-kiki-christmas-party,20261213-tseung-kwan-o-cycling,20261214-panda-place-birthday-beyblade,20261218-xiamen-family-trip-part1,20261219-xiamen-family-trip-part2');
+assert.equal(flagged.map((item) => item.id).join(','), 'oli-reunion-day,central-christmas-family,bunny-wonderland-trip,ocean-pride-tsuen-wan-day,20261211-west-kowloon-christmas-market,20261212-tuen-mun-kiki-christmas-party,20261213-tseung-kwan-o-cycling,20261214-panda-place-birthday-beyblade,20261218-xiamen-family-trip-part1,20261219-xiamen-family-trip-part2');
+assert.equal(oliReunion.readAloudDefault, 'mandarin');
+assert.deepStrictEqual(JSON.parse(JSON.stringify(oliReunion.writeWords)), { 2: '輕輕', 4: '疊起', 6: '蛋糕' });
+assert.equal(centralChristmas.readAloudDefault, 'mandarin');
+assert.deepStrictEqual(JSON.parse(JSON.stringify(centralChristmas.writeWords)), { 2: '汽車', 4: '餐廳', 6: '燈飾' });
+assert.equal(bunnyWonderland.readAloudDefault, 'mandarin');
+assert.deepStrictEqual(JSON.parse(JSON.stringify(bunnyWonderland.writeWords)), { 2: '兒歌', 4: '分享', 6: '城堡' });
+assert.equal(oceanPride.readAloudDefault, 'mandarin');
+assert.deepStrictEqual(JSON.parse(JSON.stringify(oceanPride.writeWords)), { 2: '彈床', 4: '跑道', 6: '巧遇' });
 assert.equal(westKowloon.readAloudDefault, 'mandarin');
 assert.deepStrictEqual(JSON.parse(JSON.stringify(westKowloon.writeWords)), { 2: '滿足', 4: '海風', 6: '小船' });
 assert.equal(kikiParty.readAloudDefault, 'mandarin');
@@ -554,7 +566,7 @@ assert.equal(tkoCycling.readAloudDefault, 'mandarin');
 assert.deepStrictEqual(JSON.parse(JSON.stringify(tkoCycling.writeWords)), { 2: '追趕', 4: '森林', 6: '夕陽' });
 assert.equal(pandaPlace.readAloudDefault, 'mandarin');
 assert.deepStrictEqual(JSON.parse(JSON.stringify(pandaPlace.writeWords)), { 2: '慶祝', 4: '聊天', 6: '回合' });
-for (const ch of Array.from('方便街道美食自拍院子草地海風小船玩具打氣泡森林夕陽聊天回合滿足追趕慶祝')) {
+for (const ch of Array.from('方便街道美食自拍院子草地海風小船玩具打氣泡森林夕陽聊天回合滿足追趕慶祝彈床跑巧遇兒歌分享城堡汽車餐廳燈飾輕疊起蛋糕')) {
   assert.match(writeChars, new RegExp(`"${ch}"`));
 }
 
