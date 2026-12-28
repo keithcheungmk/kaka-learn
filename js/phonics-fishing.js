@@ -15,18 +15,27 @@
     { body: '#10b981', fin: '#047857', stripe: '#6ee7b7' }, // 薄荷綠魚
   ];
 
-  // 彙整所有詞族與關卡詞，建立唯一詞庫
+  const PHONEME_ASSET_VERSION = '20260916-clean-rime-flow';
+  const phonemeAudioCache = Object.create(null);
+
+  function cleanGlyph(unit) {
+    return String(unit || '').replace(/^oo-(?:long|short)$/, 'oo');
+  }
+
+  // 彙整所有詞族與關卡詞，建立唯一詞庫（兼容單字母與 sh/ch/qu 等雙字母開頭音）
   const ALL_WORDS = (() => {
     const map = new Map();
     (data.MAGIC_FAMILIES || []).forEach((fam) => {
       (fam.items || []).forEach((it) => {
         if (!map.has(it.word)) {
+          const onsetGlyph = cleanGlyph(it.onset || it.word[0]);
           map.set(it.word, {
             word: it.word,
             emoji: it.emoji,
             zh: it.zh,
-            onset: it.onset || it.word[0],
-            rime: Array.isArray(fam.rime) ? fam.rime.join('') : it.word.slice(1),
+            onset: onsetGlyph,
+            onsetSound: it.onset || it.word[0],
+            rime: Array.isArray(fam.rime) ? fam.rime.map(cleanGlyph).join('') : it.word.slice(onsetGlyph.length),
             familyId: fam.id,
           });
         }
@@ -35,13 +44,19 @@
     (data.CHAPTERS || []).forEach((ch) => {
       (ch.words || []).forEach((w) => {
         if (!map.has(w.word)) {
+          const rawOnset = w.letters?.[0] || w.word[0];
+          const onsetGlyph = cleanGlyph(rawOnset);
+          const rime = w.word.toLowerCase().startsWith(onsetGlyph.toLowerCase())
+            ? w.word.slice(onsetGlyph.length)
+            : w.word.slice(1);
           map.set(w.word, {
             word: w.word,
             emoji: w.emoji,
             zh: w.zh,
-            onset: w.letters?.[0] || w.word[0],
-            rime: w.word.slice(1),
-            familyId: `rime-${w.word.slice(1)}`,
+            onset: onsetGlyph,
+            onsetSound: rawOnset,
+            rime,
+            familyId: `rime-${rime}`,
           });
         }
       });
@@ -118,11 +133,20 @@
     }
   }
 
-  function speakPhonemeOrLetter(ch) {
+  function speakPhonemeOrLetter(soundKey) {
     const muted = Boolean(storage.loadState?.()?.muted);
-    if (muted) return;
-    const audio = new Audio(`assets/phonics/phonemes/${encodeURIComponent(ch)}.m4a`);
-    audio.play().catch(() => speakEnglish(ch));
+    const key = String(soundKey || '').trim().toLowerCase();
+    if (muted || !key) return;
+    speech.cancelAllSpeech?.();
+    let audio = phonemeAudioCache[key];
+    if (!audio) {
+      audio = new Audio(`./assets/phonemes/${encodeURIComponent(key)}.mp3?v=${PHONEME_ASSET_VERSION}`);
+      audio.preload = 'auto';
+      phonemeAudioCache[key] = audio;
+    }
+    try { audio.pause(); audio.currentTime = 0; } catch {}
+    // 只播媽媽錄製的純音素，永不 fallback 去英文 TTS 讀字母名（如 c 讀成 "see" 會教錯拼讀）
+    audio.play().catch(() => {});
   }
 
   function collectToyWord(word) {
@@ -278,7 +302,7 @@
       void btn.offsetWidth;
       btn.classList.add('is-wrong');
       if (mode === 'onset') {
-        speakPhonemeOrLetter(item.onset);
+        speakPhonemeOrLetter(item.onsetSound || item.onset);
         $('fish-status').textContent = `呢條係「${item.onset}」魚喎，再搵搵「${target.emoji} ${target.zh}」嘅開頭音！`;
       } else {
         speakEnglish(item.word);
@@ -288,7 +312,7 @@
   }
 
   function showWin() {
-    const res = storage.earnCoinForMode?.('phonics-magic-swap', 'Phonics 魔法釣魚池');
+    const res = storage.earnCoinForMode?.('phonics-fishing', 'Phonics 魔法釣魚池');
     storage.tryEarnStar?.();
     $('fish-win-catch').replaceChildren(...caughtList.map((w) => {
       const chip = document.createElement('span');
