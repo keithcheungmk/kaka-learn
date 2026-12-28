@@ -315,9 +315,9 @@ def walk(pg, url, shots: Path | None, tag: str):
         pg.wait_for_timeout(800)
         probe(step)
         if entry == "#btn-start-math":
-            # 數學已由星球流程改成遊戲樂園：逐條進入四個主路線，
-            # 檢查實際遊戲畫面喺家庭裝置上無捲動／重疊，再返樂園。
-            pg.click("#screen-math-galaxy.active .math-route-numbers")
+            # 數學已升級為 3D 消防工程小鎮地圖：逐條進入各主路線，
+            # 檢查實際遊戲畫面喺家庭裝置上無捲動／重疊，再返小鎮。
+            pg.click('#screen-math-galaxy.active [data-town-action="numbers"]')
             pg.wait_for_selector("#screen-math-relations-play.active #math-relations-distance-choices button", state="visible")
             pg.wait_for_timeout(400)
             probe("數學・數字探險")
@@ -357,8 +357,7 @@ def walk(pg, url, shots: Path | None, tag: str):
             pg.evaluate('''() => { KakaSpeech.speakThen = window.__smokeMathSpeakThen; delete window.__smokeMathSpeakThen; }''')
             pg.click("#btn-back-math-relations-play")
 
-            pg.click('#math-playground-tabs [data-math-category="operations"]')
-            pg.click("#screen-math-galaxy.active .math-route-addition")
+            pg.click('#screen-math-galaxy.active [data-town-action="addition"]')
             pg.wait_for_selector("#screen-math-earth-addition-select.active .addition-level-card:not(.is-locked)", state="visible")
             probe("數學・加法關卡")
             pg.click("#screen-math-earth-addition-select.active .addition-level-card:not(.is-locked)")
@@ -367,7 +366,7 @@ def walk(pg, url, shots: Path | None, tag: str):
             pg.click("#btn-back-math-addition-play")
             pg.click("#btn-back-math-addition-select")
 
-            pg.click("#screen-math-galaxy.active .math-route-subtraction")
+            pg.click('#screen-math-galaxy.active [data-town-action="subtraction"]')
             pg.wait_for_selector("#screen-math-moon-subtraction-select.active .subtraction-level-card:not(.is-locked)", state="visible")
             probe("數學・減法關卡")
             pg.click("#screen-math-moon-subtraction-select.active .subtraction-level-card:not(.is-locked)")
@@ -376,19 +375,17 @@ def walk(pg, url, shots: Path | None, tag: str):
             pg.click("#btn-back-math-subtraction-play")
             pg.click("#btn-back-math-subtraction-select")
 
-            pg.click('#math-playground-tabs [data-math-category="time"]')
-            pg.click("#screen-math-galaxy.active .math-route-clock")
-            pg.wait_for_selector("#screen-math-venus-learn.active #math-venus-learn-face")
+            pg.click('#screen-math-galaxy.active [data-town-action="clock"]')
+            pg.wait_for_selector("#screen-math-venus-play.active .math-clock-hub", state="visible")
             probe("數學・時鐘遊樂屋")
-            pg.click("#btn-back-math-venus-learn")
-            for category, activity in [
-                ("count", "quantity-compare"),
-                ("operations", "number-bonds"),
-                ("life", "shape-patterns"),
-                ("life", "little-shop"),
-                ("life", "measure-compare"),
+            pg.click("#btn-back-math-venus-play")
+            for activity in [
+                "quantity-compare",
+                "number-bonds",
+                "shape-patterns",
+                "little-shop",
+                "measure-compare",
             ]:
-                pg.click(f'#math-playground-tabs [data-math-category="{category}"]')
                 pg.evaluate('''() => {
                   const data = window.KakaMathLifeSkillsData;
                   window.__mathLifeSmokeOriginalMission = data.makeMission;
@@ -403,7 +400,7 @@ def walk(pg, url, shots: Path | None, tag: str):
                     done?.();
                   };
                 }''')
-                pg.click(f'#screen-math-galaxy.active .math-route-{activity}')
+                pg.click(f'#screen-math-galaxy.active [data-town-action="{activity}"]')
                 pg.wait_for_selector(f'#screen-math-life-skill.active[data-activity="{activity}"] #math-life-skill-board')
                 pg.wait_for_timeout(400)  # Let the screen entrance transition finish before measuring.
                 probe(f"數學・{activity}")
