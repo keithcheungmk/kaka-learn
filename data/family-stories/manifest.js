@@ -5362,5 +5362,237 @@ window.FAMILY_STORIES = [
       "scene_title": "坐七人車滿載快樂回香港"
     }
   ]
+},
+{
+  "id": "20261227-first-disney-trip-with-grandpa",
+  "date": "2026-12-27",
+  "series": "卡卡日記",
+  "title": "和爺爺第一次去迪士尼！",
+  "place": "海之戀、香港迪士尼樂園",
+  "characters": [
+    "卡卡",
+    "爺爺",
+    "大伯",
+    "爸爸",
+    "媽媽",
+    "浠榆妹妹"
+  ],
+  "sourceBooks": [],
+  "bookWords": [],
+  "extensionWords": [
+    "太陽",
+    "合照",
+    "午餐",
+    "邀請",
+    "門票",
+    "多謝",
+    "巡遊",
+    "花車",
+    "探險",
+    "刺激",
+    "膊馬",
+    "清楚",
+    "爺爺",
+    "喜歡",
+    "禮物",
+    "水樽",
+    "無人機",
+    "聖誕樹"
+  ],
+  "summary": "星期日，爺爺和大伯來探望卡卡和浠榆妹妹。吃過午餐後，大家一起帶爺爺第一次暢遊香港迪士尼樂園，看了花車巡遊、玩了森林河流探險和碰碰杯，爺爺送了禮物，最後一起欣賞閃亮的聖誕樹和無人機燈光表演。",
+  "hidden": false,
+  "warmupPairs": [
+    {
+      "word": "花車",
+      "image": "assets/family-stories/scenes/20261227-first-disney-trip-with-grandpa-p04.webp"
+    },
+    {
+      "word": "探險",
+      "image": "assets/family-stories/scenes/20261227-first-disney-trip-with-grandpa-p05.webp"
+    },
+    {
+      "word": "無人機",
+      "image": "assets/family-stories/scenes/20261227-first-disney-trip-with-grandpa-p09.webp"
+    }
+  ],
+  "readAloudDefault": "mandarin",
+  "writeWords": {
+    "2": "午餐",
+    "4": "花車",
+    "6": "清楚"
+  },
+  "pages": [
+    {
+      "sentence": "星期日，爺爺和大伯來探望卡卡和浠榆妹妹，大家先去平台散步曬太陽。卡卡伏在嬰兒車旁照顧妹妹，兩兄妹開心地拍了可愛的合照！",
+      "focusWords": [
+        "太陽",
+        "合照"
+      ],
+      "distractors": [
+        "月亮",
+        "睡覺"
+      ],
+      "tiles": [
+        "星期日，爺爺和大伯來探望卡卡和浠榆妹妹，大家先去平台散步曬太陽。卡卡伏在嬰兒車旁照顧妹妹，兩兄妹開心地拍了可愛的合照！"
+      ],
+      "learn": [
+        "太陽",
+        "合照"
+      ],
+      "image": "assets/family-stories/scenes/20261227-first-disney-trip-with-grandpa-p01.webp"
+    },
+    {
+      "sentence": "散步後我們到 Outback 吃午餐，卡卡津津有味地吃著最愛的焗豬扒薯蓉。吃飽後，我們邀請爺爺一起坐爸爸的 Tesla 電動車去迪士尼玩！",
+      "focusWords": [
+        "午餐",
+        "邀請"
+      ],
+      "distractors": [
+        "早餐",
+        "回家"
+      ],
+      "tiles": [
+        "散步後我們到 Outback 吃午餐，卡卡津津有味地吃著最愛的焗豬扒薯蓉。吃飽後，我們邀請爺爺一起坐爸爸的 Tesla 電動車去迪士尼玩！"
+      ],
+      "learn": [
+        "午餐",
+        "邀請"
+      ],
+      "image": "assets/family-stories/scenes/20261227-first-disney-trip-with-grandpa-p02.webp"
+    },
+    {
+      "sentence": "這是卡卡第一次和爺爺去迪士尼，爺爺還大方送了門票給卡卡。卡卡開心極了，馬上乖乖親了爺爺一口表示多謝！",
+      "focusWords": [
+        "門票",
+        "多謝"
+      ],
+      "distractors": [
+        "書包",
+        "再見"
+      ],
+      "tiles": [
+        "這是卡卡第一次和爺爺去迪士尼，爺爺還大方送了門票給卡卡。卡卡開心極了，馬上乖乖親了爺爺一口表示多謝！"
+      ],
+      "learn": [
+        "門票",
+        "多謝"
+      ],
+      "image": "assets/family-stories/scenes/20261227-first-disney-trip-with-grandpa-p03.webp"
+    },
+    {
+      "sentence": "走進樂園正好碰上精彩的聖誕巡遊，街道兩旁掛滿了聖誕裝飾。卡卡見到了白雪公主、胡迪、巴斯光年和《優獸大都會》等各式各樣的花車！",
+      "focusWords": [
+        "巡遊",
+        "花車"
+      ],
+      "distractors": [
+        "課室",
+        "火車"
+      ],
+      "tiles": [
+        "走進樂園正好碰上精彩的聖誕巡遊，街道兩旁掛滿了聖誕裝飾。卡卡見到了白雪公主、胡迪、巴斯光年和《優獸大都會》等各式各樣的花車！"
+      ],
+      "learn": [
+        "巡遊",
+        "花車"
+      ],
+      "image": "assets/family-stories/scenes/20261227-first-disney-trip-with-grandpa-p04.webp"
+    },
+    {
+      "sentence": "接著我們坐上漂流船玩森林河流探險，沿途見到很多逼真的動物。有大象、斑馬和威猛的獅子，整個旅程又刺激又驚險！",
+      "focusWords": [
+        "探險",
+        "刺激"
+      ],
+      "distractors": [
+        "睡覺",
+        "安靜"
+      ],
+      "tiles": [
+        "接著我們坐上漂流船玩森林河流探險，沿途見到很多逼真的動物。有大象、斑馬和威猛的獅子，整個旅程又刺激又驚險！"
+      ],
+      "learn": [
+        "探險",
+        "刺激"
+      ],
+      "image": "assets/family-stories/scenes/20261227-first-disney-trip-with-grandpa-p05.webp"
+    },
+    {
+      "sentence": "玩完探險出來又遇到巡遊，可是前面人太多，卡卡不夠高看不到。爸爸立刻把卡卡扛上肩頭騎膊馬，這下子看得很清楚！",
+      "focusWords": [
+        "膊馬",
+        "清楚"
+      ],
+      "distractors": [
+        "單車",
+        "害怕"
+      ],
+      "tiles": [
+        "玩完探險出來又遇到巡遊，可是前面人太多，卡卡不夠高看不到。爸爸立刻把卡卡扛上肩頭騎膊馬，這下子看得很清楚！"
+      ],
+      "learn": [
+        "膊馬",
+        "清楚"
+      ],
+      "image": "assets/family-stories/scenes/20261227-first-disney-trip-with-grandpa-p06.webp"
+    },
+    {
+      "sentence": "之後卡卡和爺爺一起去玩小熊維尼的碰碰杯，兩爺孫玩得不亦樂乎。卡卡對可愛的小熊維尼碰碰杯非常喜歡，笑得合不攏嘴！",
+      "focusWords": [
+        "爺爺",
+        "喜歡"
+      ],
+      "distractors": [
+        "老師",
+        "生氣"
+      ],
+      "tiles": [
+        "之後卡卡和爺爺一起去玩小熊維尼的碰碰杯，兩爺孫玩得不亦樂乎。卡卡對可愛的小熊維尼碰碰杯非常喜歡，笑得合不攏嘴！"
+      ],
+      "learn": [
+        "爺爺",
+        "喜歡"
+      ],
+      "image": "assets/family-stories/scenes/20261227-first-disney-trip-with-grandpa-p07.webp"
+    },
+    {
+      "sentence": "臨走前，疼愛卡卡的爺爺說要送一份紀念禮物給他。卡卡走進商店開心地挑選了一個《反斗奇兵》的水樽和水杯，愛不釋手！",
+      "focusWords": [
+        "禮物",
+        "水樽"
+      ],
+      "distractors": [
+        "功課",
+        "雨傘"
+      ],
+      "tiles": [
+        "臨走前，疼愛卡卡的爺爺說要送一份紀念禮物給他。卡卡走進商店開心地挑選了一個《反斗奇兵》的水樽和水杯，愛不釋手！"
+      ],
+      "learn": [
+        "禮物",
+        "水樽"
+      ],
+      "image": "assets/family-stories/scenes/20261227-first-disney-trip-with-grandpa-p08.webp"
+    },
+    {
+      "sentence": "離開迪士尼之前，夜空中上演了今年新增的無人機燈光表演，拼出可愛的卡通圖案。配上周圍閃閃發亮的聖誕樹，充滿了濃濃的聖誕氣氛！",
+      "focusWords": [
+        "無人機",
+        "聖誕樹"
+      ],
+      "distractors": [
+        "直升機",
+        "雪人"
+      ],
+      "tiles": [
+        "離開迪士尼之前，夜空中上演了今年新增的無人機燈光表演，拼出可愛的卡通圖案。配上周圍閃閃發亮的聖誕樹，充滿了濃濃的聖誕氣氛！"
+      ],
+      "learn": [
+        "無人機",
+        "聖誕樹"
+      ],
+      "image": "assets/family-stories/scenes/20261227-first-disney-trip-with-grandpa-p09.webp"
+    }
+  ]
 }
 ];

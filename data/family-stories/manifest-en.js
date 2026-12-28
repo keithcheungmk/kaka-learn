@@ -4083,5 +4083,159 @@ window.FAMILY_STORIES_EN = [
         }
       }
     ]
+  },
+  {
+    "id": "20261227-first-disney-trip-with-grandpa",
+    "title": "First Disneyland Trip with Grandpa!",
+    "place": "Ocean Pride & Hong Kong Disneyland",
+    "readingPlace": "Hong Kong Disneyland",
+    "date": "2026-12-27",
+    "series": "Karl Diary",
+    "characters": [
+      "Karl",
+      "Grandpa",
+      "Big Uncle",
+      "Dad",
+      "Mom",
+      "Heiyu"
+    ],
+    "summary": "Grandpa and Big Uncle visited Karl and baby Heiyu on Sunday. After lunch, the family took Grandpa to Hong Kong Disneyland for the first time to enjoy parades, a jungle boat ride, spinning honey pots, gifts, and a Christmas drone show.",
+    "pages": [
+      {
+        "sentence": "On Sunday, Grandpa and Big Uncle visited Karl and baby Heiyu for a sunny walk. Karl leaned by the stroller and smiled for a sweet photo together!",
+        "focusWords": [
+          "sunny",
+          "photo"
+        ],
+        "distractors": [
+          "rainy",
+          "blanket"
+        ],
+        "dialogue": {
+          "speaker": "Karl",
+          "text": "Smile, baby sister Heiyu!"
+        }
+      },
+      {
+        "sentence": "After our walk, we ate lunch at Outback, and Karl loved his pork chop with mashed potatoes. Then we invited Grandpa to ride Dad's electric car to Disneyland!",
+        "focusWords": [
+          "lunch",
+          "invited"
+        ],
+        "distractors": [
+          "breakfast",
+          "carried"
+        ],
+        "dialogue": {
+          "speaker": "Karl",
+          "text": "Come with us to Disneyland, Grandpa!"
+        }
+      },
+      {
+        "sentence": "It was Karl's very first Disneyland trip with Grandpa, who kindly gifted him a ticket. Karl felt so happy that he gave Grandpa a big kiss to say thanks!",
+        "focusWords": [
+          "ticket",
+          "kiss"
+        ],
+        "distractors": [
+          "helmet",
+          "wave"
+        ],
+        "dialogue": {
+          "speaker": "Karl",
+          "text": "Thank you so much, Grandpa!"
+        }
+      },
+      {
+        "sentence": "Inside the park, we caught a lively Christmas parade along the decorated street. Karl spotted Snow White, Woody, Buzz Lightyear, and Zootopia on the bright floats!",
+        "focusWords": [
+          "parade",
+          "floats"
+        ],
+        "distractors": [
+          "library",
+          "trains"
+        ],
+        "dialogue": {
+          "speaker": "Karl",
+          "text": "Look! Buzz Lightyear is waving!"
+        }
+      },
+      {
+        "sentence": "Next, we hopped onto a river boat for a thrilling jungle adventure. We saw elephants, zebras, and a mighty lion along the water!",
+        "focusWords": [
+          "adventure",
+          "lion"
+        ],
+        "distractors": [
+          "naptime",
+          "rabbit"
+        ],
+        "dialogue": {
+          "speaker": "Karl",
+          "text": "Whoa, that jungle boat is so exciting!"
+        }
+      },
+      {
+        "sentence": "After the boat ride, another parade began, but the crowd was too tall for Karl. Dad quickly lifted Karl onto his shoulders so he could see everything clearly!",
+        "focusWords": [
+          "shoulders",
+          "clearly"
+        ],
+        "distractors": [
+          "pockets",
+          "sleepily"
+        ],
+        "dialogue": {
+          "speaker": "Dad",
+          "text": "Hold on tight up there, Karl!"
+        }
+      },
+      {
+        "sentence": "Later, Karl and Grandpa hopped into a spinning Winnie the Pooh honey pot together. Karl loved the cute ride so much that he laughed the whole time!",
+        "focusWords": [
+          "spinning",
+          "laughed"
+        ],
+        "distractors": [
+          "sleeping",
+          "cried"
+        ],
+        "dialogue": {
+          "speaker": "Grandpa",
+          "text": "Whee! Around and around we go!"
+        }
+      },
+      {
+        "sentence": "Before heading home, Grandpa wanted to buy Karl a special gift to remember the day. Karl picked a Toy Story water bottle and cup and hugged them tightly!",
+        "focusWords": [
+          "gift",
+          "bottle"
+        ],
+        "distractors": [
+          "pencil",
+          "umbrella"
+        ],
+        "dialogue": {
+          "speaker": "Karl",
+          "text": "I love my new Toy Story cup!"
+        }
+      },
+      {
+        "sentence": "At night, a brand-new drone show lit up the sky with glowing cartoon shapes. Beside the sparkling Christmas tree, the whole park felt magical and bright!",
+        "focusWords": [
+          "drone",
+          "sparkling"
+        ],
+        "distractors": [
+          "subway",
+          "muddy"
+        ],
+        "dialogue": {
+          "speaker": "Karl",
+          "text": "What an amazing day with Grandpa!"
+        }
+      }
+    ]
   }
 ];
