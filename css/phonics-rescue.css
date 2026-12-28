@@ -872,3 +872,692 @@ button:focus-visible, a:focus-visible { outline: 4px solid var(--gold); outline-
   .toybox-banner { flex-direction: column; align-items: stretch; }
   .toybox-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 }
+
+/* ── 第一擊升級：6 大關版面、挑戰難度、雙／三字母拍檔積木、四格軌道與手指一掃合體 ── */
+.section-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  margin-bottom: 12px;
+}
+.section-head-row .section-subhead { margin: 0; }
+
+.rescue-diff-switch {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  background: rgba(15, 38, 49, 0.72);
+  border: 1.5px solid rgba(255, 255, 255, 0.28);
+  padding: 4px;
+  border-radius: 999px;
+}
+.diff-pill {
+  border: 0;
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 900;
+  background: transparent;
+  color: #dbeafe;
+  transition: background 0.16s ease, color 0.16s ease, transform 0.14s ease;
+}
+.diff-pill[aria-pressed="true"] {
+  background: var(--gold);
+  color: var(--ink);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+.diff-pill--hard[aria-pressed="true"] {
+  background: linear-gradient(135deg, #f59e0b, #dc2626);
+  color: #fff;
+}
+
+.blend-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+.diff-mini-btn {
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  padding: 7px 13px;
+  font-size: 13px;
+  font-weight: 900;
+  background: #fef3c7;
+  border-color: #f59e0b;
+  color: #92400e;
+  white-space: nowrap;
+}
+.diff-mini-btn.is-hard {
+  background: linear-gradient(135deg, #f59e0b, #dc2626);
+  border-color: #991b1b;
+  color: #fff;
+}
+.clue-clear {
+  background: #eff6ff;
+  border-color: #93c5fd;
+  color: #1e40af;
+}
+
+@media (min-width: 540px) and (max-width: 860px) {
+  .chapter-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+
+.blend-card { width: min(680px, 100%); }
+
+/* 挑戰難度：神秘剪影與無顏色劇透槽 */
+.blend-picture.is-mystery {
+  width: 78px;
+  height: 78px;
+  border-radius: 22px;
+  background: radial-gradient(circle at 35% 30%, #a855f7, #4c1d95);
+  border: 3px solid #fde047;
+  color: #fef08a;
+  font-size: 46px;
+  font-weight: 900;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 6px 16px rgba(76, 29, 149, 0.28);
+}
+
+.blend-slot.is-neutral-slot {
+  border-color: #94a3b8;
+  background: #f8fafc;
+}
+.blend-slot.is-filled {
+  cursor: pointer;
+}
+.blend-slot.is-wrong-slot {
+  animation: shake 0.4s ease;
+  box-shadow: 0 0 0 4px #ef4444, 0 6px 0 rgba(0, 0, 0, 0.2) !important;
+}
+
+/* 雙字母／三字母拍檔積木（Digraph / Trigraph Partner Blocks） */
+.p-tile.is-digraph { min-width: 98px; padding: 0 10px; font-size: 36px; }
+.p-tile.is-trigraph { min-width: 114px; padding: 0 10px; font-size: 32px; }
+.blend-slot.is-digraph { width: 104px; font-size: 38px; }
+.blend-slot.is-trigraph { width: 118px; font-size: 34px; }
+.ab-drag-ghost.is-digraph { min-width: 98px; font-size: 34px; }
+.ab-drag-ghost.is-trigraph { min-width: 114px; font-size: 30px; }
+
+.ab-caps-row {
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  pointer-events: none;
+}
+.ab-cap-mini {
+  width: 22px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.48);
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.14);
+}
+.ab-faces-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 1px;
+  pointer-events: none;
+}
+.ab-faces-row .ab-eyes { gap: 5px; }
+.ab-faces-row .ab-eye { width: 6px; height: 7px; }
+.ab-faces-row .ab-mouth { width: 8px; height: 4px; }
+
+/* 擺齊積木等待手指一掃拖手合體 */
+.blend-track-wrap {
+  flex-direction: column;
+  gap: 10px;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.blend-track.is-four-slots { gap: 14px; }
+.blend-track.is-four-slots.is-blending,
+.blend-track.is-four-slots.is-blended { gap: 0; }
+
+.blend-track.is-ready-to-blend .blend-slot.is-filled {
+  animation: abReadyWiggle 0.9s ease-in-out infinite alternate;
+}
+.blend-track.is-ready-to-blend .ab-arm {
+  opacity: 1;
+  width: 14px;
+}
+@keyframes abReadyWiggle {
+  from { transform: translateY(0) rotate(-1.5deg); }
+  to { transform: translateY(-4px) rotate(1.5deg); }
+}
+
+.blend-swipe-guide {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: #fef3c7;
+  border: 2px solid #f59e0b;
+  color: #92400e;
+  font-size: 13px;
+  font-weight: 900;
+  pointer-events: none;
+}
+.swipe-hand {
+  display: inline-block;
+  font-size: 18px;
+  animation: swipeSlideRight 1.15s ease-in-out infinite;
+}
+@keyframes swipeSlideRight {
+  0% { transform: translateX(-6px); opacity: 0.65; }
+  65% { transform: translateX(10px); opacity: 1; }
+  100% { transform: translateX(12px); opacity: 0.35; }
+}
+
+@media (max-width: 760px) {
+  .blend-slot.is-digraph { width: 82px; font-size: 30px; }
+  .blend-slot.is-trigraph { width: 92px; font-size: 27px; }
+  .p-tile.is-digraph { min-width: 76px; font-size: 26px; }
+  .p-tile.is-trigraph { min-width: 88px; font-size: 24px; }
+  .blend-track.is-four-slots { gap: 7px; }
+  .blend-track.is-four-slots .blend-slot { width: 56px; height: 66px; font-size: 30px; }
+  .blend-track.is-four-slots .blend-slot.is-digraph { width: 72px; font-size: 26px; }
+  .blend-track.is-four-slots .blend-slot.is-trigraph { width: 80px; font-size: 24px; }
+  .blend-picture.is-mystery { width: 62px; height: 62px; font-size: 36px; }
+}
+
+/* ── 第二擊升級：百變積木魔術屋（換頭 Phase 2 / 三格百變詞梯 / Magic E 彩虹光束） ── */
+.magic-panel {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.magic-panel[hidden] { display: none; }
+
+.magic-game-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+  margin: 6px 0 10px;
+  padding: 5px;
+  background: #ede9fe;
+  border: 2px solid #c4b5fd;
+  border-radius: 18px;
+}
+.magic-game-tab {
+  border: 0;
+  border-radius: 13px;
+  padding: 10px 8px;
+  font-size: 15px;
+  font-weight: 900;
+  background: transparent;
+  color: #4c1d95;
+  transition: background 0.16s ease, color 0.16s ease, transform 0.14s ease, box-shadow 0.16s ease;
+}
+.magic-game-tab[aria-selected="true"] {
+  background: linear-gradient(135deg, #7c3aed, #5b21b6);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(91, 33, 182, 0.32);
+}
+
+.magic-submode-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+/* 換頭 Phase 2：Onset-Rime 發光、神秘聽音剪影、搞笑假字方塊 */
+.magic-onset-slot.is-bouncing {
+  box-shadow: 0 0 0 5px rgba(96, 165, 250, 0.55), 0 6px 0 var(--consonant-dark);
+}
+.magic-onset-slot.is-word-glow {
+  box-shadow: 0 0 22px rgba(250, 204, 21, 0.95), 0 6px 0 var(--consonant-dark);
+  transform: scale(1.06);
+}
+.magic-rime-locked.is-rime-lit {
+  box-shadow: 0 0 0 5px rgba(250, 204, 21, 0.65), 0 6px 0 #4c1d95;
+  filter: brightness(1.12);
+}
+.magic-rime-locked.is-word-glow {
+  box-shadow: 0 0 22px rgba(250, 204, 21, 0.95), 0 6px 0 #4c1d95;
+  transform: scale(1.05);
+}
+.magic-reveal.is-mystery .magic-reveal-emoji {
+  width: 72px;
+  height: 72px;
+  border-radius: 20px;
+  background: radial-gradient(circle at 35% 30%, #a855f7, #4c1d95);
+  border: 3px solid #fde047;
+  color: #fef08a;
+  font-size: 42px;
+  font-weight: 900;
+  display: grid;
+  place-items: center;
+  margin-bottom: 4px;
+}
+.magic-reveal.is-mystery .magic-reveal-word { color: var(--magic-dark); font-size: 22px; }
+.magic-reveal.is-silly-reveal {
+  background: radial-gradient(circle, rgba(254, 243, 199, 0.95), transparent 74%);
+  border-radius: 18px;
+  padding: 6px 12px;
+}
+.magic-reveal.is-silly-reveal .magic-reveal-word { color: #b45309; }
+
+.magic-onset-tray .p-tile.is-silly {
+  background: linear-gradient(145deg, #f97316, #ea580c);
+  box-shadow: 0 6px 0 #9a3412;
+  outline: 2px dashed #fde68a;
+}
+.magic-onset-tray .p-tile .silly-badge {
+  position: absolute;
+  top: -10px;
+  left: -8px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #fef3c7;
+  border: 2px solid #ea580c;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  line-height: 1;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+  z-index: 3;
+}
+
+/* ── 玩法 2：頭中尾三格百變詞梯（Word Ladder） ── */
+.ladder-progress-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  width: 100%;
+  margin: 2px 0 10px;
+}
+.ladder-step-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 900;
+  border: 2px solid #e2e8f0;
+  background: #f8fafc;
+  color: #64748b;
+}
+.ladder-step-chip.is-done {
+  border-color: #16a34a;
+  background: #dcfce7;
+  color: #166534;
+}
+.ladder-step-chip.is-current {
+  border-color: #f59e0b;
+  background: #fef3c7;
+  color: #92400e;
+  transform: scale(1.06);
+}
+
+.ladder-stage {
+  gap: 16px;
+  background: radial-gradient(circle at 50% 20%, #ecfeff 0%, #eff6ff 55%, #eef2ff 100%);
+  border-color: #93c5fd;
+}
+.ladder-mission-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  width: 100%;
+  z-index: 2;
+}
+.ladder-word-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px;
+  border-radius: 18px;
+  background: #fff;
+  border: 2px solid #cbd5e1;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
+}
+.ladder-word-pill > span { font-size: 38px; line-height: 1; }
+.ladder-word-pill small { display: block; font-size: 11px; font-weight: 800; color: #64748b; }
+.ladder-word-pill strong { display: block; font-size: 22px; font-weight: 900; color: var(--ink); line-height: 1.1; }
+.ladder-word-pill--to {
+  border-color: #f59e0b;
+  background: linear-gradient(180deg, #fffbeb, #fef3c7);
+}
+.ladder-transform-arrow {
+  font-size: 26px;
+  font-weight: 900;
+  color: #2563eb;
+}
+.ladder-speak-btn {
+  padding: 7px 12px;
+  font-size: 13px;
+}
+
+.ladder-blocks-track {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 12px 6px 4px;
+  transition: gap 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  z-index: 2;
+}
+.ladder-blocks-track.is-blending { gap: 0; }
+.ladder-slot {
+  position: relative;
+  width: 88px;
+  height: 92px;
+  border-radius: 18px;
+  border: 3px solid #fff;
+  color: #fff;
+  font-size: 46px;
+  font-weight: 900;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.22);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+.ladder-slot.is-consonant { background: var(--consonant); box-shadow: 0 6px 0 var(--consonant-dark); }
+.ladder-slot.is-vowel { background: var(--vowel); box-shadow: 0 6px 0 var(--vowel-dark); }
+.ladder-slot.is-digraph { width: 108px; font-size: 38px; }
+.ladder-slot.is-target-slot {
+  box-shadow: 0 0 0 5px #facc15, 0 0 24px rgba(250, 204, 21, 0.8), 0 6px 0 rgba(0, 0, 0, 0.24);
+  animation: abReadyWiggle 0.9s ease-in-out infinite alternate;
+}
+.ladder-slot .ladder-swap-badge {
+  position: absolute;
+  top: -15px;
+  right: -10px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #fef08a;
+  border: 2px solid #b45309;
+  color: #92400e;
+  font-size: 11px;
+  font-weight: 900;
+  white-space: nowrap;
+  z-index: 4;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+.ladder-slot.is-bouncing { transform: translateY(-12px) scale(1.1); z-index: 3; }
+.ladder-slot.is-wrong-slot {
+  animation: shake 0.4s ease;
+  box-shadow: 0 0 0 5px #ef4444, 0 6px 0 rgba(0, 0, 0, 0.22);
+}
+.ladder-complete-actions { margin-top: 10px; }
+
+/* ── 玩法 3：Magic E 魔法光束變長音（Split Digraph Laser） ── */
+.magice-pair-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 10px;
+  width: 100%;
+}
+.magice-pair-pill {
+  border: 2px solid #e2e8f0;
+  border-radius: 999px;
+  padding: 5px 12px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 800;
+}
+.magice-pair-pill[aria-pressed="true"] {
+  background: linear-gradient(135deg, #fef08a, #fde047);
+  border-color: #d97706;
+  color: #78350f;
+}
+
+.magice-stage {
+  background: radial-gradient(circle at 50% 18%, #fef3c7 0%, #fdf4ff 52%, #ede9fe 100%);
+  border-color: #f59e0b;
+  gap: 10px;
+}
+.magice-result-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  width: 100%;
+  z-index: 2;
+}
+.magice-card-preview {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 18px;
+  border-radius: 18px;
+  background: #fff;
+  border: 2px solid #f59e0b;
+  box-shadow: 0 4px 12px rgba(217, 119, 6, 0.16);
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.25s ease;
+}
+.magice-card-preview.is-transformed {
+  background: linear-gradient(135deg, #fef9c3, #fce7f3);
+  border-color: #a855f7;
+  transform: scale(1.04);
+}
+.magice-preview-emoji { font-size: 46px; line-height: 1; }
+.magice-preview-word { display: block; font-size: 30px; font-weight: 900; color: var(--ink); line-height: 1.05; }
+.magice-preview-zh { display: block; font-size: 13px; font-weight: 800; color: #64748b; }
+
+.magice-track-wrap {
+  position: relative;
+  width: min(410px, 100%);
+  padding-top: 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 2;
+}
+.magice-beam-svg {
+  position: absolute;
+  top: 2px;
+  left: 0;
+  width: 100%;
+  height: 76px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  z-index: 4;
+}
+.magice-track-wrap.is-beaming .magice-beam-svg { opacity: 1; }
+.magice-beam-path {
+  stroke-dasharray: 290;
+  stroke-dashoffset: 290;
+  filter: drop-shadow(0 0 8px rgba(244, 114, 182, 0.9));
+}
+.magice-track-wrap.is-beaming .magice-beam-path {
+  animation: magiceBeamShoot 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.magice-beam-star {
+  opacity: 0;
+  transform-origin: 142px 66px;
+}
+.magice-track-wrap.is-beaming .magice-beam-star {
+  animation: magiceStarPop 0.6s 0.32s ease forwards;
+}
+@keyframes magiceBeamShoot {
+  from { stroke-dashoffset: 290; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes magiceStarPop {
+  0% { opacity: 0; transform: scale(0.3); }
+  55% { opacity: 1; transform: scale(1.6); }
+  100% { opacity: 0.9; transform: scale(1.05); }
+}
+
+.magice-blocks-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  transition: gap 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.magice-blocks-row.is-blending { gap: 2px; }
+
+.magice-slot {
+  position: relative;
+  width: 78px;
+  height: 84px;
+  border-radius: 18px;
+  border: 3px solid #fff;
+  color: #fff;
+  font-size: 42px;
+  font-weight: 900;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.22);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+.magice-slot.is-consonant { background: var(--consonant); box-shadow: 0 6px 0 var(--consonant-dark); }
+.magice-slot.is-vowel { background: var(--vowel); box-shadow: 0 6px 0 var(--vowel-dark); }
+.magice-slot.is-supercharged {
+  background: linear-gradient(145deg, #f59e0b, #ec4899) !important;
+  box-shadow: 0 0 0 5px #fde047, 0 0 26px rgba(236, 72, 153, 0.75), 0 6px 0 #9d174d !important;
+  transform: translateY(-6px) scale(1.09);
+}
+.magice-slot.is-bouncing { transform: translateY(-12px) scale(1.12); z-index: 3; }
+.magice-slot.is-magic-e-empty {
+  border: 3px dashed #f59e0b;
+  background: rgba(254, 243, 199, 0.75);
+  color: #d97706;
+  box-shadow: none;
+  font-size: 26px;
+}
+.magice-slot.is-magic-e {
+  background: linear-gradient(145deg, #facc15, #f59e0b);
+  border-color: #fffbeb;
+  color: #78350f;
+  box-shadow: 0 0 20px rgba(250, 204, 21, 0.85), 0 6px 0 #b45309;
+}
+.magice-slot .magice-silent-badge {
+  position: absolute;
+  top: -15px;
+  right: -8px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: #4c1d95;
+  border: 2px solid #fde047;
+  color: #fef08a;
+  font-size: 11px;
+  font-weight: 900;
+  white-space: nowrap;
+  z-index: 4;
+}
+
+.magice-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 4px;
+}
+.magice-wand-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 170px;
+  padding: 12px 22px;
+  border-radius: 20px;
+  border: 3px solid #fffbeb;
+  background: linear-gradient(135deg, #fde047, #f59e0b 60%, #ea580c);
+  color: #451a03;
+  box-shadow: 0 6px 0 #b45309, 0 8px 22px rgba(245, 158, 11, 0.45);
+  animation: pulse-go 1.25s ease-in-out infinite alternate;
+}
+.magice-wand-tile strong { font-size: 44px; line-height: 1; font-weight: 900; }
+.magice-wand-tile small { font-size: 12px; font-weight: 900; margin-top: 2px; }
+.magice-wand-badge {
+  position: absolute;
+  top: -12px;
+  right: -8px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #7c3aed;
+  border: 2px solid #fde047;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 900;
+}
+.magice-wand-tile:disabled { opacity: 0.45; animation: none; pointer-events: none; }
+
+.magice-quiz-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  width: min(460px, 100%);
+  margin-top: 4px;
+}
+.magice-choice-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 14px 12px;
+  border-radius: 18px;
+  border: 3px solid #fff;
+  font-weight: 900;
+  transition: transform 0.14s ease;
+}
+.magice-choice-btn:active { transform: translateY(2px); }
+.magice-choice-btn span { font-size: 13px; }
+.magice-choice-btn strong { font-size: 28px; letter-spacing: 0.03em; }
+.magice-choice-btn--short {
+  background: linear-gradient(145deg, #3b82f6, #1d4ed8);
+  color: #fff;
+  box-shadow: 0 5px 0 #1e3a8a;
+}
+.magice-choice-btn--long {
+  background: linear-gradient(145deg, #f59e0b, #d97706);
+  color: #fff;
+  box-shadow: 0 5px 0 #92400e;
+}
+.magice-choice-btn.is-wrong { animation: shake 0.35s ease; }
+
+@media (max-width: 760px) {
+  .magic-game-tabs { gap: 4px; padding: 4px; }
+  .magic-game-tab { font-size: 13px; padding: 8px 4px; }
+  .ladder-slot { width: 72px; height: 76px; font-size: 36px; }
+  .ladder-slot.is-digraph { width: 88px; font-size: 30px; }
+  .ladder-word-pill { padding: 7px 10px; gap: 7px; }
+  .ladder-word-pill > span { font-size: 30px; }
+  .ladder-word-pill strong { font-size: 18px; }
+  .magice-track-wrap { padding-top: 46px; }
+  .magice-beam-svg { height: 64px; }
+  .magice-blocks-row { gap: 7px; }
+  .magice-slot { width: 62px; height: 70px; font-size: 32px; }
+  .magice-preview-emoji { font-size: 36px; }
+  .magice-preview-word { font-size: 24px; }
+}
+
+
