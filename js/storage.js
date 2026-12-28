@@ -52,6 +52,7 @@ const DEFAULT_PROFILE_STATE = {
   hanziWriteProgress: { chars: {}, warmups: {}, chapters: {} },
   fireRescueProgress: null,
   phonicsRescueProgress: null,
+  homeProgress: null,
   economyVersion: 2,
 };
 
@@ -299,7 +300,61 @@ function applyDailyReset(profile) {
       chapters: hw.chapters && typeof hw.chapters === 'object' ? hw.chapters : {},
     };
   }
+  profile.homeProgress = normalizeHomeProgress(profile.homeProgress);
   return profile;
+}
+
+const HOME_ROOM_IDS = ['living', 'bedroom', 'kitchen', 'playroom'];
+
+function defaultHomeProgress() {
+  return {
+    welcomeStars: 12,
+    starsSpent: 0,
+    badgeBonus: 0,
+    unlockedRooms: ['living'],
+    ownedItems: ['sofa-warm', 'rug-sun'],
+    ownedOutfits: ['daily'],
+    outfit: 'daily',
+    nightMode: false,
+    claimedBadges: [],
+    placed: {
+      living: { sofa: 'sofa-warm', rug: 'rug-sun' },
+      bedroom: {},
+      kitchen: {},
+      playroom: {},
+    },
+  };
+}
+
+function normalizeHomeProgress(value) {
+  const base = defaultHomeProgress();
+  if (!value || typeof value !== 'object') return base;
+  const uniq = (arr, fallback) => {
+    const src = Array.isArray(arr) ? arr : fallback;
+    return Array.from(new Set(src.filter((x) => typeof x === 'string' && x)));
+  };
+  const unlockedRooms = uniq(value.unlockedRooms, base.unlockedRooms);
+  if (!unlockedRooms.includes('living')) unlockedRooms.unshift('living');
+  const ownedItems = uniq(value.ownedItems, base.ownedItems);
+  const ownedOutfits = uniq(value.ownedOutfits, base.ownedOutfits);
+  if (!ownedOutfits.includes('daily')) ownedOutfits.unshift('daily');
+  const placed = {};
+  HOME_ROOM_IDS.forEach((roomId) => {
+    const srcRoom = value.placed && typeof value.placed[roomId] === 'object' && value.placed[roomId] ? value.placed[roomId] : {};
+    placed[roomId] = { ...srcRoom };
+  });
+  return {
+    welcomeStars: Math.max(0, Number(value.welcomeStars ?? base.welcomeStars) || 0),
+    starsSpent: Math.max(0, Number(value.starsSpent) || 0),
+    badgeBonus: Math.max(0, Number(value.badgeBonus) || 0),
+    unlockedRooms,
+    ownedItems,
+    ownedOutfits,
+    outfit: typeof value.outfit === 'string' && ownedOutfits.includes(value.outfit) ? value.outfit : 'daily',
+    nightMode: Boolean(value.nightMode),
+    claimedBadges: uniq(value.claimedBadges, []),
+    placed,
+  };
 }
 
 const PHONICS_SKILLS = ['recognition', 'blending', 'segmenting'];
@@ -830,6 +885,60 @@ function getProfileSummary(id) {
   };
 }
 
+function loadHomeProgress() {
+  return normalizeHomeProgress(loadState().homeProgress);
+}
+
+function saveHomeProgress(nextHome) {
+  const state = loadState();
+  state.homeProgress = normalizeHomeProgress(nextHome);
+  saveState(state);
+  return state.homeProgress;
+}
+
+/** 虛擬卡卡之家獨立「裝修星」：由學習幣／星星／徽章累計衍生，永不扣減現實 AEON 幣（coinsTotal）。 */
+function homeStarsEarned(stateInput) {
+  const state = stateInput || loadState();
+  const hp = normalizeHomeProgress(state.homeProgress);
+  const fromCoins = Math.max(0, Number(state.coinsTotal) || 0) * 5;
+  const fromStars = Math.floor(Math.max(0, Number(state.totalStars) || 0) / 2);
+  return hp.welcomeStars + fromCoins + fromStars + hp.badgeBonus;
+}
+
+function homeStarsBalance(stateInput) {
+  const state = stateInput || loadState();
+  const hp = normalizeHomeProgress(state.homeProgress);
+  return Math.max(0, homeStarsEarned(state) - hp.starsSpent);
+}
+
+function spendHomeStars(cost) {
+  const amount = Math.max(0, Math.floor(Number(cost) || 0));
+  const state = loadState();
+  const hp = normalizeHomeProgress(state.homeProgress);
+  const balance = homeStarsBalance(state);
+  if (amount > balance) {
+    return { ok: false, balance, spent: hp.starsSpent };
+  }
+  hp.starsSpent += amount;
+  state.homeProgress = hp;
+  saveState(state);
+  return { ok: true, balance: homeStarsBalance(state), spent: hp.starsSpent };
+}
+
+function claimHomeBadge(badgeId, bonus = 3) {
+  if (!badgeId) return { ok: false, newlyClaimed: false, balance: homeStarsBalance() };
+  const state = loadState();
+  const hp = normalizeHomeProgress(state.homeProgress);
+  if (hp.claimedBadges.includes(badgeId)) {
+    return { ok: true, newlyClaimed: false, balance: homeStarsBalance(state) };
+  }
+  hp.claimedBadges = [...hp.claimedBadges, String(badgeId)];
+  hp.badgeBonus += Math.max(0, Math.floor(Number(bonus) || 0));
+  state.homeProgress = hp;
+  saveState(state);
+  return { ok: true, newlyClaimed: true, balance: homeStarsBalance(state) };
+}
+
 window.KakaStorage = {
   STORAGE_KEY,
   SCHEMA_VERSION,
@@ -876,4 +985,11 @@ window.KakaStorage = {
   markTopicPassed,
   isKeyPassed,
   isTopicPassed,
+  defaultHomeProgress,
+  loadHomeProgress,
+  saveHomeProgress,
+  homeStarsEarned,
+  homeStarsBalance,
+  spendHomeStars,
+  claimHomeBadge,
 };

@@ -530,5 +530,33 @@ test('救火：跨日保留輪次，完成及每日幣一起保存，重試不�
   assert.equal(S.loadState().hanziWriteProgress.chars.yi, 4);
 });
 
+test('卡卡之家獨立裝修星：按學習幣／星累計、消費不扣 AEON 幣、卡卡禧禧分倉', () => {
+  const S = freshStorage();
+  S.setActiveProfile('kaka');
+  assert.equal(S.homeStarsBalance(), 12);
+  S.earnCoinForMode('listen'); // +1 AEON 幣 -> +5 裝修星
+  assert.equal(S.loadState().coinsTotal, 1);
+  assert.equal(S.homeStarsBalance(), 17);
+  const spend = S.spendHomeStars(10);
+  assert.equal(spend.ok, true);
+  assert.equal(spend.balance, 7);
+  assert.equal(S.loadState().coinsTotal, 1, '花費裝修星絕不可扣減 AEON 幣');
+  assert.equal(S.spendHomeStars(99).ok, false);
+  const b1 = S.claimHomeBadge('badge-home', 3);
+  assert.equal(b1.newlyClaimed, true);
+  assert.equal(S.homeStarsBalance(), 10);
+  const b2 = S.claimHomeBadge('badge-home', 3);
+  assert.equal(b2.newlyClaimed, false);
+  assert.equal(S.homeStarsBalance(), 10);
+  const hp = S.loadHomeProgress();
+  hp.unlockedRooms.push('bedroom');
+  S.saveHomeProgress(hp);
+  assert.ok(S.loadHomeProgress().unlockedRooms.includes('bedroom'));
+  // 切去禧禧：完全獨立
+  S.setActiveProfile('heihei');
+  assert.equal(S.homeStarsBalance(), 12);
+  assert.deepStrictEqual(Array.from(S.loadHomeProgress().unlockedRooms), ['living']);
+});
+
 console.log(`\n${passed} passed`);
 process.exit(0);

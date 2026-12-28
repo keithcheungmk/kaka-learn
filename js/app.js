@@ -2298,6 +2298,10 @@ function refreshStarUI() {
   $$('.stars-today-inline').forEach((el) => {
     el.textContent = left ? `今日仲可以賺 ${left} 個幣` : '今日幣滿喇';
   });
+  const houseStarsEl = $('#home-house-stars');
+  if (houseStarsEl && typeof window.KakaStorage?.homeStarsBalance === 'function') {
+    houseStarsEl.textContent = `⭐ ${window.KakaStorage.homeStarsBalance(state)}`;
+  }
   renderStarBars();
 }
 
@@ -2570,8 +2574,10 @@ function refreshProfileChrome() {
   const info = getActiveProfile() || PROFILES.kaka;
   const nameEl = $('#home-profile-name');
   const imgEl = $('#home-profile-avatar');
+  const houseNameEl = $('#home-house-name');
   if (nameEl) nameEl.textContent = info.name;
   if (imgEl) imgEl.src = info.avatar;
+  if (houseNameEl) houseNameEl.textContent = `${info.name}之家`;
 }
 
 function openProfilePick() {

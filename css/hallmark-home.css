@@ -565,6 +565,44 @@ body:has(#screen-home.active)::before {
   translate: 0 3px;
 }
 
+#screen-home .home-cta-house {
+  --edge: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 48px;
+  padding: 0 var(--space-md);
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-mint);
+  color: #0e3d28;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 var(--edge) 0 0 var(--color-mint-deep);
+  transition: translate var(--dur-micro) var(--ease-snap), box-shadow var(--dur-micro) var(--ease-snap);
+}
+
+#screen-home .home-cta-house:hover {
+  --edge: 6px;
+  translate: 0 -2px;
+}
+
+#screen-home .home-cta-house:active {
+  --edge: 1px;
+  translate: 0 3px;
+}
+
+#screen-home .home-house-stars {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.86);
+  color: #8a5308;
+  font-size: 0.84rem;
+  font-weight: 800;
+}
+
 #screen-home .home-cta-cheer {
   min-height: 48px;
   padding: 0 var(--space-md);
