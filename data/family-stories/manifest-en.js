@@ -2632,7 +2632,7 @@ window.FAMILY_STORIES_EN = [
       "Mom",
       "Dad"
     ],
-    "summary": "Karl sings on the coach, plays wolf tag, slides down a rainbow hill, builds a sandcastle, and drives a mini car.",
+    "summary": "Karl sings on the coach, plays wolf tag, shares lunch, plays hide-and-seek in the playhouse, slides down a rainbow hill, builds a sandcastle, and drives a mini car.",
     "pages": [
       {
         "sentence": "In the morning we met at the school hall. Everyone lined up on the stairs for a big photo before our trip!",
@@ -2680,7 +2680,7 @@ window.FAMILY_STORIES_EN = [
         }
       },
       {
-        "sentence": "Next we pushed the camp tables into one long table. We shared blueberries, sandwiches, crisps, and yummy chicken wings.",
+        "sentence": "Next we pushed the camp tables into one long table. We shared blueberries, tomato fish risotto, crisps, and yummy chicken wings.",
         "focusWords": [
           "shared",
           "wings"
@@ -2722,6 +2722,21 @@ window.FAMILY_STORIES_EN = [
         "dialogue": {
           "speaker": "Karl",
           "text": "Let's build a giant castle together!"
+        }
+      },
+      {
+        "sentence": "After the sandpit, Karl and his classmates went into the playhouse. They hid inside big oil drums and played hide-and-seek. Everyone had so much fun!",
+        "focusWords": [
+          "playhouse",
+          "drums"
+        ],
+        "distractors": [
+          "naps",
+          "pool"
+        ],
+        "dialogue": {
+          "speaker": "Karl",
+          "text": "Guess which drum I am hiding in!"
         }
       },
       {
