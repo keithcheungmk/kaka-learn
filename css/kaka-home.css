@@ -224,11 +224,24 @@ body {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
-  border-radius: 24px;
+  border-radius: 28px;
   overflow: hidden;
-  background: #efe6d5;
-  box-shadow: 0 12px 28px -10px rgba(45, 35, 18, 0.28), inset 0 0 0 3px rgba(255, 255, 255, 0.8);
+  background:
+    radial-gradient(circle at 18% 18%, rgba(255, 248, 214, 0.5), transparent 36%),
+    linear-gradient(135deg, #f7ecd6 0%, #ead9bd 100%);
+  box-shadow: 0 18px 38px -14px rgba(45, 35, 18, 0.34), inset 0 0 0 3px rgba(255, 255, 255, 0.82), inset 0 -18px 34px rgba(120, 78, 28, 0.08);
   user-select: none;
+}
+
+.kh-stage-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 78% 16%, rgba(255, 255, 255, 0.18), transparent 28%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.16), transparent 32%, rgba(92, 58, 18, 0.08) 100%);
 }
 
 .kh-room-bg {
@@ -242,7 +255,7 @@ body {
 }
 
 .kh-stage-frame.is-night .kh-room-bg {
-  filter: brightness(0.54) saturate(0.88) hue-rotate(-8deg);
+  filter: brightness(0.52) saturate(0.86) hue-rotate(-8deg);
 }
 
 .kh-night-overlay {
@@ -257,6 +270,17 @@ body {
 
 .kh-stage-frame.is-night .kh-night-overlay {
   opacity: 1;
+}
+
+.kh-stage-frame.is-night::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 18% 24%, rgba(254, 240, 138, 0.16), transparent 28%),
+    radial-gradient(circle at 82% 70%, rgba(147, 197, 253, 0.1), transparent 30%);
 }
 
 .kh-slots-layer {
@@ -285,9 +309,9 @@ body {
   min-width: 36px;
   min-height: 36px;
   border-radius: 50%;
-  background: rgba(255, 250, 235, 0.8);
+  background: rgba(255, 250, 235, 0.84);
   border: 2px dashed #f59e0b;
-  box-shadow: 0 4px 10px rgba(180, 83, 9, 0.18);
+  box-shadow: 0 5px 12px rgba(180, 83, 9, 0.2), inset 0 0 0 3px rgba(255, 255, 255, 0.35);
   animation: khPulse 2.2s ease-in-out infinite;
 }
 
@@ -309,9 +333,9 @@ body {
   left: 50%;
   transform: translateX(-50%);
   white-space: nowrap;
-  padding: 1px 7px;
+  padding: 2px 9px;
   border-radius: 999px;
-  background: rgba(28, 53, 72, 0.82);
+  background: rgba(28, 53, 72, 0.88);
   color: #ffffff;
   font-size: 0.68rem;
   font-weight: 700;
@@ -326,7 +350,7 @@ body {
 }
 
 .kh-slot.is-selected {
-  filter: drop-shadow(0 0 10px rgba(245, 158, 11, 0.95));
+  filter: drop-shadow(0 0 12px rgba(245, 158, 11, 0.95));
   transform: translate(-50%, -50%) scale(1.07);
 }
 
@@ -344,7 +368,7 @@ body {
   width: 100%;
   height: auto;
   display: block;
-  filter: drop-shadow(0 6px 8px rgba(30, 22, 10, 0.16));
+  filter: drop-shadow(0 7px 9px rgba(30, 22, 10, 0.2));
 }
 
 /* Interactive Appliance Animations */
@@ -364,6 +388,18 @@ body {
 .kh-slot.is-active .fx-fridge-pop { opacity: 1; }
 .kh-slot .fx-fish { animation: khSwim 3.6s ease-in-out infinite; }
 .kh-slot .fx-fish-2 { animation: khSwim2 4.2s ease-in-out infinite; }
+
+.kh-slot.has-item:hover {
+  filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.35));
+}
+
+.kh-slot.has-item:hover svg {
+  transform: translateY(-2px);
+}
+
+.kh-slot svg {
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
 
 /* ── Electronic Character (Kaka / Heihei) ── */
 .kh-avatar-wrap {
@@ -476,10 +512,10 @@ body {
 
 /* ── Drawer / Shop Panel ── */
 .kh-drawer {
-  background: #fffdf8;
-  border-radius: 24px;
+  background: linear-gradient(180deg, #fffdf8 0%, #fff8ea 100%);
+  border-radius: 26px;
   border: 2px solid #e7dcc7;
-  box-shadow: 0 10px 24px -12px rgba(45, 35, 18, 0.18);
+  box-shadow: 0 14px 28px -14px rgba(45, 35, 18, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.9);
   padding: 12px;
   display: flex;
   flex-direction: column;
@@ -564,9 +600,9 @@ body {
 .kh-item-card {
   appearance: none;
   border: 2px solid #ebe1ce;
-  border-radius: 18px;
-  background: #ffffff;
-  padding: 10px 8px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, #ffffff 0%, #fffaf0 100%);
+  padding: 11px 8px 10px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -575,22 +611,25 @@ body {
   text-align: center;
   font-family: inherit;
   color: #1c3548;
-  box-shadow: 0 4px 0 0 #e3d7be;
-  transition: transform 0.12s ease, border-color 0.15s ease;
+  box-shadow: 0 5px 0 0 #e3d7be, inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
 }
 
 .kh-item-card:hover {
   border-color: #f59e0b;
+  background: #fffdf6;
+  box-shadow: 0 6px 0 0 #e8d3a8, 0 10px 18px -10px rgba(180, 83, 9, 0.35);
 }
 
 .kh-item-card:active {
   transform: translateY(2px);
+  box-shadow: 0 3px 0 0 #e3d7be;
 }
 
 .kh-item-card.is-placed {
   border-color: #22c55e;
-  background: #f0fdf4;
-  box-shadow: 0 4px 0 0 #86efac;
+  background: linear-gradient(180deg, #f0fdf4 0%, #ecfdf5 100%);
+  box-shadow: 0 5px 0 0 #86efac, inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
 .kh-item-card.is-locked-badge {
@@ -599,8 +638,8 @@ body {
 }
 
 .kh-item-thumb {
-  width: 78px;
-  height: 68px;
+  width: 84px;
+  height: 72px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -610,6 +649,7 @@ body {
   max-width: 100%;
   max-height: 100%;
   display: block;
+  filter: drop-shadow(0 4px 5px rgba(30, 22, 10, 0.18));
 }
 
 .kh-item-name {
