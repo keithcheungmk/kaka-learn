@@ -4252,5 +4252,286 @@ window.FAMILY_STORIES_EN = [
         }
       }
     ]
+  },
+  {
+    "id": "20261228-tsing-yi-making-jiandui-part1",
+    "title": "Making Sesame Balls at Popo's Home (Part 1)",
+    "place": "Popo's Home in Cheung Hang, Tsing Yi",
+    "readingPlace": "Tsing Yi",
+    "date": "2026-12-28",
+    "series": "Karl Diary",
+    "characters": [
+      "Karl",
+      "Heiyu",
+      "Popo",
+      "Gunggung",
+      "Mom",
+      "Dad",
+      "Cousin Longlong",
+      "Cousin Mimi",
+      "Auntie Yima"
+    ],
+    "summary": "On a Christmas holiday afternoon, Karl visited Popo's home in Tsing Yi with Cousin Longlong and Cousin Mimi. Baby Heiyu wore a cute red Christmas dress, and Popo taught everyone to roll dough, wrap sweet peanut filling, and fry crispy golden sesame balls before heading to Tsim Sha Tsui.",
+    "pages": [
+      {
+        "sentence": "On a Christmas holiday afternoon, Karl visited Popo's home in Tsing Yi with Cousin Longlong and Cousin Mimi. The living room was full of happy voices and laughter!",
+        "focusWords": [
+          "holiday",
+          "laughter"
+        ],
+        "distractors": [
+          "homework",
+          "silence"
+        ],
+        "dialogue": {
+          "speaker": "Karl",
+          "text": "Popo, we are here to play!"
+        }
+      },
+      {
+        "sentence": "Baby Heiyu wore a bright red Christmas dress with fluffy white trim, and her chubby cheeks looked so cute. Everyone took turns holding her and making her giggle!",
+        "focusWords": [
+          "dress",
+          "giggle"
+        ],
+        "distractors": [
+          "raincoat",
+          "sleep"
+        ],
+        "dialogue": {
+          "speaker": "Mom",
+          "text": "Look how cute baby Heiyu looks today!"
+        }
+      },
+      {
+        "sentence": "Everyone took turns taking a photo with baby sister Heiyu. Karl leaned close to her chair and made a silly face for a sweet sibling picture!",
+        "focusWords": [
+          "photo",
+          "silly"
+        ],
+        "distractors": [
+          "drawing",
+          "sleepy"
+        ],
+        "dialogue": {
+          "speaker": "Karl",
+          "text": "Look at my funny face, Heiyu!"
+        }
+      },
+      {
+        "sentence": "Next, Popo brought out soft dough and tasty filling to teach the kids how to make sesame balls. Gunggung, Mom, and the aunties gathered around the big table together!",
+        "focusWords": [
+          "dough",
+          "table"
+        ],
+        "distractors": [
+          "paper",
+          "sofa"
+        ],
+        "dialogue": {
+          "speaker": "Popo",
+          "text": "Come wash your hands and roll with me!"
+        }
+      },
+      {
+        "sentence": "Karl watched Popo carefully, rolled his dough into a round ball, and wrapped sweet peanut filling inside. He held up his neat little ball feeling so proud!",
+        "focusWords": [
+          "peanut",
+          "proud"
+        ],
+        "distractors": [
+          "apple",
+          "tired"
+        ],
+        "dialogue": {
+          "speaker": "Karl",
+          "text": "Look, Popo! I made a round one!"
+        }
+      },
+      {
+        "sentence": "Once all the sesame balls were wrapped, Popo fried them slowly in hot oil in the kitchen. Soon, big golden balls popped out, and the whole house smelled wonderful!",
+        "focusWords": [
+          "kitchen",
+          "golden"
+        ],
+        "distractors": [
+          "bedroom",
+          "purple"
+        ],
+        "dialogue": {
+          "speaker": "Popo",
+          "text": "Careful, kids! The golden sesame balls are ready!"
+        }
+      },
+      {
+        "sentence": "Everyone sat together to enjoy the warm, crispy sesame balls with sweet peanuts inside. Karl munched happily and said the ones he made himself tasted the best!",
+        "focusWords": [
+          "crispy",
+          "tasted"
+        ],
+        "distractors": [
+          "frozen",
+          "dropped"
+        ],
+        "dialogue": {
+          "speaker": "Karl",
+          "text": "Yum! My own sesame ball is the best!"
+        }
+      },
+      {
+        "sentence": "After eating their fill, everyone took a short rest before the big night adventure. Karl put on his colorful beanie hat, excited to see Christmas lights in Tsim Sha Tsui!",
+        "focusWords": [
+          "rest",
+          "excited"
+        ],
+        "distractors": [
+          "swim",
+          "bored"
+        ],
+        "dialogue": {
+          "speaker": "Dad",
+          "text": "Grab your hat, Karl! Let's go see the lights!"
+        }
+      }
+    ]
+  },
+  {
+    "id": "20261228-tst-open-top-bus-christmas-lights-part2",
+    "title": "Open-Top Bus Christmas Lights Tour (Part 2)",
+    "place": "Tsim Sha Tsui, Victoria Harbour & Silvercord",
+    "readingPlace": "Tsim Sha Tsui",
+    "date": "2026-12-28",
+    "series": "Karl Diary",
+    "characters": [
+      "Karl",
+      "Dad",
+      "Mom",
+      "Auntie Yima",
+      "Cousin Longlong",
+      "Cousin Mimi"
+    ],
+    "summary": "At night, Karl rode the upper deck of an open-top bus in Tsim Sha Tsui with Dad, Mom, Auntie Yima, Cousin Longlong, and Cousin Mimi. They saw giant Santa lights, zoomed through Salisbury Road Tunnel like a roller coaster, admired Victoria Harbour, ate sizzling beef rice, and rode the MTR home.",
+    "pages": [
+      {
+        "sentence": "At night, Karl hopped onto the open-top bus with Dad, Mom, Auntie Yima, and his cousins. Cool wind brushed his cheeks as he looked down the busy street!",
+        "focusWords": [
+          "bus",
+          "street"
+        ],
+        "distractors": [
+          "ferry",
+          "garden"
+        ],
+        "dialogue": {
+          "speaker": "Karl",
+          "text": "Whoa! We can see everything from up here!"
+        }
+      },
+      {
+        "sentence": "As the bus rolled through Tsim Sha Tsui East, giant sparkling Santa lights lit up the tall buildings. Glowing gift boxes and Merry Christmas signs painted the whole road in bright colors!",
+        "focusWords": [
+          "Santa",
+          "colors"
+        ],
+        "distractors": [
+          "pirate",
+          "clouds"
+        ],
+        "dialogue": {
+          "speaker": "Cousin Mimi",
+          "text": "Look up! That Santa is huge!"
+        }
+      },
+      {
+        "sentence": "Next, the bus glided under a dreamy golden canopy filled with glowing blue snowflakes. Karl, Auntie Yima, Cousin Longlong, and Cousin Mimi smiled together for a shiny group photo!",
+        "focusWords": [
+          "golden",
+          "snowflakes"
+        ],
+        "distractors": [
+          "muddy",
+          "umbrellas"
+        ],
+        "dialogue": {
+          "speaker": "Auntie Yima",
+          "text": "Everyone say cheese under the blue stars!"
+        }
+      },
+      {
+        "sentence": "The most thrilling part was zooming through Salisbury Road Tunnel on the open-top bus! The ceiling felt super close, and the fast wind made it feel just like a roller coaster!",
+        "focusWords": [
+          "Tunnel",
+          "coaster"
+        ],
+        "distractors": [
+          "Bridge",
+          "bicycle"
+        ],
+        "dialogue": {
+          "speaker": "Karl",
+          "text": "Whee! It feels just like a roller coaster!"
+        }
+      },
+      {
+        "sentence": "Right after the tunnel, the wide night view of Victoria Harbour opened up before them! Colorful skyscraper lights sparkled across the dark water, and Karl's family cheered in wonder.",
+        "focusWords": [
+          "Harbour",
+          "water"
+        ],
+        "distractors": [
+          "Forest",
+          "grass"
+        ],
+        "dialogue": {
+          "speaker": "Mom",
+          "text": "Look at the rainbow lights dancing on the sea!"
+        }
+      },
+      {
+        "sentence": "The bus also stopped outside Fire Services Headquarters and Sino Centre so everyone could snap photos. With twinkling holiday lights all around, every single picture looked amazing!",
+        "focusWords": [
+          "photos",
+          "amazing"
+        ],
+        "distractors": [
+          "tickets",
+          "sleepy"
+        ],
+        "dialogue": {
+          "speaker": "Cousin Longlong",
+          "text": "Hold still, Karl! This shot looks awesome!"
+        }
+      },
+      {
+        "sentence": "After the light tour, everyone felt hungry and walked to Silvercord for sizzling beef rice. Karl, Cousin Longlong, and Cousin Mimi stirred their hot plates and ate every bite!",
+        "focusWords": [
+          "hungry",
+          "sizzling"
+        ],
+        "distractors": [
+          "thirsty",
+          "freezing"
+        ],
+        "dialogue": {
+          "speaker": "Karl",
+          "text": "Mmm! This hot beef rice smells so good!"
+        }
+      },
+      {
+        "sentence": "Everyone felt tired after such a fun day, yet brave Karl still stood on his scooter. He held tight and rode the MTR home to Tsuen Wan West!",
+        "focusWords": [
+          "scooter",
+          "home"
+        ],
+        "distractors": [
+          "skateboard",
+          "school"
+        ],
+        "dialogue": {
+          "speaker": "Dad",
+          "text": "What a strong boy, Karl! Almost home now!"
+        }
+      }
+    ]
   }
 ];

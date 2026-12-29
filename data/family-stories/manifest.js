@@ -5595,5 +5595,476 @@ window.FAMILY_STORIES = [
       "image": "assets/family-stories/scenes/20261227-first-disney-trip-with-grandpa-p09.webp"
     }
   ]
+},
+{
+  "id": "20261228-tsing-yi-making-jiandui-part1",
+  "date": "2026-12-28",
+  "series": "卡卡日記",
+  "title": "青衣外婆家做煎堆（上集）",
+  "place": "青衣長亨外婆家",
+  "characters": [
+    "卡卡",
+    "浠榆妹妹",
+    "婆婆",
+    "外公",
+    "媽媽",
+    "爸爸",
+    "朗朗表哥",
+    "咪咪表姐",
+    "靚姨媽"
+  ],
+  "sourceBooks": [],
+  "bookWords": [],
+  "extensionWords": [
+    "假期",
+    "聚會",
+    "聖誕裙",
+    "可愛",
+    "拍照",
+    "溫馨",
+    "餡料",
+    "熱鬧",
+    "粉皮",
+    "花生",
+    "油炸",
+    "香味",
+    "品嚐",
+    "煎堆",
+    "休息",
+    "期待"
+  ],
+  "summary": "聖誕假期下午，卡卡和朗朗表哥、咪咪表姐回到青衣長亨的外婆家聚會。可愛的浠榆妹妹穿上紅白聖誕裙和大家合照，接著婆婆教小朋友一起搓粉皮、包花生餡並炸出金黃香脆的煎堆，吃飽後大家準備出發去尖沙咀看聖誕燈飾。",
+  "hidden": false,
+  "warmupPairs": [
+    {
+      "word": "聖誕裙",
+      "image": "assets/family-stories/scenes/20261228-tsing-yi-making-jiandui-part1-p02.webp"
+    },
+    {
+      "word": "煎堆",
+      "image": "assets/family-stories/scenes/20261228-tsing-yi-making-jiandui-part1-p07.webp"
+    },
+    {
+      "word": "花生",
+      "image": "assets/family-stories/scenes/20261228-tsing-yi-making-jiandui-part1-p05.webp"
+    }
+  ],
+  "readAloudDefault": "mandarin",
+  "writeWords": {
+    "2": "可愛",
+    "4": "熱鬧",
+    "6": "香味"
+  },
+  "pages": [
+    {
+      "sentence": "聖誕假期這天下午，卡卡和朗朗表哥、咪咪表姐一起回到青衣長亨的外婆家聚會。一進門便非常熱鬧，大人小朋友聚滿客廳，笑聲不斷！",
+      "focusWords": [
+        "假期",
+        "聚會"
+      ],
+      "distractors": [
+        "上學",
+        "睡覺"
+      ],
+      "tiles": [
+        "聖誕假期這天下午，",
+        "卡卡和朗朗表哥、咪咪表姐一起回到青衣長亨的外婆家聚會。",
+        "一進門便非常熱鬧，",
+        "大人小朋友聚滿客廳，笑聲不斷！"
+      ],
+      "learn": [
+        "假期",
+        "聚會"
+      ],
+      "image": "assets/family-stories/scenes/20261228-tsing-yi-making-jiandui-part1-p01.webp"
+    },
+    {
+      "sentence": "浠榆妹妹也穿上了一條漂亮的紅白毛邊聖誕裙，臉蛋圓滾滾的非常可愛。大家都稱讚妹妹十分漂亮，輪流抱起她逗她笑！",
+      "focusWords": [
+        "聖誕裙",
+        "可愛"
+      ],
+      "distractors": [
+        "雨衣",
+        "害羞"
+      ],
+      "tiles": [
+        "浠榆妹妹也穿上了一條漂亮的紅白毛邊聖誕裙，",
+        "臉蛋圓滾滾的非常可愛。",
+        "大家都稱讚妹妹十分漂亮，",
+        "輪流抱起她逗她笑！"
+      ],
+      "learn": [
+        "聖誕裙",
+        "可愛"
+      ],
+      "image": "assets/family-stories/scenes/20261228-tsing-yi-making-jiandui-part1-p02.webp"
+    },
+    {
+      "sentence": "大家輪流和妹妹拍照留念，卡卡也趕緊湊到妹妹身邊做個可愛的鬼臉。妹妹躺在嬰兒椅裡望著哥哥，兩兄妹的合照十分溫馨！",
+      "focusWords": [
+        "拍照",
+        "溫馨"
+      ],
+      "distractors": [
+        "畫畫",
+        "寒冷"
+      ],
+      "tiles": [
+        "大家輪流和妹妹拍照留念，",
+        "卡卡也趕緊湊到妹妹身邊做個可愛的鬼臉。",
+        "妹妹躺在嬰兒椅裡望著哥哥，",
+        "兩兄妹的合照十分溫馨！"
+      ],
+      "learn": [
+        "拍照",
+        "溫馨"
+      ],
+      "image": "assets/family-stories/scenes/20261228-tsing-yi-making-jiandui-part1-p03.webp"
+    },
+    {
+      "sentence": "接著婆婆準備好粉糰和餡料，教小朋友們一起用心做煎堆。外公、媽媽抱著妹妹和姨媽們都圍在長桌旁，全家人一起動手非常熱鬧！",
+      "focusWords": [
+        "餡料",
+        "熱鬧"
+      ],
+      "distractors": [
+        "玩具",
+        "安靜"
+      ],
+      "tiles": [
+        "接著婆婆準備好粉糰和餡料，",
+        "教小朋友們一起用心做煎堆。",
+        "外公、媽媽抱著妹妹和姨媽們都圍在長桌旁，",
+        "全家人一起動手非常熱鬧！"
+      ],
+      "learn": [
+        "餡料",
+        "熱鬧"
+      ],
+      "image": "assets/family-stories/scenes/20261228-tsing-yi-making-jiandui-part1-p04.webp"
+    },
+    {
+      "sentence": "卡卡學著婆婆的樣子，用小手認真把粉皮搓圓，再把香甜的花生餡料包進去。他高興地舉起自己搓好的圓圓粉糰給大家看，很有成功感！",
+      "focusWords": [
+        "粉皮",
+        "花生"
+      ],
+      "distractors": [
+        "白紙",
+        "蘋果"
+      ],
+      "tiles": [
+        "卡卡學著婆婆的樣子，",
+        "用小手認真把粉皮搓圓，",
+        "再把香甜的花生餡料包進去。",
+        "他高興地舉起自己搓好的圓圓粉糰給大家看，很有成功感！"
+      ],
+      "learn": [
+        "粉皮",
+        "花生"
+      ],
+      "image": "assets/family-stories/scenes/20261228-tsing-yi-making-jiandui-part1-p05.webp"
+    },
+    {
+      "sentence": "所有煎堆都包好後，婆婆便拿進廚房放進熱油裡慢慢油炸。沒多久，一個個圓滾滾、金黃色的大煎堆出爐了，滿屋子都是香味！",
+      "focusWords": [
+        "油炸",
+        "香味"
+      ],
+      "distractors": [
+        "冰凍",
+        "聲音"
+      ],
+      "tiles": [
+        "所有煎堆都包好後，",
+        "婆婆便拿進廚房放進熱油裡慢慢油炸。",
+        "沒多久，一個個圓滾滾、金黃色的大煎堆出爐了，",
+        "滿屋子都是香味！"
+      ],
+      "learn": [
+        "油炸",
+        "香味"
+      ],
+      "image": "assets/family-stories/scenes/20261228-tsing-yi-making-jiandui-part1-p06.webp"
+    },
+    {
+      "sentence": "大家圍坐一起品嚐熱騰騰的煎堆，外皮又脆又香，裡面的花生餡很甜。卡卡吃得津津有味，直呼自己親手做的點心最美味！",
+      "focusWords": [
+        "品嚐",
+        "煎堆"
+      ],
+      "distractors": [
+        "收拾",
+        "雪糕"
+      ],
+      "tiles": [
+        "大家圍坐一起品嚐熱騰騰的煎堆，",
+        "外皮又脆又香，裡面的花生餡很甜。",
+        "卡卡吃得津津有味，",
+        "直呼自己親手做的點心最美味！"
+      ],
+      "learn": [
+        "品嚐",
+        "煎堆"
+      ],
+      "image": "assets/family-stories/scenes/20261228-tsing-yi-making-jiandui-part1-p07.webp"
+    },
+    {
+      "sentence": "吃飽美味的點心後，大家稍微休息一下，準備展開晚上的重頭戲。卡卡戴上彩色毛球毛線帽，期待地跟著爸爸媽媽和親戚出發去尖沙咀看燈飾！",
+      "focusWords": [
+        "休息",
+        "期待"
+      ],
+      "distractors": [
+        "跑步",
+        "忘記"
+      ],
+      "tiles": [
+        "吃飽美味的點心後，大家稍微休息一下，",
+        "準備展開晚上的重頭戲。",
+        "卡卡戴上彩色毛球毛線帽，",
+        "期待地跟著爸爸媽媽和親戚出發去尖沙咀看燈飾！"
+      ],
+      "learn": [
+        "休息",
+        "期待"
+      ],
+      "image": "assets/family-stories/scenes/20261228-tsing-yi-making-jiandui-part1-p08.webp"
+    }
+  ]
+},
+{
+  "id": "20261228-tst-open-top-bus-christmas-lights-part2",
+  "date": "2026-12-28",
+  "series": "卡卡日記",
+  "title": "尖沙咀開篷巴士賞聖誕燈飾（下集）",
+  "place": "尖沙咀、維多利亞港、新港中心",
+  "characters": [
+    "卡卡",
+    "爸爸",
+    "媽媽",
+    "靚姨媽",
+    "朗朗表哥",
+    "咪咪表姐"
+  ],
+  "sourceBooks": [],
+  "bookWords": [],
+  "extensionWords": [
+    "開篷巴士",
+    "街道",
+    "外牆",
+    "燈飾",
+    "燈海",
+    "雪花",
+    "隧道",
+    "過山車",
+    "夜景",
+    "海面",
+    "總部",
+    "漂亮",
+    "鐵板",
+    "牛肉飯",
+    "滑板車",
+    "地鐵"
+  ],
+  "summary": "晚上，卡卡和爸爸媽媽、靚姨媽、朗朗表哥及咪咪表姐登上開篷巴士夜遊尖沙咀，欣賞巨型聖誕老人燈飾與藍色雪花天幕，穿過刺激的梳士巴利道隧道看維港夜景，再到新港中心吃鐵板牛肉飯，最後卡卡堅持站在滑板車上搭地鐵回家。",
+  "hidden": false,
+  "warmupPairs": [
+    {
+      "word": "開篷巴士",
+      "image": "assets/family-stories/scenes/20261228-tst-open-top-bus-christmas-lights-part2-p01.webp"
+    },
+    {
+      "word": "隧道",
+      "image": "assets/family-stories/scenes/20261228-tst-open-top-bus-christmas-lights-part2-p04.webp"
+    },
+    {
+      "word": "滑板車",
+      "image": "assets/family-stories/scenes/20261228-tst-open-top-bus-christmas-lights-part2-p08.webp"
+    }
+  ],
+  "readAloudDefault": "mandarin",
+  "writeWords": {
+    "2": "燈飾",
+    "4": "隧道",
+    "6": "漂亮"
+  },
+  "pages": [
+    {
+      "sentence": "晚上，卡卡和爸爸媽媽、靚姨媽、朗朗表哥和咪咪表姐一起登上開篷巴士上層。微涼的夜風吹過臉龐，卡卡扶著欄杆興奮地張望繁華的街道！",
+      "focusWords": [
+        "開篷巴士",
+        "街道"
+      ],
+      "distractors": [
+        "渡輪",
+        "公園"
+      ],
+      "tiles": [
+        "晚上，卡卡和爸爸媽媽、靚姨媽、朗朗表哥和咪咪表姐一起登上開篷巴士上層。",
+        "微涼的夜風吹過臉龐，",
+        "卡卡扶著欄杆興奮地張望繁華的街道！"
+      ],
+      "learn": [
+        "開篷巴士",
+        "街道"
+      ],
+      "image": "assets/family-stories/scenes/20261228-tst-open-top-bus-christmas-lights-part2-p01.webp"
+    },
+    {
+      "sentence": "巴士駛過尖東一帶，兩旁大廈外牆掛滿了閃閃發亮的巨型聖誕老人燈飾。夜空中亮起「Merry X'mas」和禮物盒圖案，把整條馬路照得五彩繽紛！",
+      "focusWords": [
+        "外牆",
+        "燈飾"
+      ],
+      "distractors": [
+        "地板",
+        "樹葉"
+      ],
+      "tiles": [
+        "巴士駛過尖東一帶，",
+        "兩旁大廈外牆掛滿了閃閃發亮的巨型聖誕老人燈飾。",
+        "夜空中亮起「Merry X'mas」和禮物盒圖案，",
+        "把整條馬路照得五彩繽紛！"
+      ],
+      "learn": [
+        "外牆",
+        "燈飾"
+      ],
+      "image": "assets/family-stories/scenes/20261228-tst-open-top-bus-christmas-lights-part2-p02.webp"
+    },
+    {
+      "sentence": "巴士緩緩穿過一片夢幻的金色燈海，頭頂掛滿了發光的藍色大雪花。卡卡和靚姨媽、朗朗表哥、咪咪表姐在璀璨的星光天幕下開心合照！",
+      "focusWords": [
+        "燈海",
+        "雪花"
+      ],
+      "distractors": [
+        "沙灘",
+        "彩虹"
+      ],
+      "tiles": [
+        "巴士緩緩穿過一片夢幻的金色燈海，",
+        "頭頂掛滿了發光的藍色大雪花。",
+        "卡卡和靚姨媽、朗朗表哥、咪咪表姐在璀璨的星光天幕下開心合照！"
+      ],
+      "learn": [
+        "燈海",
+        "雪花"
+      ],
+      "image": "assets/family-stories/scenes/20261228-tst-open-top-bus-christmas-lights-part2-p03.webp"
+    },
+    {
+      "sentence": "最刺激的一段，是坐著開篷巴士駛過梳士巴利道隧道！頭頂離上方非常近，迎面吹來的風速突然變得很快，感覺就像玩過山車一樣刺激！",
+      "focusWords": [
+        "隧道",
+        "過山車"
+      ],
+      "distractors": [
+        "大橋",
+        "摩天輪"
+      ],
+      "tiles": [
+        "最刺激的一段，是坐著開篷巴士駛過梳士巴利道隧道！",
+        "頭頂離上方非常近，",
+        "迎面吹來的風速突然變得很快，",
+        "感覺就像玩過山車一樣刺激！"
+      ],
+      "learn": [
+        "隧道",
+        "過山車"
+      ],
+      "image": "assets/family-stories/scenes/20261228-tst-open-top-bus-christmas-lights-part2-p04.webp"
+    },
+    {
+      "sentence": "駛出隧道後，眼前豁然開朗，是迷人的維多利亞港夜景！對岸高樓大廈的彩色燈光倒映在海面上，卡卡和爸爸媽媽看著這片美景讚歎不已。",
+      "focusWords": [
+        "夜景",
+        "海面"
+      ],
+      "distractors": [
+        "早晨",
+        "草地"
+      ],
+      "tiles": [
+        "駛出隧道後，眼前豁然開朗，",
+        "是迷人的維多利亞港夜景！",
+        "對岸高樓大廈的彩色燈光倒映在海面上，",
+        "卡卡和爸爸媽媽看著這片美景讚歎不已。"
+      ],
+      "learn": [
+        "夜景",
+        "海面"
+      ],
+      "image": "assets/family-stories/scenes/20261228-tst-open-top-bus-christmas-lights-part2-p05.webp"
+    },
+    {
+      "sentence": "巴士還特別停在尖沙咀消防處總部樓下和尖東信和中心外面，讓大家盡情拍照。閃亮的節日燈光配著熱鬧的尖東夜色，每一張相片都十分漂亮！",
+      "focusWords": [
+        "總部",
+        "漂亮"
+      ],
+      "distractors": [
+        "學校",
+        "安靜"
+      ],
+      "tiles": [
+        "巴士還特別停在尖沙咀消防處總部樓下和尖東信和中心外面，",
+        "讓大家盡情拍照。",
+        "閃亮的節日燈光配著熱鬧的尖東夜色，",
+        "每一張相片都十分漂亮！"
+      ],
+      "learn": [
+        "總部",
+        "漂亮"
+      ],
+      "image": "assets/family-stories/scenes/20261228-tst-open-top-bus-christmas-lights-part2-p06.webp"
+    },
+    {
+      "sentence": "看完燈飾大家都肚子餓了，我們一起走到新港中心吃熱騰騰的鐵板牛肉飯。卡卡和朗朗表哥、咪咪表姐一邊拌飯一邊大口吃肉，吃得津津有味！",
+      "focusWords": [
+        "鐵板",
+        "牛肉飯"
+      ],
+      "distractors": [
+        "湯碗",
+        "三文治"
+      ],
+      "tiles": [
+        "看完燈飾大家都肚子餓了，",
+        "我們一起走到新港中心吃熱騰騰的鐵板牛肉飯。",
+        "卡卡和朗朗表哥、咪咪表姐一邊拌飯一邊大口吃肉，",
+        "吃得津津有味！"
+      ],
+      "learn": [
+        "鐵板",
+        "牛肉飯"
+      ],
+      "image": "assets/family-stories/scenes/20261228-tst-open-top-bus-christmas-lights-part2-p07.webp"
+    },
+    {
+      "sentence": "玩了一整天大家都很累了，但很有毅力的卡卡還是堅持自己站在滑板車上。他緊緊扶著把手，跟著爸爸媽媽一起搭地鐵回荃灣西的家！",
+      "focusWords": [
+        "滑板車",
+        "地鐵"
+      ],
+      "distractors": [
+        "單車",
+        "飛機"
+      ],
+      "tiles": [
+        "玩了一整天大家都很累了，",
+        "但很有毅力的卡卡還是堅持自己站在滑板車上。",
+        "他緊緊扶著把手，",
+        "跟著爸爸媽媽一起搭地鐵回荃灣西的家！"
+      ],
+      "learn": [
+        "滑板車",
+        "地鐵"
+      ],
+      "image": "assets/family-stories/scenes/20261228-tst-open-top-bus-christmas-lights-part2-p08.webp"
+    }
+  ]
 }
 ];
