@@ -5865,10 +5865,12 @@ window.FAMILY_STORIES = [
     "漂亮",
     "鐵板",
     "牛肉飯",
+    "分享",
+    "表揚",
     "滑板車",
     "地鐵"
   ],
-  "summary": "晚上，卡卡和爸爸媽媽、靚姨媽、朗朗表哥及咪咪表姐登上開篷巴士夜遊尖沙咀，欣賞巨型聖誕老人燈飾與藍色雪花天幕，穿過刺激的梳士巴利道隧道看維港夜景，再到新港中心吃鐵板牛肉飯，最後卡卡堅持站在滑板車上搭地鐵回家。",
+  "summary": "晚上，卡卡和爸爸媽媽、靚姨媽、朗朗表哥及咪咪表姐登上開篷巴士夜遊尖沙咀，欣賞巨型聖誕老人燈飾與藍色雪花天幕，穿過刺激的梳士巴利道隧道看維港夜景，再到新港中心吃鐵板牛肉飯。往地鐵站途中，很累的卡卡更貼心地把滑板車讓給咪咪表姐，獲得大家大力表揚，最後一起搭地鐵回家。",
   "hidden": false,
   "warmupPairs": [
     {
@@ -5881,7 +5883,7 @@ window.FAMILY_STORIES = [
     },
     {
       "word": "滑板車",
-      "image": "assets/family-stories/scenes/20261228-tst-open-top-bus-christmas-lights-part2-p08.webp"
+      "image": "assets/family-stories/scenes/20261228-tst-open-top-bus-christmas-lights-part2-p09.webp"
     }
   ],
   "readAloudDefault": "mandarin",
@@ -6044,6 +6046,28 @@ window.FAMILY_STORIES = [
       "image": "assets/family-stories/scenes/20261228-tst-open-top-bus-christmas-lights-part2-p07.webp"
     },
     {
+      "sentence": "吃飽飯走去地鐵站的途中，卡卡雖然已經很累，卻主動把滑板車讓給咪咪表姐站上去。卡卡這麼體貼又懂得分享，大家忍不住大力表揚他真乖！",
+      "focusWords": [
+        "分享",
+        "表揚"
+      ],
+      "distractors": [
+        "忘記",
+        "睡覺"
+      ],
+      "tiles": [
+        "吃飽飯走去地鐵站的途中，",
+        "卡卡雖然已經很累，",
+        "卻主動把滑板車讓給咪咪表姐站上去。",
+        "卡卡這麼體貼又懂得分享，大家忍不住大力表揚他真乖！"
+      ],
+      "learn": [
+        "分享",
+        "表揚"
+      ],
+      "image": "assets/family-stories/scenes/20261228-tst-open-top-bus-christmas-lights-part2-p08.webp"
+    },
+    {
       "sentence": "玩了一整天大家都很累了，但很有毅力的卡卡還是堅持自己站在滑板車上。他緊緊扶著把手，跟著爸爸媽媽一起搭地鐵回荃灣西的家！",
       "focusWords": [
         "滑板車",
@@ -6063,7 +6087,7 @@ window.FAMILY_STORIES = [
         "滑板車",
         "地鐵"
       ],
-      "image": "assets/family-stories/scenes/20261228-tst-open-top-bus-christmas-lights-part2-p08.webp"
+      "image": "assets/family-stories/scenes/20261228-tst-open-top-bus-christmas-lights-part2-p09.webp"
     }
   ]
 }

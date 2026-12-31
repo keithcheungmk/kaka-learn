@@ -4410,7 +4410,7 @@ window.FAMILY_STORIES_EN = [
       "Cousin Longlong",
       "Cousin Mimi"
     ],
-    "summary": "At night, Karl rode the upper deck of an open-top bus in Tsim Sha Tsui with Dad, Mom, Auntie Yima, Cousin Longlong, and Cousin Mimi. They saw giant Santa lights, zoomed through Salisbury Road Tunnel like a roller coaster, admired Victoria Harbour, ate sizzling beef rice, and rode the MTR home.",
+    "summary": "At night, Karl rode the upper deck of an open-top bus in Tsim Sha Tsui with Dad, Mom, Auntie Yima, Cousin Longlong, and Cousin Mimi. They saw giant Santa lights, zoomed through Salisbury Road Tunnel like a roller coaster, admired Victoria Harbour, ate sizzling beef rice, and on the way to the MTR tired Karl kindly shared his scooter with Cousin Mimi before riding home.",
     "pages": [
       {
         "sentence": "At night, Karl hopped onto the open-top bus with Dad, Mom, Auntie Yima, and his cousins. Cool wind brushed his cheeks as he looked down the busy street!",
@@ -4515,6 +4515,21 @@ window.FAMILY_STORIES_EN = [
         "dialogue": {
           "speaker": "Karl",
           "text": "Mmm! This hot beef rice smells so good!"
+        }
+      },
+      {
+        "sentence": "On the way to the MTR, Karl felt tired, yet he kindly shared his scooter with Cousin Mimi so she could rest. Everyone cheered and praised Karl for being so sweet!",
+        "focusWords": [
+          "shared",
+          "praised"
+        ],
+        "distractors": [
+          "dropped",
+          "whispered"
+        ],
+        "dialogue": {
+          "speaker": "Karl",
+          "text": "You can ride my scooter, Cousin Mimi!"
         }
       },
       {
