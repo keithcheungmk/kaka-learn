@@ -4920,5 +4920,191 @@ window.FAMILY_STORIES_EN = [
         }
       }
     ]
+  },
+  {
+    "id": "20261231-qingyuan-chimelong-part3",
+    "title": "Qingyuan Chimelong Safari Trip (Part 3)",
+    "place": "Qingyuan Chimelong Forest Kingdom & Giraffe Hotel",
+    "readingPlace": "Qingyuan Chimelong",
+    "date": "2026-12-31",
+    "series": "Karl Diary",
+    "characters": [
+      "Karl",
+      "Dad",
+      "Mom",
+      "HeiHei",
+      "Auntie WaWa",
+      "Uncle Ocean",
+      "Auntie Haha",
+      "Himhim"
+    ],
+    "summary": "After the train ride, Mom and Dad rewarded good boy Karl with a pink ice pop. Karl bravely fed deer with tongs, took a thumbs-up photo with a kangaroo, rode a pony in a helmet, visited Wild Elephant Valley, enjoyed a buffet dinner with a giraffe mascot, and played exciting arcade games with all three families.",
+    "pages": [
+      {
+        "sentence": "After the train ride, Mom and Dad rewarded good boy Karl with a pink ice pop. He sat on a colorful bench beside Mom with a sweet smile!",
+        "focusWords": [
+          "rewarded",
+          "bench"
+        ],
+        "distractors": [
+          "chased",
+          "pillow"
+        ],
+        "dialogue": {
+          "speaker": "Karl",
+          "text": "Yum! Thank you for my pink treat!"
+        }
+      },
+      {
+        "sentence": "At the deer meadow, only Karl was tall enough to step inside with carrots. Hungry deer rushed right over, yet Karl felt brave and fed them gently with tongs!",
+        "focusWords": [
+          "carrots",
+          "tongs"
+        ],
+        "distractors": [
+          "apples",
+          "spoons"
+        ],
+        "dialogue": {
+          "speaker": "Dad",
+          "text": "So brave, Karl! Hold the tongs steady!"
+        }
+      },
+      {
+        "sentence": "Feeling even braver, Karl posed right beside a gentle kangaroo with Mom and Dad. Everyone grinned on the green grass while Karl gave two proud thumbs up!",
+        "focusWords": [
+          "kangaroo",
+          "thumbs"
+        ],
+        "distractors": [
+          "penguin",
+          "elbows"
+        ],
+        "dialogue": {
+          "speaker": "Karl",
+          "text": "Look, Mom! Two big thumbs up with the kangaroo!"
+        }
+      },
+      {
+        "sentence": "Before riding ponies, the staff helped Karl, HeiHei, and Himhim buckle black safety helmets. Each boy sat tall on a cute pony and waved proudly for the cameras!",
+        "focusWords": [
+          "helmets",
+          "pony"
+        ],
+        "distractors": [
+          "umbrellas",
+          "bicycle"
+        ],
+        "dialogue": {
+          "speaker": "HeiHei",
+          "text": "Yee-haw! Look at us riding ponies!"
+        }
+      },
+      {
+        "sentence": "Before sunset, we visited Wild Elephant Valley, a hidden village made just for elephants. Under leafy trees and thatched roofs, giant elephants strolled peacefully along the riverbank!",
+        "focusWords": [
+          "village",
+          "riverbank"
+        ],
+        "distractors": [
+          "classroom",
+          "playground"
+        ],
+        "dialogue": {
+          "speaker": "Mom",
+          "text": "What a peaceful home for all these elephants!"
+        }
+      },
+      {
+        "sentence": "At the buffet dinner, Karl loved his sushi, sweet pork, shrimp, strawberries, and ice cream. A friendly giraffe mascot even walked over to say hello, making every kid giggle!",
+        "focusWords": [
+          "sushi",
+          "mascot"
+        ],
+        "distractors": [
+          "noodles",
+          "ticket"
+        ],
+        "dialogue": {
+          "speaker": "Karl",
+          "text": "Hi, giant giraffe! Come eat with us!"
+        }
+      },
+      {
+        "sentence": "Right after dinner, everyone headed to the arcade, and Karl hopped onto a cool green motorcycle! Leaning smoothly into every turn, he balanced just like a real racer!",
+        "focusWords": [
+          "motorcycle",
+          "balanced"
+        ],
+        "distractors": [
+          "fire-truck",
+          "snoozed"
+        ],
+        "dialogue": {
+          "speaker": "Karl",
+          "text": "Vroom vroom! Watch me lean around this curve!"
+        }
+      },
+      {
+        "sentence": "Next, the boys tried the Carbot motion game in front of a giant screen. Karl jumped over blocks, dodged fast, and waved his hands to beat the monsters!",
+        "focusWords": [
+          "screen",
+          "monsters"
+        ],
+        "distractors": [
+          "blanket",
+          "puppies"
+        ],
+        "dialogue": {
+          "speaker": "Himhim",
+          "text": "Jump fast, Karl! We got the monster!"
+        }
+      },
+      {
+        "sentence": "Then Karl climbed into a rafting boat game and gripped both paddles to row hard! Watching his raft zoom down the rapids, Mom cheered and snapped nonstop photos!",
+        "focusWords": [
+          "paddles",
+          "rapids"
+        ],
+        "distractors": [
+          "crayons",
+          "clouds"
+        ],
+        "dialogue": {
+          "speaker": "Mom",
+          "text": "Row faster, Karl! You are in first place!"
+        }
+      },
+      {
+        "sentence": "Beside it stood glowing rolling-ball arcade games where Karl spun a giant black ball with both hands. Even Mom jumped in to play, and both laughed until they sweated!",
+        "focusWords": [
+          "glowing",
+          "hands"
+        ],
+        "distractors": [
+          "freezing",
+          "knees"
+        ],
+        "dialogue": {
+          "speaker": "Mom",
+          "text": "This rolling ball game is so much fun!"
+        }
+      },
+      {
+        "sentence": "For the grand finale, all three families played car racing with the boys steering from their parents' laps. Everyone laughed nonstop, ending our amazing two-day trip in joy!",
+        "focusWords": [
+          "racing",
+          "steering"
+        ],
+        "distractors": [
+          "reading",
+          "napping"
+        ],
+        "dialogue": {
+          "speaker": "Uncle Ocean",
+          "text": "Ready, set, go! What an unforgettable trip!"
+        }
+      }
+    ]
   }
 ];
