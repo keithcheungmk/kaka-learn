@@ -4734,5 +4734,191 @@ window.FAMILY_STORIES_EN = [
         }
       }
     ]
+  },
+  {
+    "id": "20261231-qingyuan-chimelong-part2",
+    "title": "Qingyuan Chimelong Safari Trip (Part 2)",
+    "place": "Qingyuan Chimelong Forest Kingdom",
+    "readingPlace": "Qingyuan Chimelong",
+    "date": "2026-12-31",
+    "series": "Karl Diary",
+    "characters": [
+      "Karl",
+      "Dad",
+      "Mom",
+      "HeiHei",
+      "Auntie WaWa",
+      "Uncle Ocean",
+      "Auntie Haha",
+      "Himhim"
+    ],
+    "summary": "On day two, the boys enjoyed a buffet breakfast and played a song-guessing game with Auntie Haha before scanning into the park. They met zebra and mantis performers, climbed the high glass tower, rode the carousel, shared snacks, splashed with water cannons, fed giraffe Shiliu, rode a pink steam train, saw antelopes and baby elephants, and danced with maracas.",
+    "pages": [
+      {
+        "sentence": "The next morning, the kids picked pancakes, sausages, bread, and fruit at the hotel buffet. After breakfast, Auntie Haha played a song game, and all three boys sang happily!",
+        "focusWords": [
+          "breakfast",
+          "sang"
+        ],
+        "distractors": [
+          "dinner",
+          "slept"
+        ],
+        "dialogue": {
+          "speaker": "Karl",
+          "text": "I know this song! Let me sing!"
+        }
+      },
+      {
+        "sentence": "At the park gate, Karl looked up at the camera like a big boy. Since his face was already scanned yesterday, we walked right in without tickets—so easy!",
+        "focusWords": [
+          "camera",
+          "easy"
+        ],
+        "distractors": [
+          "backpack",
+          "hard"
+        ],
+        "dialogue": {
+          "speaker": "Dad",
+          "text": "Beep! Face scan worked right away!"
+        }
+      },
+      {
+        "sentence": "Soon, two friendly performers dressed as a zebra and a giant green mantis waved us over. Karl held Mom's hand and smiled with Dad for a silly animal photo!",
+        "focusWords": [
+          "zebra",
+          "mantis"
+        ],
+        "distractors": [
+          "puppy",
+          "butterfly"
+        ],
+        "dialogue": {
+          "speaker": "Mom",
+          "text": "Say cheese with our zebra and mantis friends!"
+        }
+      },
+      {
+        "sentence": "Next, all three families rode up the tall bird tower for a group photo on the glass deck. Looking out over the green hills, none of the boys felt scared!",
+        "focusWords": [
+          "tower",
+          "scared"
+        ],
+        "distractors": [
+          "tunnel",
+          "sleepy"
+        ],
+        "dialogue": {
+          "speaker": "HeiHei",
+          "text": "We are so high up! Look at the trees!"
+        }
+      },
+      {
+        "sentence": "On the carousel, Karl almost cried because his horse was not his favorite color. Mom held his hand from the seat beside him and cheered him up with gentle words!",
+        "focusWords": [
+          "carousel",
+          "cheered"
+        ],
+        "distractors": [
+          "seesaw",
+          "forgot"
+        ],
+        "dialogue": {
+          "speaker": "Mom",
+          "text": "Look at its pretty blue and yellow mane, Karl!"
+        }
+      },
+      {
+        "sentence": "During snack time, Karl and Himhim kindly shared their treats with each other. Himhim gave Karl crispy fries, and Karl offered cheese crackers from his big clear jar!",
+        "focusWords": [
+          "shared",
+          "crackers"
+        ],
+        "distractors": [
+          "hid",
+          "pencils"
+        ],
+        "dialogue": {
+          "speaker": "Himhim",
+          "text": "Here are some fries for you, Karl!"
+        }
+      },
+      {
+        "sentence": "Then we hopped on splash boats for a water gun battle and aimed water cannons by the pool! Karl, HeiHei, and Himhim laughed nonstop as cool splashes flew everywhere!",
+        "focusWords": [
+          "battle",
+          "splashes"
+        ],
+        "distractors": [
+          "nap",
+          "snowflakes"
+        ],
+        "dialogue": {
+          "speaker": "Karl",
+          "text": "Watch out! Here comes a big splash!"
+        }
+      },
+      {
+        "sentence": "After water play, the three boys stood by the wooden fence holding up fresh leaves for Shiliu the giraffe. It stretched its long neck down to munch beside the Ferris wheel!",
+        "focusWords": [
+          "leaves",
+          "giraffe"
+        ],
+        "distractors": [
+          "stones",
+          "panda"
+        ],
+        "dialogue": {
+          "speaker": "Karl",
+          "text": "Yum! Shiliu loves these green leaves!"
+        }
+      },
+      {
+        "sentence": "Next, we boarded the safari train again to rest and enjoy the view while Auntie Haha, Auntie WaWa, and Mom took a sweet photo. Afterward, Karl posed by the pink steam engine!",
+        "focusWords": [
+          "train",
+          "view"
+        ],
+        "distractors": [
+          "ferry",
+          "homework"
+        ],
+        "dialogue": {
+          "speaker": "Auntie WaWa",
+          "text": "All three moms together—big smile!"
+        }
+      },
+      {
+        "sentence": "On this second ride, we spotted black-and-white antelopes with twisty horns that we missed yesterday. We also saw a gentle mother elephant strolling across the grass with her cute baby!",
+        "focusWords": [
+          "antelopes",
+          "baby"
+        ],
+        "distractors": [
+          "chickens",
+          "robot"
+        ],
+        "dialogue": {
+          "speaker": "Uncle Ocean",
+          "text": "Look! A baby elephant walking with its mom!"
+        }
+      },
+      {
+        "sentence": "Before leaving, joyful dancers in colorful African outfits invited everyone to join a music party! Karl and Himhim shook maracas to the beat and danced in a big circle!",
+        "focusWords": [
+          "maracas",
+          "danced"
+        ],
+        "distractors": [
+          "spoons",
+          "swam"
+        ],
+        "dialogue": {
+          "speaker": "Auntie Haha",
+          "text": "Shake those maracas, boys! Keep dancing!"
+        }
+      }
+    ]
   }
 ];
