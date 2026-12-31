@@ -199,6 +199,7 @@
     }
   }
 
+  const STORY_SPEECH_RATE = 0.72;
   function startFallbackHighlight(targetId, text, token, rate) {
     clearFallbackHighlightTimer();
     const container = $(targetId);
@@ -219,7 +220,7 @@
       const nextChar = text.slice(endPos, endPos + 2);
       const wordLen = Math.max(2, (el.classList.contains('word-slot') ? 5 : el.textContent.length));
       const pause = /[.!?]/.test(nextChar) ? 240 : (/[,;:]/.test(nextChar) ? 110 : 0);
-      const ms = Math.round(((wordLen * 64 + 135) / (rate || 0.92)) + pause);
+      const ms = Math.round(((wordLen * 64 + 135) / (rate || STORY_SPEECH_RATE)) + pause);
       idx += 1;
       fallbackHighlightTimer = setTimeout(step, ms);
     };
@@ -244,7 +245,7 @@
       fallbackArmTimer = setTimeout(() => {
         fallbackArmTimer = null;
         if (!gotBoundary && !finished && token === speakToken) {
-          startFallbackHighlight(highlightTarget, text, token, 0.92);
+          startFallbackHighlight(highlightTarget, text, token, STORY_SPEECH_RATE);
         }
       }, 420);
     };
@@ -269,7 +270,7 @@
     };
     $('audio-feedback').textContent = 'Reading in English…';
     speech.speakEnglishTerm(text, {
-      rate: 0.92,
+      rate: STORY_SPEECH_RATE,
       pitch: 1.05,
       delayMs: 60,
       onStart: armFallback,
