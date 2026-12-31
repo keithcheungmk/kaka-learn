@@ -6090,5 +6090,314 @@ window.FAMILY_STORIES = [
       "image": "assets/family-stories/scenes/20261228-tst-open-top-bus-christmas-lights-part2-p09.webp"
     }
   ]
+},
+{
+  "id": "20261230-qingyuan-chimelong-part1",
+  "date": "2026-12-30",
+  "series": "卡卡日記",
+  "title": "清遠長隆之旅（上集）",
+  "place": "清遠長隆、長頸鹿酒店",
+  "characters": [
+    "卡卡",
+    "爸爸",
+    "媽媽",
+    "禧禧",
+    "蛙蛙",
+    "海洋叔叔",
+    "哈哈契媽",
+    "謙謙"
+  ],
+  "sourceBooks": [],
+  "bookWords": [],
+  "extensionWords": [
+    "入住",
+    "冒險",
+    "火烈鳥",
+    "溫馨",
+    "纜車",
+    "棕熊",
+    "會合",
+    "合照",
+    "小火車",
+    "探險",
+    "水鹿",
+    "四不像",
+    "大象",
+    "散步",
+    "花車",
+    "音樂",
+    "長頸鹿",
+    "喜歡",
+    "磁力片",
+    "家俬",
+    "泰國菜",
+    "豐盛"
+  ],
+  "summary": "爸爸從中山自駕一百五十公里抵達清遠長隆並入住長頸鹿酒店，卡卡與好朋友禧禧一家及謙謙一家會合。三個家庭一起餵火烈鳥、坐纜車看大棕熊、坐小火車近距離欣賞野生動物與大象，又看了花車巡遊、在長頸鹿主題房用磁力片拼出 Paw Patrol 的家，晚上共享豐盛泰國菜。",
+  "hidden": false,
+  "warmupPairs": [
+    {
+      "word": "火烈鳥",
+      "image": "assets/family-stories/scenes/20261230-qingyuan-chimelong-part1-p02.webp"
+    },
+    {
+      "word": "小火車",
+      "image": "assets/family-stories/scenes/20261230-qingyuan-chimelong-part1-p05.webp"
+    },
+    {
+      "word": "磁力片",
+      "image": "assets/family-stories/scenes/20261230-qingyuan-chimelong-part1-p10.webp"
+    }
+  ],
+  "readAloudDefault": "mandarin",
+  "writeWords": {
+    "2": "溫馨",
+    "4": "合照",
+    "6": "水鹿"
+  },
+  "pages": [
+    {
+      "sentence": "早上爸爸從中山駕車一百五十公里，中午終於抵達清遠長隆，並在長頸鹿酒店大堂辦好入住。卡卡一進動物園便見到好朋友禧禧一家，開心地準備展開大冒險！",
+      "focusWords": [
+        "入住",
+        "冒險"
+      ],
+      "distractors": [
+        "退房",
+        "睡覺"
+      ],
+      "tiles": [
+        "早上爸爸從中山駕車一百五十公里，",
+        "中午終於抵達清遠長隆，並在長頸鹿酒店大堂辦好入住。",
+        "卡卡一進動物園便見到好朋友禧禧一家，",
+        "開心地準備展開大冒險！"
+      ],
+      "learn": [
+        "入住",
+        "冒險"
+      ],
+      "image": "assets/family-stories/scenes/20261230-qingyuan-chimelong-part1-p01.webp"
+    },
+    {
+      "sentence": "我們第一站見到一群粉紅色的火烈鳥，蛙蛙溫柔地摟著卡卡和禧禧一起提著紅桶餵飼料。爸爸看著這溫馨的一幕，笑著說這簡直像「此刻無價」的廣告畫面！",
+      "focusWords": [
+        "火烈鳥",
+        "溫馨"
+      ],
+      "distractors": [
+        "企鵝",
+        "寒冷"
+      ],
+      "tiles": [
+        "我們第一站見到一群粉紅色的火烈鳥，",
+        "蛙蛙溫柔地摟著卡卡和禧禧一起提著紅桶餵飼料。",
+        "爸爸看著這溫馨的一幕，",
+        "笑著說這簡直像「此刻無價」的廣告畫面！"
+      ],
+      "learn": [
+        "火烈鳥",
+        "溫馨"
+      ],
+      "image": "assets/family-stories/scenes/20261230-qingyuan-chimelong-part1-p02.webp"
+    },
+    {
+      "sentence": "接著兩個家庭一起坐纜車俯瞰翠綠山景，到達風景優美的白帝湖河邊散步。沿途我們還見到高大的長頸鹿在獅子頭摩天輪前漫步，以及站在木台上的威風大棕熊！",
+      "focusWords": [
+        "纜車",
+        "棕熊"
+      ],
+      "distractors": [
+        "單車",
+        "兔子"
+      ],
+      "tiles": [
+        "接著兩個家庭一起坐纜車俯瞰翠綠山景，",
+        "到達風景優美的白帝湖河邊散步。",
+        "沿途我們還見到高大的長頸鹿在獅子頭摩天輪前漫步，",
+        "以及站在木台上的威風大棕熊！"
+      ],
+      "learn": [
+        "纜車",
+        "棕熊"
+      ],
+      "image": "assets/family-stories/scenes/20261230-qingyuan-chimelong-part1-p03.webp"
+    },
+    {
+      "sentence": "準備坐小火車前，海洋叔叔、哈哈契媽和謙謙終於趕到會合了！三個家庭九個人齊齊把三位小朋友扛上肩頭騎膊馬，拍了一張超級熱鬧的大合照！",
+      "focusWords": [
+        "會合",
+        "合照"
+      ],
+      "distractors": [
+        "分別",
+        "畫畫"
+      ],
+      "tiles": [
+        "準備坐小火車前，",
+        "海洋叔叔、哈哈契媽和謙謙終於趕到會合了！",
+        "三個家庭九個人齊齊把三位小朋友扛上肩頭騎膊馬，",
+        "拍了一張超級熱鬧的大合照！"
+      ],
+      "learn": [
+        "會合",
+        "合照"
+      ],
+      "image": "assets/family-stories/scenes/20261230-qingyuan-chimelong-part1-p04.webp"
+    },
+    {
+      "sentence": "卡卡和媽媽先在會冒白煙的紅色大蒸氣火車頭前拍照留念，接著三家人九個人一起登上紅色遊園小火車。隨著列車緩緩開動，精彩的野生動物探險正式開始！",
+      "focusWords": [
+        "小火車",
+        "探險"
+      ],
+      "distractors": [
+        "小船",
+        "休息"
+      ],
+      "tiles": [
+        "卡卡和媽媽先在會冒白煙的紅色大蒸氣火車頭前拍照留念，",
+        "接著三家人九個人一起登上紅色遊園小火車。",
+        "隨著列車緩緩開動，",
+        "精彩的野生動物探險正式開始！"
+      ],
+      "learn": [
+        "小火車",
+        "探險"
+      ],
+      "image": "assets/family-stories/scenes/20261230-qingyuan-chimelong-part1-p05.webp"
+    },
+    {
+      "sentence": "小火車沿途經過湖邊和草地，我們見到了在水中游泳的鵜鶘、溫馴的水鹿和成群結隊的四不像。還有強壯的犀牛和威猛的禿鷹，令卡卡看得目不轉睛！",
+      "focusWords": [
+        "水鹿",
+        "四不像"
+      ],
+      "distractors": [
+        "小貓",
+        "毛毛蟲"
+      ],
+      "tiles": [
+        "小火車沿途經過湖邊和草地，",
+        "我們見到了在水中游泳的鵜鶘、溫馴的水鹿和成群結隊的四不像。",
+        "還有強壯的犀牛和威猛的禿鷹，",
+        "令卡卡看得目不轉睛！"
+      ],
+      "learn": [
+        "水鹿",
+        "四不像"
+      ],
+      "image": "assets/family-stories/scenes/20261230-qingyuan-chimelong-part1-p06.webp"
+    },
+    {
+      "sentence": "列車駛過水池邊，好幾隻龐大的大象正在岸邊悠閒地吃草散步。媽媽溫柔地抱著卡卡坐在車廂裡，兩人開心地和牠們一起合影留念！",
+      "focusWords": [
+        "大象",
+        "散步"
+      ],
+      "distractors": [
+        "小鳥",
+        "游泳"
+      ],
+      "tiles": [
+        "列車駛過水池邊，",
+        "好幾隻龐大的大象正在岸邊悠閒地吃草散步。",
+        "媽媽溫柔地抱著卡卡坐在車廂裡，",
+        "兩人開心地和牠們一起合影留念！"
+      ],
+      "learn": [
+        "大象",
+        "散步"
+      ],
+      "image": "assets/family-stories/scenes/20261230-qingyuan-chimelong-part1-p07.webp"
+    },
+    {
+      "sentence": "下午園區上演了熱鬧的主題花車巡遊，現場響起輕快的音樂，漫天飄著夢幻的小泡泡。穿著華麗服裝的舞蹈員跟著巨型粉紅電單車起舞，大家都看得拍手叫好！",
+      "focusWords": [
+        "花車",
+        "音樂"
+      ],
+      "distractors": [
+        "輪船",
+        "故事"
+      ],
+      "tiles": [
+        "下午園區上演了熱鬧的主題花車巡遊，",
+        "現場響起輕快的音樂，漫天飄著夢幻的小泡泡。",
+        "穿著華麗服裝的舞蹈員跟著巨型粉紅電單車起舞，",
+        "大家都看得拍手叫好！"
+      ],
+      "learn": [
+        "花車",
+        "音樂"
+      ],
+      "image": "assets/family-stories/scenes/20261230-qingyuan-chimelong-part1-p08.webp"
+    },
+    {
+      "sentence": "玩完充實的一天回到酒店，一打開門便是佈滿長頸鹿圖案的可愛主題房間！看著大大的動物床頭和七彩壁畫，卡卡興奮地說自己非常喜歡這間房！",
+      "focusWords": [
+        "長頸鹿",
+        "喜歡"
+      ],
+      "distractors": [
+        "大熊貓",
+        "忘記"
+      ],
+      "tiles": [
+        "玩完充實的一天回到酒店，",
+        "一打開門便是佈滿長頸鹿圖案的可愛主題房間！",
+        "看著大大的動物床頭和七彩壁畫，",
+        "卡卡興奮地說自己非常喜歡這間房！"
+      ],
+      "learn": [
+        "長頸鹿",
+        "喜歡"
+      ],
+      "image": "assets/family-stories/scenes/20261230-qingyuan-chimelong-part1-p09.webp"
+    },
+    {
+      "sentence": "回到房間後，卡卡急不及待拿出心愛的磁力片和迷你家俬玩具，專心地在地毯上拼出「Paw Patrol 的家」。把小床、餐桌和狗狗們都整齊擺好後，他才心滿意足地跟著大家下樓吃晚餐！",
+      "focusWords": [
+        "磁力片",
+        "家俬"
+      ],
+      "distractors": [
+        "拼圖",
+        "書包"
+      ],
+      "tiles": [
+        "回到房間後，卡卡急不及待拿出心愛的磁力片和迷你家俬玩具，",
+        "專心地在地毯上拼出「Paw Patrol 的家」。",
+        "把小床、餐桌和狗狗們都整齊擺好後，",
+        "他才心滿意足地跟著大家下樓吃晚餐！"
+      ],
+      "learn": [
+        "磁力片",
+        "家俬"
+      ],
+      "image": "assets/family-stories/scenes/20261230-qingyuan-chimelong-part1-p10.webp"
+    },
+    {
+      "sentence": "晚上的泰國菜非常豐盛，桌上有鮮嫩的蒸魚、炒菜、香濃的咖喱大蝦和清甜的椰汁糕。三個家庭圍坐在一起吃得飽飽又開心，為第一天的清遠之旅畫上完美句號！",
+      "focusWords": [
+        "泰國菜",
+        "豐盛"
+      ],
+      "distractors": [
+        "三文治",
+        "安靜"
+      ],
+      "tiles": [
+        "晚上的泰國菜非常豐盛，",
+        "桌上有鮮嫩的蒸魚、炒菜、香濃的咖喱大蝦和清甜的椰汁糕。",
+        "三個家庭圍坐在一起吃得飽飽又開心，",
+        "為第一天的清遠之旅畫上完美句號！"
+      ],
+      "learn": [
+        "泰國菜",
+        "豐盛"
+      ],
+      "image": "assets/family-stories/scenes/20261230-qingyuan-chimelong-part1-p11.webp"
+    }
+  ]
 }
 ];

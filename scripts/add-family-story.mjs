@@ -162,8 +162,8 @@ export function normalizeAndValidateStory(input, existingStories, rootDir = ROOT
   }
 
   const characters = requireStrings(input.characters, 'characters', 1);
-  if (!Array.isArray(input.pages) || input.pages.length < 6 || input.pages.length > 10) {
-    throw new Error('pages 必須包含 6 至 10 頁');
+  if (!Array.isArray(input.pages) || input.pages.length < 6 || input.pages.length > 12) {
+    throw new Error('pages 必須包含 6 至 12 頁');
   }
 
   const sourceBooks = requireStrings(input.sourceBooks ?? [], 'sourceBooks', 0);

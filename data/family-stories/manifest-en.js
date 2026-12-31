@@ -4548,5 +4548,191 @@ window.FAMILY_STORIES_EN = [
         }
       }
     ]
+  },
+  {
+    "id": "20261230-qingyuan-chimelong-part1",
+    "title": "Qingyuan Chimelong Safari Trip (Part 1)",
+    "place": "Qingyuan Chimelong & Giraffe Hotel",
+    "readingPlace": "Qingyuan Chimelong",
+    "date": "2026-12-30",
+    "series": "Karl Diary",
+    "characters": [
+      "Karl",
+      "Dad",
+      "Mom",
+      "HeiHei",
+      "Auntie WaWa",
+      "Uncle Ocean",
+      "Auntie Haha",
+      "Himhim"
+    ],
+    "summary": "Dad drove from Zhongshan to Qingyuan Chimelong and checked into the Giraffe Hotel. Karl reunited with HeiHei's family and Himhim's family to feed flamingos, ride the cable car, hop on the safari train to see wild animals and elephants, watch a bubble parade, build a Paw Patrol house, and share a Thai feast.",
+    "pages": [
+      {
+        "sentence": "Dad drove all morning from Zhongshan to Qingyuan Chimelong and checked into the Giraffe Hotel. Inside the park, Karl spotted his best friend HeiHei and cheered for a big adventure!",
+        "focusWords": [
+          "Hotel",
+          "adventure"
+        ],
+        "distractors": [
+          "Library",
+          "nap"
+        ],
+        "dialogue": {
+          "speaker": "Karl",
+          "text": "HeiHei! Let's go see the animals!"
+        }
+      },
+      {
+        "sentence": "First, we met a flock of bright pink flamingos! Auntie WaWa hugged Karl and HeiHei as they shared a red bucket of food, and Dad called it a priceless moment.",
+        "focusWords": [
+          "flamingos",
+          "bucket"
+        ],
+        "distractors": [
+          "penguins",
+          "umbrella"
+        ],
+        "dialogue": {
+          "speaker": "Dad",
+          "text": "Look how sweet! This moment is priceless!"
+        }
+      },
+      {
+        "sentence": "Next, both families rode a cable car over green hills to stroll by the lake. Along the way, we spotted tall giraffes near the Ferris wheel and a mighty brown bear!",
+        "focusWords": [
+          "lake",
+          "bear"
+        ],
+        "distractors": [
+          "desert",
+          "rabbit"
+        ],
+        "dialogue": {
+          "speaker": "HeiHei",
+          "text": "Whoa! Look at that giant brown bear!"
+        }
+      },
+      {
+        "sentence": "Just before the train ride, Uncle Ocean, Auntie Haha, and Himhim arrived to join us! All three families lifted the boys up on shoulders for a joyful group photo!",
+        "focusWords": [
+          "shoulders",
+          "photo"
+        ],
+        "distractors": [
+          "pillows",
+          "drawing"
+        ],
+        "dialogue": {
+          "speaker": "Uncle Ocean",
+          "text": "Up you go, boys! Big smiles everyone!"
+        }
+      },
+      {
+        "sentence": "Karl and Mom snapped a picture by a puffing red steam engine before all nine of us boarded the safari train. As the whistle blew, our wild animal journey began!",
+        "focusWords": [
+          "train",
+          "journey"
+        ],
+        "distractors": [
+          "boat",
+          "homework"
+        ],
+        "dialogue": {
+          "speaker": "Mom",
+          "text": "All aboard! Keep your eyes open for animals!"
+        }
+      },
+      {
+        "sentence": "The train rolled past lakes and grassy fields filled with swimming pelicans, gentle deer, and herds of elk. Karl also spotted strong rhinos and huge vultures with wide eyes!",
+        "focusWords": [
+          "deer",
+          "rhinos"
+        ],
+        "distractors": [
+          "kittens",
+          "frogs"
+        ],
+        "dialogue": {
+          "speaker": "Karl",
+          "text": "Look! So many deer and big rhinos!"
+        }
+      },
+      {
+        "sentence": "Near a sparkling pond, several giant elephants strolled along the grass munching leaves. Mom held Karl close in the train car so they could smile for a photo with them!",
+        "focusWords": [
+          "elephants",
+          "leaves"
+        ],
+        "distractors": [
+          "ducks",
+          "stones"
+        ],
+        "dialogue": {
+          "speaker": "Karl",
+          "text": "Hi, elephants! Your trunks are so long!"
+        }
+      },
+      {
+        "sentence": "In the afternoon, a lively parade rolled by with cheerful music and floating bubbles everywhere. Bright dancers twirled beside a giant pink motorcycle while everyone clapped and cheered!",
+        "focusWords": [
+          "parade",
+          "bubbles"
+        ],
+        "distractors": [
+          "storm",
+          "snowballs"
+        ],
+        "dialogue": {
+          "speaker": "Auntie Haha",
+          "text": "Catch the bubbles, kids! What a fun show!"
+        }
+      },
+      {
+        "sentence": "Back at the hotel, we opened our door to a cozy giraffe-themed room! Seeing the cute animal headboard and colorful wall art, Karl shouted that he loved this room!",
+        "focusWords": [
+          "cozy",
+          "loved"
+        ],
+        "distractors": [
+          "freezing",
+          "forgot"
+        ],
+        "dialogue": {
+          "speaker": "Karl",
+          "text": "Yay! I love our giraffe room so much!"
+        }
+      },
+      {
+        "sentence": "Right away, Karl spread out his magnetic tiles and tiny toy furniture on the rug to build a Paw Patrol house. Once every pup was cozy inside, he was ready for dinner!",
+        "focusWords": [
+          "tiles",
+          "house"
+        ],
+        "distractors": [
+          "blocks",
+          "bridge"
+        ],
+        "dialogue": {
+          "speaker": "Karl",
+          "text": "Look, Mom! The Paw Patrol pups have a new home!"
+        }
+      },
+      {
+        "sentence": "Dinner was a yummy Thai feast with steamed fish, veggies, creamy curry prawns, and sweet coconut cake. All three families ate happily together to end a wonderful first day!",
+        "focusWords": [
+          "feast",
+          "coconut"
+        ],
+        "distractors": [
+          "picnic",
+          "lemon"
+        ],
+        "dialogue": {
+          "speaker": "Himhim",
+          "text": "This dinner is awesome! What a great day!"
+        }
+      }
+    ]
   }
 ];

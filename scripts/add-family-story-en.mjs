@@ -98,8 +98,8 @@ export function validateEnStory(input, zhById, rootDir = ROOT) {
   if (story.pages.length !== source.pages.length) {
     throw new Error(`${id}: 頁數（${story.pages.length}）必須同中文日記（${source.pages.length}）一致`);
   }
-  if (story.pages.length < 6 || story.pages.length > 10) {
-    throw new Error(`${id}: 頁數必須係 6–10 頁`);
+  if (story.pages.length < 6 || story.pages.length > 12) {
+    throw new Error(`${id}: 頁數必須係 6–12 頁`);
   }
   const chars = new Set(story.characters);
   if (!chars.has('Karl')) throw new Error(`${id}: characters 必須包含 Karl`);

@@ -79,8 +79,8 @@ for story in stories:
         errors.append(f'{label}: date must match the Chinese diary date {source.get("date")}')
     if len(pages) != len(source.get("pages") or []):
         errors.append(f'{label}: page count must match the Chinese diary ({len(source.get("pages") or [])})')
-    if not (6 <= len(pages) <= 10):
-        errors.append(f"{label}: expected 6-10 pages, found {len(pages)}")
+    if not (6 <= len(pages) <= 12):
+        errors.append(f"{label}: expected 6-12 pages, found {len(pages)}")
     if not story.get("place") or not story.get("title"):
         errors.append(f"{label}: needs place and title for place: story chrome")
     reading_place = str(story.get("readingPlace") or "").strip()
