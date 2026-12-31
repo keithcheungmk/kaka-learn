@@ -1,0 +1,165 @@
+{
+  "bookId": "beach",
+  "level": "K2",
+  "title": "去海灘",
+  "author": "卡卡學習樂園",
+  "defaultLang": "cmn",
+  "characterBible": "Characters (keep identical on every page): a cheerful 4-year-old East Asian boy with short neat black hair, light blue short-sleeve T-shirt and khaki shorts, barefoot on the sand; his kind East Asian mother with black hair tied in a low bun, a soft lavender long-sleeve top and cream trousers; and his kind East Asian father with short neat black hair, a light grey-green polo shirt, dark grey trousers rolled up at the ankles and dark brown shoes. Fixed props: a small yellow sand bucket, a small sand shovel and a straw sun hat. Keep the same character design, outfit, and colors on every page; only change pose, expression, and action.",
+  "focusWords": [
+    {
+      "word": "海灘",
+      "pinyin": "hǎi tān",
+      "audio_cmn": "assets/graded-readers/beach/audio/cmn/w01.mp3"
+    },
+    {
+      "word": "沙堡",
+      "pinyin": "shā bǎo",
+      "audio_cmn": "assets/graded-readers/beach/audio/cmn/w02.mp3"
+    },
+    {
+      "word": "海浪",
+      "pinyin": "hǎi làng",
+      "audio_cmn": "assets/graded-readers/beach/audio/cmn/w03.mp3"
+    },
+    {
+      "word": "貝殼",
+      "pinyin": "bèi ké",
+      "audio_cmn": "assets/graded-readers/beach/audio/cmn/w04.mp3"
+    }
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "type": "cover",
+      "text": "去海灘",
+      "chars": [
+        { "c": "去", "p": "qù" },
+        { "c": "海", "p": "hǎi" },
+        { "c": "灘", "p": "tān" }
+      ],
+      "image": "assets/graded-readers/beach/images/p01_cover.webp",
+      "audio_cmn": "assets/graded-readers/beach/audio/cmn/p01.mp3",
+      "credit": "作者：卡卡學習樂園"
+    },
+    {
+      "page": 2,
+      "type": "story",
+      "text": "藍藍大海亮晶晶，",
+      "chars": [
+        { "c": "藍", "p": "lán" },
+        { "c": "藍", "p": "lán" },
+        { "c": "大", "p": "dà" },
+        { "c": "海", "p": "hǎi" },
+        { "c": "亮", "p": "liàng" },
+        { "c": "晶", "p": "jīng" },
+        { "c": "晶", "p": "jīng" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/beach/images/p02.webp",
+      "audio_cmn": "assets/graded-readers/beach/audio/cmn/p02.mp3"
+    },
+    {
+      "page": 3,
+      "type": "story",
+      "text": "先擦防曬戴草帽，",
+      "chars": [
+        { "c": "先", "p": "xiān" },
+        { "c": "擦", "p": "cā" },
+        { "c": "防", "p": "fáng" },
+        { "c": "曬", "p": "shài" },
+        { "c": "戴", "p": "dài" },
+        { "c": "草", "p": "cǎo" },
+        { "c": "帽", "p": "mào" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/beach/images/p03.webp",
+      "audio_cmn": "assets/graded-readers/beach/audio/cmn/p03.mp3"
+    },
+    {
+      "page": 4,
+      "type": "story",
+      "text": "拿小鏟子堆沙堡，",
+      "chars": [
+        { "c": "拿", "p": "ná" },
+        { "c": "小", "p": "xiǎo" },
+        { "c": "鏟", "p": "chǎn" },
+        { "c": "子", "p": "zi" },
+        { "c": "堆", "p": "duī" },
+        { "c": "沙", "p": "shā" },
+        { "c": "堡", "p": "bǎo" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/beach/images/p04.webp",
+      "audio_cmn": "assets/graded-readers/beach/audio/cmn/p04.mp3"
+    },
+    {
+      "page": 5,
+      "type": "story",
+      "text": "白色海浪輕輕來，",
+      "chars": [
+        { "c": "白", "p": "bái" },
+        { "c": "色", "p": "sè" },
+        { "c": "海", "p": "hǎi" },
+        { "c": "浪", "p": "làng" },
+        { "c": "輕", "p": "qīng" },
+        { "c": "輕", "p": "qīng" },
+        { "c": "來", "p": "lái" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/beach/images/p05.webp",
+      "audio_cmn": "assets/graded-readers/beach/audio/cmn/p05.mp3"
+    },
+    {
+      "page": 6,
+      "type": "story",
+      "text": "哇！海浪沖走腳印，",
+      "chars": [
+        { "c": "哇", "p": "wā" },
+        { "c": "！", "p": "" },
+        { "c": "海", "p": "hǎi" },
+        { "c": "浪", "p": "làng" },
+        { "c": "沖", "p": "chōng" },
+        { "c": "走", "p": "zǒu" },
+        { "c": "腳", "p": "jiǎo" },
+        { "c": "印", "p": "yìn" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/beach/images/p06.webp",
+      "audio_cmn": "assets/graded-readers/beach/audio/cmn/p06.mp3"
+    },
+    {
+      "page": 7,
+      "type": "story",
+      "text": "彎腰撿到小貝殼，",
+      "chars": [
+        { "c": "彎", "p": "wān" },
+        { "c": "腰", "p": "yāo" },
+        { "c": "撿", "p": "jiǎn" },
+        { "c": "到", "p": "dào" },
+        { "c": "小", "p": "xiǎo" },
+        { "c": "貝", "p": "bèi" },
+        { "c": "殼", "p": "ké" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/beach/images/p07.webp",
+      "audio_cmn": "assets/graded-readers/beach/audio/cmn/p07.mp3"
+    },
+    {
+      "page": 8,
+      "type": "story",
+      "text": "海灘玩耍真快樂！",
+      "chars": [
+        { "c": "海", "p": "hǎi" },
+        { "c": "灘", "p": "tān" },
+        { "c": "玩", "p": "wán" },
+        { "c": "耍", "p": "shuǎ" },
+        { "c": "真", "p": "zhēn" },
+        { "c": "快", "p": "kuài" },
+        { "c": "樂", "p": "lè" },
+        { "c": "！", "p": "" }
+      ],
+      "image": "assets/graded-readers/beach/images/p08.webp",
+      "audio_cmn": "assets/graded-readers/beach/audio/cmn/p08.mp3"
+    }
+  ]
+}

@@ -1,0 +1,229 @@
+{
+  "books": [
+    {
+      "bookId": "umbrella",
+      "title": "雨傘",
+      "level": "K2",
+      "category": "戶外自然",
+      "href": "graded-reader.html?book=data/graded-readers/umbrella/book.json",
+      "blurb": "下雨撐傘",
+      "cover": "assets/graded-readers/umbrella/images/p01_cover.webp"
+    },
+    {
+      "bookId": "drone",
+      "title": "無人機",
+      "level": "K2",
+      "category": "戶外自然",
+      "href": "graded-reader.html?book=data/graded-readers/drone/book.json",
+      "blurb": "公園同爸爸飛",
+      "cover": "assets/graded-readers/drone/images/p01_cover.webp"
+    },
+    {
+      "bookId": "bike",
+      "title": "單車",
+      "level": "K2",
+      "category": "交通工具",
+      "href": "graded-reader.html?book=data/graded-readers/bike/book.json",
+      "blurb": "爸爸扶住踩",
+      "cover": "assets/graded-readers/bike/images/p01_cover.webp"
+    },
+    {
+      "bookId": "run",
+      "title": "跑步",
+      "level": "K2",
+      "category": "戶外自然",
+      "href": "graded-reader.html?book=data/graded-readers/run/book.json",
+      "blurb": "運動場一起跑",
+      "cover": "assets/graded-readers/run/images/p01_cover.webp"
+    },
+    {
+      "bookId": "shoes",
+      "title": "鞋子",
+      "level": "K2",
+      "category": "生活習慣",
+      "href": "graded-reader.html?book=data/graded-readers/shoes/book.json",
+      "blurb": "穿鞋出門",
+      "cover": "assets/graded-readers/shoes/images/p01_cover.webp"
+    },
+    {
+      "bookId": "wash",
+      "title": "洗手",
+      "level": "K2",
+      "category": "生活習慣",
+      "href": "graded-reader.html?book=data/graded-readers/wash/book.json",
+      "blurb": "玩完洗手",
+      "cover": "assets/graded-readers/wash/images/p01_cover.webp"
+    },
+    {
+      "bookId": "apple",
+      "title": "蘋果",
+      "level": "K2",
+      "category": "情緒社交",
+      "href": "graded-reader.html?book=data/graded-readers/apple/book.json",
+      "blurb": "切開分享",
+      "cover": "assets/graded-readers/apple/images/p01_cover.webp"
+    },
+    {
+      "bookId": "brush",
+      "title": "刷牙",
+      "level": "K2",
+      "category": "生活習慣",
+      "href": "graded-reader.html?book=data/graded-readers/brush/book.json",
+      "blurb": "晚上刷牙",
+      "cover": "assets/graded-readers/brush/images/p01_cover.webp"
+    },
+    {
+      "bookId": "bus",
+      "title": "坐巴士",
+      "level": "K2",
+      "category": "交通工具",
+      "href": "graded-reader.html?book=data/graded-readers/bus/book.json",
+      "blurb": "同爸爸坐雙層巴士",
+      "cover": "assets/graded-readers/bus/images/p01_cover.webp"
+    },
+    {
+      "bookId": "fire-truck",
+      "title": "消防車",
+      "level": "K2",
+      "category": "交通工具",
+      "href": "graded-reader.html?book=data/graded-readers/fire-truck/book.json",
+      "blurb": "聽警笛看消防車",
+      "cover": "assets/graded-readers/fire-truck/images/p01_cover.webp"
+    },
+    {
+      "bookId": "kite",
+      "title": "放風箏",
+      "level": "K2",
+      "category": "戶外自然",
+      "href": "graded-reader.html?book=data/graded-readers/kite/book.json",
+      "blurb": "和爸爸在公園放風箏",
+      "cover": "assets/graded-readers/kite/images/p01_cover.webp"
+    },
+    {
+      "bookId": "slide",
+      "title": "滑梯",
+      "level": "K2",
+      "category": "情緒社交",
+      "href": "graded-reader.html?book=data/graded-readers/slide/book.json",
+      "blurb": "乖乖排隊玩滑梯",
+      "cover": "assets/graded-readers/slide/images/p01_cover.webp"
+    },
+    {
+      "bookId": "lego",
+      "title": "搭積木",
+      "level": "K2",
+      "category": "情緒社交",
+      "href": "graded-reader.html?book=data/graded-readers/lego/book.json",
+      "blurb": "倒了再搭，不生氣",
+      "cover": "assets/graded-readers/lego/images/p01_cover.webp"
+    },
+    {
+      "bookId": "tidy",
+      "title": "收玩具",
+      "level": "K2",
+      "category": "生活習慣",
+      "href": "graded-reader.html?book=data/graded-readers/tidy/book.json",
+      "blurb": "玩完自己收拾好",
+      "cover": "assets/graded-readers/tidy/images/p01_cover.webp"
+    },
+    {
+      "bookId": "share-cake",
+      "title": "分蛋糕",
+      "level": "K2",
+      "category": "情緒社交",
+      "href": "graded-reader.html?book=data/graded-readers/share-cake/book.json",
+      "blurb": "和妹妹分享蛋糕",
+      "cover": "assets/graded-readers/share-cake/images/p01_cover.webp"
+    },
+    {
+      "bookId": "rain-puddle",
+      "title": "踩水坑",
+      "level": "K2",
+      "category": "戶外自然",
+      "href": "graded-reader.html?book=data/graded-readers/rain-puddle/book.json",
+      "blurb": "穿雨靴踩水坑看彩虹",
+      "cover": "assets/graded-readers/rain-puddle/images/p01_cover.webp"
+    },
+    {
+      "bookId": "seed",
+      "title": "種豆芽",
+      "level": "K2",
+      "category": "戶外自然",
+      "href": "graded-reader.html?book=data/graded-readers/seed/book.json",
+      "blurb": "在窗台澆水等發芽",
+      "cover": "assets/graded-readers/seed/images/p01_cover.webp"
+    },
+    {
+      "bookId": "bedtime",
+      "title": "說晚安",
+      "level": "K2",
+      "category": "生活習慣",
+      "href": "graded-reader.html?book=data/graded-readers/bedtime/book.json",
+      "blurb": "看繪本抱抱說晚安",
+      "cover": "assets/graded-readers/bedtime/images/p01_cover.webp"
+    },
+    {
+      "bookId": "mtr",
+      "title": "坐地鐵",
+      "level": "K2",
+      "category": "交通工具",
+      "href": "graded-reader.html?book=data/graded-readers/mtr/book.json",
+      "blurb": "和爸爸排隊坐地鐵",
+      "cover": "assets/graded-readers/mtr/images/p01_cover.webp"
+    },
+    {
+      "bookId": "supermarket",
+      "title": "逛超市",
+      "level": "K2",
+      "category": "生活習慣",
+      "href": "graded-reader.html?book=data/graded-readers/supermarket/book.json",
+      "blurb": "推小車陪媽媽買菜",
+      "cover": "assets/graded-readers/supermarket/images/p01_cover.webp"
+    },
+    {
+      "bookId": "beach",
+      "title": "去海灘",
+      "level": "K2",
+      "category": "戶外自然",
+      "href": "graded-reader.html?book=data/graded-readers/beach/book.json",
+      "blurb": "堆沙堡踏清涼海浪",
+      "cover": "assets/graded-readers/beach/images/p01_cover.webp"
+    },
+    {
+      "bookId": "dim-sum",
+      "title": "去飲茶",
+      "level": "K2",
+      "category": "情緒社交",
+      "href": "graded-reader.html?book=data/graded-readers/dim-sum/book.json",
+      "blurb": "一家人開心去飲茶",
+      "cover": "assets/graded-readers/dim-sum/images/p01_cover.webp"
+    },
+    {
+      "bookId": "doctor",
+      "title": "看醫生",
+      "level": "K2",
+      "category": "生活習慣",
+      "href": "graded-reader.html?book=data/graded-readers/doctor/book.json",
+      "blurb": "勇敢配合醫生檢查",
+      "cover": "assets/graded-readers/doctor/images/p01_cover.webp"
+    },
+    {
+      "bookId": "library",
+      "title": "圖書館",
+      "level": "K2",
+      "category": "情緒社交",
+      "href": "graded-reader.html?book=data/graded-readers/library/book.json",
+      "blurb": "安靜看書把書放好",
+      "cover": "assets/graded-readers/library/images/p01_cover.webp"
+    },
+    {
+      "bookId": "ferry",
+      "title": "坐渡輪",
+      "level": "K2",
+      "category": "交通工具",
+      "href": "graded-reader.html?book=data/graded-readers/ferry/book.json",
+      "blurb": "乘渡輪吹海風看海",
+      "cover": "assets/graded-readers/ferry/images/p01_cover.webp"
+    }
+  ]
+}

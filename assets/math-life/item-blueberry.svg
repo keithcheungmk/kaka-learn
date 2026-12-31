@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="藍莓">
+  <defs>
+    <radialGradient id="bb1" cx="35%" cy="30%" r="68%"><stop offset="0%" stop-color="#8ab4ff"/><stop offset="52%" stop-color="#3c66cc"/><stop offset="100%" stop-color="#1f357a"/></radialGradient>
+    <radialGradient id="bb2" cx="35%" cy="30%" r="68%"><stop offset="0%" stop-color="#9cc2ff"/><stop offset="55%" stop-color="#4b75dc"/><stop offset="100%" stop-color="#253e8c"/></radialGradient>
+    <linearGradient id="blf" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#7ae875"/><stop offset="100%" stop-color="#258e41"/></linearGradient>
+  </defs>
+  <ellipse cx="60" cy="105" rx="38" ry="8" fill="#0f172a" opacity=".13"/>
+  <path d="M40 34c-14-12-26-4-22 10 8 3 17 0 22-10Z" fill="url(#blf)"/>
+  <path d="M78 32c14-12 26-3 22 11-8 3-17 0-22-11Z" fill="url(#blf)"/>
+  <circle cx="43" cy="64" r="24" fill="url(#bb1)"/>
+  <circle cx="77" cy="66" r="23" fill="url(#bb1)"/>
+  <circle cx="60" cy="76" r="26" fill="url(#bb2)"/>
+  <ellipse cx="50" cy="65" rx="6" ry="9" transform="rotate(-22 50 65)" fill="#fff" opacity=".28"/>
+  <ellipse cx="35" cy="54" rx="5" ry="7" transform="rotate(-20 35 54)" fill="#fff" opacity=".24"/>
+  <path d="M53 53l3 5 4-4 4 4 3-5-4 8-6 0Z" fill="#182a63"/>
+  <path d="M36 42l3 4 3-3 3 3 3-4-3 6-6 0Z" fill="#182a63"/>
+</svg>

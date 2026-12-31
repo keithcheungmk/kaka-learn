@@ -1,0 +1,321 @@
+{
+  "bookId": "bike",
+  "level": "K2",
+  "title": "單車",
+  "author": "卡卡學習樂園",
+  "defaultLang": "cmn",
+  "characterBible": "Characters (keep identical on every page): a cheerful preschool East Asian boy about 4 years old with short neat black hair, light blue T-shirt, khaki shorts, white sneakers; and his kind East Asian father with short black hair, soft green polo shirt, dark casual pants, gentle smile. Keep the same character design, outfit, and colors on every page; only change pose, expression, and action. ",
+  "focusWords": [
+    {
+      "word": "單車",
+      "pinyin": "dān chē",
+      "audio_cmn": "assets/graded-readers/bike/audio/cmn/w01.mp3"
+    },
+    {
+      "word": "踩",
+      "pinyin": "cǎi",
+      "audio_cmn": "assets/graded-readers/bike/audio/cmn/w02.mp3"
+    },
+    {
+      "word": "爸爸",
+      "pinyin": "bà ba",
+      "audio_cmn": "assets/graded-readers/bike/audio/cmn/w03.mp3"
+    },
+    {
+      "word": "快",
+      "pinyin": "kuài",
+      "audio_cmn": "assets/graded-readers/bike/audio/cmn/w04.mp3"
+    }
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "type": "cover",
+      "text": "單車",
+      "chars": [
+        {
+          "c": "單",
+          "p": "dān"
+        },
+        {
+          "c": "車",
+          "p": "chē"
+        }
+      ],
+      "image": "assets/graded-readers/bike/images/p01_cover.webp",
+      "audio_cmn": "assets/graded-readers/bike/audio/cmn/p01.mp3",
+      "credit": "作者：卡卡學習樂園"
+    },
+    {
+      "page": 2,
+      "type": "story",
+      "text": "我推出小單車，",
+      "chars": [
+        {
+          "c": "我",
+          "p": "wǒ"
+        },
+        {
+          "c": "推",
+          "p": "tuī"
+        },
+        {
+          "c": "出",
+          "p": "chū"
+        },
+        {
+          "c": "小",
+          "p": "xiǎo"
+        },
+        {
+          "c": "單",
+          "p": "dān"
+        },
+        {
+          "c": "車",
+          "p": "chē"
+        },
+        {
+          "c": "，",
+          "p": ""
+        }
+      ],
+      "image": "assets/graded-readers/bike/images/p02.webp",
+      "audio_cmn": "assets/graded-readers/bike/audio/cmn/p02.mp3"
+    },
+    {
+      "page": 3,
+      "type": "story",
+      "text": "扶穩車把坐上去，",
+      "chars": [
+        {
+          "c": "扶",
+          "p": "fú"
+        },
+        {
+          "c": "穩",
+          "p": "wěn"
+        },
+        {
+          "c": "車",
+          "p": "chē"
+        },
+        {
+          "c": "把",
+          "p": "bǎ"
+        },
+        {
+          "c": "坐",
+          "p": "zuò"
+        },
+        {
+          "c": "上",
+          "p": "shàng"
+        },
+        {
+          "c": "去",
+          "p": "qù"
+        },
+        {
+          "c": "，",
+          "p": ""
+        }
+      ],
+      "image": "assets/graded-readers/bike/images/p03.webp",
+      "audio_cmn": "assets/graded-readers/bike/audio/cmn/p03.mp3"
+    },
+    {
+      "page": 4,
+      "type": "story",
+      "text": "爸爸在後面扶著，",
+      "chars": [
+        {
+          "c": "爸",
+          "p": "bà"
+        },
+        {
+          "c": "爸",
+          "p": "ba"
+        },
+        {
+          "c": "在",
+          "p": "zài"
+        },
+        {
+          "c": "後",
+          "p": "hòu"
+        },
+        {
+          "c": "面",
+          "p": "miàn"
+        },
+        {
+          "c": "扶",
+          "p": "fú"
+        },
+        {
+          "c": "著",
+          "p": "zhe"
+        },
+        {
+          "c": "，",
+          "p": ""
+        }
+      ],
+      "image": "assets/graded-readers/bike/images/p04.webp",
+      "audio_cmn": "assets/graded-readers/bike/audio/cmn/p04.mp3"
+    },
+    {
+      "page": 5,
+      "type": "story",
+      "text": "我用力踩了兩下，",
+      "chars": [
+        {
+          "c": "我",
+          "p": "wǒ"
+        },
+        {
+          "c": "用",
+          "p": "yòng"
+        },
+        {
+          "c": "力",
+          "p": "lì"
+        },
+        {
+          "c": "踩",
+          "p": "cǎi"
+        },
+        {
+          "c": "了",
+          "p": "le"
+        },
+        {
+          "c": "兩",
+          "p": "liǎng"
+        },
+        {
+          "c": "下",
+          "p": "xià"
+        },
+        {
+          "c": "，",
+          "p": ""
+        }
+      ],
+      "image": "assets/graded-readers/bike/images/p05.webp",
+      "audio_cmn": "assets/graded-readers/bike/audio/cmn/p05.mp3"
+    },
+    {
+      "page": 6,
+      "type": "story",
+      "text": "單車有點搖晃！",
+      "chars": [
+        {
+          "c": "單",
+          "p": "dān"
+        },
+        {
+          "c": "車",
+          "p": "chē"
+        },
+        {
+          "c": "有",
+          "p": "yǒu"
+        },
+        {
+          "c": "點",
+          "p": "diǎn"
+        },
+        {
+          "c": "搖",
+          "p": "yáo"
+        },
+        {
+          "c": "晃",
+          "p": "huàng"
+        },
+        {
+          "c": "！",
+          "p": ""
+        }
+      ],
+      "image": "assets/graded-readers/bike/images/p06.webp",
+      "audio_cmn": "assets/graded-readers/bike/audio/cmn/p06.mp3"
+    },
+    {
+      "page": 7,
+      "type": "story",
+      "text": "穩住再踩一踩，",
+      "chars": [
+        {
+          "c": "穩",
+          "p": "wěn"
+        },
+        {
+          "c": "住",
+          "p": "zhù"
+        },
+        {
+          "c": "再",
+          "p": "zài"
+        },
+        {
+          "c": "踩",
+          "p": "cǎi"
+        },
+        {
+          "c": "一",
+          "p": "yī"
+        },
+        {
+          "c": "踩",
+          "p": "cǎi"
+        },
+        {
+          "c": "，",
+          "p": ""
+        }
+      ],
+      "image": "assets/graded-readers/bike/images/p07.webp",
+      "audio_cmn": "assets/graded-readers/bike/audio/cmn/p07.mp3"
+    },
+    {
+      "page": 8,
+      "type": "story",
+      "text": "單車跑得真快！",
+      "chars": [
+        {
+          "c": "單",
+          "p": "dān"
+        },
+        {
+          "c": "車",
+          "p": "chē"
+        },
+        {
+          "c": "跑",
+          "p": "pǎo"
+        },
+        {
+          "c": "得",
+          "p": "de"
+        },
+        {
+          "c": "真",
+          "p": "zhēn"
+        },
+        {
+          "c": "快",
+          "p": "kuài"
+        },
+        {
+          "c": "！",
+          "p": ""
+        }
+      ],
+      "image": "assets/graded-readers/bike/images/p08.webp",
+      "audio_cmn": "assets/graded-readers/bike/audio/cmn/p08.mp3"
+    }
+  ]
+}

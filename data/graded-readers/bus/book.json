@@ -1,0 +1,164 @@
+{
+  "bookId": "bus",
+  "level": "K2",
+  "title": "坐巴士",
+  "author": "卡卡學習樂園",
+  "defaultLang": "cmn",
+  "characterBible": "Characters (keep identical on every page): a cheerful preschool East Asian boy about 4 years old with short neat black hair, light blue T-shirt, khaki shorts, white sneakers; his kind East Asian father with short neat black hair, sage green polo shirt, dark grey trousers, dark brown shoes; and a classic red-and-cream Hong Kong double-decker bus. Keep the same character design, outfit, and colors on every page; only change pose, expression, and action.",
+  "focusWords": [
+    {
+      "word": "巴士",
+      "pinyin": "bā shì",
+      "audio_cmn": "assets/graded-readers/bus/audio/cmn/w01.mp3"
+    },
+    {
+      "word": "爸爸",
+      "pinyin": "bà ba",
+      "audio_cmn": "assets/graded-readers/bus/audio/cmn/w02.mp3"
+    },
+    {
+      "word": "上車",
+      "pinyin": "shàng chē",
+      "audio_cmn": "assets/graded-readers/bus/audio/cmn/w03.mp3"
+    },
+    {
+      "word": "下車",
+      "pinyin": "xià chē",
+      "audio_cmn": "assets/graded-readers/bus/audio/cmn/w04.mp3"
+    }
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "type": "cover",
+      "text": "坐巴士",
+      "chars": [
+        { "c": "坐", "p": "zuò" },
+        { "c": "巴", "p": "bā" },
+        { "c": "士", "p": "shì" }
+      ],
+      "image": "assets/graded-readers/bus/images/p01_cover.webp",
+      "audio_cmn": "assets/graded-readers/bus/audio/cmn/p01.mp3",
+      "credit": "作者：卡卡學習樂園"
+    },
+    {
+      "page": 2,
+      "type": "story",
+      "text": "我和爸爸等巴士，",
+      "chars": [
+        { "c": "我", "p": "wǒ" },
+        { "c": "和", "p": "hé" },
+        { "c": "爸", "p": "bà" },
+        { "c": "爸", "p": "ba" },
+        { "c": "等", "p": "děng" },
+        { "c": "巴", "p": "bā" },
+        { "c": "士", "p": "shì" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/bus/images/p02.webp",
+      "audio_cmn": "assets/graded-readers/bus/audio/cmn/p02.mp3"
+    },
+    {
+      "page": 3,
+      "type": "story",
+      "text": "紅白大巴士來了！",
+      "chars": [
+        { "c": "紅", "p": "hóng" },
+        { "c": "白", "p": "bái" },
+        { "c": "大", "p": "dà" },
+        { "c": "巴", "p": "bā" },
+        { "c": "士", "p": "shì" },
+        { "c": "來", "p": "lái" },
+        { "c": "了", "p": "le" },
+        { "c": "！", "p": "" }
+      ],
+      "image": "assets/graded-readers/bus/images/p03.webp",
+      "audio_cmn": "assets/graded-readers/bus/audio/cmn/p03.mp3"
+    },
+    {
+      "page": 4,
+      "type": "story",
+      "text": "牽着爸爸快上車，",
+      "chars": [
+        { "c": "牽", "p": "qiān" },
+        { "c": "着", "p": "zhe" },
+        { "c": "爸", "p": "bà" },
+        { "c": "爸", "p": "ba" },
+        { "c": "快", "p": "kuài" },
+        { "c": "上", "p": "shàng" },
+        { "c": "車", "p": "chē" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/bus/images/p04.webp",
+      "audio_cmn": "assets/graded-readers/bus/audio/cmn/p04.mp3"
+    },
+    {
+      "page": 5,
+      "type": "story",
+      "text": "扶好欄杆上二樓，",
+      "chars": [
+        { "c": "扶", "p": "fú" },
+        { "c": "好", "p": "hǎo" },
+        { "c": "欄", "p": "lán" },
+        { "c": "杆", "p": "gān" },
+        { "c": "上", "p": "shàng" },
+        { "c": "二", "p": "èr" },
+        { "c": "樓", "p": "lóu" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/bus/images/p05.webp",
+      "audio_cmn": "assets/graded-readers/bus/audio/cmn/p05.mp3"
+    },
+    {
+      "page": 6,
+      "type": "story",
+      "text": "坐看大海和大橋！",
+      "chars": [
+        { "c": "坐", "p": "zuò" },
+        { "c": "看", "p": "kàn" },
+        { "c": "大", "p": "dà" },
+        { "c": "海", "p": "hǎi" },
+        { "c": "和", "p": "hé" },
+        { "c": "大", "p": "dà" },
+        { "c": "橋", "p": "qiáo" },
+        { "c": "！", "p": "" }
+      ],
+      "image": "assets/graded-readers/bus/images/p06.webp",
+      "audio_cmn": "assets/graded-readers/bus/audio/cmn/p06.mp3"
+    },
+    {
+      "page": 7,
+      "type": "story",
+      "text": "按按紅鈴要下車，",
+      "chars": [
+        { "c": "按", "p": "àn" },
+        { "c": "按", "p": "àn" },
+        { "c": "紅", "p": "hóng" },
+        { "c": "鈴", "p": "líng" },
+        { "c": "要", "p": "yào" },
+        { "c": "下", "p": "xià" },
+        { "c": "車", "p": "chē" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/bus/images/p07.webp",
+      "audio_cmn": "assets/graded-readers/bus/audio/cmn/p07.mp3"
+    },
+    {
+      "page": 8,
+      "type": "story",
+      "text": "謝謝司機，再見！",
+      "chars": [
+        { "c": "謝", "p": "xiè" },
+        { "c": "謝", "p": "xie" },
+        { "c": "司", "p": "sī" },
+        { "c": "機", "p": "jī" },
+        { "c": "，", "p": "" },
+        { "c": "再", "p": "zài" },
+        { "c": "見", "p": "jiàn" },
+        { "c": "！", "p": "" }
+      ],
+      "image": "assets/graded-readers/bus/images/p08.webp",
+      "audio_cmn": "assets/graded-readers/bus/audio/cmn/p08.mp3"
+    }
+  ]
+}

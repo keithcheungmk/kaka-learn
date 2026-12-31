@@ -1,0 +1,166 @@
+{
+  "bookId": "rain-puddle",
+  "level": "K2",
+  "title": "踩水坑",
+  "author": "卡卡學習樂園",
+  "defaultLang": "cmn",
+  "characterBible": "Characters (keep identical on every page): a cheerful 4-year-old East Asian boy with short neat black hair, light blue short-sleeve T-shirt, khaki shorts and bright yellow rain boots; and his kind East Asian mother with black hair tied in a low bun and a soft lavender long-sleeve top. Fixed setting: a sunny after-rain park path with clear puddles and a soft pastel rainbow. Keep the same character design, outfit, and colors on every page; only change pose, expression, and action.",
+  "focusWords": [
+    {
+      "word": "水坑",
+      "pinyin": "shuǐ kēng",
+      "audio_cmn": "assets/graded-readers/rain-puddle/audio/cmn/w01.mp3"
+    },
+    {
+      "word": "雨靴",
+      "pinyin": "yǔ xuē",
+      "audio_cmn": "assets/graded-readers/rain-puddle/audio/cmn/w02.mp3"
+    },
+    {
+      "word": "跳",
+      "pinyin": "tiào",
+      "audio_cmn": "assets/graded-readers/rain-puddle/audio/cmn/w03.mp3"
+    },
+    {
+      "word": "彩虹",
+      "pinyin": "cǎi hóng",
+      "audio_cmn": "assets/graded-readers/rain-puddle/audio/cmn/w04.mp3"
+    }
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "type": "cover",
+      "text": "踩水坑",
+      "chars": [
+        { "c": "踩", "p": "cǎi" },
+        { "c": "水", "p": "shuǐ" },
+        { "c": "坑", "p": "kēng" }
+      ],
+      "image": "assets/graded-readers/rain-puddle/images/p01_cover.webp",
+      "audio_cmn": "assets/graded-readers/rain-puddle/audio/cmn/p01.mp3",
+      "credit": "作者：卡卡學習樂園"
+    },
+    {
+      "page": 2,
+      "type": "story",
+      "text": "雨停了，出太陽了，",
+      "chars": [
+        { "c": "雨", "p": "yǔ" },
+        { "c": "停", "p": "tíng" },
+        { "c": "了", "p": "le" },
+        { "c": "，", "p": "" },
+        { "c": "出", "p": "chū" },
+        { "c": "太", "p": "tài" },
+        { "c": "陽", "p": "yáng" },
+        { "c": "了", "p": "le" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/rain-puddle/images/p02.webp",
+      "audio_cmn": "assets/graded-readers/rain-puddle/audio/cmn/p02.mp3"
+    },
+    {
+      "page": 3,
+      "type": "story",
+      "text": "我穿上黃色雨靴，",
+      "chars": [
+        { "c": "我", "p": "wǒ" },
+        { "c": "穿", "p": "chuān" },
+        { "c": "上", "p": "shàng" },
+        { "c": "黃", "p": "huáng" },
+        { "c": "色", "p": "sè" },
+        { "c": "雨", "p": "yǔ" },
+        { "c": "靴", "p": "xuē" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/rain-puddle/images/p03.webp",
+      "audio_cmn": "assets/graded-readers/rain-puddle/audio/cmn/p03.mp3"
+    },
+    {
+      "page": 4,
+      "type": "story",
+      "text": "公園路上有水坑，",
+      "chars": [
+        { "c": "公", "p": "gōng" },
+        { "c": "園", "p": "yuán" },
+        { "c": "路", "p": "lù" },
+        { "c": "上", "p": "shàng" },
+        { "c": "有", "p": "yǒu" },
+        { "c": "水", "p": "shuǐ" },
+        { "c": "坑", "p": "kēng" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/rain-puddle/images/p04.webp",
+      "audio_cmn": "assets/graded-readers/rain-puddle/audio/cmn/p04.mp3"
+    },
+    {
+      "page": 5,
+      "type": "story",
+      "text": "彎彎膝蓋用力跳！",
+      "chars": [
+        { "c": "彎", "p": "wān" },
+        { "c": "彎", "p": "wān" },
+        { "c": "膝", "p": "xī" },
+        { "c": "蓋", "p": "gài" },
+        { "c": "用", "p": "yòng" },
+        { "c": "力", "p": "lì" },
+        { "c": "跳", "p": "tiào" },
+        { "c": "！", "p": "" }
+      ],
+      "image": "assets/graded-readers/rain-puddle/images/p05.webp",
+      "audio_cmn": "assets/graded-readers/rain-puddle/audio/cmn/p05.mp3"
+    },
+    {
+      "page": 6,
+      "type": "story",
+      "text": "嘩啦！水花飛起來，",
+      "chars": [
+        { "c": "嘩", "p": "huā" },
+        { "c": "啦", "p": "la" },
+        { "c": "！", "p": "" },
+        { "c": "水", "p": "shuǐ" },
+        { "c": "花", "p": "huā" },
+        { "c": "飛", "p": "fēi" },
+        { "c": "起", "p": "qǐ" },
+        { "c": "來", "p": "lái" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/rain-puddle/images/p06.webp",
+      "audio_cmn": "assets/graded-readers/rain-puddle/audio/cmn/p06.mp3"
+    },
+    {
+      "page": 7,
+      "type": "story",
+      "text": "媽媽指着天空看，",
+      "chars": [
+        { "c": "媽", "p": "mā" },
+        { "c": "媽", "p": "ma" },
+        { "c": "指", "p": "zhǐ" },
+        { "c": "着", "p": "zhe" },
+        { "c": "天", "p": "tiān" },
+        { "c": "空", "p": "kōng" },
+        { "c": "看", "p": "kàn" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/rain-puddle/images/p07.webp",
+      "audio_cmn": "assets/graded-readers/rain-puddle/audio/cmn/p07.mp3"
+    },
+    {
+      "page": 8,
+      "type": "story",
+      "text": "看，好美的彩虹！",
+      "chars": [
+        { "c": "看", "p": "kàn" },
+        { "c": "，", "p": "" },
+        { "c": "好", "p": "hǎo" },
+        { "c": "美", "p": "měi" },
+        { "c": "的", "p": "de" },
+        { "c": "彩", "p": "cǎi" },
+        { "c": "虹", "p": "hóng" },
+        { "c": "！", "p": "" }
+      ],
+      "image": "assets/graded-readers/rain-puddle/images/p08.webp",
+      "audio_cmn": "assets/graded-readers/rain-puddle/audio/cmn/p08.mp3"
+    }
+  ]
+}

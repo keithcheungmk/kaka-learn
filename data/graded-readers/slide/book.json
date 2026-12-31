@@ -1,0 +1,164 @@
+{
+  "bookId": "slide",
+  "level": "K2",
+  "title": "滑梯",
+  "author": "卡卡學習樂園",
+  "defaultLang": "cmn",
+  "characterBible": "Characters (keep identical on every page): a cheerful preschool East Asian boy about 4 years old with short neat black hair, light blue T-shirt, khaki shorts, white sneakers; his kind East Asian mother with black hair in a low bun, soft lavender long-sleeve top, cream trousers; a little girl in a yellow dress with pigtails; a little boy in a mint green T-shirt and beige shorts; and a blue-and-yellow playground slide in a sunny green park. Keep the same character design, outfit, and colors on every page; only change pose, expression, and action.",
+  "focusWords": [
+    {
+      "word": "滑梯",
+      "pinyin": "huá tī",
+      "audio_cmn": "assets/graded-readers/slide/audio/cmn/w01.mp3"
+    },
+    {
+      "word": "排隊",
+      "pinyin": "pái duì",
+      "audio_cmn": "assets/graded-readers/slide/audio/cmn/w02.mp3"
+    },
+    {
+      "word": "輪到",
+      "pinyin": "lún dào",
+      "audio_cmn": "assets/graded-readers/slide/audio/cmn/w03.mp3"
+    },
+    {
+      "word": "一起",
+      "pinyin": "yī qǐ",
+      "audio_cmn": "assets/graded-readers/slide/audio/cmn/w04.mp3"
+    }
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "type": "cover",
+      "text": "滑梯",
+      "chars": [
+        { "c": "滑", "p": "huá" },
+        { "c": "梯", "p": "tī" }
+      ],
+      "image": "assets/graded-readers/slide/images/p01_cover.webp",
+      "audio_cmn": "assets/graded-readers/slide/audio/cmn/p01.mp3",
+      "credit": "作者：卡卡學習樂園"
+    },
+    {
+      "page": 2,
+      "type": "story",
+      "text": "牽媽媽看大滑梯，",
+      "chars": [
+        { "c": "牽", "p": "qiān" },
+        { "c": "媽", "p": "mā" },
+        { "c": "媽", "p": "ma" },
+        { "c": "看", "p": "kàn" },
+        { "c": "大", "p": "dà" },
+        { "c": "滑", "p": "huá" },
+        { "c": "梯", "p": "tī" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/slide/images/p02.webp",
+      "audio_cmn": "assets/graded-readers/slide/audio/cmn/p02.mp3"
+    },
+    {
+      "page": 3,
+      "type": "story",
+      "text": "小朋友乖乖排隊，",
+      "chars": [
+        { "c": "小", "p": "xiǎo" },
+        { "c": "朋", "p": "péng" },
+        { "c": "友", "p": "you" },
+        { "c": "乖", "p": "guāi" },
+        { "c": "乖", "p": "guāi" },
+        { "c": "排", "p": "pái" },
+        { "c": "隊", "p": "duì" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/slide/images/p03.webp",
+      "audio_cmn": "assets/graded-readers/slide/audio/cmn/p03.mp3"
+    },
+    {
+      "page": 4,
+      "type": "story",
+      "text": "先看大家慢慢滑，",
+      "chars": [
+        { "c": "先", "p": "xiān" },
+        { "c": "看", "p": "kàn" },
+        { "c": "大", "p": "dà" },
+        { "c": "家", "p": "jiā" },
+        { "c": "慢", "p": "màn" },
+        { "c": "慢", "p": "màn" },
+        { "c": "滑", "p": "huá" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/slide/images/p04.webp",
+      "audio_cmn": "assets/graded-readers/slide/audio/cmn/p04.mp3"
+    },
+    {
+      "page": 5,
+      "type": "story",
+      "text": "輪到我爬上樓梯，",
+      "chars": [
+        { "c": "輪", "p": "lún" },
+        { "c": "到", "p": "dào" },
+        { "c": "我", "p": "wǒ" },
+        { "c": "爬", "p": "pá" },
+        { "c": "上", "p": "shàng" },
+        { "c": "樓", "p": "lóu" },
+        { "c": "梯", "p": "tī" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/slide/images/p05.webp",
+      "audio_cmn": "assets/graded-readers/slide/audio/cmn/p05.mp3"
+    },
+    {
+      "page": 6,
+      "type": "story",
+      "text": "坐好向媽媽揮手！",
+      "chars": [
+        { "c": "坐", "p": "zuò" },
+        { "c": "好", "p": "hǎo" },
+        { "c": "向", "p": "xiàng" },
+        { "c": "媽", "p": "mā" },
+        { "c": "媽", "p": "ma" },
+        { "c": "揮", "p": "huī" },
+        { "c": "手", "p": "shǒu" },
+        { "c": "！", "p": "" }
+      ],
+      "image": "assets/graded-readers/slide/images/p06.webp",
+      "audio_cmn": "assets/graded-readers/slide/audio/cmn/p06.mp3"
+    },
+    {
+      "page": 7,
+      "type": "story",
+      "text": "張開雙手滑下來！",
+      "chars": [
+        { "c": "張", "p": "zhāng" },
+        { "c": "開", "p": "kāi" },
+        { "c": "雙", "p": "shuāng" },
+        { "c": "手", "p": "shǒu" },
+        { "c": "滑", "p": "huá" },
+        { "c": "下", "p": "xià" },
+        { "c": "來", "p": "lái" },
+        { "c": "！", "p": "" }
+      ],
+      "image": "assets/graded-readers/slide/images/p07.webp",
+      "audio_cmn": "assets/graded-readers/slide/audio/cmn/p07.mp3"
+    },
+    {
+      "page": 8,
+      "type": "story",
+      "text": "大家一起玩真開心！",
+      "chars": [
+        { "c": "大", "p": "dà" },
+        { "c": "家", "p": "jiā" },
+        { "c": "一", "p": "yī" },
+        { "c": "起", "p": "qǐ" },
+        { "c": "玩", "p": "wán" },
+        { "c": "真", "p": "zhēn" },
+        { "c": "開", "p": "kāi" },
+        { "c": "心", "p": "xīn" },
+        { "c": "！", "p": "" }
+      ],
+      "image": "assets/graded-readers/slide/images/p08.webp",
+      "audio_cmn": "assets/graded-readers/slide/audio/cmn/p08.mp3"
+    }
+  ]
+}

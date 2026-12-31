@@ -1,0 +1,165 @@
+{
+  "bookId": "ferry",
+  "level": "K2",
+  "title": "坐渡輪",
+  "author": "卡卡學習樂園",
+  "defaultLang": "cmn",
+  "characterBible": "Characters (keep identical on every page): a cheerful 4-year-old East Asian boy with short neat black hair, light blue short-sleeve T-shirt, khaki shorts and white sneakers; and his kind East Asian father with short neat black hair, a light grey-green polo shirt, dark grey trousers and dark brown shoes. Fixed prop: a classic green and white double-decker harbour ferry. Keep the same character design, outfit, and colors on every page; only change pose, expression, and action.",
+  "focusWords": [
+    {
+      "word": "渡輪",
+      "pinyin": "dù lún",
+      "audio_cmn": "assets/graded-readers/ferry/audio/cmn/w01.mp3"
+    },
+    {
+      "word": "海風",
+      "pinyin": "hǎi fēng",
+      "audio_cmn": "assets/graded-readers/ferry/audio/cmn/w02.mp3"
+    },
+    {
+      "word": "高樓",
+      "pinyin": "gāo lóu",
+      "audio_cmn": "assets/graded-readers/ferry/audio/cmn/w03.mp3"
+    },
+    {
+      "word": "靠岸",
+      "pinyin": "kào àn",
+      "audio_cmn": "assets/graded-readers/ferry/audio/cmn/w04.mp3"
+    }
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "type": "cover",
+      "text": "坐渡輪",
+      "chars": [
+        { "c": "坐", "p": "zuò" },
+        { "c": "渡", "p": "dù" },
+        { "c": "輪", "p": "lún" }
+      ],
+      "image": "assets/graded-readers/ferry/images/p01_cover.webp",
+      "audio_cmn": "assets/graded-readers/ferry/audio/cmn/p01.mp3",
+      "credit": "作者：卡卡學習樂園"
+    },
+    {
+      "page": 2,
+      "type": "story",
+      "text": "碼頭排隊等渡輪，",
+      "chars": [
+        { "c": "碼", "p": "mǎ" },
+        { "c": "頭", "p": "tóu" },
+        { "c": "排", "p": "pái" },
+        { "c": "隊", "p": "duì" },
+        { "c": "等", "p": "děng" },
+        { "c": "渡", "p": "dù" },
+        { "c": "輪", "p": "lún" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/ferry/images/p02.webp",
+      "audio_cmn": "assets/graded-readers/ferry/audio/cmn/p02.mp3"
+    },
+    {
+      "page": 3,
+      "type": "story",
+      "text": "拉緊爸爸走上船，",
+      "chars": [
+        { "c": "拉", "p": "lā" },
+        { "c": "緊", "p": "jǐn" },
+        { "c": "爸", "p": "bà" },
+        { "c": "爸", "p": "ba" },
+        { "c": "走", "p": "zǒu" },
+        { "c": "上", "p": "shàng" },
+        { "c": "船", "p": "chuán" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/ferry/images/p03.webp",
+      "audio_cmn": "assets/graded-readers/ferry/audio/cmn/p03.mp3"
+    },
+    {
+      "page": 4,
+      "type": "story",
+      "text": "坐在窗邊吹海風，",
+      "chars": [
+        { "c": "坐", "p": "zuò" },
+        { "c": "在", "p": "zài" },
+        { "c": "窗", "p": "chuāng" },
+        { "c": "邊", "p": "biān" },
+        { "c": "吹", "p": "chuī" },
+        { "c": "海", "p": "hǎi" },
+        { "c": "風", "p": "fēng" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/ferry/images/p04.webp",
+      "audio_cmn": "assets/graded-readers/ferry/audio/cmn/p04.mp3"
+    },
+    {
+      "page": 5,
+      "type": "story",
+      "text": "船兒搖搖向前開，",
+      "chars": [
+        { "c": "船", "p": "chuán" },
+        { "c": "兒", "p": "ér" },
+        { "c": "搖", "p": "yáo" },
+        { "c": "搖", "p": "yáo" },
+        { "c": "向", "p": "xiàng" },
+        { "c": "前", "p": "qián" },
+        { "c": "開", "p": "kāi" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/ferry/images/p05.webp",
+      "audio_cmn": "assets/graded-readers/ferry/audio/cmn/p05.mp3"
+    },
+    {
+      "page": 6,
+      "type": "story",
+      "text": "遠處高樓好壯觀！",
+      "chars": [
+        { "c": "遠", "p": "yuǎn" },
+        { "c": "處", "p": "chù" },
+        { "c": "高", "p": "gāo" },
+        { "c": "樓", "p": "lóu" },
+        { "c": "好", "p": "hǎo" },
+        { "c": "壯", "p": "zhuàng" },
+        { "c": "觀", "p": "guān" },
+        { "c": "！", "p": "" }
+      ],
+      "image": "assets/graded-readers/ferry/images/p06.webp",
+      "audio_cmn": "assets/graded-readers/ferry/audio/cmn/p06.mp3"
+    },
+    {
+      "page": 7,
+      "type": "story",
+      "text": "噹噹響，渡輪靠岸，",
+      "chars": [
+        { "c": "噹", "p": "dāng" },
+        { "c": "噹", "p": "dāng" },
+        { "c": "響", "p": "xiǎng" },
+        { "c": "，", "p": "" },
+        { "c": "渡", "p": "dù" },
+        { "c": "輪", "p": "lún" },
+        { "c": "靠", "p": "kào" },
+        { "c": "岸", "p": "àn" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/ferry/images/p07.webp",
+      "audio_cmn": "assets/graded-readers/ferry/audio/cmn/p07.mp3"
+    },
+    {
+      "page": 8,
+      "type": "story",
+      "text": "坐船過海真好玩！",
+      "chars": [
+        { "c": "坐", "p": "zuò" },
+        { "c": "船", "p": "chuán" },
+        { "c": "過", "p": "guò" },
+        { "c": "海", "p": "hǎi" },
+        { "c": "真", "p": "zhēn" },
+        { "c": "好", "p": "hǎo" },
+        { "c": "玩", "p": "wán" },
+        { "c": "！", "p": "" }
+      ],
+      "image": "assets/graded-readers/ferry/images/p08.webp",
+      "audio_cmn": "assets/graded-readers/ferry/audio/cmn/p08.mp3"
+    }
+  ]
+}

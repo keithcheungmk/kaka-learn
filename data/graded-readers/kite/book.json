@@ -1,0 +1,161 @@
+{
+  "bookId": "kite",
+  "level": "K2",
+  "title": "放風箏",
+  "author": "卡卡學習樂園",
+  "defaultLang": "cmn",
+  "characterBible": "Characters (keep identical on every page): a cheerful preschool East Asian boy about 4 years old with short neat black hair, light blue T-shirt, khaki shorts, white sneakers; his kind East Asian father with short neat black hair, sage green polo shirt, dark grey trousers, dark sneakers; and a pastel yellow-and-coral diamond kite with a long ribbon tail. Keep the same character design, outfit, and colors on every page; only change pose, expression, and action.",
+  "focusWords": [
+    {
+      "word": "風箏",
+      "pinyin": "fēng zhēng",
+      "audio_cmn": "assets/graded-readers/kite/audio/cmn/w01.mp3"
+    },
+    {
+      "word": "爸爸",
+      "pinyin": "bà ba",
+      "audio_cmn": "assets/graded-readers/kite/audio/cmn/w02.mp3"
+    },
+    {
+      "word": "公園",
+      "pinyin": "gōng yuán",
+      "audio_cmn": "assets/graded-readers/kite/audio/cmn/w03.mp3"
+    },
+    {
+      "word": "樹葉",
+      "pinyin": "shù yè",
+      "audio_cmn": "assets/graded-readers/kite/audio/cmn/w04.mp3"
+    }
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "type": "cover",
+      "text": "放風箏",
+      "chars": [
+        { "c": "放", "p": "fàng" },
+        { "c": "風", "p": "fēng" },
+        { "c": "箏", "p": "zhēng" }
+      ],
+      "image": "assets/graded-readers/kite/images/p01_cover.webp",
+      "audio_cmn": "assets/graded-readers/kite/audio/cmn/p01.mp3",
+      "credit": "作者：卡卡學習樂園"
+    },
+    {
+      "page": 2,
+      "type": "story",
+      "text": "我和爸爸去公園，",
+      "chars": [
+        { "c": "我", "p": "wǒ" },
+        { "c": "和", "p": "hé" },
+        { "c": "爸", "p": "bà" },
+        { "c": "爸", "p": "ba" },
+        { "c": "去", "p": "qù" },
+        { "c": "公", "p": "gōng" },
+        { "c": "園", "p": "yuán" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/kite/images/p02.webp",
+      "audio_cmn": "assets/graded-readers/kite/audio/cmn/p02.mp3"
+    },
+    {
+      "page": 3,
+      "type": "story",
+      "text": "風箏飛不起來，",
+      "chars": [
+        { "c": "風", "p": "fēng" },
+        { "c": "箏", "p": "zhēng" },
+        { "c": "飛", "p": "fēi" },
+        { "c": "不", "p": "bù" },
+        { "c": "起", "p": "qǐ" },
+        { "c": "來", "p": "lái" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/kite/images/p03.webp",
+      "audio_cmn": "assets/graded-readers/kite/audio/cmn/p03.mp3"
+    },
+    {
+      "page": 4,
+      "type": "story",
+      "text": "爸爸指指樹葉，",
+      "chars": [
+        { "c": "爸", "p": "bà" },
+        { "c": "爸", "p": "ba" },
+        { "c": "指", "p": "zhǐ" },
+        { "c": "指", "p": "zhǐ" },
+        { "c": "樹", "p": "shù" },
+        { "c": "葉", "p": "yè" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/kite/images/p04.webp",
+      "audio_cmn": "assets/graded-readers/kite/audio/cmn/p04.mp3"
+    },
+    {
+      "page": 5,
+      "type": "story",
+      "text": "微風吹過來了，",
+      "chars": [
+        { "c": "微", "p": "wēi" },
+        { "c": "風", "p": "fēng" },
+        { "c": "吹", "p": "chuī" },
+        { "c": "過", "p": "guò" },
+        { "c": "來", "p": "lái" },
+        { "c": "了", "p": "le" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/kite/images/p05.webp",
+      "audio_cmn": "assets/graded-readers/kite/audio/cmn/p05.mp3"
+    },
+    {
+      "page": 6,
+      "type": "story",
+      "text": "我跑，風箏飛起來！",
+      "chars": [
+        { "c": "我", "p": "wǒ" },
+        { "c": "跑", "p": "pǎo" },
+        { "c": "，", "p": "" },
+        { "c": "風", "p": "fēng" },
+        { "c": "箏", "p": "zhēng" },
+        { "c": "飛", "p": "fēi" },
+        { "c": "起", "p": "qǐ" },
+        { "c": "來", "p": "lái" },
+        { "c": "！", "p": "" }
+      ],
+      "image": "assets/graded-readers/kite/images/p06.webp",
+      "audio_cmn": "assets/graded-readers/kite/audio/cmn/p06.mp3"
+    },
+    {
+      "page": 7,
+      "type": "story",
+      "text": "風箏飛得好高！",
+      "chars": [
+        { "c": "風", "p": "fēng" },
+        { "c": "箏", "p": "zhēng" },
+        { "c": "飛", "p": "fēi" },
+        { "c": "得", "p": "de" },
+        { "c": "好", "p": "hǎo" },
+        { "c": "高", "p": "gāo" },
+        { "c": "！", "p": "" }
+      ],
+      "image": "assets/graded-readers/kite/images/p07.webp",
+      "audio_cmn": "assets/graded-readers/kite/audio/cmn/p07.mp3"
+    },
+    {
+      "page": 8,
+      "type": "story",
+      "text": "我和爸爸都笑了！",
+      "chars": [
+        { "c": "我", "p": "wǒ" },
+        { "c": "和", "p": "hé" },
+        { "c": "爸", "p": "bà" },
+        { "c": "爸", "p": "ba" },
+        { "c": "都", "p": "dōu" },
+        { "c": "笑", "p": "xiào" },
+        { "c": "了", "p": "le" },
+        { "c": "！", "p": "" }
+      ],
+      "image": "assets/graded-readers/kite/images/p08.webp",
+      "audio_cmn": "assets/graded-readers/kite/audio/cmn/p08.mp3"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="卡卡超級市場">
+  <defs>
+    <linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff3d1"/><stop offset="100%" stop-color="#f3cfa0"/></linearGradient>
+  </defs>
+  <rect x="18" y="48" width="84" height="56" rx="10" fill="url(#sh)" stroke="#9a5c28" stroke-width="4"/>
+  <path d="M12 52L22 24h76l10 28Z" fill="#ef4444" stroke="#991b1b" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M32 24l-4 28h16l2-28ZM62 24l2 28h16l-4-28Z" fill="#ffffff"/>
+  <rect x="46" y="64" width="28" height="40" rx="5" fill="#7c441e"/>
+  <circle cx="32" cy="76" r="9" fill="#ef2d44"/><circle cx="88" cy="76" r="9" fill="#ff931e"/>
+</svg>

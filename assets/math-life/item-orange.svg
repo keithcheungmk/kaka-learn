@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="香橙">
+  <defs>
+    <radialGradient id="og" cx="35%" cy="30%" r="68%"><stop offset="0%" stop-color="#ffd56b"/><stop offset="50%" stop-color="#ff931e"/><stop offset="100%" stop-color="#d85b08"/></radialGradient>
+    <linearGradient id="olf" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#7ce86b"/><stop offset="100%" stop-color="#278c3a"/></linearGradient>
+  </defs>
+  <ellipse cx="60" cy="107" rx="32" ry="7" fill="#0f172a" opacity=".13"/>
+  <circle cx="60" cy="66" r="39" fill="url(#og)"/>
+  <ellipse cx="44" cy="49" rx="10" ry="15" transform="rotate(-26 44 49)" fill="#fff" opacity=".32"/>
+  <g fill="#c95408" opacity=".35">
+    <circle cx="76" cy="58" r="2"/><circle cx="82" cy="68" r="2"/><circle cx="74" cy="78" r="2"/><circle cx="84" cy="79" r="1.8"/>
+  </g>
+  <path d="M60 28c6-13 24-16 32-7-8 10-20 13-32 7Z" fill="url(#olf)"/>
+  <path d="M58 15h4v14h-4Z" fill="#6d4320" rx="2"/>
+</svg>

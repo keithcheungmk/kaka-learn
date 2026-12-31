@@ -1,0 +1,166 @@
+{
+  "bookId": "supermarket",
+  "level": "K2",
+  "title": "逛超市",
+  "author": "卡卡學習樂園",
+  "defaultLang": "cmn",
+  "characterBible": "Characters (keep identical on every page): a cheerful 4-year-old East Asian boy with short neat black hair, light blue short-sleeve T-shirt, khaki shorts and white sneakers; and his kind East Asian mother with black hair tied in a low bun and a soft lavender long-sleeve top. Fixed props: a small child-sized shopping cart pushed by the boy, a big shopping cart pushed by his mother, and a cream cloth tote bag. Keep the same character design, outfit, and colors on every page; only change pose, expression, and action.",
+  "focusWords": [
+    {
+      "word": "超市",
+      "pinyin": "chāo shì",
+      "audio_cmn": "assets/graded-readers/supermarket/audio/cmn/w01.mp3"
+    },
+    {
+      "word": "蘋果",
+      "pinyin": "píng guǒ",
+      "audio_cmn": "assets/graded-readers/supermarket/audio/cmn/w02.mp3"
+    },
+    {
+      "word": "排隊",
+      "pinyin": "pái duì",
+      "audio_cmn": "assets/graded-readers/supermarket/audio/cmn/w03.mp3"
+    },
+    {
+      "word": "幫忙",
+      "pinyin": "bāng máng",
+      "audio_cmn": "assets/graded-readers/supermarket/audio/cmn/w04.mp3"
+    }
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "type": "cover",
+      "text": "逛超市",
+      "chars": [
+        { "c": "逛", "p": "guàng" },
+        { "c": "超", "p": "chāo" },
+        { "c": "市", "p": "shì" }
+      ],
+      "image": "assets/graded-readers/supermarket/images/p01_cover.webp",
+      "audio_cmn": "assets/graded-readers/supermarket/audio/cmn/p01.mp3",
+      "credit": "作者：卡卡學習樂園"
+    },
+    {
+      "page": 2,
+      "type": "story",
+      "text": "和媽媽一起逛超市，",
+      "chars": [
+        { "c": "和", "p": "hé" },
+        { "c": "媽", "p": "mā" },
+        { "c": "媽", "p": "ma" },
+        { "c": "一", "p": "yì" },
+        { "c": "起", "p": "qǐ" },
+        { "c": "逛", "p": "guàng" },
+        { "c": "超", "p": "chāo" },
+        { "c": "市", "p": "shì" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/supermarket/images/p02.webp",
+      "audio_cmn": "assets/graded-readers/supermarket/audio/cmn/p02.mp3"
+    },
+    {
+      "page": 3,
+      "type": "story",
+      "text": "選幾個紅紅蘋果，",
+      "chars": [
+        { "c": "選", "p": "xuǎn" },
+        { "c": "幾", "p": "jǐ" },
+        { "c": "個", "p": "gè" },
+        { "c": "紅", "p": "hóng" },
+        { "c": "紅", "p": "hóng" },
+        { "c": "蘋", "p": "píng" },
+        { "c": "果", "p": "guǒ" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/supermarket/images/p03.webp",
+      "audio_cmn": "assets/graded-readers/supermarket/audio/cmn/p03.mp3"
+    },
+    {
+      "page": 4,
+      "type": "story",
+      "text": "再拿一袋香麵包，",
+      "chars": [
+        { "c": "再", "p": "zài" },
+        { "c": "拿", "p": "ná" },
+        { "c": "一", "p": "yí" },
+        { "c": "袋", "p": "dài" },
+        { "c": "香", "p": "xiāng" },
+        { "c": "麵", "p": "miàn" },
+        { "c": "包", "p": "bāo" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/supermarket/images/p04.webp",
+      "audio_cmn": "assets/graded-readers/supermarket/audio/cmn/p04.mp3"
+    },
+    {
+      "page": 5,
+      "type": "story",
+      "text": "收銀台乖乖排隊，",
+      "chars": [
+        { "c": "收", "p": "shōu" },
+        { "c": "銀", "p": "yín" },
+        { "c": "台", "p": "tái" },
+        { "c": "乖", "p": "guāi" },
+        { "c": "乖", "p": "guāi" },
+        { "c": "排", "p": "pái" },
+        { "c": "隊", "p": "duì" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/supermarket/images/p05.webp",
+      "audio_cmn": "assets/graded-readers/supermarket/audio/cmn/p05.mp3"
+    },
+    {
+      "page": 6,
+      "type": "story",
+      "text": "把東西裝進環保袋，",
+      "chars": [
+        { "c": "把", "p": "bǎ" },
+        { "c": "東", "p": "dōng" },
+        { "c": "西", "p": "xi" },
+        { "c": "裝", "p": "zhuāng" },
+        { "c": "進", "p": "jìn" },
+        { "c": "環", "p": "huán" },
+        { "c": "保", "p": "bǎo" },
+        { "c": "袋", "p": "dài" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/supermarket/images/p06.webp",
+      "audio_cmn": "assets/graded-readers/supermarket/audio/cmn/p06.mp3"
+    },
+    {
+      "page": 7,
+      "type": "story",
+      "text": "我能幫忙提小袋！",
+      "chars": [
+        { "c": "我", "p": "wǒ" },
+        { "c": "能", "p": "néng" },
+        { "c": "幫", "p": "bāng" },
+        { "c": "忙", "p": "máng" },
+        { "c": "提", "p": "tí" },
+        { "c": "小", "p": "xiǎo" },
+        { "c": "袋", "p": "dài" },
+        { "c": "！", "p": "" }
+      ],
+      "image": "assets/graded-readers/supermarket/images/p07.webp",
+      "audio_cmn": "assets/graded-readers/supermarket/audio/cmn/p07.mp3"
+    },
+    {
+      "page": 8,
+      "type": "story",
+      "text": "媽媽誇我好幫忙！",
+      "chars": [
+        { "c": "媽", "p": "mā" },
+        { "c": "媽", "p": "ma" },
+        { "c": "誇", "p": "kuā" },
+        { "c": "我", "p": "wǒ" },
+        { "c": "好", "p": "hǎo" },
+        { "c": "幫", "p": "bāng" },
+        { "c": "忙", "p": "máng" },
+        { "c": "！", "p": "" }
+      ],
+      "image": "assets/graded-readers/supermarket/images/p08.webp",
+      "audio_cmn": "assets/graded-readers/supermarket/audio/cmn/p08.mp3"
+    }
+  ]
+}

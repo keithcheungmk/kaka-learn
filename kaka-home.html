@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover, shrink-to-fit=no">
+  <meta name="theme-color" content="#fbf7ee">
+  <title>卡卡之家・虛擬溫馨屋企</title>
+  <link rel="stylesheet" href="css/tokens.css?v=7957ed0">
+  <link rel="stylesheet" href="css/kaka-home.css?v=7957ed0">
+</head>
+<body>
+  <main class="kh-shell">
+    <header class="kh-topbar">
+      <a id="kh-back" class="kh-back-btn" href="index.html#screen-home">← 主頁</a>
+      <div class="kh-brand">
+        <h1 id="kh-title">🏠 卡卡之家</h1>
+        <span class="kh-profile-tag" id="kh-profile-tag">卡卡的屋企</span>
+      </div>
+      <div class="kh-top-actions">
+        <button type="button" class="kh-pill-btn" id="kh-mode-btn" aria-pressed="true" title="切換裝飾／參觀模式">🛠️ 佈置中</button>
+        <button type="button" class="kh-pill-btn kh-light-btn" id="kh-night-btn" aria-pressed="false" aria-label="切換日間或夜晚燈光">☀️ 日間</button>
+        <button type="button" class="kh-star-pill" id="kh-star-pill" aria-label="裝修星餘額說明">
+          <span class="kh-star-icon" aria-hidden="true">⭐</span>
+          <strong id="kh-star-count">12</strong>
+          <small>裝修星</small>
+        </button>
+      </div>
+    </header>
+
+    <nav class="kh-room-tabs" id="kh-room-tabs" aria-label="選擇房間"></nav>
+
+    <div class="kh-workspace">
+      <section class="kh-stage-col" aria-label="虛擬屋企房間畫面">
+        <div class="kh-stage-frame" id="kh-stage">
+          <img id="kh-room-bg" class="kh-room-bg" src="assets/kaka-home/room-living.webp" alt="客廳背景" width="1280" height="720" decoding="async">
+          <div class="kh-night-overlay" id="kh-night-overlay" aria-hidden="true"></div>
+          <div class="kh-slots-layer" id="kh-slots-layer"></div>
+          <div class="kh-speech-bubble hidden" id="kh-speech-bubble" role="status" aria-live="polite"></div>
+
+          <button type="button" class="kh-avatar-wrap" id="kh-avatar-btn" aria-label="點一下同卡卡傾偈">
+            <span class="kh-outfit-layer" id="kh-outfit-layer" aria-hidden="true"></span>
+            <img id="kh-avatar-img" class="kh-avatar-img" src="assets/kaka-home/avatar-kaka.webp" alt="電子版卡卡" width="182" height="480">
+            <span class="kh-avatar-shadow" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <div class="kh-stage-hint-bar" id="kh-stage-hint">
+          <span id="kh-hint-text">點房間入面嘅發光「＋」位揀傢俬，或者點卡卡同電器互動！</span>
+          <button type="button" class="kh-clear-slot-btn hidden" id="kh-clear-slot-btn">🗑️ 收起此位物品</button>
+        </div>
+      </section>
+
+      <aside class="kh-drawer" aria-label="傢俬、電器、徽章與換裝商店">
+        <div class="kh-drawer-tabs" id="kh-cat-tabs" role="tablist" aria-label="物品分類">
+          <button type="button" class="kh-cat-tab active" role="tab" data-cat="furniture" aria-selected="true">🛋️ 傢俬</button>
+          <button type="button" class="kh-cat-tab" role="tab" data-cat="appliance" aria-selected="false">📺 電器</button>
+          <button type="button" class="kh-cat-tab" role="tab" data-cat="decor" aria-selected="false">🧸 擺設</button>
+          <button type="button" class="kh-cat-tab" role="tab" data-cat="badge" aria-selected="false">🏅 徽章 <span class="kh-tab-dot hidden" id="kh-badge-dot"></span></button>
+          <button type="button" class="kh-cat-tab" role="tab" data-cat="outfit" aria-selected="false">🧢 換衫</button>
+        </div>
+
+        <div class="kh-slot-banner hidden" id="kh-slot-banner">
+          <span id="kh-slot-banner-text">正在佈置：大梳化位</span>
+          <button type="button" class="kh-banner-close" id="kh-slot-banner-close">睇全部</button>
+        </div>
+
+        <div class="kh-catalog-grid" id="kh-catalog-grid"></div>
+      </aside>
+    </div>
+
+    <div class="kh-modal hidden" id="kh-modal" role="dialog" aria-modal="true" aria-labelledby="kh-modal-title">
+      <div class="kh-modal-card">
+        <div class="kh-modal-icon" id="kh-modal-icon" aria-hidden="true">🏠</div>
+        <h2 id="kh-modal-title">解鎖新房間</h2>
+        <p id="kh-modal-desc"></p>
+        <div class="kh-modal-actions">
+          <button type="button" class="kh-btn-secondary" id="kh-modal-cancel">遲啲先</button>
+          <button type="button" class="kh-btn-primary" id="kh-modal-confirm">確認</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="kh-toast hidden" id="kh-toast" role="status" aria-live="polite"></div>
+  </main>
+
+  <script src="js/no-zoom.js?v=7957ed0"></script>
+  <script src="js/nav-back.js?v=7957ed0"></script>
+  <script src="js/storage.js?v=7957ed0"></script>
+  <script src="js/speech.js?v=7957ed0"></script>
+  <script src="data/kaka-home-catalog.js?v=7957ed0"></script>
+  <script src="js/kaka-home.js?v=7957ed0"></script>
+</body>
+</html>

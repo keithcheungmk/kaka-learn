@@ -1,0 +1,165 @@
+{
+  "bookId": "share-cake",
+  "level": "K2",
+  "title": "分蛋糕",
+  "author": "卡卡學習樂園",
+  "defaultLang": "cmn",
+  "characterBible": "Characters (keep identical on every page): a cheerful preschool East Asian boy about 4 years old with short neat black hair, light blue T-shirt, khaki shorts, white sneakers; his cute 2-year-old toddler sister with short black hair tied in two tiny pigtails with small yellow hair ties, soft yellow T-shirt and denim shorts; and their kind East Asian mother with shoulder-length black hair and a soft lavender top. Fixed prop: a fluffy cream strawberry cake on a small white plate on a pale wooden dining table in a cozy sunlit home. Keep the same character design, outfit, and colors on every page; only change pose, expression, and action.",
+  "focusWords": [
+    {
+      "word": "蛋糕",
+      "pinyin": "dàn gāo",
+      "audio_cmn": "assets/graded-readers/share-cake/audio/cmn/w01.mp3"
+    },
+    {
+      "word": "妹妹",
+      "pinyin": "mèi mei",
+      "audio_cmn": "assets/graded-readers/share-cake/audio/cmn/w02.mp3"
+    },
+    {
+      "word": "媽媽",
+      "pinyin": "mā ma",
+      "audio_cmn": "assets/graded-readers/share-cake/audio/cmn/w03.mp3"
+    },
+    {
+      "word": "分享",
+      "pinyin": "fēn xiǎng",
+      "audio_cmn": "assets/graded-readers/share-cake/audio/cmn/w04.mp3"
+    }
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "type": "cover",
+      "text": "分蛋糕",
+      "chars": [
+        { "c": "分", "p": "fēn" },
+        { "c": "蛋", "p": "dàn" },
+        { "c": "糕", "p": "gāo" }
+      ],
+      "image": "assets/graded-readers/share-cake/images/p01_cover.webp",
+      "audio_cmn": "assets/graded-readers/share-cake/audio/cmn/p01.mp3",
+      "credit": "作者：卡卡學習樂園"
+    },
+    {
+      "page": 2,
+      "type": "story",
+      "text": "桌上有一個蛋糕，",
+      "chars": [
+        { "c": "桌", "p": "zhuō" },
+        { "c": "上", "p": "shàng" },
+        { "c": "有", "p": "yǒu" },
+        { "c": "一", "p": "yī" },
+        { "c": "個", "p": "gè" },
+        { "c": "蛋", "p": "dàn" },
+        { "c": "糕", "p": "gāo" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/share-cake/images/p02.webp",
+      "audio_cmn": "assets/graded-readers/share-cake/audio/cmn/p02.mp3"
+    },
+    {
+      "page": 3,
+      "type": "story",
+      "text": "我和妹妹都想吃，",
+      "chars": [
+        { "c": "我", "p": "wǒ" },
+        { "c": "和", "p": "hé" },
+        { "c": "妹", "p": "mèi" },
+        { "c": "妹", "p": "mei" },
+        { "c": "都", "p": "dōu" },
+        { "c": "想", "p": "xiǎng" },
+        { "c": "吃", "p": "chī" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/share-cake/images/p03.webp",
+      "audio_cmn": "assets/graded-readers/share-cake/audio/cmn/p03.mp3"
+    },
+    {
+      "page": 4,
+      "type": "story",
+      "text": "我想到了好辦法，",
+      "chars": [
+        { "c": "我", "p": "wǒ" },
+        { "c": "想", "p": "xiǎng" },
+        { "c": "到", "p": "dào" },
+        { "c": "了", "p": "le" },
+        { "c": "好", "p": "hǎo" },
+        { "c": "辦", "p": "bàn" },
+        { "c": "法", "p": "fǎ" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/share-cake/images/p04.webp",
+      "audio_cmn": "assets/graded-readers/share-cake/audio/cmn/p04.mp3"
+    },
+    {
+      "page": 5,
+      "type": "story",
+      "text": "媽媽把蛋糕切開，",
+      "chars": [
+        { "c": "媽", "p": "mā" },
+        { "c": "媽", "p": "ma" },
+        { "c": "把", "p": "bǎ" },
+        { "c": "蛋", "p": "dàn" },
+        { "c": "糕", "p": "gāo" },
+        { "c": "切", "p": "qiē" },
+        { "c": "開", "p": "kāi" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/share-cake/images/p05.webp",
+      "audio_cmn": "assets/graded-readers/share-cake/audio/cmn/p05.mp3"
+    },
+    {
+      "page": 6,
+      "type": "story",
+      "text": "我分一半給妹妹，",
+      "chars": [
+        { "c": "我", "p": "wǒ" },
+        { "c": "分", "p": "fēn" },
+        { "c": "一", "p": "yí" },
+        { "c": "半", "p": "bàn" },
+        { "c": "給", "p": "gěi" },
+        { "c": "妹", "p": "mèi" },
+        { "c": "妹", "p": "mei" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/share-cake/images/p06.webp",
+      "audio_cmn": "assets/graded-readers/share-cake/audio/cmn/p06.mp3"
+    },
+    {
+      "page": 7,
+      "type": "story",
+      "text": "我們一起吃蛋糕，",
+      "chars": [
+        { "c": "我", "p": "wǒ" },
+        { "c": "們", "p": "men" },
+        { "c": "一", "p": "yì" },
+        { "c": "起", "p": "qǐ" },
+        { "c": "吃", "p": "chī" },
+        { "c": "蛋", "p": "dàn" },
+        { "c": "糕", "p": "gāo" },
+        { "c": "，", "p": "" }
+      ],
+      "image": "assets/graded-readers/share-cake/images/p07.webp",
+      "audio_cmn": "assets/graded-readers/share-cake/audio/cmn/p07.mp3"
+    },
+    {
+      "page": 8,
+      "type": "story",
+      "text": "和妹妹分享真開心！",
+      "chars": [
+        { "c": "和", "p": "hé" },
+        { "c": "妹", "p": "mèi" },
+        { "c": "妹", "p": "mei" },
+        { "c": "分", "p": "fēn" },
+        { "c": "享", "p": "xiǎng" },
+        { "c": "真", "p": "zhēn" },
+        { "c": "開", "p": "kāi" },
+        { "c": "心", "p": "xīn" },
+        { "c": "！", "p": "" }
+      ],
+      "image": "assets/graded-readers/share-cake/images/p08.webp",
+      "audio_cmn": "assets/graded-readers/share-cake/audio/cmn/p08.mp3"
+    }
+  ]
+}
